@@ -15,7 +15,7 @@ interface TrendTableProps {
   sort: TrendSortField;
   order: SortOrder;
   onSort: (field: TrendSortField) => void;
-  onSelect: (trendId: string) => void;
+  onSelect: (trendId: number) => void;
 }
 
 type AnalysisScore = Extract<TrendSortField, keyof TrendAnalysisRead>;
@@ -142,7 +142,7 @@ function TableHead({ columns, scores, sort, order, onSort }: TableHeadProps) {
 interface TrendItemProps {
   trend: TrendRead;
   columns: IndicatorColumn[];
-  onSelect: (trendId: string) => void;
+  onSelect: (trendId: number) => void;
 }
 
 interface TrendRowProps extends TrendItemProps {

@@ -61,14 +61,14 @@ class TrendListQuery(BaseModel):
 class ProductShareRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: str = Field(description="Type de produit (`boissons`, `glaces`…)")
+    code: str = Field(description="Type de produit (`boissons`, `glaces`…)")
     label: str
     products: int = Field(description="Produits Open Food Facts de ce type")
     share: float | None = Field(
-        description="Part des produits de l'arôme (0-1) ; null si basis = famille"
+        description="Part des produits de l'arôme (0-1) ; null si basis = family"
     )
     basis: ProductBasis = Field(
-        description="`produits` : vrais produits ; `famille` : déduit de la famille"
+        description="`products` : vrais produits ; `family` : déduit de la famille"
     )
 
 
@@ -93,16 +93,18 @@ class TrendRead(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: str
+    id: int = Field(description="Identifiant entier stable (Data/IA)")
+    slug: str = Field(description="Nom technique lisible, jamais un identifiant")
     name: str
     family: str
     status: str | None = Field(description="Libellé du statut calculé par Data/IA")
     score: float | None = Field(
         description="Score de pérennité du modèle V2, de 0 à 100 (souvent null)"
     )
-    v1_verdict: str | None = Field(description="Verdict de la règle V1 (`buzz`…)")
-    confidence: str | None = Field(description="Niveau de confiance Data/IA")
-    aisle: str | None = Field(description="Rayon du magasin 3D")
+    v1_verdict: str | None = Field(
+        description="Verdict de la règle V1 (`durable`, `buzz`)"
+    )
+    confidence: AnalysisConfidence | None = Field(description="Confiance Data/IA")
     indicators: dict[str, float | None] = Field(
         description="Indicateurs bruts, clés de GET /report (`indicators`)"
     )
@@ -195,7 +197,7 @@ class FamilyListRead(SourcedRead):
 class ProductTypeRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: str
+    code: str
     label: str
     main_count: int = Field(description="Arômes dont c'est le type principal")
     any_count: int = Field(description="Arômes présents dans ce type")

@@ -1,8 +1,8 @@
 -- Signalements de problèmes de données (rapport d'analyse), voir docs/adr/0008
 CREATE TABLE data_issues (
   id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  -- NULL : le signalement porte sur le rapport global, pas sur un arôme
-  trend_id TEXT,
+  -- Identifiant entier Data/IA (ADR 0017) ; NULL : le rapport global, pas un arôme
+  trend_id INTEGER,
   message TEXT NOT NULL CHECK (char_length(message) BETWEEN 1 AND 2000),
   contact TEXT,
   request_id TEXT NOT NULL,

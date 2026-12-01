@@ -41,10 +41,11 @@ ACAI = make_trend(
 MANGO = make_trend(
     "mango", "fruits", "emergent", 0.9, "Mangue", wiki_croissance_12m_relative=30.0
 )
+CUMIN = make_trend("cumin", "epice", None, None, "Cumin", produits_total=3.0)
 TRENDS = [
     with_product_types(ACAI, "boissons", "glaces"),
     with_analysis(MANGO, buzz_score=80),
-    make_trend("cumin", "epice", None, None, "Cumin", produits_total=3.0),
+    CUMIN,
 ]
 
 

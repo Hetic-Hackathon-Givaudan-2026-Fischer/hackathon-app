@@ -98,7 +98,7 @@ export function TopGrowing({
   onSelect,
 }: {
   summary: DashboardSummaryRead | undefined;
-  onSelect: (id: string) => void;
+  onSelect: (id: number) => void;
 }) {
   if (!summary || summary.top_growing.length === 0) return null;
   return (

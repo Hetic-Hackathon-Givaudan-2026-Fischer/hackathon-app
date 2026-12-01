@@ -9,8 +9,8 @@ Socle de hackathon : un front React + TypeScript + Tailwind sur Vite (`web/`), u
 ```
 navigateur ──► web (Vite, :5173) ──/api──► api (FastAPI, :3000) ──► db (PostgreSQL, :5433)
                                                 │
-                                                ├──► data (API Data/IA, image GHCR)    (DATA_AI_URL renseignée)
-                                                └──► CSV de repli (api/app/data/)      (DATA_AI_URL vide, ou Data/IA coupée)
+                                                ├──► data (API Data/IA, image GHCR) ──► ollama (LLM)   (DATA_AI_URL renseignée)
+                                                └──► CSV de repli et cache (api/app/data/)   (DATA_AI_URL vide, ou Data/IA coupée)
 ```
 
 La documentation, les ADR et les commentaires sont en **français** : garde cette langue.
@@ -34,19 +34,19 @@ Le cadre des agents (priorités, quel ADR lire, écarts avec les skills) est dan
 
 Architecture en couches ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 
-| Couche                  | Rôle                                                                      |
-| ----------------------- | ------------------------------------------------------------------------- |
-| `api/v1/endpoints/`     | Routes minces : schéma en entrée → service → schéma en sortie.            |
-| `api/v1/router.py`      | Regroupe les endpoints de la v1.                                          |
-| `api/deps.py`           | Injection (`Depends`) : **seul** endroit qui choisit les implémentations. |
-| `services/`             | Logique métier ; ne dépend que des `Protocol` de `services/ports.py`.     |
-| `repositories/`         | Requêtes SQL (SQLAlchemy async + asyncpg).                                |
-| `clients/` (tendances)  | Data/IA, CSV de repli et bascule derrière `TrendSource` (ADR 0008).       |
-| `models/` / `schemas/`  | Tables SQLAlchemy / entrées-sorties Pydantic.                             |
-| `core/config.py`, `db/` | Configuration (`pydantic-settings`, lit `api/.env`), connexion.           |
+| Couche                  | Rôle                                                                                          |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `api/v1/endpoints/`     | Routes minces : schéma en entrée → service → schéma en sortie.                                |
+| `api/v1/router.py`      | Regroupe les endpoints de la v1.                                                              |
+| `api/deps.py`           | Injection (`Depends`) : **seul** endroit qui choisit les implémentations.                     |
+| `services/`             | Logique métier ; ne dépend que des `Protocol` de `services/ports.py`.                         |
+| `repositories/`         | Requêtes SQL (SQLAlchemy async + asyncpg).                                                    |
+| `clients/` (Data/IA)    | Data/IA, CSV de repli / cache et bascule (`TrendSource` ADR 0008, `ForecastSource` ADR 0016). |
+| `models/` / `schemas/`  | Tables SQLAlchemy / entrées-sorties Pydantic.                                                 |
+| `core/config.py`, `db/` | Configuration (`pydantic-settings`, lit `api/.env`), connexion.                               |
 
 - Jamais de SQL ni de logique métier dans un endpoint.
-- Le format des réponses Data/IA n'est connu que de `clients/data_trends.py` ; chaque réponse de données porte `origin` ([ADR 0008](docs/adr/0008-source-tendances-repli.md)).
+- Le format des réponses Data/IA n'est connu que de `clients/data_trends.py` (tendances) et des schémas `schemas/forecast.py` / `ai.py` (prévisions et IA, contrat Data/IA v2, [ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md)) ; chaque réponse de données porte `origin` ([ADR 0008](docs/adr/0008-source-tendances-repli.md), [0016](docs/adr/0016-previsions-cache-ia-data.md)).
 - Liens showroom : jeton haché, jamais dans les logs ([ADR 0010](docs/adr/0010-liens-showroom.md)).
 - `openapi.yaml` se régénère avec `uv run python -m app.scripts.export_openapi` (contrôlé en CI).
 - Une nouvelle version d'API se crée à côté (`api/v2/`), sans casser la v1.

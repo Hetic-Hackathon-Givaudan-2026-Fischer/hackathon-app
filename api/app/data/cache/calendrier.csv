@@ -1,0 +1,1165 @@
+geo,pays,flavor_id,arome,classe,mois_pic,mois_pic_nom,mois_creux,mois_creux_nom,debut_hausse,debut_hausse_nom,regularite,annees,periode,pic_a_un_mois_test,indice_01,indice_02,indice_03,indice_04,indice_05,indice_06,indice_07,indice_08,indice_09,indice_10,indice_11,indice_12
+AU,Australie,acai,Açaï,très saisonnier,1,janvier,6,juin,12,décembre,0.77,8,2018-2025,0.841,138,110,106,107,83,77,87,88,106,98,99,107
+BR,Brésil,acai,Açaï,saisonnier,9,septembre,5,mai,9,septembre,0.68,8,2018-2025,0.587,115,110,102,84,79,80,86,91,117,106,99,109
+CA,Canada,acai,Açaï,très saisonnier,7,juillet,12,décembre,2,février,0.78,8,2018-2025,0.841,93,102,116,116,116,113,128,118,88,77,74,72
+CH,Suisse,acai,Açaï,très saisonnier,8,août,12,décembre,2,février,0.85,8,2018-2025,0.841,94,104,104,116,104,111,120,122,97,88,69,63
+DE,Allemagne,acai,Açaï,très saisonnier,8,août,12,décembre,7,juillet,0.73,8,2018-2025,0.841,114,106,106,113,104,95,112,119,93,86,72,70
+FR,France,acai,Açaï,très saisonnier,8,août,12,décembre,5,mai,0.74,8,2018-2025,0.841,80,100,91,94,110,110,118,144,105,84,74,67
+GB,Royaume-Uni,acai,Açaï,très saisonnier,7,juillet,12,décembre,3,mars,0.84,8,2018-2025,0.841,93,93,103,122,118,112,123,121,96,80,76,68
+IT,Italie,acai,Açaï,très saisonnier,6,juin,11,novembre,3,mars,0.64,6,2018-2025,0.841,92,97,106,112,107,119,111,117,93,89,66,79
+KR,Corée du Sud,acai,Açaï,très saisonnier,8,août,11,novembre,5,mai,0.68,8,2018-2025,0.841,88,102,102,97,111,111,125,128,102,83,81,85
+US,États-Unis,acai,Açaï,très saisonnier,7,juillet,11,novembre,3,mars,0.88,8,2018-2025,0.841,94,96,116,115,115,126,127,109,88,77,66,69
+WORLD,monde,acai,Açaï,saisonnier,8,août,12,décembre,7,juillet,0.65,8,2018-2025,0.587,103,100,104,102,97,99,107,109,100,92,87,81
+AU,Australie,almond,Amande,peu saisonnier,8,août,3,mars,7,juillet,0.48,8,2018-2025,0.391,103,100,94,98,97,99,105,106,103,97,95,104
+BR,Brésil,almond,Amande,peu saisonnier,12,décembre,5,mai,11,novembre,0.53,8,2018-2025,0.391,102,96,99,95,95,98,101,99,100,98,103,116
+CA,Canada,almond,Amande,saisonnier,12,décembre,7,juillet,12,décembre,0.77,8,2018-2025,0.587,112,105,102,97,92,92,92,96,92,93,97,120
+CH,Suisse,almond,Amande,très saisonnier,12,décembre,8,août,11,novembre,0.96,8,2018-2025,0.841,96,95,98,94,90,78,78,77,89,97,122,185
+DE,Allemagne,almond,Amande,très saisonnier,12,décembre,7,juillet,11,novembre,0.99,8,2018-2025,0.841,93,91,96,91,73,67,65,66,73,89,148,246
+ES,Espagne,almond,Amande,très saisonnier,2,février,7,juillet,1,janvier,0.92,8,2018-2025,0.841,108,163,126,105,91,86,78,88,86,86,83,91
+FR,France,almond,Amande,peu saisonnier,5,mai,10,octobre,2,février,0.22,8,2018-2025,0.391,100,111,110,111,112,96,89,97,93,88,89,95
+GB,Royaume-Uni,almond,Amande,peu saisonnier,1,janvier,9,septembre,1,janvier,0.64,8,2018-2025,0.391,114,111,102,105,96,97,96,100,91,94,94,100
+IN,Inde,almond,Amande,peu saisonnier,11,novembre,5,mai,11,novembre,0.28,8,2018-2025,0.391,101,99,98,95,94,96,104,104,99,99,106,104
+IT,Italie,almond,Amande,saisonnier,3,mars,11,novembre,3,mars,0.51,8,2018-2025,0.587,90,99,125,111,94,100,111,110,95,87,82,98
+JP,Japon,almond,Amande,très saisonnier,2,février,7,juillet,1,janvier,0.89,8,2018-2025,0.841,101,141,122,103,96,99,80,80,87,89,96,96
+MX,Mexique,almond,Amande,saisonnier,7,juillet,12,décembre,6,juin,0.42,8,2018-2025,0.587,100,100,102,101,99,101,109,104,91,96,84,84
+TH,Thaïlande,almond,Amande,peu saisonnier,7,juillet,4,avril,7,juillet,0.25,8,2018-2025,0.391,101,102,95,92,100,100,104,103,101,96,100,97
+US,États-Unis,almond,Amande,saisonnier,1,janvier,10,octobre,12,décembre,0.85,8,2018-2025,0.587,114,107,102,101,95,95,99,95,91,89,96,113
+WORLD,monde,almond,Amande,peu saisonnier,12,décembre,10,octobre,12,décembre,0.71,8,2018-2025,0.391,103,108,104,102,96,95,95,97,95,94,98,113
+AU,Australie,apricot,Abricot,très saisonnier,12,décembre,3,mars,12,décembre,0.94,8,2018-2025,0.841,148,94,80,83,88,96,96,90,87,83,92,156
+BR,Brésil,apricot,Abricot,très saisonnier,12,décembre,10,octobre,12,décembre,0.63,5,2018-2025,0.841,115,105,93,88,92,91,92,94,82,81,94,149
+CA,Canada,apricot,Abricot,très saisonnier,7,juillet,10,octobre,6,juin,0.91,8,2018-2025,0.841,92,83,91,95,97,108,150,126,84,82,84,102
+CH,Suisse,apricot,Abricot,très saisonnier,7,juillet,10,octobre,6,juin,0.98,8,2018-2025,0.841,53,49,58,60,92,171,331,154,66,48,50,55
+ES,Espagne,apricot,Abricot,très saisonnier,6,juin,1,janvier,5,mai,0.95,5,2018-2025,0.841,50,57,62,81,190,263,132,104,64,59,58,55
+FR,France,apricot,Abricot,très saisonnier,7,juillet,2,février,6,juin,0.98,8,2018-2025,0.841,41,40,49,50,85,241,327,178,56,41,44,46
+GB,Royaume-Uni,apricot,Abricot,saisonnier,7,juillet,10,octobre,5,mai,0.81,8,2018-2025,0.587,92,94,90,93,103,120,121,107,93,82,88,109
+IN,Inde,apricot,Abricot,saisonnier,6,juin,4,avril,6,juin,0.78,8,2018-2025,0.587,91,92,91,90,99,132,120,103,93,95,103,93
+IT,Italie,apricot,Abricot,très saisonnier,6,juin,10,octobre,5,mai,0.98,8,2018-2025,0.841,49,60,60,64,123,335,179,88,53,47,50,50
+JP,Japon,apricot,Abricot,peu saisonnier,6,juin,4,avril,6,juin,0.11,8,2018-2025,0.391,94,112,90,89,95,116,101,94,90,100,102,95
+KR,Corée du Sud,apricot,Abricot,très saisonnier,6,juin,10,octobre,5,mai,0.82,8,2018-2025,0.841,76,97,94,88,112,173,148,91,82,68,86,76
+TH,Thaïlande,apricot,Abricot,peu saisonnier,11,novembre,9,septembre,11,novembre,0.39,5,2018-2025,0.391,103,101,101,101,94,97,98,96,92,98,111,111
+US,États-Unis,apricot,Abricot,très saisonnier,6,juin,10,octobre,5,mai,0.91,8,2018-2025,0.841,90,84,88,96,104,144,139,102,83,77,86,97
+WORLD,monde,apricot,Abricot,très saisonnier,7,juillet,10,octobre,5,mai,0.98,8,2018-2025,0.841,81,78,77,81,107,170,191,114,76,69,73,85
+AU,Australie,banana,Banane,saisonnier,2,février,12,décembre,1,janvier,0.69,8,2018-2025,0.587,103,108,107,100,100,94,96,99,102,101,91,85
+BR,Brésil,banana,Banane,peu saisonnier,2,février,12,décembre,1,janvier,0.2,6,2018-2025,0.391,100,107,98,99,103,97,104,106,103,104,91,86
+CA,Canada,banana,Banane,peu saisonnier,1,janvier,12,décembre,1,janvier,0.67,8,2018-2025,0.391,110,110,107,101,96,98,99,101,104,94,93,92
+CH,Suisse,banana,Banane,saisonnier,3,mars,12,décembre,1,janvier,0.45,8,2018-2025,0.587,105,105,108,107,106,103,94,96,94,95,93,85
+DE,Allemagne,banana,Banane,saisonnier,3,mars,12,décembre,1,janvier,0.54,8,2018-2025,0.587,101,109,116,112,112,97,97,93,94,94,91,85
+ES,Espagne,banana,Banane,peu saisonnier,2,février,12,décembre,2,février,0.2,8,2018-2025,0.391,94,109,104,102,102,96,99,100,105,98,103,86
+FR,France,banana,Banane,peu saisonnier,11,novembre,1,janvier,11,novembre,0.27,8,2018-2025,0.391,90,93,103,106,106,103,102,98,103,100,107,100
+GB,Royaume-Uni,banana,Banane,saisonnier,2,février,12,décembre,1,janvier,0.72,8,2018-2025,0.587,109,113,109,104,104,105,100,99,97,95,84,76
+IN,Inde,banana,Banane,peu saisonnier,9,septembre,1,janvier,6,juin,0.39,8,2018-2025,0.391,89,91,95,96,95,103,101,107,110,97,96,93
+IT,Italie,banana,Banane,peu saisonnier,4,avril,12,décembre,2,février,0.13,8,2018-2025,0.391,94,102,108,110,107,93,93,89,95,104,100,87
+JP,Japon,banana,Banane,saisonnier,6,juin,12,décembre,3,mars,0.73,5,2018-2025,0.587,87,97,102,109,118,125,105,104,97,94,90,85
+KR,Corée du Sud,banana,Banane,peu saisonnier,4,avril,12,décembre,3,mars,0.27,8,2018-2025,0.391,92,88,106,112,96,100,107,107,102,97,96,86
+MX,Mexique,banana,Banane,peu saisonnier,4,avril,12,décembre,3,mars,0.37,8,2018-2025,0.391,98,99,103,107,99,96,100,98,105,107,95,89
+TH,Thaïlande,banana,Banane,peu saisonnier,7,juillet,5,mai,7,juillet,0.1,8,2018-2025,0.391,100,98,98,90,89,97,110,102,110,102,106,94
+US,États-Unis,banana,Banane,peu saisonnier,3,mars,12,décembre,1,janvier,0.66,8,2018-2025,0.391,102,105,106,105,104,100,102,99,97,93,93,89
+WORLD,monde,banana,Banane,peu saisonnier,3,mars,12,décembre,2,février,0.35,8,2018-2025,0.391,98,103,104,100,103,100,103,101,101,100,94,89
+AU,Australie,barbecue,Barbecue,peu saisonnier,7,juillet,11,novembre,6,juin,0.35,8,2018-2025,0.391,103,98,95,96,99,106,106,104,99,96,88,100
+BR,Brésil,barbecue,Barbecue,très saisonnier,12,décembre,10,octobre,12,décembre,0.78,8,2018-2025,0.841,102,101,88,93,100,94,96,92,92,88,89,155
+CA,Canada,barbecue,Barbecue,très saisonnier,6,juin,10,octobre,4,avril,0.92,8,2018-2025,0.841,93,98,96,104,117,121,119,111,94,80,80,85
+CH,Suisse,barbecue,Barbecue,très saisonnier,5,mai,11,novembre,4,avril,0.88,8,2018-2025,0.841,78,93,86,128,134,126,132,103,83,71,70,95
+DE,Allemagne,barbecue,Barbecue,très saisonnier,5,mai,11,novembre,3,mars,0.91,8,2018-2025,0.841,83,89,103,120,125,119,123,107,80,73,67,102
+ES,Espagne,barbecue,Barbecue,peu saisonnier,8,août,11,novembre,8,août,0.2,8,2018-2025,0.391,108,102,103,101,100,96,96,109,97,91,89,105
+FR,France,barbecue,Barbecue,très saisonnier,5,mai,10,octobre,4,avril,0.86,8,2018-2025,0.841,89,90,95,123,131,116,124,115,90,68,72,69
+GB,Royaume-Uni,barbecue,Barbecue,saisonnier,5,mai,12,décembre,1,janvier,0.77,8,2018-2025,0.587,105,101,102,109,111,110,106,105,93,83,82,76
+JP,Japon,barbecue,Barbecue,saisonnier,5,mai,1,janvier,4,avril,0.69,8,2018-2025,0.587,85,94,99,105,118,99,101,109,100,95,91,97
+KR,Corée du Sud,barbecue,Barbecue,peu saisonnier,4,avril,10,octobre,3,mars,0.17,8,2018-2025,0.391,104,94,102,126,117,95,103,93,93,89,90,103
+MX,Mexique,barbecue,Barbecue,très saisonnier,12,décembre,9,septembre,12,décembre,0.78,8,2018-2025,0.841,114,102,97,93,89,90,91,90,76,79,88,190
+TH,Thaïlande,barbecue,Barbecue,très saisonnier,12,décembre,5,mai,12,décembre,0.82,8,2018-2025,0.841,129,88,87,99,75,87,88,89,90,86,95,185
+US,États-Unis,barbecue,Barbecue,très saisonnier,7,juillet,11,novembre,5,mai,0.91,8,2018-2025,0.841,97,101,91,99,115,118,121,101,93,83,80,90
+WORLD,monde,barbecue,Barbecue,saisonnier,7,juillet,11,novembre,5,mai,0.81,8,2018-2025,0.587,102,101,93,99,109,110,113,104,94,87,82,101
+AU,Australie,basil,Basilic,très saisonnier,1,janvier,7,juillet,12,décembre,0.83,8,2018-2025,0.841,124,120,110,102,90,87,82,89,97,96,98,106
+BR,Brésil,basil,Basilic,peu saisonnier,1,janvier,8,août,1,janvier,,6,2018-2025,0.391,100,100,100,100,100,100,100,99,99,99,99,100
+CA,Canada,basil,Basilic,très saisonnier,7,juillet,11,novembre,5,mai,0.98,8,2018-2025,0.841,64,70,72,85,124,141,165,156,121,79,61,63
+CH,Suisse,basil,Basilic,très saisonnier,7,juillet,1,janvier,4,avril,0.97,8,2018-2025,0.841,48,53,72,121,146,158,171,149,109,69,49,49
+DE,Allemagne,basil,Basilic,très saisonnier,7,juillet,12,décembre,4,avril,0.97,8,2018-2025,0.841,54,58,81,115,146,145,154,148,110,74,54,53
+ES,Espagne,basil,Basilic,très saisonnier,8,août,1,janvier,4,avril,0.95,8,2018-2025,0.841,66,78,84,105,119,125,138,141,111,91,74,69
+FR,France,basil,Basilic,très saisonnier,8,août,1,janvier,4,avril,0.97,8,2018-2025,0.841,46,54,70,106,144,157,163,168,109,72,53,48
+GB,Royaume-Uni,basil,Basilic,très saisonnier,6,juin,12,décembre,4,avril,0.9,8,2018-2025,0.841,86,87,90,105,124,125,123,121,100,87,76,70
+IN,Inde,basil,Basilic,très saisonnier,4,avril,12,décembre,3,mars,0.9,8,2018-2025,0.841,75,83,119,146,130,114,104,92,92,81,80,74
+IT,Italie,basil,Basilic,très saisonnier,7,juillet,12,décembre,5,mai,0.98,8,2018-2025,0.841,44,53,65,96,130,171,181,162,120,75,54,43
+JP,Japon,basil,Basilic,très saisonnier,6,juin,1,janvier,5,mai,0.99,8,2018-2025,0.841,50,59,65,87,127,168,167,151,119,86,67,64
+MX,Mexique,basil,Basilic,saisonnier,6,juin,12,décembre,2,février,0.53,8,2018-2025,0.587,97,100,102,101,106,115,100,93,95,101,100,91
+TH,Thaïlande,basil,Basilic,peu saisonnier,2,février,12,décembre,1,janvier,0.15,8,2018-2025,0.391,101,105,102,91,98,102,102,104,93,89,98,88
+US,États-Unis,basil,Basilic,très saisonnier,7,juillet,12,décembre,5,mai,0.98,8,2018-2025,0.841,82,79,86,97,116,137,146,129,103,86,70,69
+WORLD,monde,basil,Basilic,très saisonnier,7,juillet,12,décembre,4,avril,0.98,8,2018-2025,0.841,78,82,90,104,121,127,134,125,104,87,75,71
+AU,Australie,bergamot,Bergamote,peu saisonnier,12,décembre,2,février,12,décembre,0.38,8,2018-2025,0.391,95,89,91,100,99,107,105,98,101,98,99,108
+BR,Brésil,bergamot,Bergamote,très saisonnier,6,juin,1,janvier,4,avril,0.85,8,2018-2025,0.841,68,69,82,103,149,160,134,103,103,81,72,71
+CA,Canada,bergamot,Bergamote,saisonnier,5,mai,9,septembre,4,avril,0.72,8,2018-2025,0.587,106,108,96,101,110,100,103,97,85,87,99,107
+CH,Suisse,bergamot,Bergamote,saisonnier,1,janvier,8,août,12,décembre,0.6,8,2018-2025,0.587,123,111,103,102,93,90,96,84,87,92,95,120
+DE,Allemagne,bergamot,Bergamote,saisonnier,12,décembre,9,septembre,11,novembre,0.42,7,2018-2025,0.587,102,99,98,104,106,102,98,96,82,90,105,109
+GB,Royaume-Uni,bergamot,Bergamote,saisonnier,12,décembre,9,septembre,11,novembre,0.63,8,2018-2025,0.587,104,94,104,97,96,95,94,96,88,95,107,124
+IT,Italie,bergamot,Bergamote,très saisonnier,1,janvier,6,juin,11,novembre,0.77,8,2018-2025,0.841,143,114,94,93,86,79,93,97,82,86,110,140
+TH,Thaïlande,bergamot,Bergamote,peu saisonnier,1,janvier,10,octobre,12,décembre,0.04,8,2018-2025,0.391,111,99,101,99,98,96,95,108,102,88,97,102
+US,États-Unis,bergamot,Bergamote,saisonnier,1,janvier,10,octobre,12,décembre,0.71,8,2018-2025,0.587,110,106,103,102,100,99,103,97,88,86,94,107
+WORLD,monde,bergamot,Bergamote,peu saisonnier,1,janvier,10,octobre,12,décembre,0.63,8,2018-2025,0.391,110,108,102,99,102,96,97,95,90,90,98,108
+AU,Australie,black_garlic,Ail noir,saisonnier,4,avril,9,septembre,4,avril,0.42,8,2018-2025,0.587,98,89,93,120,111,108,100,89,83,88,87,96
+CA,Canada,black_garlic,Ail noir,très saisonnier,10,octobre,6,juin,8,août,0.82,8,2018-2025,0.841,105,96,91,83,80,79,90,112,116,125,104,115
+ES,Espagne,black_garlic,Ail noir,saisonnier,12,décembre,6,juin,11,novembre,0.71,8,2018-2025,0.587,109,109,106,100,93,84,91,95,93,98,107,115
+FR,France,black_garlic,Ail noir,peu saisonnier,12,décembre,7,juillet,11,novembre,0.23,8,2018-2025,0.391,103,99,100,100,106,82,81,94,106,97,105,115
+GB,Royaume-Uni,black_garlic,Ail noir,saisonnier,12,décembre,7,juillet,12,décembre,0.52,7,2018-2025,0.587,111,103,97,98,90,88,77,91,83,116,95,120
+JP,Japon,black_garlic,Ail noir,saisonnier,6,juin,3,mars,5,mai,0.74,7,2018-2025,0.587,91,92,82,87,103,122,102,106,110,109,105,89
+MX,Mexique,black_garlic,Ail noir,peu saisonnier,3,mars,10,octobre,1,janvier,0.43,8,2018-2025,0.391,106,106,107,102,94,100,101,106,93,93,95,95
+US,États-Unis,black_garlic,Ail noir,peu saisonnier,10,octobre,9,septembre,10,octobre,0.47,8,2018-2025,0.391,104,102,102,99,98,94,94,98,89,109,101,104
+WORLD,monde,black_garlic,Ail noir,peu saisonnier,12,décembre,5,mai,10,octobre,0.23,8,2018-2025,0.391,105,98,100,98,96,98,98,102,99,103,102,106
+AU,Australie,black_pepper,Poivre noir,peu saisonnier,12,décembre,10,octobre,12,décembre,-0.04,8,2018-2025,0.391,103,99,99,104,103,103,103,98,98,92,97,104
+BR,Brésil,black_pepper,Poivre noir,peu saisonnier,5,mai,10,octobre,5,mai,0.41,8,2018-2025,0.391,101,94,95,96,105,104,103,105,103,92,93,92
+CA,Canada,black_pepper,Poivre noir,peu saisonnier,12,décembre,10,octobre,12,décembre,0.31,8,2018-2025,0.391,107,107,99,95,94,96,96,101,93,93,99,113
+CH,Suisse,black_pepper,Poivre noir,très saisonnier,12,décembre,6,juin,10,octobre,0.75,8,2018-2025,0.841,111,98,98,97,92,81,88,95,99,105,111,124
+DE,Allemagne,black_pepper,Poivre noir,saisonnier,12,décembre,6,juin,10,octobre,0.74,8,2018-2025,0.587,109,100,99,94,95,86,87,96,94,106,107,122
+ES,Espagne,black_pepper,Poivre noir,saisonnier,12,décembre,6,juin,12,décembre,0.48,8,2018-2025,0.587,111,108,97,90,95,83,95,108,92,91,96,136
+FR,France,black_pepper,Poivre noir,peu saisonnier,12,décembre,7,juillet,12,décembre,0.2,8,2018-2025,0.391,107,111,103,93,94,86,83,106,94,93,96,115
+GB,Royaume-Uni,black_pepper,Poivre noir,saisonnier,2,février,6,juin,11,novembre,0.61,8,2018-2025,0.587,114,116,101,96,92,88,89,90,91,93,105,107
+IN,Inde,black_pepper,Poivre noir,peu saisonnier,12,décembre,5,mai,11,novembre,0.32,8,2018-2025,0.391,104,104,101,93,92,96,101,105,98,93,101,106
+IT,Italie,black_pepper,Poivre noir,saisonnier,12,décembre,7,juillet,12,décembre,0.73,8,2018-2025,0.587,113,104,98,97,94,90,83,97,96,98,96,123
+JP,Japon,black_pepper,Poivre noir,peu saisonnier,2,février,12,décembre,1,janvier,-0.02,8,2018-2025,0.391,101,105,101,103,103,99,95,97,99,97,95,94
+KR,Corée du Sud,black_pepper,Poivre noir,peu saisonnier,4,avril,12,décembre,3,mars,0.02,8,2018-2025,0.391,104,99,103,109,105,101,101,102,97,96,96,94
+MX,Mexique,black_pepper,Poivre noir,peu saisonnier,2,février,6,juin,1,janvier,0.26,8,2018-2025,0.391,102,114,107,99,99,90,96,103,91,91,94,90
+TH,Thaïlande,black_pepper,Poivre noir,peu saisonnier,6,juin,4,avril,5,mai,0.18,8,2018-2025,0.391,102,103,95,93,101,105,96,100,99,94,100,96
+US,États-Unis,black_pepper,Poivre noir,peu saisonnier,12,décembre,9,septembre,11,novembre,0.01,8,2018-2025,0.391,103,101,96,98,97,100,101,100,93,93,102,110
+WORLD,monde,black_pepper,Poivre noir,peu saisonnier,8,août,6,juin,7,juillet,0.05,8,2018-2025,0.391,100,97,104,95,95,94,100,108,105,97,98,100
+AU,Australie,black_sesame,Sésame noir,peu saisonnier,1,janvier,12,décembre,1,janvier,0.35,8,2018-2025,0.391,105,100,97,101,97,100,104,105,101,101,93,91
+BR,Brésil,black_sesame,Sésame noir,saisonnier,9,septembre,12,décembre,7,juillet,0.43,8,2018-2025,0.587,98,103,98,99,97,92,105,106,106,100,90,85
+CA,Canada,black_sesame,Sésame noir,peu saisonnier,1,janvier,10,octobre,1,janvier,0.74,8,2018-2025,0.391,115,110,103,102,98,96,96,98,96,94,96,95
+CH,Suisse,black_sesame,Sésame noir,peu saisonnier,2,février,6,juin,12,décembre,0.63,8,2018-2025,0.391,107,109,104,105,104,91,91,96,94,95,97,100
+DE,Allemagne,black_sesame,Sésame noir,peu saisonnier,2,février,11,novembre,1,janvier,0.65,8,2018-2025,0.391,110,113,107,101,97,93,93,94,94,96,92,97
+ES,Espagne,black_sesame,Sésame noir,peu saisonnier,4,avril,8,août,1,janvier,0.51,8,2018-2025,0.391,103,108,109,112,97,97,91,90,96,95,97,100
+FR,France,black_sesame,Sésame noir,saisonnier,9,septembre,6,juin,9,septembre,0.7,8,2018-2025,0.587,102,100,110,116,100,81,85,90,121,96,94,95
+GB,Royaume-Uni,black_sesame,Sésame noir,saisonnier,1,janvier,12,décembre,1,janvier,0.59,8,2018-2025,0.587,121,106,101,107,103,97,97,97,97,93,90,84
+IT,Italie,black_sesame,Sésame noir,peu saisonnier,2,février,6,juin,11,novembre,0.54,8,2018-2025,0.391,105,106,105,101,99,90,90,90,94,99,105,105
+JP,Japon,black_sesame,Sésame noir,peu saisonnier,11,novembre,8,août,11,novembre,0.56,8,2018-2025,0.391,101,100,95,98,102,106,99,94,97,97,107,96
+KR,Corée du Sud,black_sesame,Sésame noir,saisonnier,9,septembre,1,janvier,8,août,0.63,8,2018-2025,0.587,85,89,96,110,115,104,96,107,116,98,94,85
+MX,Mexique,black_sesame,Sésame noir,peu saisonnier,4,avril,12,décembre,1,janvier,0.55,8,2018-2025,0.391,102,103,103,103,101,100,103,102,101,100,97,90
+TH,Thaïlande,black_sesame,Sésame noir,peu saisonnier,6,juin,3,mars,6,juin,0.42,8,2018-2025,0.391,104,100,94,98,98,105,103,101,101,98,103,95
+US,États-Unis,black_sesame,Sésame noir,saisonnier,1,janvier,10,octobre,1,janvier,0.72,8,2018-2025,0.587,115,106,105,104,96,101,99,100,95,90,92,93
+WORLD,monde,black_sesame,Sésame noir,peu saisonnier,1,janvier,6,juin,12,décembre,0.7,8,2018-2025,0.391,115,102,99,99,99,96,98,97,96,96,96,101
+AU,Australie,blackcurrant,Cassis,saisonnier,12,décembre,4,avril,11,novembre,0.52,8,2018-2025,0.587,105,92,96,91,93,98,103,104,100,100,101,117
+CA,Canada,blackcurrant,Cassis,très saisonnier,7,juillet,2,février,5,mai,0.96,8,2018-2025,0.841,72,68,78,89,105,106,199,149,95,78,73,79
+CH,Suisse,blackcurrant,Cassis,très saisonnier,7,juillet,11,novembre,6,juin,0.93,8,2018-2025,0.841,74,81,85,91,96,161,203,93,87,76,72,79
+DE,Allemagne,blackcurrant,Cassis,très saisonnier,7,juillet,1,janvier,6,juin,0.94,8,2018-2025,0.841,57,64,78,84,85,176,302,107,76,68,60,69
+ES,Espagne,blackcurrant,Cassis,saisonnier,8,août,10,octobre,6,juin,0.5,8,2018-2025,0.587,91,94,104,102,100,100,113,116,95,86,92,94
+FR,France,blackcurrant,Cassis,très saisonnier,3,mars,12,décembre,3,mars,0.71,8,2018-2025,0.841,73,99,125,116,108,115,120,96,93,95,95,72
+GB,Royaume-Uni,blackcurrant,Cassis,très saisonnier,7,juillet,1,janvier,6,juin,0.97,8,2018-2025,0.841,72,78,82,85,88,118,234,120,91,82,75,76
+IN,Inde,blackcurrant,Cassis,très saisonnier,6,juin,11,novembre,3,mars,0.88,8,2018-2025,0.841,82,93,112,119,124,126,108,97,88,79,78,89
+IT,Italie,blackcurrant,Cassis,très saisonnier,4,avril,11,novembre,2,février,0.86,8,2018-2025,0.841,90,101,128,130,117,102,95,86,86,88,83,83
+JP,Japon,blackcurrant,Cassis,peu saisonnier,7,juillet,4,avril,7,juillet,0.21,8,2018-2025,0.391,93,100,100,84,88,97,112,97,102,100,100,104
+MX,Mexique,blackcurrant,Cassis,peu saisonnier,11,novembre,4,avril,11,novembre,-0.07,8,2018-2025,0.391,101,103,102,92,97,102,94,100,95,97,107,98
+US,États-Unis,blackcurrant,Cassis,saisonnier,7,juillet,1,janvier,6,juin,0.62,8,2018-2025,0.587,90,93,97,97,97,106,128,105,91,92,91,101
+WORLD,monde,blackcurrant,Cassis,très saisonnier,7,juillet,11,novembre,6,juin,0.98,8,2018-2025,0.841,74,78,88,88,93,120,231,118,88,80,74,78
+AU,Australie,blood_orange,Orange sanguine,très saisonnier,8,août,5,mai,7,juillet,0.93,8,2018-2025,0.841,82,76,76,76,74,82,120,143,142,118,98,114
+CA,Canada,blood_orange,Orange sanguine,très saisonnier,2,février,9,septembre,1,janvier,0.87,8,2018-2025,0.841,133,151,133,116,106,86,93,80,70,76,75,95
+CH,Suisse,blood_orange,Orange sanguine,très saisonnier,2,février,6,juin,12,décembre,0.96,8,2018-2025,0.841,217,219,145,80,61,47,53,53,51,62,69,155
+DE,Allemagne,blood_orange,Orange sanguine,très saisonnier,1,janvier,9,septembre,12,décembre,0.97,8,2018-2025,0.841,190,183,137,88,72,77,73,72,59,66,75,113
+ES,Espagne,blood_orange,Orange sanguine,très saisonnier,2,février,11,novembre,1,janvier,0.9,8,2018-2025,0.841,126,201,166,120,82,76,77,75,66,71,57,79
+GB,Royaume-Uni,blood_orange,Orange sanguine,très saisonnier,2,février,10,octobre,12,décembre,0.82,8,2018-2025,0.841,109,142,135,120,106,89,96,84,72,70,79,107
+JP,Japon,blood_orange,Orange sanguine,saisonnier,4,avril,9,septembre,2,février,0.41,5,2018-2025,0.587,72,101,131,138,124,93,66,74,63,74,71,103
+US,États-Unis,blood_orange,Orange sanguine,très saisonnier,2,février,9,septembre,1,janvier,0.94,8,2018-2025,0.841,135,140,134,114,105,92,90,78,68,81,72,91
+AU,Australie,blueberry,Myrtille,très saisonnier,10,octobre,4,avril,8,août,0.91,8,2018-2025,0.841,113,88,79,75,76,81,95,110,131,138,109,96
+BR,Brésil,blueberry,Myrtille,peu saisonnier,2,février,1,janvier,2,février,-0.25,8,2018-2025,0.391,91,108,97,93,104,103,97,97,101,97,95,98
+CA,Canada,blueberry,Myrtille,très saisonnier,8,août,11,novembre,7,juillet,0.98,8,2018-2025,0.841,83,89,85,83,100,98,172,186,93,69,69,71
+CH,Suisse,blueberry,Myrtille,très saisonnier,5,mai,12,décembre,3,mars,0.88,8,2018-2025,0.841,75,95,106,115,140,108,122,122,85,73,75,67
+DE,Allemagne,blueberry,Myrtille,saisonnier,7,juillet,12,décembre,7,juillet,0.73,5,2018-2025,0.587,91,103,95,120,115,91,120,119,85,82,83,81
+ES,Espagne,blueberry,Myrtille,saisonnier,5,mai,10,octobre,4,avril,0.51,8,2018-2025,0.587,96,94,100,111,115,103,100,110,89,81,94,99
+FR,France,blueberry,Myrtille,saisonnier,4,avril,11,novembre,3,mars,0.6,8,2018-2025,0.587,86,93,103,118,115,111,109,115,86,92,80,81
+GB,Royaume-Uni,blueberry,Myrtille,très saisonnier,5,mai,12,décembre,1,janvier,0.85,8,2018-2025,0.841,102,110,110,112,117,101,111,114,95,83,77,70
+IN,Inde,blueberry,Myrtille,saisonnier,6,juin,10,octobre,6,juin,0.74,8,2018-2025,0.587,93,98,98,95,98,122,114,102,96,87,93,95
+IT,Italie,blueberry,Myrtille,saisonnier,7,juillet,12,décembre,4,avril,0.49,7,2018-2025,0.587,87,90,97,109,107,105,120,118,87,89,93,85
+JP,Japon,blueberry,Myrtille,très saisonnier,7,juillet,12,décembre,5,mai,0.98,8,2018-2025,0.841,59,67,75,85,104,144,197,170,98,73,66,56
+MX,Mexique,blueberry,Myrtille,saisonnier,7,juillet,11,novembre,3,mars,0.83,8,2018-2025,0.587,97,99,102,105,111,113,118,101,88,83,83,90
+US,États-Unis,blueberry,Myrtille,très saisonnier,7,juillet,10,octobre,4,avril,0.97,8,2018-2025,0.841,91,96,97,106,112,125,151,119,81,69,73,74
+WORLD,monde,blueberry,Myrtille,très saisonnier,7,juillet,12,décembre,5,mai,0.97,8,2018-2025,0.841,88,96,95,100,109,116,141,127,89,78,78,78
+AU,Australie,bubble_tea,Bubble tea,peu saisonnier,9,septembre,3,mars,9,septembre,0.1,7,2018-2025,0.391,102,98,91,98,96,102,96,96,104,97,104,97
+BR,Brésil,bubble_tea,Bubble tea,peu saisonnier,1,janvier,11,novembre,1,janvier,0.18,6,2018-2025,0.391,131,98,88,93,113,90,103,96,88,88,80,90
+CA,Canada,bubble_tea,Bubble tea,saisonnier,5,mai,12,décembre,3,mars,0.79,8,2018-2025,0.587,85,92,103,111,116,112,114,108,99,86,85,81
+CH,Suisse,bubble_tea,Bubble tea,très saisonnier,8,août,11,novembre,4,avril,0.73,8,2018-2025,0.841,83,88,97,117,117,111,118,118,98,91,71,72
+DE,Allemagne,bubble_tea,Bubble tea,très saisonnier,7,juillet,12,décembre,4,avril,0.68,8,2018-2025,0.841,74,78,95,122,112,125,127,125,93,85,69,67
+ES,Espagne,bubble_tea,Bubble tea,très saisonnier,7,juillet,11,novembre,4,avril,0.81,5,2018-2025,0.841,72,83,93,109,104,103,134,133,104,79,72,96
+FR,France,bubble_tea,Bubble tea,très saisonnier,8,août,11,novembre,4,avril,0.87,8,2018-2025,0.841,74,85,88,113,112,124,130,138,101,93,69,70
+IT,Italie,bubble_tea,Bubble tea,très saisonnier,6,juin,12,décembre,4,avril,0.78,8,2018-2025,0.841,74,74,89,108,113,139,136,131,110,89,73,66
+KR,Corée du Sud,bubble_tea,Bubble tea,saisonnier,6,juin,12,décembre,4,avril,0.47,8,2018-2025,0.587,88,93,91,109,112,116,115,105,94,92,93,85
+MX,Mexique,bubble_tea,Bubble tea,peu saisonnier,7,juillet,11,novembre,5,mai,0.38,6,2018-2025,0.391,96,98,91,99,109,110,115,114,82,81,68,88
+TH,Thaïlande,bubble_tea,Bubble tea,peu saisonnier,1,janvier,10,octobre,1,janvier,0.23,8,2018-2025,0.391,112,102,94,111,110,101,98,101,92,88,94,91
+US,États-Unis,bubble_tea,Bubble tea,très saisonnier,6,juin,11,novembre,3,mars,0.77,8,2018-2025,0.841,92,92,105,112,112,119,116,104,100,80,79,80
+WORLD,monde,bubble_tea,Bubble tea,saisonnier,6,juin,11,novembre,4,avril,0.69,7,2018-2025,0.587,86,86,96,117,117,120,117,111,94,89,84,85
+AU,Australie,calamansi,Calamansi,peu saisonnier,4,avril,11,novembre,1,janvier,0.49,6,2018-2025,0.391,105,102,104,107,106,104,92,92,92,106,86,96
+CA,Canada,calamansi,Calamansi,très saisonnier,5,mai,12,décembre,4,avril,0.69,7,2018-2025,0.841,97,109,95,106,126,122,112,101,85,81,82,74
+CH,Suisse,calamansi,Calamansi,très saisonnier,5,mai,10,octobre,5,mai,0.64,8,2018-2025,0.841,81,98,125,100,137,129,103,95,80,73,84,83
+DE,Allemagne,calamansi,Calamansi,très saisonnier,3,mars,11,novembre,2,février,0.85,8,2018-2025,0.841,73,124,157,134,153,117,99,79,62,64,55,63
+FR,France,calamansi,Calamansi,très saisonnier,3,mars,9,septembre,2,février,0.74,7,2018-2025,0.841,84,116,147,108,104,88,98,98,75,80,81,107
+GB,Royaume-Uni,calamansi,Calamansi,très saisonnier,3,mars,11,novembre,3,mars,0.89,7,2018-2025,0.841,69,92,166,144,159,101,101,87,72,70,65,71
+WORLD,monde,calamansi,Calamansi,saisonnier,3,mars,12,décembre,2,février,0.53,8,2018-2025,0.587,99,104,117,111,110,103,97,97,97,93,87,84
+AU,Australie,cardamom,Cardamome,saisonnier,4,avril,11,novembre,4,avril,0.54,6,2018-2025,0.587,87,95,92,113,108,112,112,109,92,93,86,94
+CA,Canada,cardamom,Cardamome,très saisonnier,12,décembre,7,juillet,9,septembre,0.75,6,2018-2025,0.841,107,102,95,101,94,80,73,83,105,106,114,143
+CH,Suisse,cardamom,Cardamome,saisonnier,12,décembre,6,juin,11,novembre,0.4,7,2018-2025,0.587,107,86,96,121,86,79,88,86,88,94,112,137
+DE,Allemagne,cardamom,Cardamome,saisonnier,12,décembre,6,juin,10,octobre,0.54,7,2018-2025,0.587,119,94,96,109,101,66,78,78,84,106,117,136
+GB,Royaume-Uni,cardamom,Cardamome,saisonnier,1,janvier,7,juillet,10,octobre,0.52,6,2018-2025,0.587,114,101,107,105,94,83,80,83,95,110,111,113
+IN,Inde,cardamom,Cardamome,peu saisonnier,3,mars,11,novembre,2,février,-0.26,7,2018-2025,0.391,100,102,104,100,101,97,98,102,103,96,95,95
+US,États-Unis,cardamom,Cardamome,très saisonnier,12,décembre,5,mai,10,octobre,0.86,6,2018-2025,0.841,112,93,87,90,84,87,86,89,92,101,126,147
+WORLD,monde,cardamom,Cardamome,peu saisonnier,12,décembre,7,juillet,12,décembre,0.17,7,2018-2025,0.391,98,100,101,100,103,94,92,102,100,99,100,112
+AU,Australie,chai,Chaï,très saisonnier,6,juin,12,décembre,4,avril,0.92,8,2018-2025,0.841,87,86,93,104,114,126,122,107,98,91,84,78
+BR,Brésil,chai,Chaï,saisonnier,5,mai,12,décembre,5,mai,0.66,8,2018-2025,0.587,91,94,93,96,120,114,110,103,93,91,92,87
+CA,Canada,chai,Chaï,très saisonnier,10,octobre,7,juillet,9,septembre,0.86,8,2018-2025,0.841,105,103,95,90,85,75,74,92,114,121,118,120
+CH,Suisse,chai,Chaï,très saisonnier,12,décembre,6,juin,10,octobre,0.97,8,2018-2025,0.841,124,107,85,82,72,56,57,65,96,127,153,177
+DE,Allemagne,chai,Chaï,très saisonnier,11,novembre,6,juin,9,septembre,0.95,8,2018-2025,0.841,116,107,95,87,73,62,65,73,102,138,144,139
+ES,Espagne,chai,Chaï,très saisonnier,1,janvier,7,juillet,10,octobre,0.8,8,2018-2025,0.841,122,119,109,103,92,79,68,77,90,101,111,109
+FR,France,chai,Chaï,très saisonnier,11,novembre,7,juillet,10,octobre,0.93,8,2018-2025,0.841,115,115,106,95,81,66,64,83,89,118,132,131
+GB,Royaume-Uni,chai,Chaï,saisonnier,10,octobre,7,juillet,9,septembre,0.8,8,2018-2025,0.587,108,112,101,91,89,82,80,96,102,115,113,110
+JP,Japon,chai,Chaï,saisonnier,1,janvier,8,août,10,octobre,0.61,8,2018-2025,0.587,114,113,111,91,89,88,86,86,89,106,114,111
+KR,Corée du Sud,chai,Chaï,peu saisonnier,2,février,1,janvier,2,février,-0.16,6,2018-2025,0.391,92,112,101,105,102,108,95,97,103,93,100,99
+MX,Mexique,chai,Chaï,saisonnier,1,janvier,9,septembre,12,décembre,0.58,8,2018-2025,0.587,121,108,95,93,92,92,108,101,90,103,99,104
+US,États-Unis,chai,Chaï,très saisonnier,10,octobre,6,juin,9,septembre,0.9,8,2018-2025,0.841,111,103,95,89,79,74,76,88,118,125,124,114
+WORLD,monde,chai,Chaï,saisonnier,12,décembre,6,juin,9,septembre,0.91,8,2018-2025,0.587,114,108,95,93,85,83,83,90,103,112,114,118
+AU,Australie,chamomile,Camomille,saisonnier,5,mai,12,décembre,4,avril,0.81,8,2018-2025,0.587,91,89,92,105,111,110,108,107,106,103,90,86
+BR,Brésil,chamomile,Camomille,peu saisonnier,8,août,12,décembre,8,août,-0.3,8,2018-2025,0.391,107,95,92,102,106,101,93,108,103,97,98,90
+CA,Canada,chamomile,Camomille,peu saisonnier,1,janvier,9,septembre,1,janvier,0.7,8,2018-2025,0.391,110,99,102,99,106,106,108,94,91,93,94,96
+ES,Espagne,chamomile,Camomille,saisonnier,1,janvier,9,septembre,12,décembre,0.48,7,2018-2025,0.587,114,106,106,114,105,94,88,91,88,92,97,101
+FR,France,chamomile,Camomille,saisonnier,4,avril,9,septembre,1,janvier,0.7,7,2018-2025,0.587,101,103,106,123,113,107,88,92,85,89,93,95
+GB,Royaume-Uni,chamomile,Camomille,peu saisonnier,6,juin,12,décembre,1,janvier,0.75,8,2018-2025,0.391,108,106,103,106,105,109,99,94,93,95,92,88
+IN,Inde,chamomile,Camomille,saisonnier,2,février,10,octobre,1,janvier,0.42,8,2018-2025,0.587,106,109,99,97,94,98,105,102,98,86,102,93
+JP,Japon,chamomile,Camomille,saisonnier,10,octobre,8,août,10,octobre,0.5,6,2018-2025,0.587,109,119,110,115,97,81,65,60,75,121,114,102
+TH,Thaïlande,chamomile,Camomille,peu saisonnier,1,janvier,4,avril,11,novembre,0.15,7,2018-2025,0.391,109,100,89,88,98,101,106,104,101,92,104,103
+US,États-Unis,chamomile,Camomille,saisonnier,1,janvier,9,septembre,12,décembre,0.81,8,2018-2025,0.587,117,106,102,103,101,100,93,88,87,95,99,103
+WORLD,monde,chamomile,Camomille,peu saisonnier,2,février,8,août,1,janvier,0.64,8,2018-2025,0.391,108,109,104,105,107,98,92,91,92,97,99,99
+AU,Australie,cheesecake,Cheesecake,très saisonnier,12,décembre,2,février,12,décembre,0.93,8,2018-2025,0.841,90,85,86,101,95,98,95,98,97,92,89,169
+BR,Brésil,cheesecake,Cheesecake,très saisonnier,12,décembre,3,mars,12,décembre,0.97,8,2018-2025,0.841,87,81,80,83,94,91,88,98,94,88,88,225
+CA,Canada,cheesecake,Cheesecake,très saisonnier,12,décembre,11,novembre,12,décembre,0.9,8,2018-2025,0.841,86,97,97,114,91,88,90,91,84,120,83,153
+CH,Suisse,cheesecake,Cheesecake,saisonnier,4,avril,9,septembre,2,février,0.75,8,2018-2025,0.587,90,107,114,122,110,95,94,90,87,90,90,105
+DE,Allemagne,cheesecake,Cheesecake,saisonnier,4,avril,6,juin,2,février,0.83,8,2018-2025,0.587,96,114,123,127,104,86,90,89,91,97,91,95
+ES,Espagne,cheesecake,Cheesecake,très saisonnier,12,décembre,6,juin,12,décembre,0.82,8,2018-2025,0.841,89,109,110,101,89,80,84,97,91,97,96,155
+FR,France,cheesecake,Cheesecake,très saisonnier,4,avril,9,septembre,2,février,0.73,8,2018-2025,0.841,81,103,121,124,110,94,87,92,80,93,97,112
+GB,Royaume-Uni,cheesecake,Cheesecake,très saisonnier,12,décembre,9,septembre,12,décembre,0.82,8,2018-2025,0.841,82,105,112,124,90,88,90,88,77,85,85,167
+IN,Inde,cheesecake,Cheesecake,saisonnier,6,juin,10,octobre,5,mai,0.41,8,2018-2025,0.587,99,106,90,92,101,109,105,102,95,85,89,106
+IT,Italie,cheesecake,Cheesecake,très saisonnier,8,août,1,janvier,3,mars,0.8,8,2018-2025,0.841,74,93,112,122,106,114,120,129,85,79,80,91
+JP,Japon,cheesecake,Cheesecake,très saisonnier,2,février,7,juillet,2,février,0.86,8,2018-2025,0.841,96,136,113,97,100,92,79,83,86,93,95,118
+KR,Corée du Sud,cheesecake,Cheesecake,peu saisonnier,12,décembre,10,octobre,12,décembre,0.42,8,2018-2025,0.391,103,107,104,105,101,97,94,100,93,92,97,114
+MX,Mexique,cheesecake,Cheesecake,saisonnier,12,décembre,11,novembre,12,décembre,0.49,8,2018-2025,0.587,94,108,101,98,104,103,106,99,94,88,87,120
+TH,Thaïlande,cheesecake,Cheesecake,peu saisonnier,7,juillet,1,janvier,6,juin,0.28,8,2018-2025,0.391,91,102,97,96,99,108,109,104,104,92,92,93
+US,États-Unis,cheesecake,Cheesecake,très saisonnier,11,novembre,9,septembre,11,novembre,0.95,8,2018-2025,0.841,87,94,88,95,94,87,92,81,78,87,167,144
+WORLD,monde,cheesecake,Cheesecake,très saisonnier,12,décembre,9,septembre,11,novembre,0.87,8,2018-2025,0.841,92,101,101,113,98,94,91,88,84,90,107,141
+AU,Australie,cherry,Cerise,très saisonnier,12,décembre,5,mai,11,novembre,0.97,8,2018-2025,0.841,133,79,64,70,63,71,82,101,95,83,127,231
+BR,Brésil,cherry,Cerise,très saisonnier,12,décembre,2,février,12,décembre,0.62,8,2018-2025,0.841,105,87,92,97,104,99,100,97,93,96,93,134
+CA,Canada,cherry,Cerise,très saisonnier,7,juillet,11,novembre,4,avril,0.93,8,2018-2025,0.841,67,70,81,119,128,136,208,115,71,64,64,83
+CH,Suisse,cherry,Cerise,très saisonnier,6,juin,11,novembre,5,mai,0.95,8,2018-2025,0.841,65,67,76,82,113,252,173,87,65,62,59,69
+DE,Allemagne,cherry,Cerise,très saisonnier,6,juin,9,septembre,6,juin,0.83,8,2018-2025,0.841,71,80,85,89,91,194,164,76,70,79,73,78
+ES,Espagne,cherry,Cerise,très saisonnier,6,juin,10,octobre,5,mai,0.96,8,2018-2025,0.841,64,65,70,76,167,282,162,80,59,54,56,60
+FR,France,cherry,Cerise,très saisonnier,6,juin,1,janvier,5,mai,0.98,8,2018-2025,0.841,52,57,69,66,181,311,122,90,67,54,54,60
+GB,Royaume-Uni,cherry,Cerise,très saisonnier,7,juillet,10,octobre,6,juin,0.78,8,2018-2025,0.841,83,90,106,107,99,125,131,105,83,79,80,87
+IN,Inde,cherry,Cerise,très saisonnier,6,juin,10,octobre,5,mai,0.84,8,2018-2025,0.841,88,92,94,96,105,135,120,102,93,88,97,92
+IT,Italie,cherry,Cerise,très saisonnier,6,juin,9,septembre,5,mai,0.99,8,2018-2025,0.841,56,61,66,73,203,367,110,58,51,53,55,58
+JP,Japon,cherry,Cerise,très saisonnier,6,juin,11,novembre,3,mars,0.99,8,2018-2025,0.841,56,63,101,112,166,296,135,63,58,53,52,53
+KR,Corée du Sud,cherry,Cerise,très saisonnier,3,mars,12,décembre,3,mars,0.78,8,2018-2025,0.841,84,95,148,144,99,118,118,90,73,74,74,70
+MX,Mexique,cherry,Cerise,très saisonnier,7,juillet,10,octobre,4,avril,0.81,8,2018-2025,0.841,95,97,97,103,101,118,123,109,89,81,86,103
+TH,Thaïlande,cherry,Cerise,saisonnier,3,mars,10,octobre,1,janvier,0.51,8,2018-2025,0.587,110,111,116,105,83,91,107,107,92,79,81,97
+US,États-Unis,cherry,Cerise,très saisonnier,7,juillet,10,octobre,3,mars,0.88,8,2018-2025,0.841,81,89,106,113,106,133,149,100,74,67,76,85
+WORLD,monde,cherry,Cerise,très saisonnier,6,juin,10,octobre,4,avril,0.95,8,2018-2025,0.841,83,85,99,102,115,163,147,95,74,71,76,85
+AU,Australie,chili,Piment,saisonnier,1,janvier,11,novembre,1,janvier,0.71,8,2018-2025,0.587,117,110,101,104,99,96,99,95,95,93,91,97
+BR,Brésil,chili,Piment,peu saisonnier,1,janvier,9,septembre,1,janvier,-0.18,8,2018-2025,0.391,112,112,92,98,96,99,103,96,92,99,107,97
+CA,Canada,chili,Piment,très saisonnier,9,septembre,4,avril,8,août,0.84,8,2018-2025,0.841,105,103,89,84,90,85,94,112,128,115,99,93
+CH,Suisse,chili,Piment,saisonnier,8,août,2,février,8,août,0.74,8,2018-2025,0.587,92,87,91,92,99,89,92,121,121,119,99,96
+DE,Allemagne,chili,Piment,très saisonnier,9,septembre,3,mars,8,août,0.63,8,2018-2025,0.841,94,95,85,89,100,87,88,111,127,123,101,98
+ES,Espagne,chili,Piment,saisonnier,8,août,6,juin,7,juillet,0.62,8,2018-2025,0.587,94,100,92,91,90,89,104,117,112,103,97,104
+FR,France,chili,Piment,saisonnier,8,août,6,juin,7,juillet,0.82,8,2018-2025,0.587,89,90,94,99,101,87,102,124,111,108,103,92
+GB,Royaume-Uni,chili,Piment,saisonnier,1,janvier,6,juin,1,janvier,0.67,8,2018-2025,0.587,116,102,93,94,93,88,93,105,108,110,104,92
+IN,Inde,chili,Piment,peu saisonnier,1,janvier,5,mai,11,novembre,0.13,8,2018-2025,0.391,105,103,95,92,91,101,102,104,102,95,101,104
+IT,Italie,chili,Piment,très saisonnier,8,août,2,février,7,juillet,0.86,8,2018-2025,0.841,80,77,80,87,87,87,109,151,140,115,99,81
+JP,Japon,chili,Piment,très saisonnier,8,août,3,mars,6,juin,0.93,8,2018-2025,0.841,80,79,76,86,95,108,124,129,128,117,96,80
+KR,Corée du Sud,chili,Piment,très saisonnier,8,août,1,janvier,7,juillet,0.83,8,2018-2025,0.841,83,86,83,94,96,96,115,130,111,114,97,89
+MX,Mexique,chili,Piment,très saisonnier,9,septembre,5,mai,7,juillet,0.65,8,2018-2025,0.841,98,95,96,93,87,90,101,120,130,92,89,102
+TH,Thaïlande,chili,Piment,saisonnier,6,juin,12,décembre,6,juin,0.49,8,2018-2025,0.587,101,100,95,95,98,110,102,105,103,96,97,88
+US,États-Unis,chili,Piment,saisonnier,10,octobre,4,avril,8,août,0.79,8,2018-2025,0.587,109,98,87,83,89,87,99,113,111,116,104,106
+WORLD,monde,chili,Piment,saisonnier,9,septembre,4,avril,7,juillet,0.71,8,2018-2025,0.587,103,100,90,89,92,95,103,111,113,108,100,97
+AU,Australie,chocolate,Chocolat,saisonnier,12,décembre,1,janvier,12,décembre,0.79,8,2018-2025,0.587,85,92,97,115,98,102,104,102,96,93,96,122
+BR,Brésil,chocolate,Chocolat,très saisonnier,4,avril,1,janvier,3,mars,0.71,8,2018-2025,0.841,85,89,113,140,95,105,102,94,90,88,85,112
+CA,Canada,chocolate,Chocolat,très saisonnier,12,décembre,7,juillet,11,novembre,0.94,8,2018-2025,0.841,107,117,101,102,81,80,77,81,86,93,113,162
+CH,Suisse,chocolate,Chocolat,très saisonnier,12,décembre,7,juillet,11,novembre,0.93,8,2018-2025,0.841,94,99,106,111,95,80,78,83,89,100,113,144
+DE,Allemagne,chocolate,Chocolat,très saisonnier,12,décembre,6,juin,10,octobre,0.95,8,2018-2025,0.841,99,104,101,101,86,74,78,78,86,102,124,155
+ES,Espagne,chocolate,Chocolat,très saisonnier,12,décembre,7,juillet,10,octobre,0.9,8,2018-2025,0.841,102,110,113,104,88,79,74,83,86,100,109,141
+FR,France,chocolate,Chocolat,très saisonnier,12,décembre,7,juillet,10,octobre,0.92,8,2018-2025,0.841,98,108,111,118,86,74,68,74,80,108,125,155
+GB,Royaume-Uni,chocolate,Chocolat,très saisonnier,12,décembre,6,juin,10,octobre,0.89,8,2018-2025,0.841,98,104,106,106,77,75,77,78,87,101,125,159
+IN,Inde,chocolate,Chocolat,très saisonnier,2,février,4,avril,2,février,0.96,8,2018-2025,0.841,96,181,87,81,86,90,100,98,93,88,94,101
+IT,Italie,chocolate,Chocolat,très saisonnier,12,décembre,7,juillet,10,octobre,0.93,8,2018-2025,0.841,104,112,118,124,82,62,60,67,83,114,132,136
+JP,Japon,chocolate,Chocolat,très saisonnier,2,février,7,juillet,1,janvier,0.99,8,2018-2025,0.841,143,289,109,77,73,64,58,60,66,76,87,96
+KR,Corée du Sud,chocolate,Chocolat,très saisonnier,2,février,7,juillet,1,janvier,0.78,8,2018-2025,0.841,103,153,104,94,88,93,83,87,87,96,106,98
+MX,Mexique,chocolate,Chocolat,saisonnier,12,décembre,9,septembre,11,novembre,0.91,8,2018-2025,0.587,110,123,92,93,95,90,91,88,88,97,105,127
+TH,Thaïlande,chocolate,Chocolat,saisonnier,2,février,4,avril,10,octobre,0.65,8,2018-2025,0.587,105,123,90,89,93,90,96,100,98,106,102,113
+US,États-Unis,chocolate,Chocolat,très saisonnier,12,décembre,9,septembre,11,novembre,0.94,8,2018-2025,0.841,107,125,95,94,89,83,82,84,80,93,115,148
+WORLD,monde,chocolate,Chocolat,très saisonnier,12,décembre,6,juin,11,novembre,0.86,8,2018-2025,0.841,104,124,104,103,88,82,85,86,88,96,106,128
+AU,Australie,cinnamon,Cannelle,peu saisonnier,6,juin,2,février,4,avril,0.48,8,2018-2025,0.391,93,91,94,102,104,108,105,103,104,100,94,93
+BR,Brésil,cinnamon,Cannelle,peu saisonnier,7,juillet,11,novembre,5,mai,0.68,8,2018-2025,0.391,103,98,96,95,102,108,111,105,99,95,94,96
+CA,Canada,cinnamon,Cannelle,très saisonnier,12,décembre,7,juillet,9,septembre,0.79,8,2018-2025,0.841,116,110,104,91,83,78,76,85,101,115,106,131
+CH,Suisse,cinnamon,Cannelle,très saisonnier,12,décembre,7,juillet,10,octobre,0.96,8,2018-2025,0.841,100,95,82,75,72,63,62,72,97,132,145,194
+DE,Allemagne,cinnamon,Cannelle,très saisonnier,12,décembre,6,juin,9,septembre,0.96,8,2018-2025,0.841,101,90,90,77,74,65,68,78,104,130,147,173
+ES,Espagne,cinnamon,Cannelle,peu saisonnier,12,décembre,6,juin,10,octobre,0.35,8,2018-2025,0.391,104,112,102,96,95,80,84,88,91,104,110,117
+FR,France,cinnamon,Cannelle,très saisonnier,12,décembre,7,juillet,10,octobre,0.94,8,2018-2025,0.841,102,96,89,84,78,67,64,75,88,120,150,172
+GB,Royaume-Uni,cinnamon,Cannelle,très saisonnier,12,décembre,7,juillet,9,septembre,0.79,8,2018-2025,0.841,102,102,94,89,79,78,76,92,109,121,120,125
+IN,Inde,cinnamon,Cannelle,peu saisonnier,1,janvier,5,mai,11,novembre,0.16,8,2018-2025,0.391,104,103,98,93,89,95,102,101,98,98,102,101
+JP,Japon,cinnamon,Cannelle,saisonnier,1,janvier,7,juillet,10,octobre,0.75,8,2018-2025,0.587,116,116,102,95,94,88,81,84,93,108,114,113
+MX,Mexique,cinnamon,Cannelle,peu saisonnier,1,janvier,5,mai,11,novembre,0.31,8,2018-2025,0.391,118,103,92,97,86,94,112,101,91,95,106,113
+TH,Thaïlande,cinnamon,Cannelle,peu saisonnier,1,janvier,6,juin,12,décembre,0.17,8,2018-2025,0.391,110,102,101,101,96,91,93,100,102,96,100,107
+US,États-Unis,cinnamon,Cannelle,très saisonnier,12,décembre,6,juin,10,octobre,0.83,8,2018-2025,0.841,110,100,96,88,85,84,85,86,99,107,120,134
+WORLD,monde,cinnamon,Cannelle,saisonnier,12,décembre,6,juin,10,octobre,0.79,8,2018-2025,0.587,107,104,94,89,88,87,91,91,98,110,115,124
+CA,Canada,coconut,Noix de coco,saisonnier,1,janvier,7,juillet,11,novembre,0.65,5,2018-2025,0.587,113,110,106,104,103,92,76,88,93,94,101,112
+CH,Suisse,coconut,Noix de coco,peu saisonnier,12,décembre,7,juillet,10,octobre,0.28,8,2018-2025,0.391,110,114,105,101,101,81,79,88,88,101,103,117
+DE,Allemagne,coconut,Noix de coco,peu saisonnier,5,mai,10,octobre,12,décembre,-0.17,8,2018-2025,0.391,107,103,102,103,115,95,98,99,106,93,98,105
+ES,Espagne,coconut,Noix de coco,peu saisonnier,8,août,11,novembre,4,avril,0.23,8,2018-2025,0.391,93,97,97,101,102,103,101,104,96,102,92,99
+FR,France,coconut,Noix de coco,peu saisonnier,3,mars,6,juin,2,février,0.2,8,2018-2025,0.391,89,114,115,111,100,79,87,92,89,95,97,102
+IT,Italie,coconut,Noix de coco,saisonnier,7,juillet,11,novembre,5,mai,0.55,8,2018-2025,0.587,104,103,89,97,109,131,147,134,95,77,70,76
+JP,Japon,coconut,Noix de coco,saisonnier,6,juin,12,décembre,2,février,0.61,7,2018-2025,0.587,85,103,102,105,111,114,114,105,97,87,79,76
+MX,Mexique,coconut,Noix de coco,peu saisonnier,4,avril,12,décembre,2,février,0.43,8,2018-2025,0.391,94,100,103,111,106,102,100,99,100,102,91,90
+WORLD,monde,coconut,Noix de coco,peu saisonnier,4,avril,1,janvier,2,février,-0.05,8,2018-2025,0.391,92,102,106,109,103,96,99,101,98,98,93,95
+AU,Australie,coffee,Café,peu saisonnier,12,décembre,2,février,12,décembre,0.52,8,2018-2025,0.391,105,94,95,103,101,101,101,101,100,97,98,106
+BR,Brésil,coffee,Café,saisonnier,5,mai,12,décembre,5,mai,0.82,8,2018-2025,0.587,97,95,95,100,113,107,108,109,99,95,93,88
+CA,Canada,coffee,Café,peu saisonnier,12,décembre,6,juin,11,novembre,0.59,8,2018-2025,0.391,102,101,99,96,99,95,97,101,101,100,105,109
+CH,Suisse,coffee,Café,peu saisonnier,10,octobre,6,juin,10,octobre,0.56,8,2018-2025,0.391,102,100,98,96,98,93,97,100,100,105,104,104
+DE,Allemagne,coffee,Café,peu saisonnier,10,octobre,6,juin,8,août,0.45,8,2018-2025,0.391,101,102,100,97,100,92,99,100,100,104,101,103
+ES,Espagne,coffee,Café,peu saisonnier,1,janvier,6,juin,11,novembre,0.48,8,2018-2025,0.391,104,103,99,97,98,95,96,103,103,100,102,101
+FR,France,coffee,Café,peu saisonnier,12,décembre,6,juin,11,novembre,0.81,8,2018-2025,0.391,103,102,96,96,97,93,94,102,97,98,110,113
+GB,Royaume-Uni,coffee,Café,peu saisonnier,12,décembre,6,juin,11,novembre,0.75,8,2018-2025,0.391,105,102,97,97,94,92,95,97,99,99,110,111
+IN,Inde,coffee,Café,peu saisonnier,12,décembre,5,mai,11,novembre,0.59,8,2018-2025,0.391,108,105,97,94,92,97,98,99,99,96,100,110
+IT,Italie,coffee,Café,peu saisonnier,12,décembre,4,avril,11,novembre,0.41,8,2018-2025,0.391,100,96,99,94,95,101,103,101,98,99,104,105
+JP,Japon,coffee,Café,peu saisonnier,2,février,8,août,10,octobre,0.71,8,2018-2025,0.391,104,105,100,104,102,100,90,87,95,103,104,101
+KR,Corée du Sud,coffee,Café,peu saisonnier,4,avril,1,janvier,3,mars,0.15,8,2018-2025,0.391,95,98,101,106,104,100,100,98,99,102,99,98
+MX,Mexique,coffee,Café,peu saisonnier,12,décembre,5,mai,10,octobre,0.63,8,2018-2025,0.391,104,99,97,97,94,101,101,99,95,101,101,112
+TH,Thaïlande,coffee,Café,peu saisonnier,7,juillet,3,mars,6,juin,0.36,8,2018-2025,0.391,103,103,94,94,97,101,108,103,98,103,99,100
+US,États-Unis,coffee,Café,peu saisonnier,12,décembre,4,avril,11,novembre,0.71,8,2018-2025,0.391,104,101,96,95,95,98,100,101,98,96,104,112
+WORLD,monde,coffee,Café,peu saisonnier,12,décembre,6,juin,10,octobre,0.55,8,2018-2025,0.391,102,100,98,97,97,96,99,101,99,100,101,105
+AU,Australie,coriander,Coriandre,peu saisonnier,1,janvier,11,novembre,1,janvier,0.41,8,2018-2025,0.391,108,98,97,98,98,97,97,97,102,106,96,97
+BR,Brésil,coriander,Coriandre,peu saisonnier,8,août,12,décembre,4,avril,0.55,8,2018-2025,0.391,96,96,95,107,104,105,107,108,103,95,89,89
+CA,Canada,coriander,Coriandre,saisonnier,5,mai,12,décembre,4,avril,0.86,8,2018-2025,0.587,98,98,98,101,121,121,121,103,95,85,82,81
+CH,Suisse,coriander,Coriandre,très saisonnier,5,mai,11,novembre,3,mars,0.85,8,2018-2025,0.841,98,93,104,120,125,114,101,96,83,87,83,88
+DE,Allemagne,coriander,Coriandre,saisonnier,4,avril,11,novembre,3,mars,0.8,8,2018-2025,0.587,97,96,101,115,115,109,101,92,90,96,89,93
+FR,France,coriander,Coriandre,très saisonnier,4,avril,11,novembre,3,mars,0.85,8,2018-2025,0.841,86,95,115,125,125,107,99,98,89,84,82,83
+GB,Royaume-Uni,coriander,Coriandre,très saisonnier,1,janvier,12,décembre,1,janvier,0.66,8,2018-2025,0.841,122,106,105,110,100,97,93,90,92,95,90,81
+IN,Inde,coriander,Coriandre,peu saisonnier,3,mars,5,mai,1,janvier,0.22,8,2018-2025,0.391,102,103,106,101,90,98,99,98,94,97,100,98
+IT,Italie,coriander,Coriandre,saisonnier,3,mars,11,novembre,2,février,0.58,8,2018-2025,0.587,96,112,116,105,101,100,96,96,92,91,90,93
+KR,Corée du Sud,coriander,Coriandre,peu saisonnier,4,avril,2,février,3,mars,0.15,8,2018-2025,0.391,97,90,106,108,99,105,100,97,95,95,96,97
+MX,Mexique,coriander,Coriandre,saisonnier,3,mars,8,août,1,janvier,0.48,8,2018-2025,0.587,102,106,115,105,105,105,98,87,90,94,92,98
+TH,Thaïlande,coriander,Coriandre,peu saisonnier,1,janvier,5,mai,1,janvier,0.26,8,2018-2025,0.391,111,99,96,95,93,97,99,100,98,95,104,98
+US,États-Unis,coriander,Coriandre,très saisonnier,5,mai,12,décembre,3,mars,0.92,8,2018-2025,0.841,103,100,102,107,122,120,112,98,90,85,83,80
+WORLD,monde,coriander,Coriandre,peu saisonnier,5,mai,11,novembre,1,janvier,0.78,8,2018-2025,0.391,101,100,106,106,110,107,106,100,93,93,89,91
+AU,Australie,cotton_candy,Barbe à papa,peu saisonnier,11,novembre,5,mai,11,novembre,0.34,8,2018-2025,0.391,91,98,106,100,91,95,95,99,104,99,107,107
+BR,Brésil,cotton_candy,Barbe à papa,très saisonnier,10,octobre,12,décembre,6,juin,0.88,8,2018-2025,0.841,89,92,85,85,93,106,112,104,115,140,92,84
+CA,Canada,cotton_candy,Barbe à papa,très saisonnier,6,juin,11,novembre,4,avril,0.84,8,2018-2025,0.841,83,89,95,107,120,122,120,111,98,84,81,87
+CH,Suisse,cotton_candy,Barbe à papa,très saisonnier,9,septembre,4,avril,8,août,0.8,8,2018-2025,0.841,90,83,82,82,99,90,86,125,141,110,98,100
+DE,Allemagne,cotton_candy,Barbe à papa,saisonnier,9,septembre,2,février,7,juillet,0.6,8,2018-2025,0.587,87,84,85,103,95,94,100,114,114,101,99,107
+ES,Espagne,cotton_candy,Barbe à papa,saisonnier,12,décembre,6,juin,12,décembre,0.75,8,2018-2025,0.587,111,94,95,94,104,85,88,110,104,92,92,122
+FR,France,cotton_candy,Barbe à papa,saisonnier,6,juin,1,janvier,5,mai,0.58,8,2018-2025,0.587,79,92,88,94,116,120,103,108,95,92,88,104
+GB,Royaume-Uni,cotton_candy,Barbe à papa,saisonnier,8,août,1,janvier,8,août,0.53,8,2018-2025,0.587,85,87,91,97,102,100,100,111,109,97,102,109
+IN,Inde,cotton_candy,Barbe à papa,saisonnier,1,janvier,8,août,11,novembre,0.65,8,2018-2025,0.587,116,114,99,90,94,96,92,89,94,97,102,111
+IT,Italie,cotton_candy,Barbe à papa,très saisonnier,12,décembre,5,mai,11,novembre,0.82,8,2018-2025,0.841,102,98,95,92,87,90,100,109,97,97,101,134
+JP,Japon,cotton_candy,Barbe à papa,saisonnier,8,août,2,février,5,mai,0.48,8,2018-2025,0.587,90,83,85,85,104,105,107,123,94,97,101,102
+KR,Corée du Sud,cotton_candy,Barbe à papa,peu saisonnier,5,mai,6,juin,3,mars,0.16,8,2018-2025,0.391,94,97,105,114,117,90,96,92,95,90,100,94
+MX,Mexique,cotton_candy,Barbe à papa,saisonnier,4,avril,9,septembre,4,avril,0.46,8,2018-2025,0.587,103,100,97,120,96,93,106,100,88,93,92,109
+US,États-Unis,cotton_candy,Barbe à papa,saisonnier,6,juin,11,novembre,4,avril,0.79,8,2018-2025,0.587,84,93,96,105,112,119,116,108,95,92,82,87
+WORLD,monde,cotton_candy,Barbe à papa,peu saisonnier,8,août,11,novembre,5,mai,0.75,8,2018-2025,0.391,90,96,93,97,105,109,108,109,101,98,90,101
+AU,Australie,cranberry,Canneberge,très saisonnier,12,décembre,6,juin,11,novembre,0.96,8,2018-2025,0.841,98,81,80,85,83,79,83,83,85,88,114,212
+BR,Brésil,cranberry,Canneberge,peu saisonnier,1,janvier,6,juin,11,novembre,0.58,8,2018-2025,0.391,109,102,99,98,94,93,98,94,97,98,101,108
+CA,Canada,cranberry,Canneberge,très saisonnier,12,décembre,7,juillet,10,octobre,0.99,8,2018-2025,0.841,98,70,68,70,61,60,58,64,75,180,124,261
+CH,Suisse,cranberry,Canneberge,très saisonnier,12,décembre,6,juin,10,octobre,0.82,8,2018-2025,0.841,93,93,89,90,83,81,90,86,88,110,127,154
+DE,Allemagne,cranberry,Canneberge,très saisonnier,12,décembre,6,juin,10,octobre,0.86,8,2018-2025,0.841,101,82,91,79,78,76,76,83,80,117,136,166
+ES,Espagne,cranberry,Canneberge,peu saisonnier,4,avril,9,septembre,2,février,0.39,8,2018-2025,0.391,93,109,106,111,110,99,94,107,87,88,98,106
+FR,France,cranberry,Canneberge,très saisonnier,12,décembre,9,septembre,11,novembre,0.78,8,2018-2025,0.841,100,97,99,96,92,86,94,97,85,93,115,131
+GB,Royaume-Uni,cranberry,Canneberge,très saisonnier,12,décembre,6,juin,11,novembre,0.99,8,2018-2025,0.841,99,75,72,72,69,66,67,69,68,83,134,311
+IT,Italie,cranberry,Canneberge,peu saisonnier,11,novembre,2,février,11,novembre,0.37,6,2018-2025,0.391,96,87,94,100,96,97,104,109,92,90,120,113
+JP,Japon,cranberry,Canneberge,saisonnier,11,novembre,4,avril,10,octobre,0.75,8,2018-2025,0.587,95,101,103,88,95,97,93,89,94,103,123,108
+KR,Corée du Sud,cranberry,Canneberge,peu saisonnier,11,novembre,10,octobre,11,novembre,0.3,8,2018-2025,0.391,104,104,100,102,98,105,99,95,93,87,112,103
+MX,Mexique,cranberry,Canneberge,saisonnier,12,décembre,9,septembre,11,novembre,0.42,8,2018-2025,0.587,103,97,103,99,95,101,99,93,87,91,101,123
+US,États-Unis,cranberry,Canneberge,très saisonnier,11,novembre,5,mai,11,novembre,0.99,8,2018-2025,0.841,89,68,63,64,60,60,62,61,64,82,311,210
+WORLD,monde,cranberry,Canneberge,très saisonnier,11,novembre,6,juin,11,novembre,0.99,8,2018-2025,0.841,94,84,81,79,76,72,77,78,83,97,193,176
+AU,Australie,cucumber,Concombre,très saisonnier,1,janvier,7,juillet,10,octobre,0.93,8,2018-2025,0.841,147,123,95,88,85,73,72,82,97,108,112,120
+BR,Brésil,cucumber,Concombre,peu saisonnier,3,mars,8,août,3,mars,-0.18,7,2018-2025,0.391,97,95,105,98,100,91,91,90,92,91,93,93
+CA,Canada,cucumber,Concombre,très saisonnier,8,août,11,novembre,5,mai,0.98,8,2018-2025,0.841,68,68,81,94,138,140,161,175,102,65,56,58
+CH,Suisse,cucumber,Concombre,très saisonnier,7,juillet,11,novembre,4,avril,0.96,8,2018-2025,0.841,66,66,80,105,143,140,175,161,88,64,55,62
+DE,Allemagne,cucumber,Concombre,très saisonnier,7,juillet,11,novembre,4,avril,0.97,8,2018-2025,0.841,66,71,85,112,150,147,167,139,77,63,55,65
+ES,Espagne,cucumber,Concombre,très saisonnier,7,juillet,12,décembre,5,mai,0.97,8,2018-2025,0.841,67,76,78,95,111,142,172,156,98,76,68,62
+FR,France,cucumber,Concombre,très saisonnier,7,juillet,11,novembre,4,avril,0.96,8,2018-2025,0.841,42,48,70,111,149,156,199,175,89,52,40,50
+GB,Royaume-Uni,cucumber,Concombre,très saisonnier,7,juillet,11,novembre,4,avril,0.94,8,2018-2025,0.841,88,86,89,108,127,135,137,126,93,71,64,65
+IN,Inde,cucumber,Concombre,très saisonnier,4,avril,12,décembre,3,mars,0.91,8,2018-2025,0.841,81,91,114,133,117,106,104,105,102,90,85,77
+IT,Italie,cucumber,Concombre,très saisonnier,7,juillet,12,décembre,5,mai,0.99,8,2018-2025,0.841,50,50,59,87,124,192,228,165,87,57,48,44
+JP,Japon,cucumber,Concombre,très saisonnier,7,juillet,12,décembre,5,mai,0.99,8,2018-2025,0.841,44,47,61,95,135,197,228,156,88,61,50,40
+KR,Corée du Sud,cucumber,Concombre,très saisonnier,6,juin,12,décembre,4,avril,0.9,8,2018-2025,0.841,76,70,90,114,127,137,133,118,95,81,74,68
+MX,Mexique,cucumber,Concombre,très saisonnier,5,mai,12,décembre,3,mars,0.91,8,2018-2025,0.841,92,99,113,119,119,112,103,101,92,94,84,70
+TH,Thaïlande,cucumber,Concombre,peu saisonnier,9,septembre,12,décembre,7,juillet,0.21,8,2018-2025,0.391,98,100,96,98,97,100,103,104,106,98,99,93
+US,États-Unis,cucumber,Concombre,très saisonnier,7,juillet,11,novembre,5,mai,0.99,8,2018-2025,0.841,76,77,86,99,129,144,172,145,89,67,58,58
+WORLD,monde,cucumber,Concombre,très saisonnier,7,juillet,11,novembre,5,mai,0.99,8,2018-2025,0.841,71,72,82,98,124,139,177,143,91,73,65,65
+AU,Australie,curry,Curry,très saisonnier,6,juin,12,décembre,4,avril,0.84,8,2018-2025,0.841,95,94,95,110,117,119,115,108,98,90,84,74
+BR,Brésil,curry,Curry,saisonnier,5,mai,9,septembre,5,mai,0.51,8,2018-2025,0.587,102,100,94,98,114,105,103,100,89,92,93,97
+CA,Canada,curry,Curry,saisonnier,1,janvier,7,juillet,1,janvier,0.76,8,2018-2025,0.587,122,110,104,98,92,90,87,91,103,106,106,98
+CH,Suisse,curry,Curry,très saisonnier,1,janvier,6,juin,10,octobre,0.67,8,2018-2025,0.841,121,114,104,99,92,78,83,94,97,104,104,112
+DE,Allemagne,curry,Curry,très saisonnier,1,janvier,6,juin,10,octobre,0.73,8,2018-2025,0.841,129,116,108,100,93,80,88,92,95,102,101,101
+ES,Espagne,curry,Curry,saisonnier,1,janvier,7,juillet,1,janvier,0.56,8,2018-2025,0.587,118,112,103,103,93,88,88,92,93,98,101,91
+FR,France,curry,Curry,saisonnier,3,mars,6,juin,1,janvier,0.42,8,2018-2025,0.587,114,115,118,111,102,78,81,95,99,102,109,98
+GB,Royaume-Uni,curry,Curry,saisonnier,1,janvier,6,juin,9,septembre,0.76,8,2018-2025,0.587,124,109,104,98,91,83,83,94,101,111,102,100
+IN,Inde,curry,Curry,peu saisonnier,6,juin,10,octobre,6,juin,0.28,8,2018-2025,0.391,103,101,96,96,98,109,108,100,101,91,96,96
+JP,Japon,curry,Curry,saisonnier,6,juin,12,décembre,5,mai,0.65,8,2018-2025,0.587,101,102,98,99,104,107,105,106,103,97,95,85
+KR,Corée du Sud,curry,Curry,peu saisonnier,1,janvier,9,septembre,12,décembre,0.1,8,2018-2025,0.391,110,102,105,102,99,95,102,94,90,97,96,100
+TH,Thaïlande,curry,Curry,peu saisonnier,1,janvier,4,avril,1,janvier,0.37,8,2018-2025,0.391,128,122,103,84,93,97,99,96,92,90,98,100
+US,États-Unis,curry,Curry,saisonnier,1,janvier,5,mai,1,janvier,0.67,8,2018-2025,0.587,123,111,103,101,92,99,93,94,97,99,97,96
+WORLD,monde,curry,Curry,peu saisonnier,1,janvier,12,décembre,1,janvier,0.37,8,2018-2025,0.391,107,105,103,100,102,100,102,103,98,96,97,91
+AU,Australie,dill,Aneth,très saisonnier,12,décembre,6,juin,10,octobre,0.74,8,2018-2025,0.841,115,96,92,99,87,84,90,93,99,103,102,136
+CA,Canada,dill,Aneth,très saisonnier,8,août,11,novembre,5,mai,0.98,8,2018-2025,0.841,80,78,82,87,103,118,149,157,103,76,73,85
+CH,Suisse,dill,Aneth,très saisonnier,5,mai,11,novembre,4,avril,0.91,8,2018-2025,0.841,77,86,93,120,130,129,120,102,79,83,72,99
+DE,Allemagne,dill,Aneth,très saisonnier,6,juin,11,novembre,4,avril,0.93,8,2018-2025,0.841,81,84,93,109,129,135,127,110,82,80,79,91
+ES,Espagne,dill,Aneth,très saisonnier,12,décembre,9,septembre,12,décembre,0.83,8,2018-2025,0.841,92,90,94,103,113,104,96,95,87,94,90,135
+GB,Royaume-Uni,dill,Aneth,saisonnier,6,juin,10,octobre,3,mars,0.87,8,2018-2025,0.587,93,92,101,106,113,116,111,102,91,83,85,103
+IT,Italie,dill,Aneth,saisonnier,4,avril,10,octobre,4,avril,0.73,8,2018-2025,0.587,90,88,94,116,113,109,105,107,90,84,86,114
+KR,Corée du Sud,dill,Aneth,peu saisonnier,4,avril,11,novembre,4,avril,-0.41,8,2018-2025,0.391,99,101,99,109,100,105,101,97,101,103,92,94
+MX,Mexique,dill,Aneth,peu saisonnier,3,mars,10,octobre,12,décembre,0.58,8,2018-2025,0.391,106,100,107,101,99,101,107,98,90,87,93,100
+TH,Thaïlande,dill,Aneth,saisonnier,1,janvier,9,septembre,12,décembre,0.47,8,2018-2025,0.587,115,106,94,94,96,97,99,96,91,92,99,105
+US,États-Unis,dill,Aneth,très saisonnier,7,juillet,10,octobre,4,avril,0.95,8,2018-2025,0.841,83,87,90,104,115,127,148,122,83,74,78,81
+WORLD,monde,dill,Aneth,très saisonnier,7,juillet,11,novembre,4,avril,0.96,8,2018-2025,0.841,87,88,93,102,117,124,125,108,90,84,83,92
+AU,Australie,dragon_fruit,Pitaya,très saisonnier,3,mars,7,juillet,1,janvier,0.93,8,2018-2025,0.841,116,148,150,120,98,83,72,77,81,79,80,86
+BR,Brésil,dragon_fruit,Pitaya,très saisonnier,2,février,8,août,1,janvier,0.96,8,2018-2025,0.841,178,201,170,133,91,57,53,53,55,54,61,97
+CA,Canada,dragon_fruit,Pitaya,très saisonnier,3,mars,10,octobre,1,janvier,0.8,8,2018-2025,0.841,113,108,120,115,114,110,99,96,84,74,74,77
+CH,Suisse,dragon_fruit,Pitaya,très saisonnier,12,décembre,7,juillet,10,octobre,0.78,8,2018-2025,0.841,100,91,94,104,89,84,81,93,93,104,101,159
+DE,Allemagne,dragon_fruit,Pitaya,peu saisonnier,1,janvier,6,juin,1,janvier,0.23,8,2018-2025,0.391,116,96,103,105,93,87,91,111,104,99,89,96
+FR,France,dragon_fruit,Pitaya,très saisonnier,12,décembre,11,novembre,12,décembre,0.66,8,2018-2025,0.841,102,100,88,100,97,90,94,109,93,94,85,130
+GB,Royaume-Uni,dragon_fruit,Pitaya,saisonnier,8,août,12,décembre,2,février,0.71,8,2018-2025,0.587,99,107,103,112,111,108,109,113,94,87,79,78
+IN,Inde,dragon_fruit,Pitaya,très saisonnier,8,août,5,mai,7,juillet,0.74,8,2018-2025,0.841,93,91,78,69,63,78,119,137,119,121,114,95
+IT,Italie,dragon_fruit,Pitaya,très saisonnier,12,décembre,11,novembre,12,décembre,0.88,8,2018-2025,0.841,96,84,89,93,88,91,99,118,95,91,78,161
+JP,Japon,dragon_fruit,Pitaya,très saisonnier,8,août,1,janvier,5,mai,0.65,8,2018-2025,0.841,72,76,79,93,106,111,118,129,118,99,97,82
+TH,Thaïlande,dragon_fruit,Pitaya,très saisonnier,7,juillet,5,mai,6,juin,0.96,8,2018-2025,0.841,72,78,67,61,59,118,193,182,114,84,78,66
+US,États-Unis,dragon_fruit,Pitaya,très saisonnier,7,juillet,12,décembre,3,mars,0.81,8,2018-2025,0.841,92,94,103,112,107,117,126,111,98,85,76,72
+WORLD,monde,dragon_fruit,Pitaya,saisonnier,8,août,11,novembre,7,juillet,0.82,8,2018-2025,0.587,105,110,105,98,94,97,113,114,97,93,87,92
+AU,Australie,dulce_de_leche,Confiture de lait,peu saisonnier,12,décembre,11,novembre,12,décembre,0.4,8,2018-2025,0.391,96,94,94,99,96,98,100,103,100,97,94,128
+BR,Brésil,dulce_de_leche,Confiture de lait,peu saisonnier,6,juin,11,novembre,5,mai,0.49,8,2018-2025,0.391,92,98,99,93,106,113,112,104,98,92,91,100
+CA,Canada,dulce_de_leche,Confiture de lait,très saisonnier,12,décembre,6,juin,12,décembre,0.85,8,2018-2025,0.841,102,102,99,99,92,83,84,87,85,97,99,154
+CH,Suisse,dulce_de_leche,Confiture de lait,saisonnier,12,décembre,9,septembre,12,décembre,0.48,6,2018-2025,0.587,93,102,99,120,98,98,92,93,88,97,97,127
+ES,Espagne,dulce_de_leche,Confiture de lait,saisonnier,12,décembre,6,juin,12,décembre,0.5,8,2018-2025,0.587,90,106,106,104,94,86,95,105,96,96,100,122
+FR,France,dulce_de_leche,Confiture de lait,peu saisonnier,2,février,7,juillet,2,février,0.33,8,2018-2025,0.391,85,113,112,111,108,83,83,104,94,92,92,101
+GB,Royaume-Uni,dulce_de_leche,Confiture de lait,saisonnier,12,décembre,9,septembre,12,décembre,0.64,8,2018-2025,0.587,91,100,101,113,101,91,96,104,90,92,94,114
+JP,Japon,dulce_de_leche,Confiture de lait,peu saisonnier,9,septembre,1,janvier,9,septembre,-0.27,8,2018-2025,0.391,85,100,105,98,98,99,95,98,106,99,89,94
+MX,Mexique,dulce_de_leche,Confiture de lait,peu saisonnier,10,octobre,5,mai,10,octobre,0.21,8,2018-2025,0.391,100,98,96,107,87,96,103,101,97,109,104,98
+US,États-Unis,dulce_de_leche,Confiture de lait,saisonnier,12,décembre,9,septembre,11,novembre,0.53,8,2018-2025,0.587,92,103,104,104,107,95,86,88,82,98,110,120
+WORLD,monde,dulce_de_leche,Confiture de lait,saisonnier,4,avril,1,janvier,3,mars,0.51,8,2018-2025,0.587,87,95,101,110,104,104,102,101,98,97,95,102
+ES,Espagne,elderflower,Fleur de sureau,très saisonnier,5,mai,12,décembre,4,avril,0.86,8,2018-2025,0.841,74,73,84,108,169,151,97,121,93,88,77,68
+FR,France,elderflower,Fleur de sureau,très saisonnier,5,mai,11,novembre,4,avril,0.88,5,2018-2025,0.841,66,67,76,101,198,132,88,150,99,91,64,65
+GB,Royaume-Uni,elderflower,Fleur de sureau,très saisonnier,6,juin,1,janvier,5,mai,0.95,8,2018-2025,0.841,44,62,65,88,175,248,110,118,102,65,47,44
+JP,Japon,elderflower,Fleur de sureau,très saisonnier,5,mai,12,décembre,3,mars,0.73,8,2018-2025,0.841,85,87,106,113,134,129,104,87,86,84,89,76
+WORLD,monde,elderflower,Fleur de sureau,très saisonnier,6,juin,12,décembre,5,mai,0.89,8,2018-2025,0.841,68,70,74,90,149,202,87,111,111,84,72,67
+AU,Australie,fig,Figue,très saisonnier,2,février,7,juillet,1,janvier,0.94,8,2018-2025,0.841,112,168,155,106,85,76,73,77,85,83,82,99
+BR,Brésil,fig,Figue,très saisonnier,12,décembre,10,octobre,12,décembre,0.89,8,2018-2025,0.841,135,120,109,100,92,89,86,81,79,79,95,140
+CA,Canada,fig,Figue,très saisonnier,8,août,1,janvier,7,juillet,0.79,8,2018-2025,0.841,87,93,97,94,97,95,101,131,110,102,89,96
+CH,Suisse,fig,Figue,très saisonnier,9,septembre,1,janvier,7,juillet,0.97,8,2018-2025,0.841,58,65,70,75,85,80,107,145,207,165,80,59
+DE,Allemagne,fig,Figue,très saisonnier,9,septembre,1,janvier,7,juillet,0.96,8,2018-2025,0.841,55,60,70,84,90,85,101,145,233,155,75,58
+ES,Espagne,fig,Figue,très saisonnier,8,août,12,décembre,6,juin,0.94,8,2018-2025,0.841,87,88,81,88,91,105,111,153,130,105,83,74
+FR,France,fig,Figue,très saisonnier,8,août,12,décembre,7,juillet,0.91,8,2018-2025,0.841,60,76,82,92,102,98,113,148,139,121,90,58
+GB,Royaume-Uni,fig,Figue,très saisonnier,9,septembre,2,février,8,août,0.93,8,2018-2025,0.841,75,75,82,84,83,84,89,147,161,127,89,87
+IN,Inde,fig,Figue,saisonnier,12,décembre,4,avril,11,novembre,0.44,8,2018-2025,0.587,103,103,100,87,91,93,102,101,104,96,101,109
+IT,Italie,fig,Figue,très saisonnier,8,août,5,mai,7,juillet,0.96,8,2018-2025,0.841,61,55,58,54,54,82,107,303,196,83,67,76
+JP,Japon,fig,Figue,très saisonnier,9,septembre,1,janvier,8,août,0.98,8,2018-2025,0.841,49,54,52,53,58,72,73,206,263,158,96,54
+KR,Corée du Sud,fig,Figue,très saisonnier,9,septembre,1,janvier,8,août,0.78,8,2018-2025,0.841,57,64,90,109,104,95,90,126,139,139,103,77
+MX,Mexique,fig,Figue,saisonnier,3,mars,12,décembre,3,mars,0.5,8,2018-2025,0.587,91,99,109,108,107,108,103,100,92,95,89,84
+TH,Thaïlande,fig,Figue,saisonnier,7,juillet,12,décembre,5,mai,0.53,8,2018-2025,0.587,90,101,98,97,101,110,111,108,105,91,92,87
+US,États-Unis,fig,Figue,très saisonnier,8,août,1,janvier,7,juillet,0.92,8,2018-2025,0.841,82,85,91,94,96,99,119,135,125,99,88,85
+WORLD,monde,fig,Figue,très saisonnier,8,août,1,janvier,7,juillet,0.98,8,2018-2025,0.841,84,86,89,86,85,90,109,151,144,106,89,85
+CH,Suisse,gochujang,Gochujang,très saisonnier,1,janvier,6,juin,1,janvier,0.62,6,2018-2025,0.841,133,123,119,98,100,73,87,89,87,90,94,88
+JP,Japon,gochujang,Gochujang,saisonnier,5,mai,12,décembre,2,février,0.73,8,2018-2025,0.587,95,103,101,106,110,109,103,100,99,94,91,82
+KR,Corée du Sud,gochujang,Gochujang,peu saisonnier,10,octobre,6,juin,9,septembre,0.03,8,2018-2025,0.391,98,102,102,102,98,98,99,98,100,106,98,98
+TH,Thaïlande,gochujang,Gochujang,peu saisonnier,1,janvier,11,novembre,1,janvier,0.38,7,2018-2025,0.391,112,89,100,107,102,103,107,100,97,91,85,88
+AU,Australie,grapefruit,Pamplemousse,saisonnier,7,juillet,3,mars,6,juin,0.82,8,2018-2025,0.587,89,88,85,88,97,111,124,113,107,100,90,103
+CA,Canada,grapefruit,Pamplemousse,saisonnier,2,février,10,octobre,1,janvier,0.87,8,2018-2025,0.587,118,119,116,99,98,95,99,93,88,86,88,99
+CH,Suisse,grapefruit,Pamplemousse,saisonnier,1,janvier,10,octobre,12,décembre,0.41,8,2018-2025,0.587,114,108,100,106,96,101,104,100,92,82,86,106
+DE,Allemagne,grapefruit,Pamplemousse,peu saisonnier,7,juillet,11,novembre,4,avril,0.17,8,2018-2025,0.391,100,106,93,102,108,106,116,105,95,89,85,98
+ES,Espagne,grapefruit,Pamplemousse,peu saisonnier,1,janvier,7,juillet,12,décembre,0.23,5,2018-2025,0.391,118,113,104,115,103,91,90,99,96,91,96,107
+GB,Royaume-Uni,grapefruit,Pamplemousse,saisonnier,7,juillet,10,octobre,6,juin,0.59,8,2018-2025,0.587,103,102,98,99,99,107,111,105,93,87,90,97
+IT,Italie,grapefruit,Pamplemousse,peu saisonnier,1,janvier,9,septembre,11,novembre,0.25,5,2018-2025,0.391,117,101,100,93,93,107,102,110,87,88,101,115
+JP,Japon,grapefruit,Pamplemousse,saisonnier,7,juillet,11,novembre,4,avril,0.5,5,2018-2025,0.587,86,89,96,111,108,119,124,113,100,88,82,86
+KR,Corée du Sud,grapefruit,Pamplemousse,peu saisonnier,8,août,10,octobre,4,avril,0.27,7,2018-2025,0.391,96,94,95,106,106,106,108,121,105,93,96,95
+MX,Mexique,grapefruit,Pamplemousse,peu saisonnier,1,janvier,6,juin,11,novembre,0.12,5,2018-2025,0.391,117,113,107,106,96,86,91,90,97,96,102,104
+TH,Thaïlande,grapefruit,Pamplemousse,très saisonnier,1,janvier,5,mai,11,novembre,0.69,8,2018-2025,0.841,128,117,105,98,81,92,94,96,94,83,104,104
+US,États-Unis,grapefruit,Pamplemousse,très saisonnier,1,janvier,10,octobre,12,décembre,0.91,8,2018-2025,0.841,126,122,116,106,100,99,100,83,80,78,87,104
+WORLD,monde,grapefruit,Pamplemousse,saisonnier,1,janvier,10,octobre,12,décembre,0.63,8,2018-2025,0.587,117,112,102,102,101,96,99,99,92,90,92,103
+AU,Australie,green_apple,Pomme verte,saisonnier,5,mai,12,décembre,4,avril,0.77,8,2018-2025,0.587,85,91,97,110,114,114,107,104,101,95,89,84
+BR,Brésil,green_apple,Pomme verte,peu saisonnier,8,août,12,décembre,5,mai,0.49,8,2018-2025,0.391,94,99,99,100,102,105,104,105,104,100,94,90
+CA,Canada,green_apple,Pomme verte,très saisonnier,10,octobre,7,juillet,9,septembre,0.98,8,2018-2025,0.841,85,83,79,75,75,69,65,92,183,193,103,93
+CH,Suisse,green_apple,Pomme verte,très saisonnier,10,octobre,6,juin,9,septembre,0.8,8,2018-2025,0.841,102,105,106,94,81,69,70,81,116,144,127,106
+DE,Allemagne,green_apple,Pomme verte,très saisonnier,10,octobre,6,juin,9,septembre,0.72,8,2018-2025,0.841,93,96,98,91,77,67,70,88,131,146,121,102
+ES,Espagne,green_apple,Pomme verte,très saisonnier,10,octobre,7,juillet,9,septembre,0.85,8,2018-2025,0.841,106,109,102,97,90,81,76,87,102,119,113,113
+FR,France,green_apple,Pomme verte,très saisonnier,10,octobre,7,juillet,9,septembre,0.75,8,2018-2025,0.841,102,110,104,91,76,60,55,74,117,162,140,109
+GB,Royaume-Uni,green_apple,Pomme verte,très saisonnier,9,septembre,7,juillet,8,août,0.9,8,2018-2025,0.841,96,89,86,86,82,81,80,116,145,137,106,88
+IN,Inde,green_apple,Pomme verte,saisonnier,9,septembre,5,mai,7,juillet,0.76,8,2018-2025,0.587,94,93,90,88,88,97,101,109,121,114,109,99
+IT,Italie,green_apple,Pomme verte,très saisonnier,11,novembre,7,juillet,10,octobre,0.94,8,2018-2025,0.841,120,120,109,88,79,54,49,60,95,156,161,107
+JP,Japon,green_apple,Pomme verte,très saisonnier,11,novembre,7,juillet,10,octobre,0.91,8,2018-2025,0.841,112,99,88,80,82,77,72,73,94,128,147,147
+KR,Corée du Sud,green_apple,Pomme verte,peu saisonnier,9,septembre,12,décembre,9,septembre,0.01,8,2018-2025,0.391,99,97,101,105,94,96,97,96,115,104,108,93
+MX,Mexique,green_apple,Pomme verte,très saisonnier,12,décembre,7,juillet,12,décembre,0.89,8,2018-2025,0.841,98,100,97,93,97,89,87,94,105,104,94,136
+TH,Thaïlande,green_apple,Pomme verte,peu saisonnier,8,août,4,avril,6,juin,0.22,8,2018-2025,0.391,104,99,88,86,96,102,102,110,106,94,107,98
+US,États-Unis,green_apple,Pomme verte,très saisonnier,10,octobre,7,juillet,9,septembre,0.99,8,2018-2025,0.841,85,81,79,80,78,72,71,88,157,179,141,94
+WORLD,monde,green_apple,Pomme verte,très saisonnier,10,octobre,6,juin,9,septembre,0.94,8,2018-2025,0.841,97,97,93,86,82,79,82,94,131,137,122,100
+AU,Australie,guava,Goyave,très saisonnier,4,avril,7,juillet,3,mars,0.92,8,2018-2025,0.841,91,91,125,149,125,104,83,86,87,86,85,84
+BR,Brésil,guava,Goyave,très saisonnier,2,février,12,décembre,1,janvier,0.92,8,2018-2025,0.841,114,149,134,106,97,91,85,89,88,86,83,81
+CA,Canada,guava,Goyave,saisonnier,3,mars,11,novembre,1,janvier,0.76,8,2018-2025,0.587,103,103,118,117,116,107,100,98,83,84,83,90
+CH,Suisse,guava,Goyave,saisonnier,5,mai,9,septembre,2,février,0.48,8,2018-2025,0.587,96,102,105,106,121,101,104,101,78,95,93,98
+ES,Espagne,guava,Goyave,peu saisonnier,10,octobre,5,mai,9,septembre,0.18,6,2018-2025,0.391,91,91,90,102,80,92,96,95,105,128,107,90
+GB,Royaume-Uni,guava,Goyave,saisonnier,4,avril,12,décembre,2,février,0.62,8,2018-2025,0.587,97,104,104,116,105,105,102,96,91,90,97,89
+IN,Inde,guava,Goyave,très saisonnier,12,décembre,5,mai,11,novembre,0.87,8,2018-2025,0.841,123,96,84,72,64,79,115,126,100,89,119,135
+IT,Italie,guava,Goyave,peu saisonnier,5,mai,12,décembre,5,mai,-0.17,8,2018-2025,0.391,93,105,101,99,112,97,95,109,92,102,103,87
+MX,Mexique,guava,Goyave,peu saisonnier,8,août,4,avril,8,août,-0.01,8,2018-2025,0.391,109,105,102,87,90,92,98,111,101,103,95,106
+TH,Thaïlande,guava,Goyave,saisonnier,1,janvier,6,juin,11,novembre,0.51,8,2018-2025,0.587,118,115,98,90,88,85,96,95,97,90,109,102
+US,États-Unis,guava,Goyave,saisonnier,5,mai,2,février,3,mars,0.45,8,2018-2025,0.587,97,88,103,107,111,101,99,98,95,99,98,96
+WORLD,monde,guava,Goyave,peu saisonnier,8,août,6,juin,7,juillet,0.6,8,2018-2025,0.391,101,104,105,100,94,93,101,109,98,98,98,98
+AU,Australie,harissa,Harissa,peu saisonnier,1,janvier,3,mars,12,décembre,0.34,8,2018-2025,0.391,110,101,90,103,104,106,102,94,102,91,91,101
+CA,Canada,harissa,Harissa,saisonnier,1,janvier,7,juillet,12,décembre,0.6,7,2018-2025,0.587,125,108,101,106,97,89,87,97,97,95,97,100
+CH,Suisse,harissa,Harissa,peu saisonnier,4,avril,6,juin,12,décembre,0.3,8,2018-2025,0.391,104,101,106,115,102,80,88,87,101,100,99,107
+DE,Allemagne,harissa,Harissa,saisonnier,1,janvier,5,mai,12,décembre,0.55,8,2018-2025,0.587,116,104,107,102,90,92,96,93,93,98,96,105
+FR,France,harissa,Harissa,peu saisonnier,4,avril,6,juin,1,janvier,0.24,8,2018-2025,0.391,100,100,107,109,98,84,90,96,99,96,102,99
+GB,Royaume-Uni,harissa,Harissa,très saisonnier,1,janvier,12,décembre,1,janvier,0.71,8,2018-2025,0.841,120,111,103,107,104,98,98,97,98,97,84,75
+JP,Japon,harissa,Harissa,peu saisonnier,5,mai,12,décembre,5,mai,-0.01,6,2018-2025,0.391,85,94,85,96,111,97,94,96,94,109,94,68
+US,États-Unis,harissa,Harissa,saisonnier,1,janvier,12,décembre,1,janvier,0.44,8,2018-2025,0.587,116,107,105,106,100,103,101,99,93,89,96,88
+WORLD,monde,harissa,Harissa,peu saisonnier,1,janvier,11,novembre,1,janvier,0.64,8,2018-2025,0.391,116,113,105,101,97,96,96,96,96,95,93,95
+AU,Australie,hazelnut,Noisette,saisonnier,12,décembre,3,mars,12,décembre,0.76,8,2018-2025,0.587,94,94,92,106,99,100,103,102,99,94,94,121
+CA,Canada,hazelnut,Noisette,très saisonnier,12,décembre,6,juin,10,octobre,0.95,8,2018-2025,0.841,99,99,96,92,88,83,88,98,100,102,112,146
+CH,Suisse,hazelnut,Noisette,très saisonnier,12,décembre,6,juin,10,octobre,0.88,8,2018-2025,0.841,98,99,94,93,88,75,76,86,99,114,121,152
+DE,Allemagne,hazelnut,Noisette,très saisonnier,12,décembre,6,juin,9,septembre,0.91,8,2018-2025,0.841,91,91,89,91,81,71,78,85,102,110,134,174
+ES,Espagne,hazelnut,Noisette,saisonnier,12,décembre,7,juillet,8,août,0.81,8,2018-2025,0.587,93,100,99,98,94,87,85,102,106,109,109,116
+FR,France,hazelnut,Noisette,très saisonnier,12,décembre,6,juin,9,septembre,0.96,8,2018-2025,0.841,104,93,91,91,76,66,67,86,109,115,132,161
+GB,Royaume-Uni,hazelnut,Noisette,saisonnier,12,décembre,6,juin,8,août,0.69,8,2018-2025,0.587,93,99,95,92,87,86,90,105,109,104,102,115
+IN,Inde,hazelnut,Noisette,peu saisonnier,11,novembre,5,mai,11,novembre,0.27,8,2018-2025,0.391,100,103,99,93,91,97,105,103,97,97,107,104
+IT,Italie,hazelnut,Noisette,très saisonnier,12,décembre,7,juillet,9,septembre,0.92,8,2018-2025,0.841,103,99,109,108,85,69,65,86,108,117,119,127
+JP,Japon,hazelnut,Noisette,très saisonnier,2,février,8,août,10,octobre,0.76,8,2018-2025,0.841,117,135,103,93,85,82,79,79,91,106,106,105
+MX,Mexique,hazelnut,Noisette,saisonnier,12,décembre,9,septembre,11,novembre,0.55,8,2018-2025,0.587,101,102,95,97,100,94,98,101,93,97,103,116
+TH,Thaïlande,hazelnut,Noisette,peu saisonnier,1,janvier,4,avril,9,septembre,0.34,7,2018-2025,0.391,112,112,90,85,98,86,95,95,109,102,110,112
+US,États-Unis,hazelnut,Noisette,saisonnier,12,décembre,6,juin,11,novembre,0.9,8,2018-2025,0.587,109,102,99,99,95,89,92,93,91,98,111,124
+WORLD,monde,hazelnut,Noisette,saisonnier,12,décembre,6,juin,9,septembre,0.8,8,2018-2025,0.587,101,102,101,99,90,84,86,95,100,106,109,124
+AU,Australie,hibiscus,Hibiscus,peu saisonnier,4,avril,3,mars,4,avril,0.16,6,2018-2025,0.391,95,97,93,114,100,106,103,102,98,98,99,96
+BR,Brésil,hibiscus,Hibiscus,saisonnier,1,janvier,6,juin,1,janvier,0.78,8,2018-2025,0.587,124,105,90,90,91,87,103,103,109,103,105,89
+CA,Canada,hibiscus,Hibiscus,saisonnier,4,avril,10,octobre,1,janvier,0.53,8,2018-2025,0.587,102,107,106,111,108,103,106,99,85,84,89,90
+CH,Suisse,hibiscus,Hibiscus,peu saisonnier,7,juillet,9,septembre,4,avril,0.32,8,2018-2025,0.391,97,103,89,103,106,106,111,100,85,92,94,89
+DE,Allemagne,hibiscus,Hibiscus,peu saisonnier,4,avril,6,juin,4,avril,0.17,8,2018-2025,0.391,109,103,99,120,102,90,94,94,92,94,104,94
+GB,Royaume-Uni,hibiscus,Hibiscus,saisonnier,3,mars,12,décembre,1,janvier,0.49,8,2018-2025,0.587,108,100,119,113,103,101,92,99,86,87,93,84
+IN,Inde,hibiscus,Hibiscus,peu saisonnier,8,août,1,janvier,7,juillet,0.32,7,2018-2025,0.391,83,85,94,105,112,95,105,124,108,90,99,84
+JP,Japon,hibiscus,Hibiscus,peu saisonnier,10,octobre,12,décembre,10,octobre,0.36,7,2018-2025,0.391,97,99,100,101,102,102,103,99,98,113,97,78
+MX,Mexique,hibiscus,Hibiscus,très saisonnier,4,avril,12,décembre,3,mars,0.67,8,2018-2025,0.841,91,92,113,121,120,112,100,109,103,95,86,66
+US,États-Unis,hibiscus,Hibiscus,saisonnier,3,mars,12,décembre,1,janvier,0.48,8,2018-2025,0.587,103,104,105,104,104,104,104,103,100,94,88,82
+WORLD,monde,hibiscus,Hibiscus,saisonnier,4,avril,12,décembre,4,avril,0.6,8,2018-2025,0.587,109,99,97,118,97,97,100,99,99,96,98,86
+JP,Japon,hojicha,Hojicha,peu saisonnier,1,janvier,7,juillet,10,octobre,0.34,8,2018-2025,0.391,128,105,88,86,92,93,75,76,90,102,104,100
+WORLD,monde,hojicha,Hojicha,peu saisonnier,1,janvier,4,avril,10,octobre,0.36,8,2018-2025,0.391,125,100,94,84,90,100,88,95,91,101,104,105
+AU,Australie,honey,Miel,peu saisonnier,12,décembre,2,février,12,décembre,0.39,8,2018-2025,0.391,99,93,96,100,103,102,104,101,103,96,94,105
+BR,Brésil,honey,Miel,peu saisonnier,6,juin,10,octobre,5,mai,0.63,8,2018-2025,0.391,94,92,98,100,108,112,107,103,98,90,93,104
+CA,Canada,honey,Miel,peu saisonnier,1,janvier,6,juin,12,décembre,0.65,8,2018-2025,0.391,109,103,100,99,96,92,92,99,100,99,96,108
+CH,Suisse,honey,Miel,saisonnier,12,décembre,7,juillet,10,octobre,0.7,8,2018-2025,0.587,102,103,100,103,100,95,88,92,93,101,103,116
+DE,Allemagne,honey,Miel,saisonnier,12,décembre,7,juillet,10,octobre,0.86,8,2018-2025,0.587,110,107,103,94,93,91,88,91,92,103,112,122
+ES,Espagne,honey,Miel,saisonnier,12,décembre,7,juillet,10,octobre,0.84,8,2018-2025,0.587,109,107,106,104,91,83,83,96,93,102,106,114
+FR,France,honey,Miel,saisonnier,12,décembre,6,juin,10,octobre,0.82,8,2018-2025,0.587,104,104,99,103,94,85,85,96,96,105,105,121
+GB,Royaume-Uni,honey,Miel,saisonnier,12,décembre,7,juillet,12,décembre,0.78,8,2018-2025,0.587,108,100,94,100,98,99,89,93,95,95,97,128
+IN,Inde,honey,Miel,peu saisonnier,2,février,5,mai,12,décembre,0.25,8,2018-2025,0.391,101,108,100,97,92,102,102,97,98,93,99,106
+IT,Italie,honey,Miel,très saisonnier,12,décembre,7,juillet,10,octobre,0.89,8,2018-2025,0.841,117,103,105,96,94,79,76,87,94,108,111,129
+JP,Japon,honey,Miel,saisonnier,1,janvier,9,septembre,11,novembre,0.74,8,2018-2025,0.587,111,109,104,96,102,101,88,90,88,94,104,106
+KR,Corée du Sud,honey,Miel,peu saisonnier,1,janvier,8,août,1,janvier,0.15,8,2018-2025,0.391,109,104,96,96,100,96,97,94,104,102,100,95
+MX,Mexique,honey,Miel,peu saisonnier,1,janvier,9,septembre,11,novembre,0.58,8,2018-2025,0.391,110,106,101,101,98,94,97,93,89,95,101,110
+TH,Thaïlande,honey,Miel,saisonnier,4,avril,12,décembre,4,avril,0.43,8,2018-2025,0.587,98,92,96,111,105,105,102,102,99,96,94,88
+US,États-Unis,honey,Miel,peu saisonnier,1,janvier,10,octobre,11,novembre,0.34,8,2018-2025,0.391,106,103,98,100,99,96,98,97,96,92,104,103
+WORLD,monde,honey,Miel,peu saisonnier,12,décembre,6,juin,11,novembre,0.41,8,2018-2025,0.391,104,101,98,98,98,96,96,99,100,99,102,108
+AU,Australie,hot_honey,Miel piquant,peu saisonnier,4,avril,11,novembre,4,avril,0.33,8,2018-2025,0.391,87,99,97,114,105,111,104,106,94,87,78,80
+CA,Canada,hot_honey,Miel piquant,saisonnier,1,janvier,6,juin,12,décembre,0.54,8,2018-2025,0.587,114,114,100,103,91,85,87,90,90,85,97,105
+GB,Royaume-Uni,hot_honey,Miel piquant,saisonnier,12,décembre,7,juillet,11,novembre,0.65,8,2018-2025,0.587,114,108,109,95,89,87,86,87,94,98,108,121
+IN,Inde,hot_honey,Miel piquant,peu saisonnier,1,janvier,3,mars,11,novembre,0.25,8,2018-2025,0.391,111,99,93,99,94,93,100,97,95,97,105,106
+US,États-Unis,hot_honey,Miel piquant,saisonnier,2,février,10,octobre,12,décembre,0.49,8,2018-2025,0.587,108,115,108,97,98,97,99,94,86,84,95,101
+WORLD,monde,hot_honey,Miel piquant,saisonnier,2,février,10,octobre,12,décembre,0.48,8,2018-2025,0.587,111,112,103,94,95,94,98,103,89,89,97,109
+AU,Australie,jalapeno,Jalapeño,saisonnier,1,janvier,6,juin,12,décembre,0.75,8,2018-2025,0.587,117,112,102,104,97,87,90,91,95,96,92,114
+BR,Brésil,jalapeno,Jalapeño,peu saisonnier,1,janvier,3,mars,12,décembre,0.3,8,2018-2025,0.391,114,103,92,95,100,99,102,101,94,94,94,106
+CA,Canada,jalapeno,Jalapeño,très saisonnier,8,août,3,mars,7,juillet,0.94,8,2018-2025,0.841,89,94,81,85,89,90,109,139,132,106,82,98
+CH,Suisse,jalapeno,Jalapeño,saisonnier,8,août,11,novembre,7,juillet,0.58,8,2018-2025,0.587,87,95,89,98,107,99,113,122,110,95,84,91
+DE,Allemagne,jalapeno,Jalapeño,saisonnier,8,août,1,janvier,7,juillet,0.7,8,2018-2025,0.587,90,100,98,96,101,95,104,124,108,105,91,96
+ES,Espagne,jalapeno,Jalapeño,très saisonnier,8,août,1,janvier,6,juin,0.77,8,2018-2025,0.841,82,95,91,94,97,101,115,128,107,94,88,89
+FR,France,jalapeno,Jalapeño,saisonnier,8,août,12,décembre,7,juillet,0.62,8,2018-2025,0.587,95,102,95,104,100,93,109,126,96,94,92,90
+GB,Royaume-Uni,jalapeno,Jalapeño,peu saisonnier,8,août,11,novembre,7,juillet,0.69,8,2018-2025,0.391,98,100,97,102,103,97,104,109,106,98,90,91
+IN,Inde,jalapeno,Jalapeño,peu saisonnier,8,août,10,octobre,6,juin,0.28,8,2018-2025,0.391,103,99,100,96,96,102,102,106,101,95,100,104
+JP,Japon,jalapeno,Jalapeño,très saisonnier,8,août,1,janvier,6,juin,0.77,8,2018-2025,0.841,75,84,76,84,95,108,122,138,110,112,97,76
+KR,Corée du Sud,jalapeno,Jalapeño,peu saisonnier,7,juillet,3,mars,5,mai,0.11,8,2018-2025,0.391,99,98,84,89,113,104,117,111,96,102,89,93
+MX,Mexique,jalapeno,Jalapeño,peu saisonnier,2,février,11,novembre,2,février,0.14,8,2018-2025,0.391,99,103,100,99,96,103,102,99,101,97,94,98
+US,États-Unis,jalapeno,Jalapeño,saisonnier,7,juillet,3,mars,6,juin,0.91,8,2018-2025,0.587,90,99,82,88,95,103,122,122,111,99,96,96
+WORLD,monde,jalapeno,Jalapeño,saisonnier,8,août,3,mars,7,juillet,0.89,8,2018-2025,0.587,93,98,87,90,93,99,116,120,115,99,93,97
+AU,Australie,jasmine,Jasmin,très saisonnier,10,octobre,6,juin,9,septembre,0.82,8,2018-2025,0.841,105,93,93,92,87,75,89,99,119,126,124,94
+BR,Brésil,jasmine,Jasmin,peu saisonnier,11,novembre,7,juillet,11,novembre,0.11,8,2018-2025,0.391,102,103,98,96,100,98,93,95,100,97,107,100
+CA,Canada,jasmine,Jasmin,très saisonnier,5,mai,12,décembre,4,avril,0.69,8,2018-2025,0.841,99,97,97,103,132,110,108,100,94,91,85,84
+CH,Suisse,jasmine,Jasmin,très saisonnier,5,mai,12,décembre,3,mars,0.92,8,2018-2025,0.841,84,99,110,130,136,123,94,86,81,88,82,72
+DE,Allemagne,jasmine,Jasmin,très saisonnier,5,mai,12,décembre,3,mars,0.92,8,2018-2025,0.841,73,85,112,128,154,141,101,86,85,85,82,66
+ES,Espagne,jasmine,Jasmin,très saisonnier,5,mai,12,décembre,3,mars,0.92,8,2018-2025,0.841,72,90,109,126,133,121,107,108,98,85,74,66
+FR,France,jasmine,Jasmin,très saisonnier,5,mai,12,décembre,3,mars,0.95,8,2018-2025,0.841,68,96,132,146,163,120,91,91,79,75,68,64
+GB,Royaume-Uni,jasmine,Jasmin,très saisonnier,4,avril,12,décembre,3,mars,0.93,8,2018-2025,0.841,73,89,123,147,141,131,109,94,84,73,69,62
+IN,Inde,jasmine,Jasmin,saisonnier,6,juin,12,décembre,3,mars,0.58,8,2018-2025,0.587,89,90,104,108,107,112,112,104,101,95,98,88
+IT,Italie,jasmine,Jasmin,très saisonnier,5,mai,12,décembre,3,mars,0.95,8,2018-2025,0.841,58,74,112,136,189,157,97,96,88,73,57,50
+JP,Japon,jasmine,Jasmin,très saisonnier,5,mai,12,décembre,4,avril,0.66,8,2018-2025,0.841,87,89,92,124,124,115,96,96,96,93,90,74
+KR,Corée du Sud,jasmine,Jasmin,saisonnier,5,mai,1,janvier,3,mars,0.54,8,2018-2025,0.587,88,93,107,122,126,106,97,97,90,96,97,90
+MX,Mexique,jasmine,Jasmin,saisonnier,5,mai,12,décembre,3,mars,0.65,8,2018-2025,0.587,97,94,104,115,119,101,109,106,96,99,88,81
+TH,Thaïlande,jasmine,Jasmin,très saisonnier,8,août,12,décembre,6,juin,0.94,8,2018-2025,0.841,91,87,88,94,91,102,102,178,92,87,101,82
+US,États-Unis,jasmine,Jasmin,très saisonnier,5,mai,11,novembre,3,mars,0.73,8,2018-2025,0.841,95,91,104,126,133,114,107,97,90,86,79,80
+WORLD,monde,jasmine,Jasmin,saisonnier,5,mai,12,décembre,3,mars,0.87,8,2018-2025,0.587,89,92,102,112,122,115,105,105,96,94,90,83
+AU,Australie,kimchi,Kimchi,saisonnier,7,juillet,12,décembre,6,juin,0.59,8,2018-2025,0.587,106,97,95,99,99,108,109,108,105,94,92,86
+CA,Canada,kimchi,Kimchi,peu saisonnier,1,janvier,5,mai,1,janvier,0.62,8,2018-2025,0.391,115,108,99,97,96,96,96,100,98,98,97,96
+CH,Suisse,kimchi,Kimchi,très saisonnier,1,janvier,6,juin,1,janvier,0.81,8,2018-2025,0.841,130,112,101,93,89,79,84,93,93,111,110,94
+DE,Allemagne,kimchi,Kimchi,très saisonnier,1,janvier,5,mai,10,octobre,0.8,8,2018-2025,0.841,126,112,100,90,80,86,87,95,95,112,105,101
+ES,Espagne,kimchi,Kimchi,peu saisonnier,2,février,6,juin,12,décembre,0.18,5,2018-2025,0.391,105,109,99,99,99,92,93,101,92,98,94,103
+FR,France,kimchi,Kimchi,saisonnier,2,février,6,juin,1,janvier,0.65,8,2018-2025,0.587,111,116,107,103,96,85,88,95,96,100,104,94
+GB,Royaume-Uni,kimchi,Kimchi,saisonnier,1,janvier,12,décembre,1,janvier,0.63,8,2018-2025,0.587,126,114,105,102,101,94,92,95,95,92,95,89
+IN,Inde,kimchi,Kimchi,peu saisonnier,1,janvier,9,septembre,12,décembre,-0.06,6,2018-2025,0.391,109,104,93,97,98,104,103,99,93,98,98,104
+JP,Japon,kimchi,Kimchi,saisonnier,1,janvier,3,mars,11,novembre,0.65,8,2018-2025,0.587,115,111,92,92,94,94,94,95,93,96,108,108
+KR,Corée du Sud,kimchi,Kimchi,très saisonnier,11,novembre,1,janvier,10,octobre,0.72,8,2018-2025,0.841,87,90,98,97,99,97,97,96,97,104,131,107
+TH,Thaïlande,kimchi,Kimchi,saisonnier,1,janvier,10,octobre,1,janvier,0.43,8,2018-2025,0.587,110,102,100,107,104,100,101,99,94,88,93,94
+US,États-Unis,kimchi,Kimchi,peu saisonnier,1,janvier,11,novembre,1,janvier,0.52,8,2018-2025,0.391,111,106,102,99,95,106,110,97,92,91,91,94
+WORLD,monde,kimchi,Kimchi,peu saisonnier,1,janvier,4,avril,10,octobre,0.53,8,2018-2025,0.391,113,108,98,94,95,95,98,98,95,100,103,100
+AU,Australie,kiwi,Kiwi,très saisonnier,8,août,1,janvier,5,mai,0.91,8,2018-2025,0.841,77,82,92,89,109,111,116,117,116,113,100,86
+BR,Brésil,kiwi,Kiwi,peu saisonnier,6,juin,11,novembre,3,mars,0.4,8,2018-2025,0.391,95,94,103,104,105,106,103,106,100,92,89,102
+CA,Canada,kiwi,Kiwi,saisonnier,1,janvier,12,décembre,1,janvier,0.66,8,2018-2025,0.587,113,109,103,103,111,105,98,87,96,94,88,84
+ES,Espagne,kiwi,Kiwi,saisonnier,2,février,8,août,1,janvier,0.75,8,2018-2025,0.587,115,119,106,105,102,91,89,86,86,96,101,95
+FR,France,kiwi,Kiwi,très saisonnier,1,janvier,9,septembre,11,novembre,0.9,8,2018-2025,0.841,117,116,116,115,106,88,73,75,72,94,114,109
+GB,Royaume-Uni,kiwi,Kiwi,très saisonnier,3,mars,12,décembre,1,janvier,0.67,7,2018-2025,0.841,113,115,118,108,106,99,95,93,99,91,85,72
+IN,Inde,kiwi,Kiwi,très saisonnier,9,septembre,5,mai,8,août,0.67,8,2018-2025,0.841,90,94,85,80,72,79,91,102,130,123,125,104
+IT,Italie,kiwi,Kiwi,très saisonnier,1,janvier,7,juillet,11,novembre,0.83,8,2018-2025,0.841,122,116,118,106,107,86,73,75,76,93,111,101
+JP,Japon,kiwi,Kiwi,très saisonnier,6,juin,3,mars,5,mai,0.92,8,2018-2025,0.841,71,67,64,88,137,148,112,106,100,98,114,88
+KR,Corée du Sud,kiwi,Kiwi,saisonnier,5,mai,1,janvier,5,mai,0.66,8,2018-2025,0.587,80,86,91,91,115,109,100,102,111,111,108,93
+MX,Mexique,kiwi,Kiwi,peu saisonnier,7,juillet,12,décembre,2,février,0.58,8,2018-2025,0.391,99,104,105,103,104,103,106,97,98,101,93,86
+TH,Thaïlande,kiwi,Kiwi,saisonnier,7,juillet,4,avril,6,juin,0.74,8,2018-2025,0.587,99,92,89,81,94,109,116,115,114,101,99,89
+US,États-Unis,kiwi,Kiwi,saisonnier,6,juin,12,décembre,1,janvier,0.78,8,2018-2025,0.587,105,105,105,106,113,114,98,97,94,97,81,80
+WORLD,monde,kiwi,Kiwi,peu saisonnier,5,mai,9,septembre,1,janvier,0.61,8,2018-2025,0.391,105,105,103,104,106,104,94,94,93,96,100,94
+AU,Australie,lavender,Lavande,saisonnier,9,septembre,2,février,9,septembre,0.76,8,2018-2025,0.587,105,90,92,101,94,92,93,99,114,110,104,102
+BR,Brésil,lavender,Lavande,peu saisonnier,7,juillet,2,février,7,juillet,0.56,8,2018-2025,0.391,96,95,95,101,100,98,109,107,107,101,96,96
+CA,Canada,lavender,Lavande,très saisonnier,7,juillet,1,janvier,4,avril,0.99,8,2018-2025,0.841,61,66,76,105,161,149,179,117,81,70,64,68
+CH,Suisse,lavender,Lavande,très saisonnier,7,juillet,12,décembre,3,mars,0.95,8,2018-2025,0.841,58,67,105,128,126,146,164,120,90,80,65,57
+DE,Allemagne,lavender,Lavande,très saisonnier,7,juillet,12,décembre,3,mars,0.96,8,2018-2025,0.841,44,66,107,134,131,164,173,126,90,73,56,42
+ES,Espagne,lavender,Lavande,très saisonnier,7,juillet,12,décembre,3,mars,0.94,8,2018-2025,0.841,73,88,103,118,129,129,160,104,86,77,71,67
+FR,France,lavender,Lavande,très saisonnier,7,juillet,12,décembre,4,avril,0.98,8,2018-2025,0.841,59,71,91,106,111,146,176,146,99,79,65,55
+GB,Royaume-Uni,lavender,Lavande,très saisonnier,7,juillet,12,décembre,4,avril,0.97,8,2018-2025,0.841,61,69,91,116,124,142,173,143,90,68,61,54
+IN,Inde,lavender,Lavande,peu saisonnier,7,juillet,1,janvier,5,mai,0.4,8,2018-2025,0.391,94,100,100,100,100,104,112,102,103,97,99,96
+IT,Italie,lavender,Lavande,très saisonnier,6,juin,12,décembre,3,mars,0.97,8,2018-2025,0.841,66,76,103,123,125,178,152,102,80,74,64,59
+JP,Japon,lavender,Lavande,très saisonnier,6,juin,12,décembre,4,avril,0.98,8,2018-2025,0.841,68,77,93,115,149,166,136,85,83,82,77,66
+KR,Corée du Sud,lavender,Lavande,très saisonnier,6,juin,12,décembre,4,avril,0.85,8,2018-2025,0.841,85,85,97,112,129,139,109,109,95,86,80,73
+MX,Mexique,lavender,Lavande,saisonnier,4,avril,12,décembre,2,février,0.77,8,2018-2025,0.587,92,102,112,112,112,109,106,103,93,92,91,78
+TH,Thaïlande,lavender,Lavande,saisonnier,7,juillet,10,octobre,6,juin,0.53,8,2018-2025,0.587,102,106,98,94,96,104,111,99,91,84,97,97
+US,États-Unis,lavender,Lavande,très saisonnier,5,mai,11,novembre,3,mars,0.97,8,2018-2025,0.841,75,83,103,127,145,138,133,101,85,74,70,71
+WORLD,monde,lavender,Lavande,très saisonnier,7,juillet,12,décembre,3,mars,0.97,8,2018-2025,0.841,74,82,101,115,125,134,140,108,91,82,76,70
+AU,Australie,lemon,Citron,saisonnier,7,juillet,2,février,6,juin,0.83,8,2018-2025,0.587,92,85,86,91,97,111,116,112,109,103,91,101
+BR,Brésil,lemon,Citron,peu saisonnier,12,décembre,11,novembre,12,décembre,0.37,6,2018-2025,0.391,114,100,109,101,96,95,98,101,96,94,85,116
+CA,Canada,lemon,Citron,saisonnier,5,mai,11,novembre,3,mars,0.74,8,2018-2025,0.587,104,98,103,108,110,105,106,101,89,87,86,99
+CH,Suisse,lemon,Citron,peu saisonnier,6,juin,9,septembre,3,mars,0.74,8,2018-2025,0.391,95,99,106,106,107,108,108,100,89,90,90,101
+DE,Allemagne,lemon,Citron,saisonnier,6,juin,11,novembre,3,mars,0.83,8,2018-2025,0.587,93,96,103,110,111,117,113,104,87,87,86,91
+ES,Espagne,lemon,Citron,peu saisonnier,12,décembre,10,octobre,12,décembre,0.61,8,2018-2025,0.391,102,103,104,103,101,102,107,106,87,86,88,107
+FR,France,lemon,Citron,saisonnier,4,avril,10,octobre,2,février,0.52,8,2018-2025,0.587,88,110,116,119,109,100,96,105,89,82,87,86
+GB,Royaume-Uni,lemon,Citron,saisonnier,5,mai,11,novembre,3,mars,0.72,8,2018-2025,0.587,98,100,108,109,111,111,104,103,93,87,81,92
+IN,Inde,lemon,Citron,peu saisonnier,7,juillet,1,janvier,6,juin,0.49,8,2018-2025,0.391,91,97,100,103,99,108,109,101,97,91,98,96
+IT,Italie,lemon,Citron,saisonnier,3,mars,10,octobre,2,février,0.88,8,2018-2025,0.587,96,101,115,112,108,110,110,109,84,78,79,89
+JP,Japon,lemon,Citron,saisonnier,6,juin,10,octobre,4,avril,0.81,8,2018-2025,0.587,95,98,99,102,112,116,108,101,93,88,90,94
+KR,Corée du Sud,lemon,Citron,peu saisonnier,5,mai,12,décembre,3,mars,0.33,8,2018-2025,0.391,97,97,100,108,115,109,111,106,99,96,94,86
+MX,Mexique,lemon,Citron,peu saisonnier,3,mars,11,novembre,1,janvier,0.43,8,2018-2025,0.391,105,103,105,104,100,103,104,98,94,96,92,93
+TH,Thaïlande,lemon,Citron,peu saisonnier,7,juillet,12,décembre,7,juillet,0.15,8,2018-2025,0.391,101,102,96,98,97,100,104,101,102,97,94,93
+US,États-Unis,lemon,Citron,saisonnier,5,mai,10,octobre,1,janvier,0.86,8,2018-2025,0.587,105,102,104,108,110,109,107,97,88,82,89,94
+WORLD,monde,lemon,Citron,peu saisonnier,7,juillet,11,novembre,3,mars,0.76,8,2018-2025,0.391,100,99,104,103,103,107,108,104,94,91,91,93
+BR,Brésil,lemongrass,Citronnelle,saisonnier,5,mai,12,décembre,1,janvier,0.8,8,2018-2025,0.587,101,102,103,115,122,108,105,98,91,86,86,83
+CA,Canada,lemongrass,Citronnelle,très saisonnier,5,mai,12,décembre,5,mai,0.88,8,2018-2025,0.841,95,81,80,88,153,147,125,101,86,88,77,75
+CH,Suisse,lemongrass,Citronnelle,saisonnier,5,mai,11,novembre,4,avril,0.66,8,2018-2025,0.587,105,101,100,105,116,105,111,99,88,86,85,91
+DE,Allemagne,lemongrass,Citronnelle,peu saisonnier,5,mai,9,septembre,3,mars,0.39,8,2018-2025,0.391,106,100,101,105,107,99,93,99,88,96,90,98
+FR,France,lemongrass,Citronnelle,très saisonnier,5,mai,12,décembre,4,avril,0.92,8,2018-2025,0.841,71,74,90,113,146,143,140,127,85,72,65,64
+JP,Japon,lemongrass,Citronnelle,très saisonnier,6,juin,1,janvier,5,mai,0.82,8,2018-2025,0.841,72,73,73,94,117,129,117,112,114,114,98,79
+MX,Mexique,lemongrass,Citronnelle,saisonnier,1,janvier,4,avril,10,octobre,0.49,8,2018-2025,0.587,124,110,100,83,90,96,96,87,96,104,105,102
+TH,Thaïlande,lemongrass,Citronnelle,saisonnier,8,août,4,avril,5,mai,0.8,8,2018-2025,0.587,97,103,86,79,103,105,116,117,114,90,97,87
+WORLD,monde,lemongrass,Citronnelle,saisonnier,6,juin,12,décembre,5,mai,0.68,8,2018-2025,0.587,101,97,95,99,107,113,109,110,99,90,91,88
+AU,Australie,lime,Citron vert,saisonnier,12,décembre,10,octobre,12,décembre,0.67,8,2018-2025,0.587,116,106,101,108,98,95,92,91,98,90,92,121
+BR,Brésil,lime,Citron vert,peu saisonnier,7,juillet,1,janvier,6,juin,-0.03,8,2018-2025,0.391,87,87,90,104,99,105,113,108,103,94,104,102
+CA,Canada,lime,Citron vert,très saisonnier,7,juillet,10,octobre,4,avril,0.92,8,2018-2025,0.841,93,90,97,101,111,119,132,118,91,79,79,82
+CH,Suisse,lime,Citron vert,très saisonnier,7,juillet,10,octobre,4,avril,0.9,8,2018-2025,0.841,85,88,95,102,107,120,120,118,89,79,82,108
+DE,Allemagne,lime,Citron vert,très saisonnier,7,juillet,11,novembre,4,avril,0.92,8,2018-2025,0.841,87,89,90,101,110,127,130,125,91,83,75,90
+ES,Espagne,lime,Citron vert,très saisonnier,8,août,1,janvier,6,juin,0.83,8,2018-2025,0.841,83,88,85,93,93,110,123,140,103,93,88,88
+FR,France,lime,Citron vert,saisonnier,8,août,1,janvier,6,juin,0.77,8,2018-2025,0.587,86,91,93,100,99,107,112,118,92,91,90,114
+GB,Royaume-Uni,lime,Citron vert,très saisonnier,7,juillet,11,novembre,4,avril,0.81,8,2018-2025,0.841,95,96,97,104,109,117,120,111,92,85,80,89
+IN,Inde,lime,Citron vert,peu saisonnier,8,août,12,décembre,6,juin,0.33,8,2018-2025,0.391,96,96,95,96,99,101,106,111,109,91,104,87
+IT,Italie,lime,Citron vert,très saisonnier,8,août,1,janvier,4,avril,0.79,5,2018-2025,0.841,81,89,97,102,104,120,117,134,100,85,84,91
+JP,Japon,lime,Citron vert,saisonnier,6,juin,1,janvier,5,mai,0.51,8,2018-2025,0.587,84,93,93,99,104,110,106,107,97,101,95,88
+KR,Corée du Sud,lime,Citron vert,peu saisonnier,7,juillet,11,novembre,3,mars,0.38,8,2018-2025,0.391,101,95,101,106,108,109,109,100,92,92,89,98
+MX,Mexique,lime,Citron vert,peu saisonnier,12,décembre,5,mai,10,octobre,0.66,8,2018-2025,0.391,105,106,94,90,89,90,96,99,99,109,109,110
+TH,Thaïlande,lime,Citron vert,peu saisonnier,3,mars,5,mai,11,novembre,0.2,7,2018-2025,0.391,109,108,109,86,86,102,87,98,94,100,104,102
+US,États-Unis,lime,Citron vert,très saisonnier,7,juillet,11,novembre,4,avril,0.89,8,2018-2025,0.841,95,96,97,107,116,118,126,108,89,82,80,82
+WORLD,monde,lime,Citron vert,saisonnier,7,juillet,11,novembre,5,mai,0.85,8,2018-2025,0.587,94,94,97,99,103,112,117,113,98,91,90,90
+AU,Australie,lychee,Litchi,très saisonnier,12,décembre,5,mai,11,novembre,0.96,8,2018-2025,0.841,157,115,78,81,77,78,79,78,80,88,102,183
+CA,Canada,lychee,Litchi,très saisonnier,6,juin,11,novembre,5,mai,0.86,7,2018-2025,0.841,91,88,88,85,102,149,147,121,81,79,72,96
+CH,Suisse,lychee,Litchi,très saisonnier,12,décembre,8,août,12,décembre,0.98,8,2018-2025,0.841,159,92,79,86,71,73,73,65,69,73,80,281
+DE,Allemagne,lychee,Litchi,très saisonnier,12,décembre,9,septembre,12,décembre,0.96,8,2018-2025,0.841,212,93,79,78,78,76,75,74,67,75,77,229
+FR,France,lychee,Litchi,très saisonnier,12,décembre,9,septembre,12,décembre,0.99,8,2018-2025,0.841,161,96,75,72,68,68,66,66,57,66,86,326
+IN,Inde,lychee,Litchi,très saisonnier,6,juin,11,novembre,5,mai,0.97,8,2018-2025,0.841,61,69,75,80,205,255,107,89,69,61,59,60
+JP,Japon,lychee,Litchi,très saisonnier,6,juin,12,décembre,5,mai,0.95,8,2018-2025,0.841,72,77,77,87,119,179,162,122,101,76,75,67
+KR,Corée du Sud,lychee,Litchi,saisonnier,6,juin,9,septembre,4,avril,0.56,7,2018-2025,0.587,80,97,85,109,113,135,113,103,79,86,89,85
+MX,Mexique,lychee,Litchi,très saisonnier,5,mai,1,janvier,5,mai,0.91,8,2018-2025,0.841,45,60,62,78,246,191,139,102,67,59,61,48
+TH,Thaïlande,lychee,Litchi,très saisonnier,5,mai,10,octobre,4,avril,0.88,8,2018-2025,0.841,74,80,96,169,171,155,98,69,67,60,72,70
+US,États-Unis,lychee,Litchi,très saisonnier,6,juin,10,octobre,5,mai,0.88,5,2018-2025,0.841,91,91,84,83,124,159,124,94,92,76,91,93
+WORLD,monde,lychee,Litchi,très saisonnier,6,juin,10,octobre,5,mai,0.96,8,2018-2025,0.841,123,85,82,81,126,162,114,90,72,71,73,126
+AU,Australie,mango,Mangue,très saisonnier,12,décembre,7,juillet,10,octobre,0.98,8,2018-2025,0.841,155,103,69,60,59,55,54,63,82,121,162,215
+BR,Brésil,mango,Mangue,très saisonnier,12,décembre,6,juin,10,octobre,0.96,8,2018-2025,0.841,151,103,81,73,67,63,66,70,88,114,154,168
+CA,Canada,mango,Mangue,très saisonnier,6,juin,10,octobre,3,mars,0.97,8,2018-2025,0.841,80,91,106,114,141,143,134,105,76,62,71,73
+CH,Suisse,mango,Mangue,saisonnier,12,décembre,9,septembre,12,décembre,0.72,8,2018-2025,0.587,90,102,107,110,113,105,98,93,81,83,85,120
+DE,Allemagne,mango,Mangue,peu saisonnier,6,juin,11,novembre,2,février,0.36,5,2018-2025,0.391,90,103,101,106,110,115,109,101,91,91,84,100
+ES,Espagne,mango,Mangue,très saisonnier,10,octobre,1,janvier,8,août,0.78,8,2018-2025,0.841,80,81,84,93,98,100,99,105,117,134,101,111
+FR,France,mango,Mangue,très saisonnier,12,décembre,9,septembre,12,décembre,0.9,8,2018-2025,0.841,93,100,105,107,113,103,88,88,73,86,86,160
+GB,Royaume-Uni,mango,Mangue,très saisonnier,6,juin,12,décembre,3,mars,0.84,7,2018-2025,0.841,89,91,108,109,132,135,113,101,84,82,82,80
+IN,Inde,mango,Mangue,très saisonnier,6,juin,12,décembre,4,avril,0.99,8,2018-2025,0.841,58,64,82,139,200,201,129,73,65,61,59,56
+IT,Italie,mango,Mangue,saisonnier,6,juin,11,novembre,4,avril,0.54,8,2018-2025,0.587,90,91,98,105,110,117,103,108,108,90,88,96
+KR,Corée du Sud,mango,Mangue,peu saisonnier,6,juin,9,septembre,5,mai,0.28,8,2018-2025,0.391,94,87,91,90,101,134,113,107,85,94,101,98
+MX,Mexique,mango,Mangue,très saisonnier,5,mai,11,novembre,3,mars,0.97,8,2018-2025,0.841,70,90,123,137,150,145,124,96,75,65,58,62
+TH,Thaïlande,mango,Mangue,saisonnier,4,avril,10,octobre,1,janvier,0.56,8,2018-2025,0.587,104,112,112,116,105,98,92,91,79,71,89,91
+US,États-Unis,mango,Mangue,très saisonnier,6,juin,11,novembre,3,mars,0.98,8,2018-2025,0.841,83,89,101,115,131,142,137,104,83,73,69,70
+WORLD,monde,mango,Mangue,très saisonnier,6,juin,10,octobre,4,avril,0.94,8,2018-2025,0.841,84,87,92,112,135,141,119,96,88,80,85,88
+AU,Australie,maple,Érable,saisonnier,12,décembre,11,novembre,12,décembre,0.85,8,2018-2025,0.587,96,93,91,105,104,102,102,101,100,88,87,129
+CA,Canada,maple,Érable,très saisonnier,3,mars,6,juin,2,février,0.97,8,2018-2025,0.841,91,115,202,154,75,64,66,67,80,90,82,113
+CH,Suisse,maple,Érable,saisonnier,2,février,7,juillet,10,octobre,0.68,8,2018-2025,0.587,107,113,110,100,101,90,81,90,92,103,105,108
+DE,Allemagne,maple,Érable,saisonnier,2,février,6,juin,10,octobre,0.77,8,2018-2025,0.587,110,115,108,97,97,86,86,89,91,104,104,101
+FR,France,maple,Érable,très saisonnier,12,décembre,7,juillet,10,octobre,0.83,8,2018-2025,0.841,118,120,101,98,88,73,67,93,96,101,120,122
+GB,Royaume-Uni,maple,Érable,saisonnier,12,décembre,7,juillet,12,décembre,0.73,8,2018-2025,0.587,107,120,112,100,90,84,82,84,97,99,94,123
+JP,Japon,maple,Érable,saisonnier,2,février,7,juillet,11,novembre,0.54,8,2018-2025,0.587,103,111,100,99,98,91,88,88,97,99,107,101
+KR,Corée du Sud,maple,Érable,peu saisonnier,6,juin,3,mars,6,juin,-0.34,5,2018-2025,0.391,94,94,77,95,95,105,91,83,86,85,83,89
+US,États-Unis,maple,Érable,très saisonnier,3,mars,6,juin,11,novembre,0.91,8,2018-2025,0.841,107,126,150,108,82,76,78,81,82,88,113,109
+WORLD,monde,maple,Érable,très saisonnier,3,mars,7,juillet,11,novembre,0.92,8,2018-2025,0.841,106,116,135,108,85,83,82,82,90,97,100,109
+AU,Australie,marshmallow,Guimauve,saisonnier,12,décembre,1,janvier,12,décembre,0.71,8,2018-2025,0.587,78,81,94,115,98,113,109,103,97,94,98,116
+BR,Brésil,marshmallow,Guimauve,saisonnier,7,juillet,1,janvier,5,mai,0.67,8,2018-2025,0.587,86,87,93,97,102,111,116,102,99,107,90,88
+CA,Canada,marshmallow,Guimauve,très saisonnier,12,décembre,5,mai,11,novembre,0.98,8,2018-2025,0.841,87,87,87,87,83,85,85,86,84,95,112,221
+CH,Suisse,marshmallow,Guimauve,très saisonnier,12,décembre,7,juillet,10,octobre,0.65,8,2018-2025,0.841,93,93,100,95,95,97,84,88,92,109,119,135
+DE,Allemagne,marshmallow,Guimauve,saisonnier,12,décembre,9,septembre,10,octobre,0.74,8,2018-2025,0.587,91,104,95,102,92,90,90,91,90,109,111,129
+ES,Espagne,marshmallow,Guimauve,très saisonnier,12,décembre,9,septembre,11,novembre,0.66,8,2018-2025,0.841,102,117,97,93,92,86,85,92,85,96,110,128
+GB,Royaume-Uni,marshmallow,Guimauve,très saisonnier,12,décembre,1,janvier,10,octobre,0.88,8,2018-2025,0.841,84,94,94,95,85,85,85,86,91,119,136,137
+IN,Inde,marshmallow,Guimauve,saisonnier,12,décembre,4,avril,12,décembre,0.48,8,2018-2025,0.587,111,110,106,92,94,95,96,96,96,93,98,120
+IT,Italie,marshmallow,Guimauve,saisonnier,1,janvier,7,juillet,10,octobre,0.5,8,2018-2025,0.587,117,99,91,98,107,94,81,88,88,102,104,112
+JP,Japon,marshmallow,Guimauve,très saisonnier,2,février,7,juillet,12,décembre,0.93,8,2018-2025,0.841,104,154,119,96,94,87,80,89,86,93,94,102
+KR,Corée du Sud,marshmallow,Guimauve,peu saisonnier,12,décembre,6,juin,10,octobre,0.39,8,2018-2025,0.391,97,100,97,104,93,91,96,93,95,106,109,111
+MX,Mexique,marshmallow,Guimauve,très saisonnier,12,décembre,6,juin,10,octobre,0.72,8,2018-2025,0.841,103,102,95,96,89,86,94,90,87,105,113,139
+US,États-Unis,marshmallow,Guimauve,très saisonnier,12,décembre,8,août,10,octobre,0.96,8,2018-2025,0.841,88,88,92,95,86,86,88,81,83,102,154,162
+WORLD,monde,marshmallow,Guimauve,très saisonnier,12,décembre,9,septembre,10,octobre,0.91,8,2018-2025,0.841,95,101,96,96,91,90,90,90,89,103,120,136
+CA,Canada,matcha,Matcha,saisonnier,4,avril,10,octobre,1,janvier,0.57,6,2018-2025,0.587,104,104,110,111,108,100,101,100,97,82,88,92
+CH,Suisse,matcha,Matcha,peu saisonnier,8,août,6,juin,7,juillet,0.3,8,2018-2025,0.391,104,101,99,102,101,88,101,115,105,97,98,96
+DE,Allemagne,matcha,Matcha,peu saisonnier,3,mars,11,novembre,1,janvier,0.35,8,2018-2025,0.391,104,106,107,101,100,97,99,106,98,97,87,89
+ES,Espagne,matcha,Matcha,peu saisonnier,1,janvier,5,mai,1,janvier,0.09,5,2018-2025,0.391,114,111,99,99,89,98,98,110,110,101,89,90
+FR,France,matcha,Matcha,saisonnier,2,février,7,juillet,1,janvier,0.54,8,2018-2025,0.587,105,111,107,106,103,88,88,98,95,95,98,95
+JP,Japon,matcha,Matcha,saisonnier,5,mai,9,septembre,2,février,0.76,8,2018-2025,0.587,88,109,113,119,122,100,90,95,84,86,90,89
+TH,Thaïlande,matcha,Matcha,peu saisonnier,6,juin,12,décembre,4,avril,0.34,8,2018-2025,0.391,102,93,95,102,109,109,102,109,95,97,88,86
+AU,Australie,melon,Melon,peu saisonnier,2,février,8,août,11,novembre,0.45,8,2018-2025,0.391,107,108,100,101,106,98,92,89,93,95,102,106
+BR,Brésil,melon,Melon,peu saisonnier,2,février,8,août,12,décembre,0.29,8,2018-2025,0.391,125,154,107,101,81,90,90,75,81,94,86,104
+CA,Canada,melon,Melon,très saisonnier,7,juillet,11,novembre,5,mai,0.9,8,2018-2025,0.841,87,90,90,98,111,113,129,126,103,88,82,85
+CH,Suisse,melon,Melon,très saisonnier,7,juillet,1,janvier,5,mai,0.94,8,2018-2025,0.841,62,66,73,90,117,159,174,159,86,72,64,72
+DE,Allemagne,melon,Melon,très saisonnier,7,juillet,11,novembre,6,juin,0.77,8,2018-2025,0.841,86,88,86,90,98,130,134,129,88,86,83,85
+ES,Espagne,melon,Melon,très saisonnier,8,août,11,novembre,5,mai,0.76,8,2018-2025,0.841,80,76,78,82,110,126,144,147,104,86,75,84
+FR,France,melon,Melon,très saisonnier,7,juillet,2,février,5,mai,0.8,8,2018-2025,0.841,74,67,83,85,115,129,176,149,90,77,76,71
+GB,Royaume-Uni,melon,Melon,très saisonnier,7,juillet,10,octobre,4,avril,0.89,8,2018-2025,0.841,82,81,90,101,114,129,144,125,90,72,74,84
+IN,Inde,melon,Melon,très saisonnier,4,avril,9,septembre,2,février,0.9,8,2018-2025,0.841,86,107,118,149,142,108,87,77,74,75,82,88
+IT,Italie,melon,Melon,très saisonnier,7,juillet,3,mars,5,mai,0.81,8,2018-2025,0.841,75,74,73,84,105,157,157,142,95,82,73,78
+JP,Japon,melon,Melon,très saisonnier,8,août,3,mars,6,juin,0.87,8,2018-2025,0.841,67,67,65,75,92,106,150,177,114,95,102,77
+KR,Corée du Sud,melon,Melon,saisonnier,6,juin,1,janvier,5,mai,0.54,8,2018-2025,0.587,74,76,91,97,116,126,120,115,104,87,91,83
+MX,Mexique,melon,Melon,peu saisonnier,7,juillet,9,septembre,4,avril,0.37,8,2018-2025,0.391,90,98,97,103,105,114,115,106,81,93,90,101
+TH,Thaïlande,melon,Melon,peu saisonnier,7,juillet,2,février,7,juillet,0.15,8,2018-2025,0.391,87,76,81,114,86,100,116,102,94,96,87,102
+US,États-Unis,melon,Melon,très saisonnier,7,juillet,11,novembre,5,mai,0.93,8,2018-2025,0.841,79,81,84,91,110,131,148,132,101,85,77,77
+WORLD,monde,melon,Melon,très saisonnier,7,juillet,1,janvier,4,avril,0.89,8,2018-2025,0.841,82,84,89,100,111,122,137,122,95,84,85,83
+AU,Australie,mint,Menthe,très saisonnier,12,décembre,6,juin,9,septembre,0.87,5,2018-2025,0.841,112,100,87,90,77,75,84,85,106,110,108,130
+BR,Brésil,mint,Menthe,peu saisonnier,12,décembre,6,juin,11,novembre,0.09,5,2018-2025,0.391,111,102,97,99,94,85,98,86,90,100,112,119
+CA,Canada,mint,Menthe,très saisonnier,7,juillet,1,janvier,5,mai,0.88,5,2018-2025,0.841,78,78,84,90,106,135,140,112,93,82,85,96
+CH,Suisse,mint,Menthe,saisonnier,6,juin,2,février,4,avril,0.57,5,2018-2025,0.587,73,60,72,108,140,163,150,104,90,75,62,75
+DE,Allemagne,mint,Menthe,peu saisonnier,6,juin,11,novembre,4,avril,0.35,5,2018-2025,0.391,81,73,78,104,139,162,124,92,85,75,66,74
+GB,Royaume-Uni,mint,Menthe,très saisonnier,6,juin,2,février,4,avril,0.82,5,2018-2025,0.841,83,79,83,102,112,135,130,113,97,81,82,86
+IN,Inde,mint,Menthe,très saisonnier,7,juillet,3,mars,6,juin,0.63,5,2018-2025,0.841,96,77,69,72,90,143,172,135,98,78,72,88
+KR,Corée du Sud,mint,Menthe,peu saisonnier,6,juin,12,décembre,4,avril,0.3,5,2018-2025,0.391,82,100,90,107,110,120,118,116,95,91,81,80
+TH,Thaïlande,mint,Menthe,peu saisonnier,9,septembre,7,juillet,9,septembre,-0.4,5,2018-2025,0.391,104,103,99,100,99,105,90,92,108,97,97,97
+US,États-Unis,mint,Menthe,très saisonnier,7,juillet,10,octobre,5,mai,0.78,5,2018-2025,0.841,80,81,91,98,130,126,131,97,81,72,82,101
+WORLD,monde,mint,Menthe,très saisonnier,7,juillet,2,février,5,mai,0.66,5,2018-2025,0.841,95,82,88,91,113,120,133,99,93,88,90,92
+AU,Australie,miso,Miso,saisonnier,5,mai,12,décembre,4,avril,0.76,8,2018-2025,0.587,100,98,99,107,114,107,109,103,98,93,89,79
+BR,Brésil,miso,Miso,saisonnier,7,juillet,12,décembre,4,avril,0.7,8,2018-2025,0.587,94,96,94,105,111,111,121,100,97,92,93,87
+CA,Canada,miso,Miso,saisonnier,1,janvier,7,juillet,10,octobre,0.69,8,2018-2025,0.587,117,106,105,102,92,89,88,91,98,102,102,101
+CH,Suisse,miso,Miso,saisonnier,1,janvier,7,juillet,10,octobre,0.55,8,2018-2025,0.587,126,113,106,107,100,78,75,87,93,101,103,101
+DE,Allemagne,miso,Miso,saisonnier,1,janvier,6,juin,10,octobre,0.59,8,2018-2025,0.587,124,115,107,100,91,77,81,94,93,108,101,100
+ES,Espagne,miso,Miso,saisonnier,1,janvier,7,juillet,10,octobre,0.56,8,2018-2025,0.587,121,112,104,100,92,88,76,88,92,102,111,106
+FR,France,miso,Miso,très saisonnier,1,janvier,7,juillet,10,octobre,0.62,8,2018-2025,0.841,120,119,108,105,104,79,70,85,94,107,107,117
+GB,Royaume-Uni,miso,Miso,très saisonnier,1,janvier,7,juillet,1,janvier,0.7,8,2018-2025,0.841,127,114,103,101,104,89,84,92,95,94,99,87
+IN,Inde,miso,Miso,peu saisonnier,3,mars,11,novembre,2,février,0.31,5,2018-2025,0.391,95,105,122,110,108,104,99,90,90,103,89,90
+JP,Japon,miso,Miso,peu saisonnier,2,février,7,juillet,10,octobre,0.44,8,2018-2025,0.391,106,109,100,93,101,97,90,96,95,101,107,104
+KR,Corée du Sud,miso,Miso,peu saisonnier,4,avril,12,décembre,2,février,-0.03,8,2018-2025,0.391,97,110,105,117,103,100,91,98,98,104,95,87
+MX,Mexique,miso,Miso,peu saisonnier,7,juillet,9,septembre,6,juin,0.32,7,2018-2025,0.391,99,97,98,97,97,107,115,98,91,92,92,98
+TH,Thaïlande,miso,Miso,peu saisonnier,4,avril,11,novembre,4,avril,0.3,8,2018-2025,0.391,107,103,97,113,107,100,105,105,94,93,91,91
+US,États-Unis,miso,Miso,saisonnier,1,janvier,5,mai,1,janvier,0.5,8,2018-2025,0.587,120,108,109,98,93,97,97,98,94,98,95,95
+WORLD,monde,miso,Miso,peu saisonnier,1,janvier,7,juillet,11,novembre,0.31,8,2018-2025,0.391,110,105,100,100,102,101,92,96,94,99,103,100
+AU,Australie,mojito,Mojito,très saisonnier,12,décembre,5,mai,11,novembre,0.97,8,2018-2025,0.841,133,93,77,78,60,60,74,73,84,100,112,254
+CA,Canada,mojito,Mojito,très saisonnier,7,juillet,10,octobre,5,mai,0.98,8,2018-2025,0.841,56,60,68,84,134,188,207,145,77,52,53,79
+ES,Espagne,mojito,Mojito,très saisonnier,7,juillet,1,janvier,5,mai,0.99,8,2018-2025,0.841,39,46,55,72,103,166,236,227,99,59,43,63
+FR,France,mojito,Mojito,très saisonnier,7,juillet,1,janvier,5,mai,0.97,8,2018-2025,0.841,43,49,58,89,139,181,200,184,76,54,46,72
+GB,Royaume-Uni,mojito,Mojito,très saisonnier,6,juin,11,novembre,4,avril,0.88,7,2018-2025,0.841,67,68,68,117,129,138,135,123,87,61,60,114
+IN,Inde,mojito,Mojito,très saisonnier,4,avril,10,octobre,3,mars,0.78,8,2018-2025,0.841,86,91,118,137,118,110,95,92,87,86,87,89
+IT,Italie,mojito,Mojito,très saisonnier,8,août,11,novembre,5,mai,0.98,8,2018-2025,0.841,44,45,45,83,114,192,211,224,92,49,41,48
+JP,Japon,mojito,Mojito,très saisonnier,7,juillet,1,janvier,5,mai,0.95,8,2018-2025,0.841,64,67,84,98,137,144,146,129,93,76,74,77
+KR,Corée du Sud,mojito,Mojito,très saisonnier,7,juillet,1,janvier,4,avril,0.64,8,2018-2025,0.841,77,85,82,101,120,127,131,117,101,86,84,89
+MX,Mexique,mojito,Mojito,très saisonnier,4,avril,11,novembre,3,mars,0.89,8,2018-2025,0.841,84,87,104,123,113,113,114,103,89,80,76,119
+TH,Thaïlande,mojito,Mojito,peu saisonnier,1,janvier,5,mai,11,novembre,0.39,8,2018-2025,0.391,119,104,101,102,83,85,96,99,92,91,103,106
+US,États-Unis,mojito,Mojito,très saisonnier,7,juillet,1,janvier,5,mai,0.98,8,2018-2025,0.841,64,67,87,94,147,160,172,112,83,66,65,84
+WORLD,monde,mojito,Mojito,très saisonnier,7,juillet,11,novembre,5,mai,0.98,8,2018-2025,0.841,63,72,76,91,122,152,167,136,88,72,63,90
+AU,Australie,nori,Nori,peu saisonnier,1,janvier,4,avril,1,janvier,0.49,8,2018-2025,0.391,114,99,98,94,99,96,98,102,104,102,97,94
+BR,Brésil,nori,Nori,peu saisonnier,1,janvier,5,mai,1,janvier,-0.15,8,2018-2025,0.391,106,98,103,101,94,99,105,96,103,100,99,97
+CA,Canada,nori,Nori,peu saisonnier,1,janvier,11,novembre,1,janvier,0.29,8,2018-2025,0.391,110,104,101,105,96,98,104,104,98,98,92,95
+CH,Suisse,nori,Nori,peu saisonnier,1,janvier,6,juin,1,janvier,0.34,5,2018-2025,0.391,118,88,103,101,105,79,80,108,98,90,92,94
+DE,Allemagne,nori,Nori,saisonnier,1,janvier,6,juin,12,décembre,0.6,8,2018-2025,0.587,122,106,104,99,89,84,88,93,98,100,93,103
+GB,Royaume-Uni,nori,Nori,saisonnier,1,janvier,12,décembre,1,janvier,0.47,8,2018-2025,0.587,106,106,103,105,104,96,103,104,91,105,98,83
+IN,Inde,nori,Nori,saisonnier,6,juin,10,octobre,6,juin,0.51,5,2018-2025,0.587,92,94,93,93,92,120,96,116,93,91,96,92
+JP,Japon,nori,Nori,saisonnier,2,février,8,août,11,novembre,0.64,8,2018-2025,0.587,105,114,102,102,99,100,89,88,95,99,102,101
+MX,Mexique,nori,Nori,saisonnier,7,juillet,12,décembre,2,février,0.52,8,2018-2025,0.587,95,104,101,105,102,106,106,105,89,100,87,83
+US,États-Unis,nori,Nori,peu saisonnier,2,février,11,novembre,1,janvier,0.38,8,2018-2025,0.391,108,109,103,98,100,102,100,100,98,99,93,94
+WORLD,monde,nori,Nori,peu saisonnier,1,janvier,9,septembre,1,janvier,0.49,8,2018-2025,0.391,106,106,102,101,101,100,96,97,94,99,97,98
+BR,Brésil,orange_blossom,Fleur d'oranger,peu saisonnier,9,septembre,1,janvier,5,mai,0.39,8,2018-2025,0.391,89,97,97,98,109,102,102,104,109,96,98,102
+FR,France,orange_blossom,Fleur d'oranger,saisonnier,4,avril,9,septembre,12,décembre,0.51,6,2018-2025,0.587,101,123,115,148,113,77,78,64,58,89,89,143
+AU,Australie,pandan,Pandan,peu saisonnier,9,septembre,10,octobre,9,septembre,0.32,6,2018-2025,0.391,96,95,95,97,97,97,97,97,116,94,97,98
+TH,Thaïlande,pandan,Pandan,peu saisonnier,8,août,12,décembre,8,août,0.35,7,2018-2025,0.391,88,93,84,84,94,102,99,108,94,93,107,78
+WORLD,monde,pandan,Pandan,peu saisonnier,8,août,7,juillet,8,août,0.18,7,2018-2025,0.391,98,97,98,98,98,98,97,112,103,98,100,97
+AU,Australie,passion_fruit,Fruit de la passion,saisonnier,12,décembre,6,juin,12,décembre,0.58,8,2018-2025,0.587,109,110,103,103,90,87,88,95,96,92,90,127
+BR,Brésil,passion_fruit,Fruit de la passion,saisonnier,12,décembre,10,octobre,12,décembre,0.5,7,2018-2025,0.587,118,106,99,97,89,82,99,90,85,82,92,154
+CA,Canada,passion_fruit,Fruit de la passion,très saisonnier,5,mai,10,octobre,3,mars,0.76,8,2018-2025,0.841,93,90,116,106,126,121,106,100,84,77,79,90
+CH,Suisse,passion_fruit,Fruit de la passion,très saisonnier,12,décembre,10,octobre,12,décembre,0.76,8,2018-2025,0.841,106,101,104,112,98,96,95,100,82,79,82,136
+DE,Allemagne,passion_fruit,Fruit de la passion,très saisonnier,4,avril,11,novembre,3,mars,0.8,8,2018-2025,0.841,84,99,111,119,106,108,114,115,97,82,73,96
+ES,Espagne,passion_fruit,Fruit de la passion,très saisonnier,8,août,1,janvier,6,juin,0.93,8,2018-2025,0.841,79,82,80,88,90,106,127,153,115,98,87,101
+FR,France,passion_fruit,Fruit de la passion,saisonnier,12,décembre,9,septembre,12,décembre,0.55,8,2018-2025,0.587,97,93,95,106,104,94,106,125,81,82,86,139
+GB,Royaume-Uni,passion_fruit,Fruit de la passion,très saisonnier,8,août,11,novembre,4,avril,0.66,8,2018-2025,0.841,82,87,97,106,105,113,112,125,99,83,81,109
+IN,Inde,passion_fruit,Fruit de la passion,saisonnier,8,août,1,janvier,6,juin,0.55,6,2018-2025,0.587,80,82,85,86,98,104,114,119,113,113,105,88
+IT,Italie,passion_fruit,Fruit de la passion,très saisonnier,8,août,11,novembre,6,juin,0.84,8,2018-2025,0.841,83,79,76,95,94,125,135,144,97,74,73,113
+JP,Japon,passion_fruit,Fruit de la passion,très saisonnier,7,juillet,1,janvier,5,mai,0.98,8,2018-2025,0.841,46,59,61,84,130,185,209,146,95,65,55,48
+KR,Corée du Sud,passion_fruit,Fruit de la passion,très saisonnier,8,août,11,novembre,4,avril,0.65,8,2018-2025,0.841,78,84,95,103,117,105,121,128,118,91,75,87
+MX,Mexique,passion_fruit,Fruit de la passion,saisonnier,7,juillet,4,avril,6,juin,0.72,8,2018-2025,0.587,92,95,91,90,91,102,118,111,109,105,97,91
+TH,Thaïlande,passion_fruit,Fruit de la passion,saisonnier,9,septembre,3,mars,8,août,0.88,8,2018-2025,0.587,95,89,81,81,85,93,98,116,122,119,121,104
+US,États-Unis,passion_fruit,Fruit de la passion,très saisonnier,6,juin,12,décembre,4,avril,0.76,8,2018-2025,0.841,88,88,97,103,112,124,121,110,101,89,83,82
+WORLD,monde,passion_fruit,Fruit de la passion,saisonnier,7,juillet,11,novembre,6,juin,0.62,8,2018-2025,0.587,93,94,100,100,100,104,112,111,97,90,89,108
+AU,Australie,peach,Pêche,très saisonnier,1,janvier,5,mai,12,décembre,0.91,8,2018-2025,0.841,140,131,105,80,73,79,87,84,87,84,97,132
+BR,Brésil,peach,Pêche,très saisonnier,12,décembre,6,juin,11,novembre,0.89,7,2018-2025,0.841,121,87,80,76,75,67,72,81,78,91,126,239
+CA,Canada,peach,Pêche,très saisonnier,8,août,11,novembre,6,juin,0.99,8,2018-2025,0.841,56,58,60,73,83,104,150,296,153,66,52,57
+CH,Suisse,peach,Pêche,très saisonnier,7,juillet,11,novembre,5,mai,0.98,8,2018-2025,0.841,58,64,75,86,116,147,182,177,113,65,55,56
+DE,Allemagne,peach,Pêche,très saisonnier,8,août,11,novembre,4,avril,0.94,8,2018-2025,0.841,64,68,85,103,116,137,147,166,126,68,58,63
+ES,Espagne,peach,Pêche,très saisonnier,8,août,11,novembre,5,mai,0.75,8,2018-2025,0.841,71,88,80,89,100,134,150,152,118,81,64,76
+FR,France,peach,Pêche,très saisonnier,8,août,12,décembre,3,mars,0.83,8,2018-2025,0.841,59,78,108,107,113,114,126,151,114,74,65,55
+GB,Royaume-Uni,peach,Pêche,très saisonnier,7,juillet,11,novembre,4,avril,0.93,8,2018-2025,0.841,74,81,89,102,108,128,144,135,104,78,69,78
+IT,Italie,peach,Pêche,très saisonnier,8,août,11,novembre,6,juin,0.98,8,2018-2025,0.841,45,54,76,77,90,147,206,213,144,56,41,46
+JP,Japon,peach,Pêche,très saisonnier,7,juillet,12,décembre,6,juin,0.95,8,2018-2025,0.841,72,74,82,79,87,106,189,180,97,80,73,70
+KR,Corée du Sud,peach,Pêche,très saisonnier,8,août,12,décembre,6,juin,0.99,8,2018-2025,0.841,68,69,80,84,89,127,186,187,105,73,67,62
+MX,Mexique,peach,Pêche,saisonnier,6,juin,1,janvier,3,mars,0.57,7,2018-2025,0.587,80,93,107,107,101,111,108,110,99,91,85,96
+TH,Thaïlande,peach,Pêche,peu saisonnier,8,août,3,mars,6,juin,0.14,8,2018-2025,0.391,93,88,86,100,94,104,113,114,106,93,101,90
+US,États-Unis,peach,Pêche,très saisonnier,8,août,12,décembre,6,juin,0.99,8,2018-2025,0.841,61,65,71,82,98,143,190,190,115,69,62,58
+WORLD,monde,peach,Pêche,très saisonnier,8,août,11,novembre,6,juin,0.99,8,2018-2025,0.841,78,81,83,85,94,120,159,164,108,77,72,79
+AU,Australie,peanut_butter,Beurre de cacahuète,saisonnier,7,juillet,12,décembre,5,mai,0.74,8,2018-2025,0.587,102,101,98,98,100,105,115,109,100,98,86,79
+BR,Brésil,peanut_butter,Beurre de cacahuète,très saisonnier,8,août,12,décembre,7,juillet,0.62,8,2018-2025,0.841,103,112,109,90,97,97,114,114,104,103,94,73
+CA,Canada,peanut_butter,Beurre de cacahuète,très saisonnier,12,décembre,7,juillet,12,décembre,0.86,8,2018-2025,0.841,107,111,109,99,92,86,86,92,89,89,98,132
+CH,Suisse,peanut_butter,Beurre de cacahuète,saisonnier,2,février,7,juillet,1,janvier,0.66,8,2018-2025,0.587,114,115,110,102,103,95,90,98,95,93,97,92
+DE,Allemagne,peanut_butter,Beurre de cacahuète,peu saisonnier,2,février,10,octobre,1,janvier,0.27,8,2018-2025,0.391,101,107,105,98,101,96,98,95,96,95,97,96
+ES,Espagne,peanut_butter,Beurre de cacahuète,très saisonnier,2,février,12,décembre,2,février,0.77,8,2018-2025,0.841,99,117,109,107,102,93,91,97,104,100,93,76
+FR,France,peanut_butter,Beurre de cacahuète,saisonnier,3,mars,12,décembre,2,février,0.76,8,2018-2025,0.587,100,116,117,108,104,90,85,96,98,98,98,79
+GB,Royaume-Uni,peanut_butter,Beurre de cacahuète,très saisonnier,1,janvier,12,décembre,1,janvier,0.83,8,2018-2025,0.841,116,114,110,108,104,98,99,98,94,92,87,72
+IN,Inde,peanut_butter,Beurre de cacahuète,saisonnier,7,juillet,11,novembre,6,juin,0.7,8,2018-2025,0.587,92,97,95,94,99,105,115,113,112,93,92,92
+IT,Italie,peanut_butter,Beurre de cacahuète,saisonnier,2,février,12,décembre,1,janvier,0.77,8,2018-2025,0.587,107,118,113,99,100,88,85,88,104,110,102,81
+JP,Japon,peanut_butter,Beurre de cacahuète,saisonnier,11,novembre,7,juillet,10,octobre,0.54,8,2018-2025,0.587,92,108,100,108,106,100,79,80,100,109,112,92
+MX,Mexique,peanut_butter,Beurre de cacahuète,très saisonnier,7,juillet,12,décembre,2,février,0.74,8,2018-2025,0.841,99,103,101,103,102,103,116,109,99,95,88,77
+TH,Thaïlande,peanut_butter,Beurre de cacahuète,peu saisonnier,6,juin,12,décembre,5,mai,0.45,8,2018-2025,0.391,101,91,91,93,102,108,108,106,103,100,97,89
+US,États-Unis,peanut_butter,Beurre de cacahuète,très saisonnier,12,décembre,9,septembre,12,décembre,0.87,8,2018-2025,0.841,108,105,99,94,92,90,90,92,86,90,99,143
+WORLD,monde,peanut_butter,Beurre de cacahuète,saisonnier,12,décembre,7,juillet,12,décembre,0.71,8,2018-2025,0.587,106,109,104,98,94,94,93,97,95,93,98,116
+AU,Australie,pear,Poire,saisonnier,4,avril,1,janvier,3,mars,0.7,8,2018-2025,0.587,81,96,109,110,106,106,101,102,105,97,88,96
+BR,Brésil,pear,Poire,saisonnier,3,mars,1,janvier,3,mars,0.54,8,2018-2025,0.587,86,98,120,112,111,102,94,98,97,96,91,87
+CA,Canada,pear,Poire,très saisonnier,9,septembre,3,mars,9,septembre,0.96,8,2018-2025,0.841,92,88,84,92,101,89,85,95,157,123,98,101
+CH,Suisse,pear,Poire,très saisonnier,9,septembre,7,juillet,9,septembre,0.75,8,2018-2025,0.841,91,90,93,86,77,63,63,99,147,145,112,102
+DE,Allemagne,pear,Poire,très saisonnier,9,septembre,6,juin,8,août,0.72,8,2018-2025,0.841,96,92,91,85,75,61,65,108,164,142,105,105
+GB,Royaume-Uni,pear,Poire,très saisonnier,9,septembre,7,juillet,8,août,0.84,8,2018-2025,0.841,91,90,90,95,96,91,84,105,139,117,96,105
+IN,Inde,pear,Poire,très saisonnier,7,juillet,3,mars,7,juillet,0.97,8,2018-2025,0.841,78,79,76,79,82,98,177,155,116,92,85,77
+IT,Italie,pear,Poire,saisonnier,4,avril,12,décembre,2,février,0.45,8,2018-2025,0.587,88,118,124,124,104,93,86,96,97,98,94,83
+KR,Corée du Sud,pear,Poire,peu saisonnier,4,avril,12,décembre,3,mars,0.39,8,2018-2025,0.391,90,91,111,124,102,103,90,91,104,97,98,86
+MX,Mexique,pear,Poire,peu saisonnier,6,juin,2,février,5,mai,0.01,8,2018-2025,0.391,98,90,94,99,104,111,102,97,98,96,106,106
+US,États-Unis,pear,Poire,saisonnier,9,septembre,7,juillet,9,septembre,0.9,8,2018-2025,0.587,92,89,98,104,95,85,83,98,116,113,109,115
+WORLD,monde,pear,Poire,saisonnier,9,septembre,6,juin,8,août,0.69,8,2018-2025,0.587,87,87,92,97,97,85,92,114,127,112,105,99
+AU,Australie,pickle,Cornichon,très saisonnier,1,janvier,6,juin,12,décembre,0.75,8,2018-2025,0.841,156,121,100,94,85,80,85,89,86,87,94,116
+CA,Canada,pickle,Cornichon,très saisonnier,8,août,3,mars,7,juillet,0.97,8,2018-2025,0.841,81,79,72,78,81,85,128,215,143,78,77,85
+CH,Suisse,pickle,Cornichon,très saisonnier,7,juillet,11,novembre,7,juillet,0.81,8,2018-2025,0.841,93,90,88,91,94,100,148,131,91,90,87,103
+DE,Allemagne,pickle,Cornichon,très saisonnier,7,juillet,3,mars,7,juillet,0.94,8,2018-2025,0.841,90,93,84,91,84,97,158,132,94,86,84,109
+ES,Espagne,pickle,Cornichon,saisonnier,7,juillet,11,novembre,4,avril,0.76,8,2018-2025,0.587,95,103,97,104,105,103,120,113,93,85,82,90
+FR,France,pickle,Cornichon,très saisonnier,7,juillet,1,janvier,6,juin,0.93,8,2018-2025,0.841,72,76,81,86,97,119,203,163,88,79,74,72
+GB,Royaume-Uni,pickle,Cornichon,saisonnier,8,août,10,octobre,7,juillet,0.59,8,2018-2025,0.587,101,101,86,94,97,97,116,122,99,81,83,99
+IN,Inde,pickle,Cornichon,peu saisonnier,6,juin,11,novembre,5,mai,0.22,5,2018-2025,0.391,88,102,97,100,103,122,97,95,92,78,78,81
+IT,Italie,pickle,Cornichon,très saisonnier,7,juillet,11,novembre,6,juin,0.78,8,2018-2025,0.841,86,79,86,85,83,125,163,135,93,81,74,85
+JP,Japon,pickle,Cornichon,très saisonnier,6,juin,12,décembre,5,mai,0.67,8,2018-2025,0.841,64,78,72,77,102,178,172,130,79,74,62,57
+KR,Corée du Sud,pickle,Cornichon,très saisonnier,6,juin,12,décembre,4,avril,0.69,8,2018-2025,0.841,76,80,86,106,123,156,129,96,88,96,80,67
+MX,Mexique,pickle,Cornichon,peu saisonnier,7,juillet,9,septembre,1,janvier,0.56,8,2018-2025,0.391,106,104,102,103,103,103,109,98,88,88,92,98
+US,États-Unis,pickle,Cornichon,très saisonnier,7,juillet,11,novembre,6,juin,0.85,8,2018-2025,0.841,91,92,82,89,93,111,146,138,95,78,77,84
+WORLD,monde,pickle,Cornichon,très saisonnier,8,août,3,mars,7,juillet,0.95,8,2018-2025,0.841,88,83,78,84,85,98,157,160,112,85,79,86
+AU,Australie,pineapple,Ananas,très saisonnier,12,décembre,5,mai,9,septembre,0.79,8,2018-2025,0.841,116,103,88,90,86,88,90,97,105,101,103,137
+BR,Brésil,pineapple,Ananas,très saisonnier,12,décembre,3,mars,9,septembre,0.95,8,2018-2025,0.841,100,86,77,83,85,82,92,96,106,108,107,183
+CA,Canada,pineapple,Ananas,saisonnier,4,avril,9,septembre,3,mars,0.82,8,2018-2025,0.587,101,98,105,118,109,110,106,92,80,85,87,104
+CH,Suisse,pineapple,Ananas,saisonnier,12,décembre,10,octobre,12,décembre,0.65,8,2018-2025,0.587,107,105,100,109,108,98,98,98,83,80,85,120
+DE,Allemagne,pineapple,Ananas,saisonnier,6,juin,10,octobre,4,avril,0.65,8,2018-2025,0.587,107,101,99,102,109,113,111,101,86,80,85,99
+ES,Espagne,pineapple,Ananas,très saisonnier,12,décembre,3,mars,12,décembre,0.71,8,2018-2025,0.841,92,86,83,96,105,104,113,121,90,84,84,128
+FR,France,pineapple,Ananas,saisonnier,12,décembre,9,septembre,12,décembre,0.65,8,2018-2025,0.587,94,101,103,112,113,102,97,100,81,84,88,117
+GB,Royaume-Uni,pineapple,Ananas,saisonnier,6,juin,11,novembre,3,mars,0.8,8,2018-2025,0.587,95,93,101,109,118,119,115,102,88,85,82,88
+IN,Inde,pineapple,Ananas,peu saisonnier,7,juillet,10,octobre,6,juin,0.52,8,2018-2025,0.391,96,99,102,95,95,105,113,104,96,91,98,93
+IT,Italie,pineapple,Ananas,saisonnier,5,mai,11,novembre,3,mars,0.59,8,2018-2025,0.587,92,87,115,115,123,120,116,104,80,74,71,104
+JP,Japon,pineapple,Ananas,très saisonnier,6,juin,1,janvier,4,avril,0.83,8,2018-2025,0.841,69,75,92,114,135,144,130,118,91,78,74,69
+KR,Corée du Sud,pineapple,Ananas,peu saisonnier,6,juin,10,octobre,3,mars,0.57,8,2018-2025,0.391,92,96,104,108,111,114,108,101,95,91,93,92
+MX,Mexique,pineapple,Ananas,saisonnier,4,avril,9,septembre,2,février,0.6,8,2018-2025,0.587,93,102,111,119,109,97,99,91,83,91,89,109
+TH,Thaïlande,pineapple,Ananas,saisonnier,6,juin,3,mars,6,juin,0.69,8,2018-2025,0.587,110,104,86,89,100,118,109,99,95,90,94,99
+US,États-Unis,pineapple,Ananas,très saisonnier,6,juin,10,octobre,4,avril,0.94,8,2018-2025,0.841,91,91,96,119,115,121,116,97,83,77,94,95
+WORLD,monde,pineapple,Ananas,saisonnier,12,décembre,10,octobre,12,décembre,0.75,8,2018-2025,0.587,99,96,97,105,108,107,107,100,90,86,92,113
+AU,Australie,pistachio,Pistache,très saisonnier,12,décembre,2,février,12,décembre,0.71,8,2018-2025,0.841,93,91,99,96,95,99,97,99,97,95,99,137
+CA,Canada,pistachio,Pistache,très saisonnier,12,décembre,9,septembre,12,décembre,0.82,8,2018-2025,0.841,113,102,109,100,93,91,90,92,85,88,97,133
+CH,Suisse,pistachio,Pistache,très saisonnier,12,décembre,9,septembre,12,décembre,0.78,8,2018-2025,0.841,96,93,101,105,104,96,95,95,87,96,94,137
+DE,Allemagne,pistachio,Pistache,saisonnier,12,décembre,8,août,11,novembre,0.72,8,2018-2025,0.587,99,94,107,104,99,90,90,89,96,96,108,120
+ES,Espagne,pistachio,Pistache,saisonnier,12,décembre,7,juillet,12,décembre,0.43,8,2018-2025,0.587,95,107,104,102,102,91,89,93,98,100,100,112
+FR,France,pistachio,Pistache,saisonnier,5,mai,1,janvier,3,mars,0.46,8,2018-2025,0.587,83,94,107,109,116,98,102,115,98,93,96,90
+GB,Royaume-Uni,pistachio,Pistache,peu saisonnier,3,mars,9,septembre,3,mars,0.52,8,2018-2025,0.391,99,98,108,107,103,99,98,98,91,91,92,106
+IN,Inde,pistachio,Pistache,saisonnier,11,novembre,5,mai,10,octobre,0.63,8,2018-2025,0.587,104,98,98,90,88,94,93,99,92,106,126,104
+IT,Italie,pistachio,Pistache,très saisonnier,12,décembre,7,juillet,12,décembre,0.88,8,2018-2025,0.841,96,92,107,118,87,83,79,91,93,96,98,161
+JP,Japon,pistachio,Pistache,saisonnier,12,décembre,9,septembre,11,novembre,0.5,8,2018-2025,0.587,97,116,96,97,90,102,85,83,79,85,108,118
+KR,Corée du Sud,pistachio,Pistache,peu saisonnier,5,mai,11,novembre,5,mai,0.12,8,2018-2025,0.391,98,108,101,99,109,100,103,102,93,95,89,92
+MX,Mexique,pistachio,Pistache,peu saisonnier,12,décembre,9,septembre,12,décembre,0.54,8,2018-2025,0.391,102,101,96,104,106,98,103,102,91,91,95,111
+US,États-Unis,pistachio,Pistache,saisonnier,12,décembre,9,septembre,11,novembre,0.82,8,2018-2025,0.587,113,106,115,104,94,96,98,89,81,82,102,116
+WORLD,monde,pistachio,Pistache,saisonnier,12,décembre,7,juillet,11,novembre,0.73,8,2018-2025,0.587,102,105,110,101,96,93,91,95,95,95,102,118
+AU,Australie,pomegranate,Grenade,très saisonnier,12,décembre,8,août,11,novembre,0.9,5,2018-2025,0.841,115,96,99,129,111,87,76,69,76,79,102,168
+BR,Brésil,pomegranate,Grenade,très saisonnier,1,janvier,10,octobre,12,décembre,0.79,8,2018-2025,0.841,153,105,105,100,96,84,82,81,81,79,92,119
+CH,Suisse,pomegranate,Grenade,très saisonnier,12,décembre,8,août,10,octobre,0.95,8,2018-2025,0.841,123,105,91,93,82,74,74,67,79,121,136,152
+DE,Allemagne,pomegranate,Grenade,très saisonnier,12,décembre,8,août,10,octobre,0.98,8,2018-2025,0.841,133,95,81,78,72,66,60,59,80,134,157,171
+ES,Espagne,pomegranate,Grenade,très saisonnier,10,octobre,6,juin,9,septembre,0.98,8,2018-2025,0.841,86,73,63,58,62,54,54,65,118,225,203,126
+IN,Inde,pomegranate,Grenade,saisonnier,8,août,5,mai,7,juillet,0.55,8,2018-2025,0.587,93,95,105,93,86,88,112,119,113,90,95,90
+IT,Italie,pomegranate,Grenade,très saisonnier,10,octobre,4,avril,10,octobre,0.99,8,2018-2025,0.841,82,60,55,50,56,61,55,58,91,299,219,125
+KR,Corée du Sud,pomegranate,Grenade,très saisonnier,12,décembre,7,juillet,11,novembre,0.79,8,2018-2025,0.841,118,105,100,90,87,88,80,83,94,99,111,122
+MX,Mexique,pomegranate,Grenade,très saisonnier,8,août,5,mai,7,juillet,0.95,8,2018-2025,0.841,85,75,74,77,72,79,125,175,157,108,93,85
+TH,Thaïlande,pomegranate,Grenade,saisonnier,11,novembre,5,mai,9,septembre,0.5,8,2018-2025,0.587,105,102,92,91,87,97,98,98,108,113,113,94
+WORLD,monde,pomegranate,Grenade,très saisonnier,11,novembre,6,juin,10,octobre,0.96,8,2018-2025,0.841,106,89,83,76,82,75,77,83,94,140,152,144
+AU,Australie,praline,Praliné,très saisonnier,12,décembre,3,mars,11,novembre,0.78,8,2018-2025,0.841,95,83,83,103,96,103,101,92,88,95,106,152
+CA,Canada,praline,Praliné,très saisonnier,12,décembre,3,mars,11,novembre,0.98,8,2018-2025,0.841,103,87,78,81,80,80,83,84,80,91,171,194
+CH,Suisse,praline,Praliné,très saisonnier,12,décembre,7,juillet,11,novembre,0.7,8,2018-2025,0.841,91,93,92,99,89,88,63,68,83,88,118,205
+DE,Allemagne,praline,Praliné,saisonnier,12,décembre,8,août,11,novembre,0.45,5,2018-2025,0.587,90,141,139,116,100,58,57,56,63,85,128,202
+FR,France,praline,Praliné,très saisonnier,12,décembre,6,juin,10,octobre,0.86,8,2018-2025,0.841,97,102,100,105,83,61,64,73,79,100,118,188
+GB,Royaume-Uni,praline,Praliné,très saisonnier,12,décembre,6,juin,11,novembre,0.91,8,2018-2025,0.841,96,100,99,94,79,78,79,81,89,97,126,162
+TH,Thaïlande,praline,Praliné,peu saisonnier,12,décembre,6,juin,11,novembre,0.29,5,2018-2025,0.391,110,109,88,85,85,77,93,117,110,95,106,122
+US,États-Unis,praline,Praliné,très saisonnier,12,décembre,3,mars,11,novembre,0.99,8,2018-2025,0.841,94,84,72,72,73,80,77,73,74,86,199,213
+WORLD,monde,praline,Praliné,très saisonnier,12,décembre,7,juillet,11,novembre,0.94,8,2018-2025,0.841,103,104,85,88,80,77,72,76,85,93,140,176
+AU,Australie,pumpkin_spice,Pumpkin spice,très saisonnier,10,octobre,2,février,8,août,0.97,8,2018-2025,0.841,48,46,50,55,55,53,60,105,230,282,131,78
+CA,Canada,pumpkin_spice,Pumpkin spice,très saisonnier,10,octobre,6,juin,8,août,0.98,8,2018-2025,0.841,27,25,20,17,16,13,19,191,349,375,98,49
+FR,France,pumpkin_spice,Pumpkin spice,très saisonnier,10,octobre,6,juin,9,septembre,0.99,5,2018-2025,0.841,38,25,17,14,13,9,16,76,322,422,178,71
+GB,Royaume-Uni,pumpkin_spice,Pumpkin spice,très saisonnier,10,octobre,5,mai,8,août,0.96,8,2018-2025,0.841,23,19,17,14,14,16,25,167,328,409,134,44
+IN,Inde,pumpkin_spice,Pumpkin spice,très saisonnier,10,octobre,4,avril,9,septembre,0.86,8,2018-2025,0.841,90,56,62,48,63,58,62,98,176,201,163,111
+US,États-Unis,pumpkin_spice,Pumpkin spice,très saisonnier,9,septembre,6,juin,8,août,0.97,8,2018-2025,0.841,25,19,16,15,15,14,27,267,309,272,188,56
+WORLD,monde,pumpkin_spice,Pumpkin spice,très saisonnier,10,octobre,5,mai,8,août,0.98,8,2018-2025,0.841,30,22,18,17,16,16,31,211,314,318,166,61
+AU,Australie,raspberry,Framboise,saisonnier,12,décembre,9,septembre,12,décembre,0.76,8,2018-2025,0.587,104,99,97,98,101,98,95,95,91,94,95,128
+BR,Brésil,raspberry,Framboise,peu saisonnier,3,mars,11,novembre,2,février,-0.26,8,2018-2025,0.391,98,100,105,99,99,98,101,95,94,98,91,94
+CA,Canada,raspberry,Framboise,très saisonnier,7,juillet,11,novembre,5,mai,0.95,8,2018-2025,0.841,81,82,87,93,108,107,168,117,88,77,76,93
+CH,Suisse,raspberry,Framboise,saisonnier,7,juillet,11,novembre,4,avril,0.58,8,2018-2025,0.587,85,100,98,107,109,108,124,95,82,82,80,113
+DE,Allemagne,raspberry,Framboise,peu saisonnier,2,février,8,août,2,février,-0.06,7,2018-2025,0.391,90,115,110,111,106,88,94,81,87,92,95,97
+ES,Espagne,raspberry,Framboise,peu saisonnier,12,décembre,11,novembre,12,décembre,-0.11,8,2018-2025,0.391,95,106,102,103,105,98,104,95,90,92,88,109
+FR,France,raspberry,Framboise,très saisonnier,6,juin,1,janvier,6,juin,0.88,8,2018-2025,0.841,74,83,90,92,97,143,116,106,86,82,81,139
+GB,Royaume-Uni,raspberry,Framboise,saisonnier,7,juillet,10,octobre,2,février,0.75,8,2018-2025,0.587,91,100,102,106,106,112,116,106,94,84,84,95
+IN,Inde,raspberry,Framboise,saisonnier,2,février,9,septembre,1,janvier,0.45,8,2018-2025,0.587,106,117,115,96,99,96,93,93,83,87,94,97
+IT,Italie,raspberry,Framboise,saisonnier,6,juin,10,octobre,2,février,0.53,7,2018-2025,0.587,84,109,113,104,112,115,99,109,84,84,84,91
+JP,Japon,raspberry,Framboise,saisonnier,2,février,9,septembre,2,février,0.67,8,2018-2025,0.587,100,117,100,101,105,113,108,88,86,96,91,98
+KR,Corée du Sud,raspberry,Framboise,saisonnier,11,novembre,8,août,11,novembre,0.67,6,2018-2025,0.587,95,94,111,106,111,99,91,85,95,92,122,101
+MX,Mexique,raspberry,Framboise,saisonnier,12,décembre,9,septembre,12,décembre,0.47,6,2018-2025,0.587,110,108,108,97,105,97,93,83,81,91,93,119
+TH,Thaïlande,raspberry,Framboise,peu saisonnier,2,février,10,octobre,12,décembre,0.0,8,2018-2025,0.391,101,110,106,101,96,98,101,100,98,87,96,100
+US,États-Unis,raspberry,Framboise,très saisonnier,7,juillet,10,octobre,4,avril,0.84,8,2018-2025,0.841,94,98,98,108,109,113,123,93,84,81,86,102
+WORLD,monde,raspberry,Framboise,saisonnier,7,juillet,11,novembre,4,avril,0.76,8,2018-2025,0.587,91,95,98,100,102,108,123,102,92,88,85,99
+AU,Australie,rose,Rose,saisonnier,12,décembre,9,septembre,12,décembre,0.69,8,2018-2025,0.587,106,97,93,102,98,93,98,96,93,103,99,123
+CA,Canada,rose,Rose,saisonnier,6,juin,10,octobre,2,février,0.8,8,2018-2025,0.587,97,106,104,106,102,114,110,99,87,84,85,97
+CH,Suisse,rose,Rose,saisonnier,5,mai,1,janvier,2,février,0.51,7,2018-2025,0.587,89,104,106,107,123,121,91,91,90,90,90,118
+DE,Allemagne,rose,Rose,très saisonnier,12,décembre,9,septembre,11,novembre,0.8,8,2018-2025,0.841,87,91,97,98,106,118,94,91,80,90,117,132
+FR,France,rose,Rose,très saisonnier,5,mai,11,novembre,3,mars,0.82,8,2018-2025,0.841,97,100,100,106,132,116,97,103,87,87,87,93
+GB,Royaume-Uni,rose,Rose,saisonnier,6,juin,10,octobre,3,mars,0.77,8,2018-2025,0.587,91,100,108,113,111,115,107,102,88,83,87,88
+IN,Inde,rose,Rose,peu saisonnier,3,mars,1,janvier,2,février,0.34,8,2018-2025,0.391,91,104,111,106,101,100,95,95,96,95,105,97
+IT,Italie,rose,Rose,très saisonnier,5,mai,9,septembre,3,mars,0.76,8,2018-2025,0.841,89,93,106,110,136,110,89,94,83,87,88,104
+JP,Japon,rose,Rose,saisonnier,5,mai,10,octobre,4,avril,0.67,8,2018-2025,0.587,94,99,98,102,128,113,98,95,96,92,94,94
+MX,Mexique,rose,Rose,saisonnier,5,mai,10,octobre,3,mars,0.72,8,2018-2025,0.587,97,98,108,110,118,106,114,104,84,81,87,92
+US,États-Unis,rose,Rose,saisonnier,5,mai,9,septembre,2,février,0.76,8,2018-2025,0.587,98,112,102,105,116,110,111,93,84,88,89,90
+WORLD,monde,rose,Rose,peu saisonnier,5,mai,9,septembre,4,avril,0.77,8,2018-2025,0.391,93,101,99,104,114,110,106,103,92,93,94,97
+AU,Australie,rosemary,Romarin,saisonnier,4,avril,2,février,4,avril,0.87,8,2018-2025,0.587,100,92,94,134,98,94,95,95,96,95,98,103
+BR,Brésil,rosemary,Romarin,peu saisonnier,8,août,11,novembre,4,avril,0.09,8,2018-2025,0.391,104,100,99,102,103,102,100,105,102,95,95,98
+CA,Canada,rosemary,Romarin,saisonnier,12,décembre,2,février,12,décembre,0.72,8,2018-2025,0.587,96,91,93,96,103,98,94,95,96,106,96,124
+CH,Suisse,rosemary,Romarin,très saisonnier,5,mai,1,janvier,3,mars,0.89,8,2018-2025,0.841,71,83,105,128,131,115,103,100,92,90,84,88
+DE,Allemagne,rosemary,Romarin,très saisonnier,5,mai,1,janvier,3,mars,0.81,8,2018-2025,0.841,77,86,106,125,129,112,102,101,91,88,87,92
+ES,Espagne,rosemary,Romarin,saisonnier,4,avril,7,juillet,2,février,0.47,8,2018-2025,0.587,98,102,110,114,107,99,91,98,98,95,96,99
+FR,France,rosemary,Romarin,saisonnier,4,avril,1,janvier,3,mars,0.77,8,2018-2025,0.587,87,88,103,122,115,102,103,113,100,91,90,90
+GB,Royaume-Uni,rosemary,Romarin,saisonnier,4,avril,11,novembre,3,mars,0.79,8,2018-2025,0.587,95,96,106,121,109,104,94,93,91,87,83,98
+IN,Inde,rosemary,Romarin,peu saisonnier,7,juillet,5,mai,6,juin,0.36,8,2018-2025,0.391,99,95,94,95,90,105,113,106,98,91,101,100
+IT,Italie,rosemary,Romarin,très saisonnier,4,avril,12,décembre,3,mars,0.81,8,2018-2025,0.841,88,95,112,123,117,104,93,97,101,97,93,79
+JP,Japon,rosemary,Romarin,très saisonnier,5,mai,1,janvier,4,avril,0.95,8,2018-2025,0.841,71,82,90,121,150,134,100,90,96,92,92,83
+KR,Corée du Sud,rosemary,Romarin,très saisonnier,5,mai,12,décembre,3,mars,0.8,8,2018-2025,0.841,93,92,107,120,133,115,100,88,90,86,93,76
+MX,Mexique,rosemary,Romarin,peu saisonnier,4,avril,11,novembre,1,janvier,0.27,8,2018-2025,0.391,102,102,105,106,102,104,100,98,94,96,92,99
+TH,Thaïlande,rosemary,Romarin,peu saisonnier,6,juin,10,octobre,5,mai,0.3,8,2018-2025,0.391,102,105,91,98,104,109,103,101,92,85,98,100
+US,États-Unis,rosemary,Romarin,saisonnier,11,novembre,9,septembre,11,novembre,0.84,8,2018-2025,0.587,99,93,99,104,106,100,97,92,88,89,117,112
+WORLD,monde,rosemary,Romarin,peu saisonnier,5,mai,1,janvier,3,mars,0.57,8,2018-2025,0.391,95,96,100,106,106,102,100,99,96,96,98,98
+AU,Australie,saffron,Safran,peu saisonnier,7,juillet,11,novembre,4,avril,0.24,8,2018-2025,0.391,98,94,98,106,110,102,112,98,99,96,91,95
+BR,Brésil,saffron,Safran,saisonnier,6,juin,11,novembre,4,avril,0.62,8,2018-2025,0.587,102,91,95,104,114,121,121,104,89,86,81,84
+CA,Canada,saffron,Safran,peu saisonnier,1,janvier,7,juillet,10,octobre,0.21,8,2018-2025,0.391,107,106,104,103,102,99,90,98,92,100,105,105
+CH,Suisse,saffron,Safran,saisonnier,12,décembre,6,juin,10,octobre,0.76,8,2018-2025,0.587,105,108,105,100,98,81,82,85,97,104,109,120
+ES,Espagne,saffron,Safran,peu saisonnier,11,novembre,3,mars,9,septembre,0.34,8,2018-2025,0.391,96,96,93,94,94,96,98,96,103,114,115,106
+FR,France,saffron,Safran,très saisonnier,12,décembre,7,juillet,10,octobre,0.72,8,2018-2025,0.841,96,106,99,99,95,88,78,94,88,113,104,123
+GB,Royaume-Uni,saffron,Safran,peu saisonnier,12,décembre,6,juin,10,octobre,-0.04,8,2018-2025,0.391,98,99,102,102,100,93,93,99,99,100,101,105
+IN,Inde,saffron,Safran,peu saisonnier,11,novembre,9,septembre,11,novembre,0.2,8,2018-2025,0.391,103,97,99,100,98,97,97,103,95,96,104,102
+IT,Italie,saffron,Safran,très saisonnier,11,novembre,7,juillet,10,octobre,0.89,8,2018-2025,0.841,116,108,109,104,96,68,67,81,90,115,125,118
+JP,Japon,saffron,Safran,peu saisonnier,12,décembre,8,août,10,octobre,0.24,7,2018-2025,0.391,95,95,94,97,96,95,94,93,96,112,118,121
+KR,Corée du Sud,saffron,Safran,peu saisonnier,11,novembre,1,janvier,9,septembre,0.09,8,2018-2025,0.391,90,97,107,98,97,93,96,97,103,106,110,93
+US,États-Unis,saffron,Safran,saisonnier,1,janvier,5,mai,12,décembre,0.44,8,2018-2025,0.587,122,101,97,94,93,95,95,94,93,93,93,104
+WORLD,monde,saffron,Safran,saisonnier,12,décembre,6,juin,10,octobre,0.75,8,2018-2025,0.587,99,98,95,103,97,91,93,94,95,102,115,115
+AU,Australie,salt_vinegar,Sel et vinaigre,peu saisonnier,8,août,12,décembre,4,avril,0.42,8,2018-2025,0.391,105,101,90,104,102,103,105,108,102,102,101,89
+CA,Canada,salt_vinegar,Sel et vinaigre,très saisonnier,7,juillet,11,novembre,5,mai,0.82,8,2018-2025,0.841,100,86,100,100,118,119,119,104,96,85,78,82
+GB,Royaume-Uni,salt_vinegar,Sel et vinaigre,peu saisonnier,4,avril,12,décembre,4,avril,0.42,8,2018-2025,0.391,101,101,99,106,104,102,100,104,94,94,93,91
+US,États-Unis,salt_vinegar,Sel et vinaigre,saisonnier,6,juin,11,novembre,4,avril,0.66,8,2018-2025,0.587,99,95,97,112,116,117,113,103,96,93,83,84
+AU,Australie,salted_caramel,Caramel beurre salé,très saisonnier,12,décembre,2,février,12,décembre,0.89,8,2018-2025,0.841,92,89,92,93,93,97,98,101,100,93,97,146
+BR,Brésil,salted_caramel,Caramel beurre salé,peu saisonnier,1,janvier,5,mai,11,novembre,-0.06,8,2018-2025,0.391,116,105,100,105,88,103,89,100,94,98,101,111
+CA,Canada,salted_caramel,Caramel beurre salé,très saisonnier,12,décembre,5,mai,10,octobre,0.96,8,2018-2025,0.841,91,84,85,89,80,86,91,90,97,110,114,182
+CH,Suisse,salted_caramel,Caramel beurre salé,peu saisonnier,12,décembre,9,septembre,10,octobre,0.4,8,2018-2025,0.391,95,105,89,105,103,89,98,87,82,101,114,124
+DE,Allemagne,salted_caramel,Caramel beurre salé,saisonnier,12,décembre,1,janvier,11,novembre,0.57,8,2018-2025,0.587,88,95,100,109,95,94,97,91,91,96,107,131
+ES,Espagne,salted_caramel,Caramel beurre salé,saisonnier,12,décembre,9,septembre,10,octobre,0.45,8,2018-2025,0.587,93,93,87,93,92,98,96,99,83,105,117,122
+GB,Royaume-Uni,salted_caramel,Caramel beurre salé,très saisonnier,12,décembre,7,juillet,10,octobre,0.86,8,2018-2025,0.841,93,102,102,96,90,88,87,92,96,101,110,138
+IN,Inde,salted_caramel,Caramel beurre salé,peu saisonnier,7,juillet,10,octobre,7,juillet,-0.1,8,2018-2025,0.391,101,92,100,94,94,99,106,91,96,88,105,102
+IT,Italie,salted_caramel,Caramel beurre salé,peu saisonnier,12,décembre,6,juin,9,septembre,0.27,8,2018-2025,0.391,93,97,102,93,89,82,97,96,102,100,116,124
+MX,Mexique,salted_caramel,Caramel beurre salé,peu saisonnier,12,décembre,3,mars,11,novembre,0.23,8,2018-2025,0.391,105,109,79,85,88,115,104,100,80,100,103,124
+US,États-Unis,salted_caramel,Caramel beurre salé,très saisonnier,12,décembre,5,mai,9,septembre,0.97,8,2018-2025,0.841,95,86,77,79,77,77,81,84,102,118,150,170
+WORLD,monde,salted_caramel,Caramel beurre salé,très saisonnier,12,décembre,5,mai,10,octobre,0.93,8,2018-2025,0.841,98,92,92,90,82,88,90,92,98,108,122,147
+CA,Canada,sea_buckthorn,Argousier,saisonnier,8,août,12,décembre,8,août,0.41,7,2018-2025,0.587,93,91,99,91,110,97,95,125,115,93,88,87
+CH,Suisse,sea_buckthorn,Argousier,peu saisonnier,1,janvier,12,décembre,1,janvier,0.28,8,2018-2025,0.391,133,106,102,111,89,82,90,105,116,112,100,79
+DE,Allemagne,sea_buckthorn,Argousier,très saisonnier,10,octobre,6,juin,9,septembre,0.71,8,2018-2025,0.841,97,97,101,99,83,75,88,99,117,118,111,112
+ES,Espagne,sea_buckthorn,Argousier,peu saisonnier,3,mars,8,août,1,janvier,0.38,8,2018-2025,0.391,102,107,110,100,102,91,88,86,107,104,105,94
+GB,Royaume-Uni,sea_buckthorn,Argousier,peu saisonnier,10,octobre,7,juillet,10,octobre,0.36,7,2018-2025,0.391,85,111,98,106,88,72,68,93,98,112,88,73
+IT,Italie,sea_buckthorn,Argousier,très saisonnier,10,octobre,5,mai,9,septembre,0.72,8,2018-2025,0.841,112,121,107,91,72,81,77,84,113,140,118,98
+WORLD,monde,sea_buckthorn,Argousier,très saisonnier,9,septembre,6,juin,8,août,0.82,8,2018-2025,0.841,94,97,96,94,95,74,76,113,136,120,109,91
+AU,Australie,shiso,Shiso,très saisonnier,1,janvier,6,juin,10,octobre,0.82,8,2018-2025,0.841,127,114,112,93,85,76,79,84,100,106,110,118
+BR,Brésil,shiso,Shiso,peu saisonnier,1,janvier,5,mai,11,novembre,0.05,8,2018-2025,0.391,109,107,106,100,91,103,93,102,94,98,103,103
+CA,Canada,shiso,Shiso,très saisonnier,8,août,11,novembre,5,mai,0.95,8,2018-2025,0.841,64,59,78,79,119,128,159,178,129,82,54,60
+CH,Suisse,shiso,Shiso,très saisonnier,7,juillet,2,février,5,mai,0.78,8,2018-2025,0.841,60,52,80,96,122,133,162,148,138,94,59,78
+DE,Allemagne,shiso,Shiso,très saisonnier,7,juillet,12,décembre,5,mai,0.83,8,2018-2025,0.841,72,85,82,97,112,138,141,139,115,92,73,63
+ES,Espagne,shiso,Shiso,saisonnier,5,mai,1,janvier,5,mai,0.49,8,2018-2025,0.587,83,90,91,97,121,112,119,116,97,95,83,91
+FR,France,shiso,Shiso,très saisonnier,8,août,1,janvier,5,mai,0.78,8,2018-2025,0.841,67,75,88,93,120,115,128,135,118,93,83,73
+GB,Royaume-Uni,shiso,Shiso,très saisonnier,8,août,12,décembre,5,mai,0.71,7,2018-2025,0.841,78,80,85,97,113,119,123,128,118,105,76,72
+IN,Inde,shiso,Shiso,peu saisonnier,8,août,4,avril,6,juin,0.25,8,2018-2025,0.391,92,85,91,85,94,109,111,122,102,94,109,106
+IT,Italie,shiso,Shiso,saisonnier,7,juillet,1,janvier,5,mai,0.41,8,2018-2025,0.587,84,98,88,95,103,107,124,106,118,88,88,85
+JP,Japon,shiso,Shiso,très saisonnier,6,juin,12,décembre,5,mai,0.99,8,2018-2025,0.841,52,64,71,85,117,204,203,133,100,66,50,43
+KR,Corée du Sud,shiso,Shiso,très saisonnier,7,juillet,1,janvier,5,mai,0.68,6,2018-2025,0.841,48,61,69,88,119,146,153,146,139,103,71,60
+MX,Mexique,shiso,Shiso,peu saisonnier,8,août,10,octobre,2,février,0.02,5,2018-2025,0.391,97,103,106,105,101,121,108,130,107,73,87,87
+TH,Thaïlande,shiso,Shiso,peu saisonnier,4,avril,8,août,1,janvier,0.02,8,2018-2025,0.391,104,102,101,105,94,98,102,94,99,95,98,98
+US,États-Unis,shiso,Shiso,très saisonnier,8,août,11,novembre,5,mai,0.95,7,2018-2025,0.841,62,65,89,93,120,127,150,154,122,90,60,61
+WORLD,monde,shiso,Shiso,très saisonnier,7,juillet,12,décembre,5,mai,0.98,8,2018-2025,0.841,57,66,74,90,117,182,185,139,103,75,59,53
+CH,Suisse,sichuan_pepper,Poivre du Sichuan,saisonnier,4,avril,6,juin,4,avril,0.41,7,2018-2025,0.587,117,121,92,132,102,82,88,84,99,117,106,89
+ES,Espagne,sichuan_pepper,Poivre du Sichuan,peu saisonnier,1,janvier,9,septembre,12,décembre,0.02,8,2018-2025,0.391,122,101,86,94,92,84,91,119,83,115,94,112
+JP,Japon,sichuan_pepper,Poivre du Sichuan,peu saisonnier,2,février,12,décembre,2,février,-0.04,8,2018-2025,0.391,98,109,88,103,98,99,91,93,93,88,107,84
+MX,Mexique,sichuan_pepper,Poivre du Sichuan,peu saisonnier,2,février,4,avril,1,janvier,0.29,8,2018-2025,0.391,151,173,124,0,151,0,132,0,141,142,0,52
+TH,Thaïlande,sichuan_pepper,Poivre du Sichuan,peu saisonnier,1,janvier,3,mars,1,janvier,0.32,8,2018-2025,0.391,110,104,89,92,98,104,103,106,105,100,95,96
+AU,Australie,speculoos,Spéculoos,très saisonnier,12,décembre,2,février,11,novembre,0.9,8,2018-2025,0.841,73,67,73,81,79,81,107,106,92,80,130,212
+CA,Canada,speculoos,Spéculoos,très saisonnier,12,décembre,8,août,10,octobre,0.96,8,2018-2025,0.841,100,82,79,76,72,69,72,66,75,103,150,233
+CH,Suisse,speculoos,Spéculoos,très saisonnier,12,décembre,7,juillet,11,novembre,0.99,8,2018-2025,0.841,83,73,73,71,64,61,48,58,68,91,159,347
+DE,Allemagne,speculoos,Spéculoos,très saisonnier,12,décembre,6,juin,11,novembre,1.0,8,2018-2025,0.841,57,23,19,14,12,8,11,18,52,100,253,622
+ES,Espagne,speculoos,Spéculoos,très saisonnier,12,décembre,6,juin,11,novembre,0.83,8,2018-2025,0.841,92,97,90,86,85,76,87,96,84,93,127,171
+FR,France,speculoos,Spéculoos,très saisonnier,12,décembre,9,septembre,11,novembre,0.77,8,2018-2025,0.841,76,99,123,126,105,84,79,86,74,94,102,137
+GB,Royaume-Uni,speculoos,Spéculoos,très saisonnier,12,décembre,6,juin,10,octobre,0.92,8,2018-2025,0.841,88,89,86,84,74,67,69,84,90,112,147,195
+IT,Italie,speculoos,Spéculoos,très saisonnier,12,décembre,6,juin,10,octobre,0.98,8,2018-2025,0.841,101,82,77,63,73,63,63,81,76,113,162,240
+MX,Mexique,speculoos,Spéculoos,saisonnier,12,décembre,5,mai,10,octobre,0.54,8,2018-2025,0.587,111,81,89,90,77,100,91,93,92,104,110,173
+WORLD,monde,speculoos,Spéculoos,très saisonnier,12,décembre,7,juillet,10,octobre,0.98,8,2018-2025,0.841,79,77,85,87,72,62,59,66,74,105,164,265
+AU,Australie,sriracha,Sriracha,peu saisonnier,8,août,11,novembre,8,août,0.34,8,2018-2025,0.391,106,103,93,96,94,101,100,106,97,98,90,97
+BR,Brésil,sriracha,Sriracha,peu saisonnier,1,janvier,9,septembre,1,janvier,0.35,8,2018-2025,0.391,110,96,99,92,108,100,108,102,91,101,93,94
+CA,Canada,sriracha,Sriracha,peu saisonnier,1,janvier,11,novembre,1,janvier,0.21,8,2018-2025,0.391,108,102,96,100,100,97,101,100,99,98,94,95
+CH,Suisse,sriracha,Sriracha,peu saisonnier,1,janvier,12,décembre,1,janvier,0.27,8,2018-2025,0.391,111,103,98,95,100,102,95,106,94,91,87,86
+DE,Allemagne,sriracha,Sriracha,saisonnier,1,janvier,6,juin,1,janvier,0.59,8,2018-2025,0.587,117,107,99,99,92,90,103,105,93,96,91,96
+ES,Espagne,sriracha,Sriracha,peu saisonnier,8,août,6,juin,7,juillet,0.13,8,2018-2025,0.391,102,100,93,93,94,91,108,109,103,98,97,98
+FR,France,sriracha,Sriracha,saisonnier,2,février,12,décembre,1,janvier,0.44,8,2018-2025,0.587,103,108,107,104,105,88,89,100,89,94,95,86
+GB,Royaume-Uni,sriracha,Sriracha,saisonnier,1,janvier,12,décembre,1,janvier,0.7,8,2018-2025,0.587,123,113,101,101,99,94,95,101,98,92,86,83
+IT,Italie,sriracha,Sriracha,peu saisonnier,4,avril,12,décembre,1,janvier,0.26,8,2018-2025,0.391,102,101,102,107,102,99,99,104,99,98,95,86
+KR,Corée du Sud,sriracha,Sriracha,peu saisonnier,6,juin,12,décembre,3,mars,0.07,6,2018-2025,0.391,98,98,101,103,102,111,104,104,100,97,87,86
+MX,Mexique,sriracha,Sriracha,saisonnier,1,janvier,12,décembre,1,janvier,0.52,8,2018-2025,0.587,109,102,100,102,103,101,108,108,96,92,94,85
+TH,Thaïlande,sriracha,Sriracha,peu saisonnier,6,juin,5,mai,6,juin,0.03,8,2018-2025,0.391,107,101,98,98,95,107,106,102,96,96,99,96
+US,États-Unis,sriracha,Sriracha,peu saisonnier,1,janvier,11,novembre,1,janvier,0.41,8,2018-2025,0.391,108,103,95,95,97,100,105,105,95,94,91,92
+WORLD,monde,sriracha,Sriracha,peu saisonnier,1,janvier,12,décembre,1,janvier,0.42,8,2018-2025,0.391,113,103,99,95,99,99,97,105,98,98,92,92
+AU,Australie,strawberry,Fraise,très saisonnier,9,septembre,5,mai,8,août,0.91,8,2018-2025,0.841,93,88,78,81,77,80,91,121,146,111,107,108
+BR,Brésil,strawberry,Fraise,saisonnier,12,décembre,5,mai,12,décembre,0.59,7,2018-2025,0.587,90,81,83,86,78,88,101,123,115,98,91,132
+CA,Canada,strawberry,Fraise,très saisonnier,6,juin,11,novembre,4,avril,0.96,8,2018-2025,0.841,68,86,86,101,138,212,165,96,73,61,53,58
+CH,Suisse,strawberry,Fraise,très saisonnier,6,juin,11,novembre,3,mars,0.9,8,2018-2025,0.841,56,88,126,137,154,166,109,90,68,56,49,52
+DE,Allemagne,strawberry,Fraise,très saisonnier,6,juin,11,novembre,4,avril,0.88,8,2018-2025,0.841,68,88,96,125,159,204,116,99,69,64,59,60
+ES,Espagne,strawberry,Fraise,très saisonnier,4,avril,10,octobre,2,février,0.7,8,2018-2025,0.841,86,121,117,136,130,106,101,102,79,64,65,68
+GB,Royaume-Uni,strawberry,Fraise,très saisonnier,6,juin,11,novembre,4,avril,0.95,8,2018-2025,0.841,71,84,94,111,132,174,156,114,77,63,58,62
+IN,Inde,strawberry,Fraise,très saisonnier,2,février,10,octobre,12,décembre,0.94,8,2018-2025,0.841,141,150,121,88,85,93,86,79,85,73,87,113
+JP,Japon,strawberry,Fraise,très saisonnier,2,février,9,septembre,1,janvier,0.92,8,2018-2025,0.841,154,207,190,136,111,70,56,50,46,49,63,90
+KR,Corée du Sud,strawberry,Fraise,très saisonnier,3,mars,8,août,12,décembre,0.79,8,2018-2025,0.841,132,134,140,119,98,85,75,71,72,74,88,126
+MX,Mexique,strawberry,Fraise,peu saisonnier,3,mars,10,octobre,2,février,0.24,8,2018-2025,0.391,97,106,112,100,106,106,107,106,89,88,90,92
+TH,Thaïlande,strawberry,Fraise,saisonnier,2,février,4,avril,12,décembre,0.58,8,2018-2025,0.587,127,129,103,76,81,90,94,93,100,91,98,104
+US,États-Unis,strawberry,Fraise,très saisonnier,6,juin,10,octobre,2,février,0.96,8,2018-2025,0.841,83,117,111,120,149,157,110,88,73,65,65,68
+WORLD,monde,strawberry,Fraise,très saisonnier,6,juin,10,octobre,2,février,0.9,8,2018-2025,0.841,97,120,115,115,133,148,101,87,76,68,69,81
+BR,Brésil,sumac,Sumac,peu saisonnier,5,mai,11,novembre,2,février,0.01,8,2018-2025,0.391,99,100,105,104,108,104,96,91,96,93,86,94
+CA,Canada,sumac,Sumac,très saisonnier,7,juillet,12,décembre,5,mai,0.94,8,2018-2025,0.841,80,78,80,95,110,117,144,136,112,99,74,65
+CH,Suisse,sumac,Sumac,peu saisonnier,4,avril,10,octobre,2,février,0.14,8,2018-2025,0.391,91,102,102,109,107,98,100,100,99,84,91,95
+DE,Allemagne,sumac,Sumac,peu saisonnier,3,mars,9,septembre,1,janvier,0.19,8,2018-2025,0.391,102,102,114,103,103,96,101,105,93,94,96,95
+ES,Espagne,sumac,Sumac,peu saisonnier,8,août,12,décembre,7,juillet,0.17,8,2018-2025,0.391,94,100,100,104,99,90,107,109,99,104,93,89
+FR,France,sumac,Sumac,saisonnier,8,août,1,janvier,4,avril,0.74,8,2018-2025,0.587,80,82,99,101,105,109,112,119,104,104,90,85
+MX,Mexique,sumac,Sumac,peu saisonnier,7,juillet,2,février,7,juillet,0.14,8,2018-2025,0.391,90,87,99,98,89,100,109,108,107,90,91,92
+US,États-Unis,sumac,Sumac,très saisonnier,7,juillet,12,décembre,4,avril,0.9,8,2018-2025,0.841,58,62,82,104,125,142,161,134,110,83,64,55
+AU,Australie,tamarind,Tamarin,peu saisonnier,7,juillet,12,décembre,4,avril,0.35,8,2018-2025,0.391,105,94,94,103,104,102,106,100,101,98,94,91
+BR,Brésil,tamarind,Tamarin,très saisonnier,10,octobre,5,mai,8,août,0.92,8,2018-2025,0.841,94,84,79,77,75,79,91,116,144,150,116,96
+CA,Canada,tamarind,Tamarin,peu saisonnier,1,janvier,10,octobre,1,janvier,0.38,8,2018-2025,0.391,116,109,99,95,95,94,95,94,94,93,95,94
+IN,Inde,tamarind,Tamarin,saisonnier,3,mars,12,décembre,2,février,0.65,8,2018-2025,0.587,94,103,124,106,92,98,100,98,100,89,90,88
+KR,Corée du Sud,tamarind,Tamarin,saisonnier,5,mai,9,septembre,5,mai,0.47,6,2018-2025,0.587,113,116,90,91,116,99,91,100,84,91,91,95
+MX,Mexique,tamarind,Tamarin,saisonnier,12,décembre,11,novembre,12,décembre,0.72,8,2018-2025,0.587,89,94,107,107,108,105,101,98,94,86,85,120
+TH,Thaïlande,tamarind,Tamarin,saisonnier,1,janvier,7,juillet,11,novembre,0.56,8,2018-2025,0.587,111,104,93,89,95,89,84,99,100,100,109,107
+US,États-Unis,tamarind,Tamarin,peu saisonnier,4,avril,12,décembre,3,mars,0.34,8,2018-2025,0.391,98,98,102,102,100,101,101,101,98,95,94,94
+WORLD,monde,tamarind,Tamarin,peu saisonnier,3,mars,10,octobre,2,février,0.39,8,2018-2025,0.391,97,102,113,106,98,98,95,103,94,92,95,97
+AU,Australie,thyme,Thym,peu saisonnier,12,décembre,3,mars,12,décembre,0.16,8,2018-2025,0.391,100,97,92,103,102,99,95,97,99,102,96,106
+BR,Brésil,thyme,Thym,peu saisonnier,5,mai,1,janvier,4,avril,-0.04,8,2018-2025,0.391,78,100,85,101,114,103,88,99,97,96,93,95
+CA,Canada,thyme,Thym,très saisonnier,5,mai,11,novembre,4,avril,0.84,8,2018-2025,0.841,91,86,88,101,143,119,102,93,94,104,85,102
+CH,Suisse,thyme,Thym,saisonnier,12,décembre,8,août,12,décembre,0.45,8,2018-2025,0.587,100,89,108,112,110,101,90,81,87,101,93,119
+DE,Allemagne,thyme,Thym,saisonnier,12,décembre,8,août,11,novembre,0.67,8,2018-2025,0.587,108,103,99,101,103,91,90,87,93,93,105,121
+GB,Royaume-Uni,thyme,Thym,saisonnier,5,mai,11,novembre,4,avril,0.64,8,2018-2025,0.587,92,97,99,113,113,107,98,98,88,90,87,104
+IN,Inde,thyme,Thym,peu saisonnier,11,novembre,10,octobre,11,novembre,-0.04,8,2018-2025,0.391,104,100,100,100,96,101,99,95,101,91,108,106
+IT,Italie,thyme,Thym,peu saisonnier,4,avril,10,octobre,4,avril,0.14,8,2018-2025,0.391,95,110,95,112,105,96,99,95,94,92,102,95
+JP,Japon,thyme,Thym,peu saisonnier,5,mai,10,octobre,3,mars,0.24,8,2018-2025,0.391,93,90,103,120,121,90,95,84,105,83,110,104
+US,États-Unis,thyme,Thym,saisonnier,5,mai,9,septembre,3,mars,0.8,8,2018-2025,0.587,99,94,102,116,120,106,90,84,82,84,116,98
+WORLD,monde,thyme,Thym,peu saisonnier,5,mai,9,septembre,3,mars,0.7,8,2018-2025,0.391,102,100,103,109,112,99,92,90,90,92,104,106
+CH,Suisse,tiramisu,Tiramisu,très saisonnier,12,décembre,10,octobre,12,décembre,0.97,8,2018-2025,0.841,87,84,91,116,105,99,95,86,76,75,80,203
+DE,Allemagne,tiramisu,Tiramisu,très saisonnier,12,décembre,9,septembre,12,décembre,0.99,8,2018-2025,0.841,82,82,86,100,96,85,82,75,70,78,90,273
+ES,Espagne,tiramisu,Tiramisu,très saisonnier,12,décembre,6,juin,12,décembre,0.92,7,2018-2025,0.841,96,101,96,97,93,66,96,96,68,96,94,197
+FR,France,tiramisu,Tiramisu,très saisonnier,4,avril,1,janvier,3,mars,0.8,8,2018-2025,0.841,75,96,114,142,114,93,85,99,75,87,85,126
+IT,Italie,tiramisu,Tiramisu,très saisonnier,12,décembre,7,juillet,12,décembre,0.84,8,2018-2025,0.841,97,99,125,128,90,80,76,95,84,96,92,153
+AU,Australie,tonka,Fève tonka,peu saisonnier,11,novembre,2,février,11,novembre,0.04,8,2018-2025,0.391,94,86,94,90,101,93,107,97,92,98,112,106
+BR,Brésil,tonka,Fève tonka,saisonnier,7,juillet,2,février,6,juin,0.64,8,2018-2025,0.587,91,86,87,94,99,103,113,109,109,92,100,99
+CH,Suisse,tonka,Fève tonka,très saisonnier,12,décembre,7,juillet,10,octobre,0.8,8,2018-2025,0.841,104,94,92,91,95,82,78,80,86,103,105,154
+DE,Allemagne,tonka,Fève tonka,très saisonnier,12,décembre,7,juillet,11,novembre,0.9,8,2018-2025,0.841,88,89,95,102,90,80,75,77,86,93,126,169
+ES,Espagne,tonka,Fève tonka,saisonnier,12,décembre,6,juin,10,octobre,0.47,8,2018-2025,0.587,94,96,90,92,94,86,100,101,91,104,113,124
+FR,France,tonka,Fève tonka,saisonnier,5,mai,1,janvier,4,avril,0.44,5,2018-2025,0.587,69,92,98,119,127,114,105,89,76,99,97,96
+GB,Royaume-Uni,tonka,Fève tonka,saisonnier,12,décembre,5,mai,11,novembre,0.55,8,2018-2025,0.587,90,88,88,85,79,88,93,96,97,95,121,123
+IN,Inde,tonka,Fève tonka,peu saisonnier,7,juillet,8,août,4,avril,0.24,8,2018-2025,0.391,103,95,94,101,118,101,124,84,96,86,88,85
+IT,Italie,tonka,Fève tonka,saisonnier,12,décembre,6,juin,10,octobre,0.58,8,2018-2025,0.587,100,101,91,95,82,80,90,86,86,108,114,135
+MX,Mexique,tonka,Fève tonka,peu saisonnier,7,juillet,9,septembre,7,juillet,0.12,8,2018-2025,0.391,100,103,102,97,97,94,108,100,87,94,101,103
+WORLD,monde,tonka,Fève tonka,saisonnier,12,décembre,8,août,11,novembre,0.72,8,2018-2025,0.587,95,97,99,103,100,92,92,90,93,97,113,121
+AU,Australie,truffle,Truffe,très saisonnier,7,juillet,2,février,6,juin,0.86,8,2018-2025,0.841,83,76,78,86,92,133,143,112,88,79,88,118
+CA,Canada,truffle,Truffe,très saisonnier,12,décembre,6,juin,11,novembre,0.94,8,2018-2025,0.841,108,100,90,91,88,87,87,92,87,93,112,160
+CH,Suisse,truffle,Truffe,très saisonnier,12,décembre,6,juin,9,septembre,0.98,8,2018-2025,0.841,92,86,68,67,66,55,68,77,105,159,158,209
+ES,Espagne,truffle,Truffe,très saisonnier,12,décembre,6,juin,11,novembre,0.9,8,2018-2025,0.841,128,111,96,88,79,75,81,86,78,87,106,183
+FR,France,truffle,Truffe,très saisonnier,12,décembre,6,juin,11,novembre,0.99,8,2018-2025,0.841,136,100,74,62,60,54,64,70,66,85,120,308
+GB,Royaume-Uni,truffle,Truffe,très saisonnier,12,décembre,6,juin,10,octobre,0.93,8,2018-2025,0.841,104,100,91,87,83,75,83,85,87,101,126,173
+IN,Inde,truffle,Truffe,peu saisonnier,7,juillet,2,février,6,juin,0.3,6,2018-2025,0.391,94,85,102,99,96,104,121,96,96,94,110,114
+IT,Italie,truffle,Truffe,très saisonnier,11,novembre,5,mai,10,octobre,0.8,6,2018-2025,0.841,87,73,77,66,58,71,88,95,100,161,163,145
+KR,Corée du Sud,truffle,Truffe,peu saisonnier,12,décembre,6,juin,12,décembre,0.21,8,2018-2025,0.391,105,109,94,95,93,89,90,92,90,103,99,110
+TH,Thaïlande,truffle,Truffe,peu saisonnier,12,décembre,3,mars,12,décembre,0.22,8,2018-2025,0.391,96,100,90,95,100,102,106,100,98,95,93,108
+US,États-Unis,truffle,Truffe,très saisonnier,12,décembre,9,septembre,11,novembre,0.87,8,2018-2025,0.841,110,111,95,91,94,92,94,90,83,88,112,140
+WORLD,monde,truffle,Truffe,très saisonnier,12,décembre,6,juin,11,novembre,0.96,8,2018-2025,0.841,107,100,92,85,85,84,87,94,86,99,118,159
+AU,Australie,ube,Ube,peu saisonnier,6,juin,3,mars,6,juin,0.2,6,2018-2025,0.391,90,86,86,99,98,115,106,113,99,97,97,92
+CH,Suisse,ube,Ube,peu saisonnier,1,janvier,11,novembre,1,janvier,0.18,8,2018-2025,0.391,120,85,100,118,105,117,106,111,97,80,77,77
+DE,Allemagne,ube,Ube,peu saisonnier,4,avril,12,décembre,4,avril,0.29,8,2018-2025,0.391,84,97,100,119,105,105,110,108,93,85,85,80
+IT,Italie,ube,Ube,peu saisonnier,1,janvier,11,novembre,1,janvier,0.12,8,2018-2025,0.391,113,100,94,109,96,98,94,89,92,100,87,95
+JP,Japon,ube,Ube,peu saisonnier,11,novembre,8,août,11,novembre,0.11,8,2018-2025,0.391,110,89,90,89,89,92,97,89,96,95,118,111
+US,États-Unis,ube,Ube,saisonnier,6,juin,10,octobre,5,mai,0.52,6,2018-2025,0.587,98,95,95,99,117,119,107,95,86,85,93,87
+WORLD,monde,ube,Ube,peu saisonnier,6,juin,12,décembre,3,mars,-0.16,6,2018-2025,0.391,100,95,102,102,104,108,97,96,96,102,96,94
+AU,Australie,vanilla,Vanille,peu saisonnier,12,décembre,2,février,12,décembre,-0.03,8,2018-2025,0.391,97,92,95,105,102,97,96,100,99,92,98,108
+BR,Brésil,vanilla,Vanille,peu saisonnier,8,août,10,octobre,8,août,-0.02,8,2018-2025,0.391,98,92,95,97,103,101,99,103,94,91,95,98
+CA,Canada,vanilla,Vanille,saisonnier,12,décembre,10,octobre,12,décembre,0.48,8,2018-2025,0.587,108,104,101,102,96,95,95,94,90,89,97,118
+CH,Suisse,vanilla,Vanille,saisonnier,12,décembre,10,octobre,11,novembre,0.7,8,2018-2025,0.587,95,99,100,102,102,93,91,90,92,90,105,129
+DE,Allemagne,vanilla,Vanille,saisonnier,12,décembre,9,septembre,11,novembre,0.72,8,2018-2025,0.587,95,96,99,100,98,98,96,90,86,95,110,128
+ES,Espagne,vanilla,Vanille,peu saisonnier,12,décembre,1,janvier,12,décembre,0.1,8,2018-2025,0.391,86,101,98,103,102,98,102,99,93,87,95,111
+FR,France,vanilla,Vanille,très saisonnier,12,décembre,9,septembre,11,novembre,0.79,8,2018-2025,0.841,94,102,99,100,96,92,90,95,83,91,103,137
+GB,Royaume-Uni,vanilla,Vanille,peu saisonnier,12,décembre,9,septembre,11,novembre,0.15,8,2018-2025,0.391,98,101,101,103,101,99,93,97,92,95,106,106
+IN,Inde,vanilla,Vanille,saisonnier,5,mai,10,octobre,3,mars,0.74,8,2018-2025,0.587,89,95,101,112,113,109,98,97,93,83,91,101
+IT,Italie,vanilla,Vanille,peu saisonnier,12,décembre,7,juillet,11,novembre,0.36,8,2018-2025,0.391,97,96,104,101,95,89,86,89,91,98,112,120
+JP,Japon,vanilla,Vanille,peu saisonnier,2,février,7,juillet,2,février,0.1,8,2018-2025,0.391,96,127,97,110,95,88,82,99,99,96,99,99
+KR,Corée du Sud,vanilla,Vanille,peu saisonnier,2,février,10,octobre,1,janvier,0.45,8,2018-2025,0.391,107,109,99,100,106,101,100,99,92,88,91,95
+MX,Mexique,vanilla,Vanille,peu saisonnier,3,mars,9,septembre,3,mars,0.05,8,2018-2025,0.391,90,100,104,96,100,103,104,96,89,93,95,101
+TH,Thaïlande,vanilla,Vanille,peu saisonnier,6,juin,3,mars,6,juin,0.03,8,2018-2025,0.391,99,99,94,99,97,105,105,97,100,99,104,97
+US,États-Unis,vanilla,Vanille,saisonnier,12,décembre,10,octobre,11,novembre,0.65,8,2018-2025,0.587,101,98,97,99,98,100,103,97,89,88,106,115
+WORLD,monde,vanilla,Vanille,saisonnier,12,décembre,9,septembre,11,novembre,0.55,8,2018-2025,0.587,102,97,97,98,96,98,98,96,90,91,102,118
+AU,Australie,watermelon,Pastèque,très saisonnier,12,décembre,5,mai,10,octobre,0.8,8,2018-2025,0.841,135,123,97,77,72,73,75,84,92,109,113,145
+BR,Brésil,watermelon,Pastèque,saisonnier,12,décembre,7,juillet,9,septembre,0.54,8,2018-2025,0.587,112,110,96,89,90,88,84,95,113,112,103,118
+CA,Canada,watermelon,Pastèque,très saisonnier,7,juillet,12,décembre,5,mai,0.99,8,2018-2025,0.841,46,51,55,75,145,191,211,193,93,49,43,42
+CH,Suisse,watermelon,Pastèque,très saisonnier,6,juin,2,février,5,mai,0.96,6,2018-2025,0.841,32,32,48,67,131,246,244,209,68,45,38,36
+DE,Allemagne,watermelon,Pastèque,très saisonnier,6,juin,11,novembre,5,mai,0.96,7,2018-2025,0.841,34,35,36,71,142,266,248,177,71,35,33,34
+ES,Espagne,watermelon,Pastèque,très saisonnier,7,juillet,12,décembre,5,mai,0.92,8,2018-2025,0.841,35,43,45,64,140,217,246,201,85,46,38,33
+GB,Royaume-Uni,watermelon,Pastèque,très saisonnier,7,juillet,12,décembre,5,mai,0.94,8,2018-2025,0.841,67,73,82,95,132,171,180,141,81,65,58,56
+IN,Inde,watermelon,Pastèque,très saisonnier,4,avril,10,octobre,2,février,0.95,8,2018-2025,0.841,66,100,159,206,195,109,64,58,59,52,58,60
+IT,Italie,watermelon,Pastèque,très saisonnier,7,juillet,12,décembre,6,juin,0.99,7,2018-2025,0.841,26,26,27,49,83,217,337,276,65,37,26,22
+JP,Japon,watermelon,Pastèque,très saisonnier,7,juillet,1,janvier,5,mai,0.84,8,2018-2025,0.841,37,43,46,67,126,182,264,228,81,46,38,38
+KR,Corée du Sud,watermelon,Pastèque,très saisonnier,6,juin,1,janvier,5,mai,0.78,7,2018-2025,0.841,50,58,71,70,124,238,225,144,71,52,52,52
+MX,Mexique,watermelon,Pastèque,très saisonnier,5,mai,12,décembre,3,mars,0.86,8,2018-2025,0.841,77,91,107,117,128,120,110,100,105,101,83,65
+TH,Thaïlande,watermelon,Pastèque,saisonnier,2,février,10,octobre,1,janvier,0.46,8,2018-2025,0.587,114,126,116,118,116,103,104,85,75,69,73,83
+US,États-Unis,watermelon,Pastèque,très saisonnier,7,juillet,12,décembre,5,mai,0.99,8,2018-2025,0.841,47,54,61,84,148,198,211,152,93,57,46,44
+WORLD,monde,watermelon,Pastèque,très saisonnier,7,juillet,11,novembre,5,mai,0.95,8,2018-2025,0.841,65,70,75,91,129,159,171,146,89,68,61,68
+FR,France,zaatar,Zaatar,peu saisonnier,4,avril,10,octobre,3,mars,0.24,6,2018-2025,0.391,108,97,106,113,102,96,98,109,91,91,93,94

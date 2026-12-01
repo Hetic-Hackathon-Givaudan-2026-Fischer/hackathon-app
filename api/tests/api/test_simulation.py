@@ -12,7 +12,7 @@ RESULT = SimulationResult(0.634, "durable", "Estimation statistique (modèle V2)
 def test_simulate_returns_probability(
     client: TestClient, simulator: FakeSimulator
 ) -> None:
-    response = client.post(URL, json={"growth_13w": 0.8, "growth_52w": None})
+    response = client.post(URL, json={"growth_13w": 0.8, "volatility_26w": None})
 
     assert response.status_code == 200
     assert response.json() == {
@@ -21,7 +21,7 @@ def test_simulate_returns_probability(
         "note": "Estimation statistique (modèle V2)",
     }
     [inputs] = simulator.received
-    assert (inputs.growth_13w, inputs.growth_52w) == (0.8, None)
+    assert (inputs.growth_13w, inputs.volatility_26w) == (0.8, None)
     assert inputs.spike_ratio == 1.4
 
 

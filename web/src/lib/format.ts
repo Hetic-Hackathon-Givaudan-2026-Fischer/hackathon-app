@@ -21,6 +21,7 @@ const longDate = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium' });
 export const ORIGIN_LABELS: Readonly<Record<Origin, string>> = {
   data_ai: 'API Data/IA',
   csv_fallback: 'CSV de repli, sans modèle',
+  cache: 'Cache pré-calculé de Data/IA',
 };
 
 /** Dynamique calculée par Data/IA (`analysis.status`). */

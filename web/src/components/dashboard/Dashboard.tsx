@@ -31,7 +31,7 @@ export function Dashboard({ active, onEnter3D }: DashboardProps) {
   const families = useFamilies().data?.items ?? [];
   const productTypes = useProductTypes().data?.items ?? [];
   const filters = useTrendFilters();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [linkDialog, setLinkDialog] = useState(false);
   const [simulation, setSimulation] = useState(false);
   const closeDrawer = useCallback(() => setSelectedId(null), []);
@@ -93,7 +93,7 @@ export function Dashboard({ active, onEnter3D }: DashboardProps) {
           />
         </div>
       </div>
-      {selectedId && (
+      {selectedId !== null && (
         <TrendDrawer
           key={selectedId}
           trendId={selectedId}

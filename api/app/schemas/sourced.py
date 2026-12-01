@@ -10,7 +10,8 @@ class SourcedRead(BaseModel):
     """Toute réponse de données dit d'où elle vient (ADR 0008)."""
 
     origin: Origin = Field(
-        description="`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle"
+        description="`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; "
+        "`cache` : résultats pré-calculés de Data/IA (prévisions)"
     )
     data_date: date | None = Field(description="Date des données servies")
 

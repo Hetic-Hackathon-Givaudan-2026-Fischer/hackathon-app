@@ -14,16 +14,20 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.clients.csv_trends import CsvTrendSource
 from app.clients.data_ai_http import DataAiHttp
+from app.clients.data_forecasts import DataTeamAssistant, DataTeamForecastSource
 from app.clients.data_trends import (
     DataTeamModelMetrics,
     DataTeamSimulator,
     DataTeamTrendSource,
 )
 from app.clients.fallback import (
+    FallbackForecastSource,
     FallbackTrendSource,
+    UnavailableAssistant,
     UnavailableModelMetrics,
     UnavailableSimulator,
 )
+from app.clients.forecast_cache import CacheForecastSource
 from app.clients.tokens import SecretsTokenGenerator
 from app.core.config import Settings, get_settings
 from app.repositories.data_issues import SqlDataIssueRepository
@@ -32,9 +36,11 @@ from app.repositories.showroom_links import SqlShowroomLinkRepository
 from app.services.health import HealthService
 from app.services.issues import IssueService
 from app.services.ports import (
+    AiAssistant,
     DatabaseProbe,
     DataIssueRepository,
     DataStatusSource,
+    ForecastSource,
     ModelMetricsSource,
     PerennitySimulator,
     ShowroomLinkRepository,
@@ -128,6 +134,37 @@ def get_simulator(client: DataAiHttpDep) -> PerennitySimulator:
 
 
 TrendSourceDep = Annotated[TrendSource, Depends(get_trend_source)]
+
+
+# --- Prévisions et IA générative (ADR 0016) ---------------------------------------
+# Relais purs, sans logique métier : les routes dépendent du port, sans service
+
+
+@lru_cache
+def get_forecast_cache() -> CacheForecastSource:
+    """Le cache des prévisions (CSV), lu une seule fois par processus."""
+    return CacheForecastSource()
+
+
+def get_forecast_source(client: DataAiHttpDep) -> ForecastSource:
+    """Data/IA d'abord, cache en repli ; cache seul si Data/IA n'est pas configurée."""
+    cache = get_forecast_cache()
+    return (
+        FallbackForecastSource(DataTeamForecastSource(client), cache)
+        if client
+        else cache
+    )
+
+
+def get_assistant(client: DataAiHttpDep, settings: SettingsDep) -> AiAssistant:
+    """Sans Data/IA, aucun LLM : les routes IA répondent 503."""
+    if not client:
+        return UnavailableAssistant()
+    return DataTeamAssistant(client, settings.data_ai_llm_timeout_seconds)
+
+
+ForecastSourceDep = Annotated[ForecastSource, Depends(get_forecast_source)]
+AiAssistantDep = Annotated[AiAssistant, Depends(get_assistant)]
 
 
 def get_health_service(

@@ -1,0 +1,119 @@
+{
+  "flavor_id": 13,
+  "flavor_name": "Ube",
+  "geo": "WORLD",
+  "geo_label": "Monde",
+  "data_until_month": "2026-10",
+  "baseline": "mêmes mois un an avant",
+  "method": "combinaison pondérée",
+  "horizons": [
+    {
+      "horizon_months": 3,
+      "change": 0.66,
+      "range_80": {
+        "low": 0.241,
+        "high": 1.182
+      },
+      "direction": "up",
+      "confidence": "high",
+      "measured_accuracy": 0.983,
+      "direction_accuracy_all": 0.893,
+      "range_80_coverage": 0.822
+    },
+    {
+      "horizon_months": 6,
+      "change": 0.012,
+      "range_80": {
+        "low": -0.309,
+        "high": 0.45
+      },
+      "direction": null,
+      "confidence": "low",
+      "measured_accuracy": null,
+      "direction_accuracy_all": 0.789,
+      "range_80_coverage": 0.817
+    },
+    {
+      "horizon_months": 12,
+      "change": 0.045,
+      "range_80": {
+        "low": -0.398,
+        "high": 0.708
+      },
+      "direction": null,
+      "confidence": "low",
+      "measured_accuracy": null,
+      "direction_accuracy_all": 0.677,
+      "range_80_coverage": 0.817
+    }
+  ],
+  "curve": {
+    "index_base": "moyenne des 12 derniers mois réels (Google Trends)",
+    "history_start_month": "2023-11",
+    "history": [
+      45.9, 45.9, 45.9, 38.2, 53.5, 53.5, 53.5, 45.9, 45.9, 45.9, 45.9, 53.5,
+      45.9, 45.9, 53.5, 53.5, 61.1, 61.1, 61.1, 61.1, 68.8, 68.8, 68.8, 68.8,
+      68.8, 68.8, 68.8, 76.4, 152.9, 122.3, 114.6, 99.4, 99.4, 99.4, 114.6,
+      114.6
+    ],
+    "forecast_start_month": "2026-11",
+    "forecast": [
+      116.2, 114.6, 111.9, 109.9, 127.6, 118.5, 117.6, 113.8, 112.7, 110.8,
+      116.7, 116.1
+    ],
+    "low": [
+      91.8, 85.4, 79.0, 74.2, 89.8, 78.8, 76.4, 71.4, 69.3, 63.2, 67.9, 66.8
+    ],
+    "high": [
+      145.6, 151.1, 153.7, 157.1, 179.0, 173.7, 176.5, 175.7, 177.1, 181.1,
+      189.3, 191.1
+    ]
+  },
+  "current_rise_durability": {
+    "rise_since_month": "2026-03",
+    "months_after_alert": 6,
+    "verdict": "durable",
+    "durable_probability": 0.869,
+    "measured_accuracy": 0.901
+  },
+  "diffusion_radar": [],
+  "action": {
+    "level": "act",
+    "label": "Agir maintenant",
+    "reason": "Ube (monde) : hausse en cours depuis 2026-03, jugée durable (probabilité 87 %).",
+    "measured_accuracy": 0.901,
+    "accuracy_horizon_months": 6,
+    "evidence_note": "verdicts « durable » justes sur 2019-2025",
+    "score": 0.869
+  },
+  "product_launches": {
+    "new_products_12m": 205,
+    "share_12m": 0.00026,
+    "share_prev_12m": 0.00013,
+    "period": "2025-11 à 2026-10",
+    "source": "Open Food Facts : date d'ajout du produit à la base (pas sa date de lancement) ; part des nouveaux produits dont le nom cite l'arôme",
+    "usage": "contexte descriptif uniquement, jamais une prédiction"
+  },
+  "segment": {
+    "main": "boissons",
+    "label": "Boissons",
+    "all": [
+      {
+        "code": "boissons",
+        "label": "Boissons",
+        "share": 0.444
+      },
+      {
+        "code": "laitier",
+        "label": "Produits laitiers et glaces",
+        "share": 0.167
+      },
+      {
+        "code": "sucre",
+        "label": "Sucré : confiserie, chocolat, biscuits, petit-déjeuner",
+        "share": 0.111
+      }
+    ]
+  },
+  "region": null
+}

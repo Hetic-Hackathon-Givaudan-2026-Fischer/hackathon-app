@@ -70,6 +70,7 @@ def test_only_provided_indicators_are_judged() -> None:
     del_keys = {i.key for i in INDICATORS if i.source == Source.GOOGLE_TRENDS}
     trend = TrendRecord(
         csv_like.id,
+        csv_like.slug,
         csv_like.name,
         csv_like.family,
         {k: v for k, v in csv_like.indicators.items() if k not in del_keys},
@@ -126,10 +127,10 @@ async def test_dataset_report_in_csv_fallback_says_no_model() -> None:
 
 
 async def test_trend_report_grades_each_source() -> None:
-    report = await service([EMPTY]).trend_report("empty")
+    report = await service([EMPTY]).trend_report(EMPTY.id)
 
     assert {metric.status for metric in report.quality} == {"error"}
-    assert report.trend.id == "empty"
+    assert report.trend.slug == "empty"
 
 
 async def test_model_report_available() -> None:

@@ -42,7 +42,7 @@ def test_view_is_limited_to_scope_and_read_only(client: TestClient) -> None:
     body = client.get(f"{URL}/{token}").json()
 
     assert body["client_label"] == "Client"
-    assert [t["id"] for t in body["trends"]] == ["acai", "mango"]
+    assert [t["name"] for t in body["trends"]] == ["Açaï", "Mangue"]
     # Rien du dashboard ni du rapport : pas d'indicateurs bruts
     assert "indicators" not in body["trends"][0]
     assert client.post(f"{URL}/{token}").status_code == 405

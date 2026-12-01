@@ -17,7 +17,7 @@ import {
 
 /** Un arôme vu par la vue immersive, qu'il vienne de /trends ou du showroom. */
 export interface ScanTrend {
-  id: string;
+  id: number;
   name: string;
   family: string;
   status: string | null;

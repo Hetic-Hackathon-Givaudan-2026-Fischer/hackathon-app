@@ -7,7 +7,28 @@ app/clients ; seul app/api/deps.py les relie à ces Protocols.
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import Literal, Protocol
+from typing import TYPE_CHECKING, Literal, Protocol
+
+if (
+    TYPE_CHECKING
+):  # schémas au format Data/IA (ADR 0016) ; à l'exécution : import circulaire
+    from app.schemas.ai import AiHealth, AskRead, Insight, InsightFocus
+    from app.schemas.forecast import (
+        Confidence,
+        CountryForecast,
+        ForecastCard,
+        ForecastItem,
+        GeoCode,
+        HorizonMonths,
+        Priorities,
+        RadarItem,
+        RegionCode,
+        RegionPriorities,
+        Reliability,
+        ScenarioCard,
+        SegmentCode,
+        Signals,
+    )
 
 # --- Santé -----------------------------------------------------------------------
 
@@ -20,7 +41,8 @@ class DatabaseProbe(Protocol):
 
 # --- Tendances (indépendantes du format Data/IA comme du CSV) -------------------
 
-Origin = Literal["data_ai", "csv_fallback"]
+# cache : résultats pré-calculés de Data/IA (CSV), pour les prévisions seulement
+Origin = Literal["data_ai", "csv_fallback", "cache"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,7 +73,7 @@ class Evidence:
     url: str | None
 
 
-ProductBasis = Literal["produits", "famille"]
+ProductBasis = Literal["products", "family"]
 AnalysisStatus = Literal[
     "exploding",
     "emerging",
@@ -68,11 +90,11 @@ AnalysisConfidence = Literal["high", "medium", "low"]
 class ProductShare:
     """Un type de produit (rayon) où l'arôme est présent.
 
-    `basis` « famille » : aucun produit trouvé, type déduit de la famille ;
+    `basis` « family » : aucun produit trouvé, type déduit de la famille ;
     `share` est alors None.
     """
 
-    id: str
+    code: str
     label: str
     products: int
     share: float | None
@@ -97,19 +119,20 @@ class TrendAnalysis:
 class TrendRecord:
     """Un arôme : identité, indicateurs bruts et, si un modèle tourne, son verdict.
 
-    `indicators` : clés de app/core/indicators.py. Clé absente = indicateur non
-    fourni par la source ; None = fourni mais vide.
+    `id` : entier stable de Data/IA (taxonomy/flavors.csv) ; `slug` : lisible,
+    jamais un identifiant. `indicators` : clés de app/core/indicators.py. Clé
+    absente = indicateur non fourni par la source ; None = fourni mais vide.
     """
 
-    id: str
+    id: int
+    slug: str
     name: str
     family: str
     indicators: Mapping[str, float | None]
     status: str | None = None
     score: float | None = None
     v1_verdict: str | None = None
-    confidence: str | None = None
-    aisle: str | None = None
+    confidence: AnalysisConfidence | None = None
     series: tuple[SeriesPoint, ...] = ()
     evidence: tuple[Evidence, ...] = ()
     watch_points: tuple[str, ...] = ()
@@ -129,11 +152,11 @@ class Sourced[T]:
 
 @dataclass(frozen=True, slots=True)
 class ConfusionMatrix:
-    """Cas réels (pérenne / buzz) croisés avec la prédiction du modèle."""
+    """Cas réels (durable / buzz) croisés avec la prédiction du modèle."""
 
-    perennial_predicted_perennial: int
-    perennial_predicted_buzz: int
-    buzz_predicted_perennial: int
+    durable_predicted_durable: int
+    durable_predicted_buzz: int
+    buzz_predicted_durable: int
     buzz_predicted_buzz: int
 
 
@@ -142,7 +165,7 @@ class ModelScore:
     """Validation d'une version du modèle (V2 régression) ou d'une référence (V1…).
 
     `buzz_detected` : part des vrais buzz repérés (rappel de la classe buzz).
-    `f1` : F1 de la classe pérenne.
+    `f1` : F1 de la classe durable.
     """
 
     version: str
@@ -176,7 +199,7 @@ class TrendSource(DataStatusSource, Protocol):
 
     async def list_trends(self) -> Sourced[list[TrendRecord]]: ...
 
-    async def get_trend(self, trend_id: str) -> Sourced[TrendRecord]: ...
+    async def get_trend(self, trend_id: int) -> Sourced[TrendRecord]: ...
 
 
 class ModelMetricsSource(Protocol):
@@ -187,7 +210,7 @@ class ModelMetricsSource(Protocol):
 
 # --- Simulation de pérennité ----------------------------------------------------
 
-SimulationVerdict = Literal["durable", "buzz probable", "incertain"]
+SimulationVerdict = Literal["durable", "buzz", "uncertain"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -195,12 +218,9 @@ class SimulationInput:
     """Variables d'un arôme en hausse, saisies à la main (calculatrice « et si »)."""
 
     growth_13w: float
-    growth_52w: float | None
     volatility_26w: float | None
     spike_ratio: float | None
     acceleration: float | None
-    popularity_vs_anchor: float | None
-    market_products_log: float | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -216,6 +236,56 @@ class PerennitySimulator(Protocol):
     """Modèle V2 ; lève DataSourceUnavailableError sans modèle joignable."""
 
     async def simulate(self, inputs: SimulationInput) -> SimulationResult: ...
+
+
+# --- Prévisions et IA générative (contrat Data/IA v2, ADR 0016 et 0017) ----------
+
+
+class ForecastSource(Protocol):
+    """Prévisions Data/IA ; NotFoundError si l'arôme ou le pays n'a pas de prévision."""
+
+    async def forecast(
+        self, trend_id: int, geo: "GeoCode"
+    ) -> Sourced["ForecastCard"]: ...
+
+    async def forecasts(
+        self,
+        geo: "GeoCode",
+        horizon_months: "HorizonMonths",
+        confidence: "Confidence | None",
+    ) -> Sourced[list["ForecastItem"]]: ...
+
+    async def scenarios(
+        self, trend_id: int, geo: "GeoCode"
+    ) -> Sourced["ScenarioCard"]: ...
+
+    async def radar(self, geo: "GeoCode | None") -> Sourced[list["RadarItem"]]: ...
+
+    async def priorities(
+        self, geo: "GeoCode", segment: "SegmentCode | None"
+    ) -> Sourced["Priorities"]: ...
+
+    async def region_priorities(
+        self, region: "RegionCode", segment: "SegmentCode | None"
+    ) -> Sourced["RegionPriorities"]: ...
+
+    async def signals(self, geo: "GeoCode") -> Sourced["Signals"]: ...
+
+    async def countries(self, trend_id: int) -> Sourced[list["CountryForecast"]]: ...
+
+    async def reliability(self) -> Sourced["Reliability"]: ...
+
+
+class AiAssistant(Protocol):
+    """LLM de Data/IA ; DataSourceUnavailableError sans Data/IA (aucun cache)."""
+
+    async def health(self) -> "AiHealth": ...
+
+    async def insight(
+        self, trend_id: int, focus: "InsightFocus", use_llm: bool
+    ) -> "Insight": ...
+
+    async def ask(self, question: str, use_llm: bool) -> "AskRead": ...
 
 
 # --- Traçabilité ------------------------------------------------------------------
@@ -262,7 +332,7 @@ IssueStatus = Literal["open", "in_progress", "resolved"]
 class NewDataIssue:
     """Un signalement à enregistrer. `trend_id` None : le rapport global."""
 
-    trend_id: str | None
+    trend_id: int | None
     message: str
     contact: str | None
     request_id: str
@@ -272,7 +342,7 @@ class NewDataIssue:
 @dataclass(frozen=True, slots=True)
 class DataIssueRecord:
     id: int
-    trend_id: str | None
+    trend_id: int | None
     message: str
     contact: str | None
     request_id: str

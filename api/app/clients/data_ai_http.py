@@ -10,7 +10,7 @@ from pydantic import SecretStr
 
 from app.core.errors import DataSourceUnavailableError, NotFoundError
 
-API_PREFIX = "/api/v1"
+API_PREFIX = "/api/v2"
 # En-tête posé par ngrok sur ses propres pages d'erreur (tunnel hors ligne…)
 NGROK_ERROR_HEADER = "ngrok-error-code"
 
@@ -31,9 +31,18 @@ def _is_api_not_found(response: httpx.Response) -> bool:
     )
 
 
+def _not_found_detail(response: httpx.Response, default: str) -> str:
+    """Phrase de Data/IA (`{detail, code}`) : arôme inconnu ≠ pas de prévision."""
+    try:
+        detail = response.json().get("detail")
+    except (ValueError, AttributeError):
+        return default
+    return detail if isinstance(detail, str) else default
+
+
 def _check_status(response: httpx.Response, not_found: str | None) -> None:
     if not_found and _is_api_not_found(response):
-        raise NotFoundError(not_found)
+        raise NotFoundError(_not_found_detail(response, not_found))
     if response.is_error:
         raise DataSourceUnavailableError(f"erreur HTTP {response.status_code}")
 
@@ -74,9 +83,12 @@ class DataAiHttp:
         _check_status(response, not_found)
         return _decode(response)
 
-    async def post_json(self, path: str, body: dict[str, Any]) -> Any:
+    async def post_json(
+        self, path: str, body: dict[str, Any], *, time_limit: float | None = None
+    ) -> Any:
         """Calcul sans état chez Data/IA : rien n'y est enregistré."""
-        response = await self._send("POST", path, self.timeout, json=body)
+        time_limit = time_limit or self.timeout
+        response = await self._send("POST", path, time_limit, json=body)
         _check_status(response, None)
         return _decode(response)
 

@@ -18,7 +18,7 @@ class IssueService:
         self._source = source
 
     async def report(
-        self, trend_id: str | None, message: str, contact: str | None, request_id: str
+        self, trend_id: int | None, message: str, contact: str | None, request_id: str
     ) -> DataIssueRecord:
         issue = NewDataIssue(
             trend_id=trend_id,
@@ -29,7 +29,7 @@ class IssueService:
         )
         return await self._repository.add(issue)
 
-    async def _current_origin(self, trend_id: str | None) -> Origin:
+    async def _current_origin(self, trend_id: int | None) -> Origin:
         """Arôme inconnu → NotFoundError (404) : on ne signale que l'existant."""
         if trend_id is None:
             return (await self._source.data_status()).origin

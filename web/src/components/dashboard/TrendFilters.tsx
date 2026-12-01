@@ -62,7 +62,7 @@ function ProductTypeSelect({
     >
       <option value="">Tous les types de produits</option>
       {productTypes.map((item) => (
-        <option key={item.id} value={item.id}>
+        <option key={item.code} value={item.code}>
           {item.label} ({item.any_count})
         </option>
       ))}

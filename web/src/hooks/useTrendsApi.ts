@@ -37,17 +37,20 @@ export const useTrendList = (query: TrendListQuery) =>
     load: (signal) => fetchTrends(query, signal),
   });
 
-export const useTrend = (trendId: string | null) =>
+export const useTrend = (trendId: number | null) =>
   useApiResource(
-    trendId
-      ? { key: trendId, load: (signal) => fetchTrend(trendId, signal) }
+    trendId !== null
+      ? { key: String(trendId), load: (signal) => fetchTrend(trendId, signal) }
       : null,
   );
 
-export const useTrendReport = (trendId: string | null) =>
+export const useTrendReport = (trendId: number | null) =>
   useApiResource(
-    trendId
-      ? { key: trendId, load: (signal) => fetchTrendReport(trendId, signal) }
+    trendId !== null
+      ? {
+          key: String(trendId),
+          load: (signal) => fetchTrendReport(trendId, signal),
+        }
       : null,
   );
 

@@ -228,7 +228,7 @@ docker compose exec dev bash
 | `api/`                    | API FastAPI + Python 3.13 (uv).                                                   |
 | `db/init/`                | Schéma de la base, joué **au premier démarrage seulement**.                       |
 | `openapi.yaml`            | Contrat de notre API, généré depuis FastAPI ; les types du front en sont générés. |
-| `docs/data/swagger-data/` | Contrat de l'API Data/IA (`openapi.json`, v1.2.0).                                |
+| `docs/data/swagger-data/` | Contrat de l'API Data/IA (`openapi.json`, v2.0.0).                                |
 | `docs/adr/`               | Les décisions d'architecture (ADR) : **à lire avant de changer un composant**.    |
 | `vercel.json`             | Déploiement Vercel ([section 7](#7-déploiement-sur-vercel)).                      |
 | `.devcontainer/`          | Le conteneur `dev`.                                                               |
@@ -298,6 +298,7 @@ L'API lit les tendances d'arômes chez l'équipe Data/IA. Quand elle ne répond 
 **Comment savoir d'où viennent les données ?**
 
 - Chaque réponse porte `origin` (`data_ai` ou `csv_fallback`) et `data_date`.
+- Un arôme a un `id` **entier** stable, le même chez Data/IA et dans nos CSV (`/api/v1/trends/72`). Le `slug` (`curry`) n'est qu'un champ ([ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md)).
 - `GET /api/v1/health` donne l'état de Data/IA : `up`, `down` ou `non_configuree`.
 
 **Ce qui manque en repli CSV** (le reste se calcule chez nous à l'identique : filtres, tri, pagination, KPI) :
@@ -309,18 +310,18 @@ L'API lit les tendances d'arômes chez l'équipe Data/IA. Quand elle ne répond 
 | `GET /api/v1/report/model`    | Métriques du modèle              | `200`, `available: false` |
 | `POST /api/v1/simulate`       | Probabilité d'une hausse durable | `503`                     |
 
-L'explication rédigée par le LLM de Data/IA (`/trends/{id}/insight`) n'est **pas** relayée ([ADR 0014](docs/adr/0014-insight-ia-generative.md)).
+**Prévisions et IA** ([ADR 0016](docs/adr/0016-previsions-cache-ia-data.md)) : les routes Prévisions de Data/IA (`/trends/{id}/forecast`, `/forecasts`, `/priorities`, `/signals`…) sont relayées au contrat Data/IA v2 (clés anglaises, `flavor_id` entier), dans `data`. Data/IA coupée ou non configurée : elles sont servies par le cache pré-calculé (`api/app/data/cache/`), avec `origin: "cache"`. L'IA générative (`/ai/health`, `/trends/{id}/insight`, `POST /ask`) n'a pas de cache : `503` sans Data/IA.
 
 ### Le service `data` (image GHCR)
 
-Par défaut, `DATA_AI_URL=http://data:8000` : l'API Data/IA tourne dans Compose ([ADR 0015](docs/adr/0015-api-data-image-ghcr.md)). Son image est publiée par le dépôt Matcha-Data à chaque push sur `main`, et `docker compose up` tire la dernière (`pull_policy: always`).
+Par défaut, `DATA_AI_URL=http://data:8000` : l'API Data/IA tourne dans Compose ([ADR 0015](docs/adr/0015-api-data-image-ghcr.md)). Son image est publiée par le dépôt Matcha-Data ; `compose.yml` fige le tag `2.0.0` (contrat v2, [ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md)) : un push sur leur `main` ne change rien chez nous. Changer de version = changer ce tag.
 
 | Besoin                                   | Commande / réglage                                                         |
 | ---------------------------------------- | -------------------------------------------------------------------------- |
 | Swagger de l'API Data/IA                 | http://localhost:8000/docs                                                 |
 | Lancer sans réseau (image déjà en cache) | `docker compose up --pull never`                                           |
 | Utiliser une autre API Data/IA (ngrok…)  | Son URL dans `DATA_AI_URL` (`api/.env`), puis `docker compose restart api` |
-| Explications IA (Ollama)                 | Ollama lancé sur ta machine (port `11434`) ; sinon, le reste marche        |
+| Textes IA (Ollama)                       | Service `ollama` de Compose ; modèle (~1 Go) téléchargé au 1er lancement   |
 
 Si ton `api/.env` date d'avant ce service, mets-y `DATA_AI_URL=http://data:8000` puis `docker compose restart api`.
 
@@ -328,14 +329,15 @@ Si l'équipe Data/IA protège son API, mets sa clé dans `DATA_AI_KEY` (envoyée
 
 ### Toutes les variables de `api/.env`
 
-| Variable                  | Rôle                                                   | Défaut                  |
-| ------------------------- | ------------------------------------------------------ | ----------------------- |
-| `DATABASE_URL`            | Connexion PostgreSQL (`postgres://…` suffit).          | La base de Compose      |
-| `DATA_AI_URL`             | URL de l'API Data/IA ; vide = CSV seul.                | `http://data:8000`      |
-| `DATA_AI_KEY`             | Clé de l'API Data/IA, si elle en demande une.          | Vide                    |
-| `DATA_AI_TIMEOUT_SECONDS` | Délai au-delà duquel Data/IA est jugée injoignable.    | `5`                     |
-| `PUBLIC_WEB_URL`          | URL du front, utilisée dans les liens showroom.        | `http://localhost:5173` |
-| `SHOWROOM_LINK_TTL_HOURS` | Durée de vie par défaut d'un lien showroom, en heures. | `72`                    |
+| Variable                      | Rôle                                                   | Défaut                  |
+| ----------------------------- | ------------------------------------------------------ | ----------------------- |
+| `DATABASE_URL`                | Connexion PostgreSQL (`postgres://…` suffit).          | La base de Compose      |
+| `DATA_AI_URL`                 | URL de l'API Data/IA ; vide = CSV seul.                | `http://data:8000`      |
+| `DATA_AI_KEY`                 | Clé de l'API Data/IA, si elle en demande une.          | Vide                    |
+| `DATA_AI_LLM_TIMEOUT_SECONDS` | Délai des textes IA (insight, ask).                    | `180`                   |
+| `DATA_AI_TIMEOUT_SECONDS`     | Délai au-delà duquel Data/IA est jugée injoignable.    | `5`                     |
+| `PUBLIC_WEB_URL`              | URL du front, utilisée dans les liens showroom.        | `http://localhost:5173` |
+| `SHOWROOM_LINK_TTL_HOURS`     | Durée de vie par défaut d'un lien showroom, en heures. | `72`                    |
 
 ---
 
