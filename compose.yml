@@ -137,7 +137,7 @@ services:
   # (ADR 0015). Tirée, jamais construite ici : --build ne la concerne pas. Tag
   # figé sur le contrat v2 (ADR 0017) : un push sur leur main ne change rien ici
   data:
-    image: ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.0.0
+    image: ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.1.0
     pull_policy: missing
     environment:
       # Textes IA (insight, ask) : le service « ollama » ci-dessous (ADR 0016).
