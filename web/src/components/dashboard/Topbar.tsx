@@ -3,11 +3,16 @@ import { FIELD } from './ui';
 interface TopbarProps {
   search: string;
   onSearch: (search: string) => void;
+  /** Remplace le fond opaque de la barre. */
+  className?: string;
 }
 
-export function Topbar({ search, onSearch }: TopbarProps) {
+const BAR =
+  'flex h-[64px] shrink-0 items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white px-4 lg:px-8';
+
+export function Topbar({ search, onSearch, className }: TopbarProps) {
   return (
-    <header className="flex h-[64px] shrink-0 items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white px-4 lg:px-8">
+    <header className={className ?? BAR}>
       <nav
         aria-label="Fil d'Ariane"
         className="hidden items-center gap-2 text-[14px] text-[#71717A] sm:flex"

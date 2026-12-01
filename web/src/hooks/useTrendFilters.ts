@@ -5,6 +5,7 @@ import {
   type TrendListQuery,
   type TrendSortField,
 } from '../api/types';
+import { LOW_FIRST } from '../lib/sorts';
 import { useDebouncedValue } from './useDebouncedValue';
 
 const PAGE_SIZE = 20;
@@ -33,9 +34,9 @@ const INITIAL: Filters = {
 const flip = (order: SortOrder): SortOrder =>
   order === 'desc' ? 'asc' : 'desc';
 
-/** Nom : A → Z d'abord ; indicateurs et score : les plus forts d'abord. */
+/** Nom et volatilité : les plus bas d'abord ; le reste : les plus forts d'abord. */
 const firstOrder = (field: TrendSortField): SortOrder =>
-  field === 'name' ? 'asc' : 'desc';
+  LOW_FIRST.has(field) ? 'asc' : 'desc';
 
 /** Filtres, tri et page de la liste ; tout changement de filtre revient page 1. */
 export function useTrendFilters() {

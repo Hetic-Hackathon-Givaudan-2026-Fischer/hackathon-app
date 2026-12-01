@@ -16,6 +16,8 @@ export interface IndicatorColumn {
 // l'origine courante sont montrées (pas de `recherche_*` en repli CSV)
 const PREFERRED: readonly TrendSortField[] = [
   'wiki_croissance_12m_relative',
+  'recherche_volatilite_26s',
+  'wiki_volatilite_26s',
   'recherche_croissance_52s_pct',
   'wiki_vues_30j',
   'produits_total',
@@ -23,10 +25,17 @@ const PREFERRED: readonly TrendSortField[] = [
   'mentions_reseaux_30j',
 ];
 
+function hintOf(entry: IndicatorSourceRead): string {
+  const base = `${entry.source_label} · ${entry.period}`;
+  return entry.key.endsWith('volatilite_26s')
+    ? `${base} · plus la valeur est basse, plus la série est stable`
+    : base;
+}
+
 function fromCatalog(entry: IndicatorSourceRead): Omit<IndicatorColumn, 'key'> {
   return {
     label: entry.label,
-    hint: `${entry.source_label} · ${entry.period}`,
+    hint: hintOf(entry),
   };
 }
 

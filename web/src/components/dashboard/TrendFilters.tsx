@@ -2,20 +2,27 @@ import type {
   DashboardSummaryRead,
   FamilyRead,
   ProductTypeRead,
+  SortOrder,
+  TrendSortField,
 } from '../../api/types';
 import { familyLabel } from '../../lib/format';
+import { sortChoices } from '../../lib/sorts';
 import { EYEBROW, FIELD } from './ui';
 
 interface FilterPatch {
   family?: string;
   status?: string;
   productType?: string;
+  sort?: TrendSortField;
+  order?: SortOrder;
 }
 
 interface TrendFiltersProps {
   family: string;
   status: string;
   productType: string;
+  sort: TrendSortField;
+  order: SortOrder;
   families: FamilyRead[];
   productTypes: ProductTypeRead[];
   summary: DashboardSummaryRead | undefined;
@@ -41,6 +48,7 @@ export function TrendFilters(props: TrendFiltersProps) {
         </select>
         <ProductTypeSelect {...props} />
       </div>
+      <SortPills {...props} />
       <StatusPills {...props} />
     </div>
   );
@@ -67,6 +75,36 @@ function ProductTypeSelect({
         </option>
       ))}
     </select>
+  );
+}
+
+/** Croissance la plus forte, ou série la plus stable sur 26 semaines. */
+function SortPills({ sort, order, summary, onChange }: TrendFiltersProps) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className={`${EYEBROW} mr-1`}>Tri :</span>
+      {sortChoices(summary?.origin).map((choice) => {
+        const active = sort === choice.field && order === choice.order;
+        return (
+          <button
+            key={choice.id}
+            type="button"
+            title={choice.hint}
+            aria-pressed={active}
+            onClick={() =>
+              onChange({ sort: choice.field, order: choice.order })
+            }
+            className={`cursor-pointer rounded-full px-3 py-1 text-[12px] font-medium transition ${
+              active
+                ? 'bg-[#008075] text-white'
+                : 'bg-[#F4F4F5] text-[#3F3F46] hover:bg-[#E4E4E7]'
+            }`}
+          >
+            {choice.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 

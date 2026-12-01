@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import type {
   DashboardSummaryRead,
   FamilyRead,
   ProductTypeRead,
+  TrendRead,
 } from '../../api/types';
 import type { TrendFiltersState } from '../../hooks/useTrendFilters';
 import { useDatasetReport, useTrendList } from '../../hooks/useTrendsApi';
@@ -18,19 +20,32 @@ interface TrendsPanelProps {
   productTypes: ProductTypeRead[];
   summary: DashboardSummaryRead | undefined;
   onSelect: (trendId: string) => void;
+  /** Page courante, pour synchroniser l'étagère sans second appel. */
+  onItems?: (items: readonly TrendRead[]) => void;
+  /** Remplace le fond opaque du tableau. */
+  className?: string;
 }
 
 /** Liste filtrable, triable et paginée côté API (GET /trends). */
 export function TrendsPanel(props: TrendsPanelProps) {
   const { filters, families, productTypes, summary, onSelect } = props;
   const { filters: state, query, update, toggleSort, setPage } = filters;
+  const { onItems } = props;
   const catalog = useDatasetReport();
   const list = useTrendList(query);
   const items = list.data?.items ?? [];
+
+  useEffect(() => {
+    if (!list.data) return;
+    onItems?.(list.data.items);
+  }, [list.data, onItems]);
   const columns = indicatorColumns(catalog.data?.indicators, items);
 
   return (
-    <section aria-labelledby="trends-heading" className={CARD}>
+    <section
+      aria-labelledby="trends-heading"
+      className={props.className ?? CARD}
+    >
       <div className="flex flex-col gap-4 border-b border-[#E5E7EB] p-5">
         <h2 id="trends-heading" className="text-[18px] font-medium">
           Arômes
@@ -39,6 +54,8 @@ export function TrendsPanel(props: TrendsPanelProps) {
           family={state.family}
           status={state.status}
           productType={state.productType}
+          sort={state.sort}
+          order={state.order}
           families={families}
           productTypes={productTypes}
           summary={summary}
