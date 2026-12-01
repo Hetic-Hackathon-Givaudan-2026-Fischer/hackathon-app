@@ -8,7 +8,7 @@ import { useSubmission, type Submission } from '../../../hooks/useSubmission';
 import { BUTTON_PRIMARY, FIELD } from '../ui';
 
 interface IssueFormProps {
-  trendId: string;
+  trendId: number;
   trendName: string;
 }
 

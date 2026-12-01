@@ -125,18 +125,18 @@ class TrendReportRead(SourcedRead):
 
 
 class ConfusionMatrixRead(BaseModel):
-    """Cas réels (pérenne / buzz) croisés avec la prédiction du modèle."""
+    """Cas réels (durable / buzz) croisés avec la prédiction du modèle."""
 
     model_config = ConfigDict(from_attributes=True)
 
-    perennial_predicted_perennial: int
-    perennial_predicted_buzz: int
-    buzz_predicted_perennial: int
+    durable_predicted_durable: int
+    durable_predicted_buzz: int
+    buzz_predicted_durable: int
     buzz_predicted_buzz: int
 
 
 class ModelScoreRead(BaseModel):
-    """Le modèle V2 ou une référence (V1, « toujours pérenne »)."""
+    """Le modèle V2 ou une référence (V1, « toujours durable »)."""
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -145,7 +145,7 @@ class ModelScoreRead(BaseModel):
     accuracy: float | None
     balanced_accuracy: float | None = Field(description="Métrique à lire en premier")
     buzz_detected: float | None = Field(description="Part des vrais buzz repérés")
-    f1: float | None = Field(description="F1 de la classe pérenne (modèle seulement)")
+    f1: float | None = Field(description="F1 de la classe durable (modèle seulement)")
     roc_auc: float | None
     confusion: ConfusionMatrixRead | None
 
@@ -156,7 +156,7 @@ class ModelReportRead(BaseModel):
     available: bool
     reason: str | None = Field(description="Pourquoi les métriques manquent")
     validation: str | None = Field(description="Méthode de validation du modèle")
-    label_rule: str | None = Field(description="Définition d'un buzz / d'un pérenne")
+    label_rule: str | None = Field(description="Définition d'un buzz / d'un durable")
     interpretation: str | None = Field(description="Comment lire ces métriques")
     case_count: int | None = Field(description="Nombre de cas de validation")
     features: list[str] = Field(description="Variables du modèle")
@@ -181,10 +181,8 @@ class ModelReportRead(BaseModel):
 class DataIssueCreate(BaseModel):
     """Corps de POST /report/issues."""
 
-    trend_id: str | None = Field(
-        default=None,
-        max_length=100,
-        description="Arôme concerné ; absent : le rapport global",
+    trend_id: int | None = Field(
+        default=None, ge=1, description="Arôme concerné ; absent : le rapport global"
     )
     message: IssueMessage = Field(examples=["Les vues Wikipédia de l'açaï sont à 0."])
     contact: EmailStr | None = Field(default=None, description="Pour vous recontacter")
@@ -194,7 +192,7 @@ class DataIssueRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    trend_id: str | None
+    trend_id: int | None
     message: str
     contact: str | None
     request_id: str = Field(description="À communiquer au support")

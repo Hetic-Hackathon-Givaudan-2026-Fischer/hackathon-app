@@ -209,70 +209,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/v1/showroom/links': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Liens showroom
-     * @description Tous les liens, le plus récent en premier, avec leur état ; sans jeton.
-     */
-    get: operations['list_links_api_v1_showroom_links_get'];
-    put?: never;
-    /**
-     * Créer un lien showroom
-     * @description Le jeton et l'URL ne sont renvoyés qu'ici, une seule fois.
-     */
-    post: operations['create_link_api_v1_showroom_links_post'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/showroom/links/{link_id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /**
-     * Révoquer un lien showroom
-     * @description Le lien répond ensuite `410` ; révoquer deux fois ne change rien.
-     */
-    delete: operations['revoke_link_api_v1_showroom_links__link_id__delete'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/showroom/{token}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Vue client d'un lien showroom
-     * @description Lecture seule : les arômes du périmètre du lien, ni dashboard ni rapport.
-     */
-    get: operations['read_showroom_api_v1_showroom__token__get'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   '/api/v1/simulate': {
     parameters: {
       query?: never;
@@ -293,23 +229,438 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/trends/{trend_id}/forecast': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Prévision d'un arôme à 3, 6 et 12 mois
+     * @description `404` : arôme inconnu ou trop peu recherché dans ce pays (pas une panne).
+     */
+    get: operations['read_forecast_api_v1_trends__trend_id__forecast_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/forecasts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Arômes d'un pays classés par évolution prévue */
+    get: operations['list_forecasts_api_v1_forecasts_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/trends/{trend_id}/scenarios': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Scénarios haut, central et bas à 12 mois
+     * @description Texte rédigé à l'avance par le LLM de Data/IA (`generated_by`).
+     */
+    get: operations['read_scenarios_api_v1_trends__trend_id__scenarios_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/diffusion/radar': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Arômes qui décollent dans un pays meneur
+     * @description `geo` : pays à surveiller (suiveur).
+     */
+    get: operations['read_radar_api_v1_diffusion_radar_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/priorities': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Que faire de chaque arôme dans un pays (agir, surveiller…) */
+    get: operations['read_priorities_api_v1_priorities_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/regions/{region}/priorities': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Pays où agir, par arôme, dans une région */
+    get: operations['read_region_priorities_api_v1_regions__region__priorities_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/signals': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Ce mois-ci dans un pays : directions sûres, durable ou buzz */
+    get: operations['read_signals_api_v1_signals_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/trends/{trend_id}/countries': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Un arôme dans tous les pays */
+    get: operations['read_countries_api_v1_trends__trend_id__countries_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/reliability': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Fiabilité mesurée de chaque affirmation
+     * @description Cache : sans AUC, couverture ni marges (absentes des CSV).
+     */
+    get: operations['read_reliability_api_v1_reliability_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ai/health': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * État d'Ollama chez Data/IA
+     * @description `reachable: false` : Ollama coupé, les textes deviennent des textes modèles.
+     */
+    get: operations['read_ai_health_api_v1_ai_health_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/trends/{trend_id}/insight': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Explication d'un arôme rédigée par l'IA
+     * @description 20 à 60 s la première fois (LLM sur processeur), puis en cache chez Data/IA.
+     */
+    get: operations['read_insight_api_v1_trends__trend_id__insight_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/ask': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Question en français, réponse appuyée sur des faits
+     * @description 10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate.
+     */
+    post: operations['ask_api_v1_ask_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** Action */
+    Action: {
+      /**
+       * Level
+       * @enum {string}
+       */
+      level: 'act' | 'watch' | 'caution' | 'decline' | 'neutral';
+      /** Label */
+      label: string;
+      /** Reason */
+      reason: string;
+      /** Measured Accuracy */
+      measured_accuracy?: number | null;
+      /** Accuracy Horizon Months */
+      accuracy_horizon_months?: number | null;
+      /** Evidence Note */
+      evidence_note?: string | null;
+      /** Score */
+      score?: number | null;
+    };
+    /** AiHealth */
+    AiHealth: {
+      /**
+       * Reachable
+       * @description Ollama répond-il ?
+       */
+      reachable: boolean;
+      /** Host */
+      host: string;
+      /** Model */
+      model: string;
+      /** Model Installed */
+      model_installed: boolean;
+      /** Installed Models */
+      installed_models?: string[] | null;
+      /** Error */
+      error?: string | null;
+    };
+    /** AskCreate */
+    AskCreate: {
+      /** Question */
+      question: string;
+      /**
+       * Use Llm
+       * @description false : réponse calculée, immédiate
+       * @default true
+       */
+      use_llm: boolean;
+    };
+    /** AskFact */
+    AskFact: {
+      /**
+       * Id
+       * @description Numéro du fait, cité [F1]… dans `answer`
+       */
+      id: number;
+      /** Text */
+      text: string;
+      /** Flavor Id */
+      flavor_id?: number | null;
+      /** Flavor Slug */
+      flavor_slug?: string | null;
+      /** Geo */
+      geo?: string | null;
+    };
+    /** AskInterpretation */
+    AskInterpretation: {
+      /** Flavors */
+      flavors: components['schemas']['FlavorRef'][];
+      /** Geos */
+      geos: (
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU'
+      )[];
+      /** Region */
+      region?: ('europe' | 'ameriques' | 'asie_pacifique') | null;
+      /** Segment */
+      segment?:
+        ('boissons' | 'laitier' | 'sucre' | 'sale' | 'nutrition') | null;
+      /**
+       * Intent
+       * @enum {string}
+       */
+      intent: 'opportunity' | 'risk';
+    };
+    /** AskRead */
+    AskRead: {
+      /** Question */
+      question: string;
+      interpretation: components['schemas']['AskInterpretation'];
+      /** Answer */
+      answer: string;
+      /** Sources */
+      sources: number[];
+      /** Facts */
+      facts: components['schemas']['AskFact'][];
+      /**
+       * Generated By
+       * @enum {string}
+       */
+      generated_by: 'llm' | 'computed';
+      /** Model */
+      model?: string | null;
+      /** Attempts */
+      attempts: number;
+      /** Problem */
+      problem?: string | null;
+      /** Seconds */
+      seconds: number;
+    };
+    /** ConfidenceReliability */
+    ConfidenceReliability: {
+      /**
+       * Horizon Months
+       * @enum {integer}
+       */
+      horizon_months: 3 | 6 | 12;
+      /**
+       * Confidence
+       * @enum {string}
+       */
+      confidence: 'high' | 'medium' | 'low';
+      /** Margin */
+      margin?: number | null;
+      /** Accuracy */
+      accuracy?: number | null;
+    };
     /**
      * ConfusionMatrixRead
-     * @description Cas réels (pérenne / buzz) croisés avec la prédiction du modèle.
+     * @description Cas réels (durable / buzz) croisés avec la prédiction du modèle.
      */
     ConfusionMatrixRead: {
-      /** Perennial Predicted Perennial */
-      perennial_predicted_perennial: number;
-      /** Perennial Predicted Buzz */
-      perennial_predicted_buzz: number;
-      /** Buzz Predicted Perennial */
-      buzz_predicted_perennial: number;
+      /** Durable Predicted Durable */
+      durable_predicted_durable: number;
+      /** Durable Predicted Buzz */
+      durable_predicted_buzz: number;
+      /** Buzz Predicted Durable */
+      buzz_predicted_durable: number;
       /** Buzz Predicted Buzz */
       buzz_predicted_buzz: number;
+    };
+    /** CountryForecast */
+    CountryForecast: {
+      /**
+       * Geo
+       * @enum {string}
+       */
+      geo:
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU';
+      /** Geo Label */
+      geo_label: string;
+      /** Flavor Name */
+      flavor_name: string;
+      /** Horizons */
+      horizons: components['schemas']['HorizonForecast'][];
+      current_rise_durability?: components['schemas']['Durability'] | null;
+      action: components['schemas']['Action'];
+    };
+    /** Curve */
+    Curve: {
+      /** Index Base */
+      index_base: string;
+      /** History Start Month */
+      history_start_month: string;
+      /** History */
+      history: number[];
+      /** Forecast Start Month */
+      forecast_start_month: string;
+      /** Forecast */
+      forecast: number[];
+      /** Low */
+      low: number[];
+      /** High */
+      high: number[];
     };
     /**
      * DashboardSummaryRead
@@ -318,10 +669,10 @@ export interface components {
     DashboardSummaryRead: {
       /**
        * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données servies
@@ -356,7 +707,7 @@ export interface components {
        * Trend Id
        * @description Arôme concerné ; absent : le rapport global
        */
-      trend_id?: string | null;
+      trend_id?: number | null;
       /**
        * Message
        * @example Les vues Wikipédia de l'açaï sont à 0.
@@ -373,7 +724,7 @@ export interface components {
       /** Id */
       id: number;
       /** Trend Id */
-      trend_id: string | null;
+      trend_id: number | null;
       /** Message */
       message: string;
       /** Contact */
@@ -388,7 +739,7 @@ export interface components {
        * @description Origine des données au signalement
        * @enum {string}
        */
-      data_origin: 'data_ai' | 'csv_fallback';
+      data_origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Status
        * @enum {string}
@@ -406,7 +757,7 @@ export interface components {
        * Origin
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données
@@ -436,10 +787,10 @@ export interface components {
     DatasetReportRead: {
       /**
        * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données servies
@@ -460,6 +811,76 @@ export interface components {
       steps: components['schemas']['ProcessingStepRead'][];
       /** Quality */
       quality: components['schemas']['QualityMetricRead'][];
+    };
+    /** DiffusionReliability */
+    DiffusionReliability: {
+      /**
+       * Lead Months By Geo
+       * @default {}
+       */
+      lead_months_by_geo: {
+        [key: string]: number;
+      };
+      /** Followed 12M Rate */
+      followed_12m_rate?: number | null;
+      /** Base Rate */
+      base_rate?: number | null;
+    };
+    /** Durability */
+    Durability: {
+      /** Rise Since Month */
+      rise_since_month: string;
+      /**
+       * Months After Alert
+       * @enum {integer}
+       */
+      months_after_alert: 0 | 3 | 6;
+      /**
+       * Verdict
+       * @enum {string}
+       */
+      verdict: 'durable' | 'buzz' | 'uncertain';
+      /** Durable Probability */
+      durable_probability?: number | null;
+      /** Measured Accuracy */
+      measured_accuracy?: number | null;
+    };
+    /** DurabilityItem */
+    DurabilityItem: {
+      /** Rise Since Month */
+      rise_since_month: string;
+      /**
+       * Months After Alert
+       * @enum {integer}
+       */
+      months_after_alert: 0 | 3 | 6;
+      /**
+       * Verdict
+       * @enum {string}
+       */
+      verdict: 'durable' | 'buzz' | 'uncertain';
+      /** Durable Probability */
+      durable_probability?: number | null;
+      /** Measured Accuracy */
+      measured_accuracy?: number | null;
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+    };
+    /** DurabilityReliability */
+    DurabilityReliability: {
+      /**
+       * Months After Alert
+       * @enum {integer}
+       */
+      months_after_alert: 0 | 3 | 6;
+      /** Auc */
+      auc?: number | null;
+      durable?: components['schemas']['VerdictReliability'] | null;
+      buzz?: components['schemas']['VerdictReliability'] | null;
+      /** Base Durable Rate */
+      base_durable_rate?: number | null;
     };
     /**
      * ErrorRead
@@ -487,10 +908,10 @@ export interface components {
     FamilyListRead: {
       /**
        * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données servies
@@ -510,6 +931,254 @@ export interface components {
        * @description Moyenne de `wiki_croissance_12m_relative` sur la famille
        */
       average_growth: number | null;
+    };
+    /** FlavorRef */
+    FlavorRef: {
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Slug */
+      flavor_slug: string;
+      /** Flavor Name */
+      flavor_name: string;
+    };
+    /** ForecastCard */
+    ForecastCard: {
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+      /**
+       * Geo
+       * @enum {string}
+       */
+      geo:
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU';
+      /** Geo Label */
+      geo_label: string;
+      /** Data Until Month */
+      data_until_month: string;
+      /** Baseline */
+      baseline: string;
+      /** Method */
+      method?: string | null;
+      /** Horizons */
+      horizons: components['schemas']['HorizonForecast'][];
+      curve?: components['schemas']['Curve'] | null;
+      current_rise_durability?: components['schemas']['Durability'] | null;
+      /** Diffusion Radar */
+      diffusion_radar: components['schemas']['RadarItem'][];
+      action: components['schemas']['Action'];
+      product_launches?: components['schemas']['ProductLaunches'] | null;
+      segment?: components['schemas']['Segment'] | null;
+      /** Region */
+      region?: ('europe' | 'ameriques' | 'asie_pacifique') | null;
+    };
+    /** ForecastItem */
+    ForecastItem: {
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+      /**
+       * Geo
+       * @enum {string}
+       */
+      geo:
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU';
+      /**
+       * Horizon Months
+       * @enum {integer}
+       */
+      horizon_months: 3 | 6 | 12;
+      /** Change */
+      change?: number | null;
+      range_80: components['schemas']['Range80'];
+      /** Direction */
+      direction?: ('up' | 'down') | null;
+      /**
+       * Confidence
+       * @enum {string}
+       */
+      confidence: 'high' | 'medium' | 'low';
+      /** Measured Accuracy */
+      measured_accuracy?: number | null;
+    };
+    /** ForecastRead[ForecastCard] */
+    ForecastRead_ForecastCard_: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      data: components['schemas']['ForecastCard'];
+    };
+    /** ForecastRead[Priorities] */
+    ForecastRead_Priorities_: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      data: components['schemas']['Priorities'];
+    };
+    /** ForecastRead[RegionPriorities] */
+    ForecastRead_RegionPriorities_: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      data: components['schemas']['RegionPriorities'];
+    };
+    /** ForecastRead[Reliability] */
+    ForecastRead_Reliability_: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      data: components['schemas']['Reliability'];
+    };
+    /** ForecastRead[ScenarioCard] */
+    ForecastRead_ScenarioCard_: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      data: components['schemas']['ScenarioCard'];
+    };
+    /** ForecastRead[Signals] */
+    ForecastRead_Signals_: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      data: components['schemas']['Signals'];
+    };
+    /** ForecastRead[list[CountryForecast]] */
+    ForecastRead_list_CountryForecast__: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      /** Data */
+      data: components['schemas']['CountryForecast'][];
+    };
+    /** ForecastRead[list[ForecastItem]] */
+    ForecastRead_list_ForecastItem__: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      /** Data */
+      data: components['schemas']['ForecastItem'][];
+    };
+    /** ForecastRead[list[RadarItem]] */
+    ForecastRead_list_RadarItem__: {
+      /**
+       * Origin
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
+       * @enum {string}
+       */
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
+      /**
+       * Data Date
+       * @description Date des données servies
+       */
+      data_date: string | null;
+      /** Data */
+      data: components['schemas']['RadarItem'][];
+    };
+    /** ForecastReliability */
+    ForecastReliability: {
+      /** Method */
+      method?: string | null;
+      /** Horizons */
+      horizons: components['schemas']['HorizonReliability'][];
+      /** Confidence Levels */
+      confidence_levels: components['schemas']['ConfidenceReliability'][];
     };
     /** HTTPValidationError */
     HTTPValidationError: {
@@ -539,6 +1208,63 @@ export interface components {
        */
       data_ai: 'up' | 'down' | 'non_configuree';
     };
+    /** HorizonForecast */
+    HorizonForecast: {
+      /**
+       * Horizon Months
+       * @enum {integer}
+       */
+      horizon_months: 3 | 6 | 12;
+      /**
+       * Change
+       * @description Vs les mêmes mois un an avant
+       */
+      change?: number | null;
+      range_80: components['schemas']['Range80'];
+      /**
+       * Direction
+       * @description null : non tranchée
+       */
+      direction?: ('up' | 'down') | null;
+      /**
+       * Confidence
+       * @enum {string}
+       */
+      confidence: 'high' | 'medium' | 'low';
+      /**
+       * Measured Accuracy
+       * @description Directions justes 2019-2025 à ce niveau
+       */
+      measured_accuracy?: number | null;
+      /** Direction Accuracy All */
+      direction_accuracy_all?: number | null;
+      /** Range 80 Coverage */
+      range_80_coverage?: number | null;
+    };
+    /** HorizonReliability */
+    HorizonReliability: {
+      /**
+       * Horizon Months
+       * @enum {integer}
+       */
+      horizon_months: 3 | 6 | 12;
+      /**
+       * Gain Vs Last Year
+       * @description Erreur en moins que « comme l'an dernier »
+       */
+      gain_vs_last_year?: number | null;
+      /** Direction Accuracy */
+      direction_accuracy?: number | null;
+      /** Range 80 Coverage */
+      range_80_coverage?: number | null;
+    };
+    /** IndicatorDefinition */
+    IndicatorDefinition: {
+      /** Type */
+      type: string;
+      /** Definition */
+      definition: string;
+    };
     /** IndicatorSourceRead */
     IndicatorSourceRead: {
       /** Key */
@@ -555,6 +1281,87 @@ export interface components {
        * @description Valeur pour l'arôme (rapport par arôme seulement)
        */
       value?: number | null;
+    };
+    /**
+     * Insight
+     * @description Explication d'un arôme : chiffres calculés, texte du LLM (ou texte modèle).
+     */
+    Insight: {
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+      /**
+       * Momentum
+       * @enum {string}
+       */
+      momentum:
+        | 'exploding'
+        | 'emerging'
+        | 'growing'
+        | 'seasonal'
+        | 'stable'
+        | 'declining'
+        | 'insufficient_data';
+      /** Momentum Reason */
+      momentum_reason: string;
+      /**
+       * Growth 13W
+       * @description Ratio (0.12 = +12 %)
+       */
+      growth_13w?: number | null;
+      /** Buzz Score */
+      buzz_score?: number | null;
+      /** Trend Score */
+      trend_score?: number | null;
+      /** V2 Durable Probability */
+      v2_durable_probability?: number | null;
+      /**
+       * Confidence
+       * @enum {string}
+       */
+      confidence: 'high' | 'medium' | 'low';
+      /** Summary */
+      summary: string;
+      /** Evolution Explanation */
+      evolution_explanation: string;
+      /** Key Drivers */
+      key_drivers: string[];
+      /** Business Opportunity */
+      business_opportunity: string;
+      /** Recommendation */
+      recommendation: string;
+      /** Data Limitations */
+      data_limitations: string[];
+      /** Indicator Definitions */
+      indicator_definitions: {
+        [key: string]: components['schemas']['IndicatorDefinition'];
+      };
+      /**
+       * Focus
+       * @enum {string}
+       */
+      focus: 'complete' | 'trend' | 'buzz' | 'emerging' | 'business';
+      /**
+       * Generated By
+       * @description À afficher : « rédigé par une IA » ou « texte modèle »
+       * @enum {string}
+       */
+      generated_by: 'llm' | 'fallback';
+      /** Model */
+      model?: string | null;
+      /** Llm Error */
+      llm_error?: string | null;
+      /** Llm Seconds */
+      llm_seconds?: number | null;
+      /** Llm Attempts */
+      llm_attempts: number;
+      /** Warnings */
+      warnings: string[];
+      /** Data Generated At */
+      data_generated_at: string;
+      /** Cached */
+      cached: boolean;
     };
     /**
      * ModelReportRead
@@ -575,7 +1382,7 @@ export interface components {
       validation: string | null;
       /**
        * Label Rule
-       * @description Définition d'un buzz / d'un pérenne
+       * @description Définition d'un buzz / d'un durable
        */
       label_rule: string | null;
       /**
@@ -598,7 +1405,7 @@ export interface components {
     };
     /**
      * ModelScoreRead
-     * @description Le modèle V2 ou une référence (V1, « toujours pérenne »).
+     * @description Le modèle V2 ou une référence (V1, « toujours durable »).
      */
     ModelScoreRead: {
       /** Version */
@@ -619,12 +1426,104 @@ export interface components {
       buzz_detected: number | null;
       /**
        * F1
-       * @description F1 de la classe pérenne (modèle seulement)
+       * @description F1 de la classe durable (modèle seulement)
        */
       f1: number | null;
       /** Roc Auc */
       roc_auc: number | null;
       confusion: components['schemas']['ConfusionMatrixRead'] | null;
+    };
+    /** Priorities */
+    Priorities: {
+      /**
+       * Geo
+       * @enum {string}
+       */
+      geo:
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU';
+      /** Geo Label */
+      geo_label: string;
+      /** Data Until Month */
+      data_until_month: string;
+      /** Segment */
+      segment?:
+        ('boissons' | 'laitier' | 'sucre' | 'sale' | 'nutrition') | null;
+      /** Segment Label */
+      segment_label?: string | null;
+      /** Rule */
+      rule: string;
+      /**
+       * Levels
+       * @description Dans l'ordre : act, watch, caution, decline, neutral
+       */
+      levels: components['schemas']['PriorityLevel'][];
+      /**
+       * Evidence
+       * @description Tests qui justifient les règles (forme libre ; vide en cache)
+       * @default {}
+       */
+      evidence: {
+        [key: string]: unknown;
+      };
+    };
+    /** PriorityItem */
+    PriorityItem: {
+      /**
+       * Level
+       * @enum {string}
+       */
+      level: 'act' | 'watch' | 'caution' | 'decline' | 'neutral';
+      /** Label */
+      label: string;
+      /** Reason */
+      reason: string;
+      /** Measured Accuracy */
+      measured_accuracy?: number | null;
+      /** Accuracy Horizon Months */
+      accuracy_horizon_months?: number | null;
+      /** Evidence Note */
+      evidence_note?: string | null;
+      /** Score */
+      score?: number | null;
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+      /** Change 3M */
+      change_3m?: number | null;
+      product_launches?: components['schemas']['ProductLaunches'] | null;
+      segment?: components['schemas']['Segment'] | null;
+    };
+    /** PriorityLevel */
+    PriorityLevel: {
+      /**
+       * Level
+       * @enum {string}
+       */
+      level: 'act' | 'watch' | 'caution' | 'decline' | 'neutral';
+      /** Label */
+      label: string;
+      /** Definition */
+      definition: string;
+      /** Count */
+      count: number;
+      /** Flavors */
+      flavors: components['schemas']['PriorityItem'][];
     };
     /** ProcessingStepRead */
     ProcessingStepRead: {
@@ -637,13 +1536,28 @@ export interface components {
       /** Description */
       description: string;
     };
+    /** ProductLaunches */
+    ProductLaunches: {
+      /** New Products 12M */
+      new_products_12m: number;
+      /** Share 12M */
+      share_12m: number;
+      /** Share Prev 12M */
+      share_prev_12m?: number | null;
+      /** Period */
+      period?: string | null;
+      /** Source */
+      source?: string | null;
+      /** Usage */
+      usage?: string | null;
+    };
     /** ProductShareRead */
     ProductShareRead: {
       /**
-       * Id
+       * Code
        * @description Type de produit (`boissons`, `glaces`…)
        */
-      id: string;
+      code: string;
       /** Label */
       label: string;
       /**
@@ -653,15 +1567,15 @@ export interface components {
       products: number;
       /**
        * Share
-       * @description Part des produits de l'arôme (0-1) ; null si basis = famille
+       * @description Part des produits de l'arôme (0-1) ; null si basis = family
        */
       share: number | null;
       /**
        * Basis
-       * @description `produits` : vrais produits ; `famille` : déduit de la famille
+       * @description `products` : vrais produits ; `family` : déduit de la famille
        * @enum {string}
        */
-      basis: 'produits' | 'famille';
+      basis: 'products' | 'family';
     };
     /**
      * ProductTypeListRead
@@ -670,10 +1584,10 @@ export interface components {
     ProductTypeListRead: {
       /**
        * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données servies
@@ -684,8 +1598,8 @@ export interface components {
     };
     /** ProductTypeRead */
     ProductTypeRead: {
-      /** Id */
-      id: string;
+      /** Code */
+      code: string;
       /** Label */
       label: string;
       /**
@@ -721,6 +1635,262 @@ export interface components {
        */
       status: 'ok' | 'warning' | 'error';
     };
+    /** RadarItem */
+    RadarItem: {
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+      /** Leader Geo */
+      leader_geo: string;
+      /** Takeoff Month */
+      takeoff_month: string;
+      /** Follower Geo */
+      follower_geo: string;
+      /** Typical Lead Months */
+      typical_lead_months: number;
+      /** Followed 12M Rate */
+      followed_12m_rate?: number | null;
+      /** Base Rate */
+      base_rate?: number | null;
+      /** Lift */
+      lift?: number | null;
+    };
+    /** Range80 */
+    Range80: {
+      /** Low */
+      low?: number | null;
+      /** High */
+      high?: number | null;
+    };
+    /** RegionCountry */
+    RegionCountry: {
+      /**
+       * Geo
+       * @enum {string}
+       */
+      geo:
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU';
+      /** Geo Label */
+      geo_label: string;
+      /** Reason */
+      reason: string;
+      /** Measured Accuracy */
+      measured_accuracy?: number | null;
+    };
+    /** RegionFlavor */
+    RegionFlavor: {
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+      segment?: components['schemas']['Segment'] | null;
+      /** Tracked Geos */
+      tracked_geos: (
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU'
+      )[];
+      /** Act */
+      act: components['schemas']['RegionCountry'][];
+      /** Watch */
+      watch: components['schemas']['RegionCountry'][];
+      /** Caution */
+      caution: components['schemas']['RegionCountry'][];
+      /** Decline */
+      decline: components['schemas']['RegionCountry'][];
+    };
+    /** RegionPriorities */
+    RegionPriorities: {
+      /**
+       * Region
+       * @enum {string}
+       */
+      region: 'europe' | 'ameriques' | 'asie_pacifique';
+      /** Region Label */
+      region_label: string;
+      /** Geos */
+      geos: (
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU'
+      )[];
+      /** Segment */
+      segment?:
+        ('boissons' | 'laitier' | 'sucre' | 'sale' | 'nutrition') | null;
+      /** Rule */
+      rule: string;
+      /** Flavors */
+      flavors: components['schemas']['RegionFlavor'][];
+    };
+    /** Reliability */
+    Reliability: {
+      /** Rule */
+      rule: string;
+      forecast: components['schemas']['ForecastReliability'];
+      /** Durability */
+      durability: components['schemas']['DurabilityReliability'][];
+      diffusion: components['schemas']['DiffusionReliability'];
+      /**
+       * Action Level Evidence
+       * @default {}
+       */
+      action_level_evidence: {
+        [key: string]: unknown;
+      };
+      /** Post Test Verification */
+      post_test_verification?: {
+        [key: string]: unknown;
+      } | null;
+    };
+    /** ScenarioCard */
+    ScenarioCard: {
+      /**
+       * Geo
+       * @enum {string}
+       */
+      geo:
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU';
+      /** Flavor Id */
+      flavor_id: number;
+      /** Flavor Name */
+      flavor_name: string;
+      /**
+       * Horizon Months
+       * @constant
+       */
+      horizon_months: 12;
+      /** Baseline */
+      baseline: string;
+      figures: components['schemas']['ScenarioFigures'];
+      texts: components['schemas']['ScenarioTexts'];
+      /**
+       * Signals
+       * @default []
+       */
+      signals: string[];
+      /**
+       * Facts
+       * @description Faits chiffrés donnés à l'IA
+       */
+      facts?: string | null;
+      /**
+       * Generated By
+       * @enum {string}
+       */
+      generated_by: 'llm' | 'fallback';
+      /** Model */
+      model?: string | null;
+      /** Llm Error */
+      llm_error?: string | null;
+      /** Beyond 12 Months */
+      beyond_12_months: string;
+      /** Up To Date */
+      up_to_date?: boolean | null;
+    };
+    /** ScenarioFigures */
+    ScenarioFigures: {
+      /** High */
+      high?: number | null;
+      /** Central */
+      central?: number | null;
+      /** Low */
+      low?: number | null;
+    };
+    /** ScenarioTexts */
+    ScenarioTexts: {
+      /** High */
+      high: string;
+      /** Central */
+      central: string;
+      /** Low */
+      low: string;
+      /** Watch */
+      watch: string;
+    };
+    /** Segment */
+    Segment: {
+      /**
+       * Main
+       * @enum {string}
+       */
+      main: 'boissons' | 'laitier' | 'sucre' | 'sale' | 'nutrition';
+      /** Label */
+      label: string;
+      /** All */
+      all: components['schemas']['SegmentShare'][];
+    };
+    /** SegmentShare */
+    SegmentShare: {
+      /**
+       * Code
+       * @enum {string}
+       */
+      code: 'boissons' | 'laitier' | 'sucre' | 'sale' | 'nutrition';
+      /** Label */
+      label: string;
+      /**
+       * Share
+       * @description null en repli (cache)
+       */
+      share?: number | null;
+    };
     /** SeriesPointRead */
     SeriesPointRead: {
       /**
@@ -731,141 +1901,45 @@ export interface components {
       /** Value */
       value: number;
     };
-    /**
-     * ShowroomLinkCreate
-     * @description Corps de POST /showroom/links.
-     */
-    ShowroomLinkCreate: {
+    /** Signals */
+    Signals: {
       /**
-       * Client Label
-       * @example Nestlé — équipe desserts
-       */
-      client_label: string;
-      /**
-       * Families
-       * @description Familles d'arômes visibles ; vide : toutes
-       */
-      families?: string[];
-      /**
-       * Ttl Hours
-       * @description Durée de vie ; absent : SHOWROOM_LINK_TTL_HOURS
-       */
-      ttl_hours?: number | null;
-    };
-    /**
-     * ShowroomLinkCreatedRead
-     * @description Réponse de création : le jeton et l'URL ne seront plus jamais renvoyés.
-     */
-    ShowroomLinkCreatedRead: {
-      /** Id */
-      id: number;
-      /** Client Label */
-      client_label: string;
-      /** Families */
-      families: string[];
-      /**
-       * Expires At
-       * Format: date-time
-       */
-      expires_at: string;
-      /** Revoked At */
-      revoked_at: string | null;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /**
-       * State
+       * Geo
        * @enum {string}
        */
-      state: 'active' | 'expired' | 'revoked';
-      /** Token */
-      token: string;
-      /** Url */
-      url: string;
-    };
-    /**
-     * ShowroomLinkRead
-     * @description Un lien showroom, sans son jeton (montré une seule fois, à la création).
-     */
-    ShowroomLinkRead: {
-      /** Id */
-      id: number;
-      /** Client Label */
-      client_label: string;
-      /** Families */
-      families: string[];
-      /**
-       * Expires At
-       * Format: date-time
-       */
-      expires_at: string;
-      /** Revoked At */
-      revoked_at: string | null;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /**
-       * State
-       * @enum {string}
-       */
-      state: 'active' | 'expired' | 'revoked';
-    };
-    /**
-     * ShowroomRead
-     * @description Vue client d'un lien showroom, en lecture seule.
-     */
-    ShowroomRead: {
-      /**
-       * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
-       * @enum {string}
-       */
-      origin: 'data_ai' | 'csv_fallback';
-      /**
-       * Data Date
-       * @description Date des données servies
-       */
-      data_date: string | null;
-      /** Client Label */
-      client_label: string;
-      /**
-       * Expires At
-       * Format: date-time
-       */
-      expires_at: string;
-      /** Families */
-      families: string[];
-      /** Trends */
-      trends: components['schemas']['ShowroomTrendRead'][];
-    };
-    /**
-     * ShowroomTrendRead
-     * @description Ce que la vue immersive affiche d'un arôme : rien du rapport interne.
-     */
-    ShowroomTrendRead: {
-      /** Id */
-      id: string;
-      /** Name */
-      name: string;
-      /** Family */
-      family: string;
-      /**
-       * Aisle
-       * @description Rayon du magasin 3D
-       */
-      aisle: string | null;
-      /** Status */
-      status: string | null;
-      /** Score */
-      score: number | null;
+      geo:
+        | 'WORLD'
+        | 'FR'
+        | 'GB'
+        | 'DE'
+        | 'ES'
+        | 'IT'
+        | 'CH'
+        | 'US'
+        | 'CA'
+        | 'BR'
+        | 'MX'
+        | 'JP'
+        | 'KR'
+        | 'IN'
+        | 'TH'
+        | 'AU';
+      /** Geo Label */
+      geo_label: string;
+      /** Data Until Month */
+      data_until_month: string;
+      /** Sure Rises 3M */
+      sure_rises_3m: components['schemas']['ForecastItem'][];
+      /** Sure Declines 3M */
+      sure_declines_3m: components['schemas']['ForecastItem'][];
+      /** Durable Rises */
+      durable_rises: components['schemas']['DurabilityItem'][];
+      /** Likely Buzz */
+      likely_buzz: components['schemas']['DurabilityItem'][];
     };
     /**
      * SimulationCreate
-     * @description Variables d'un arôme EN HAUSSE ; valeurs par défaut : un cas type.
+     * @description Variables d'un arôme EN HAUSSE, les 4 du modèle V2 ; défauts : un cas type.
      */
     SimulationCreate: {
       /**
@@ -874,12 +1948,6 @@ export interface components {
        * @default 0.45
        */
       growth_13w: number;
-      /**
-       * Growth 52W
-       * @description Croissance vs la même période l'an dernier
-       * @default 0.3
-       */
-      growth_52w: number | null;
       /**
        * Volatility 26W
        * @description Écart-type / moyenne sur 26 semaines
@@ -898,18 +1966,6 @@ export interface components {
        * @default 1.1
        */
       acceleration: number | null;
-      /**
-       * Popularity Vs Anchor
-       * @description Niveau de recherche / vanille
-       * @default 0.2
-       */
-      popularity_vs_anchor: number | null;
-      /**
-       * Market Products Log
-       * @description log(1 + nombre de produits en rayon)
-       * @default 3
-       */
-      market_products_log: number | null;
     };
     /** SimulationRead */
     SimulationRead: {
@@ -922,7 +1978,7 @@ export interface components {
        * Verdict
        * @enum {string}
        */
-      verdict: 'durable' | 'buzz probable' | 'incertain';
+      verdict: 'durable' | 'buzz' | 'uncertain';
       /** Note */
       note: string;
     };
@@ -982,8 +2038,16 @@ export interface components {
      * @description Fiche complète ; série, preuves et points de vigilance : Data/IA seulement.
      */
     TrendDetailRead: {
-      /** Id */
-      id: string;
+      /**
+       * Id
+       * @description Identifiant entier stable (Data/IA)
+       */
+      id: number;
+      /**
+       * Slug
+       * @description Nom technique lisible, jamais un identifiant
+       */
+      slug: string;
       /** Name */
       name: string;
       /** Family */
@@ -1000,19 +2064,14 @@ export interface components {
       score: number | null;
       /**
        * V1 Verdict
-       * @description Verdict de la règle V1 (`buzz`…)
+       * @description Verdict de la règle V1 (`durable`, `buzz`)
        */
       v1_verdict: string | null;
       /**
        * Confidence
-       * @description Niveau de confiance Data/IA
+       * @description Confiance Data/IA
        */
-      confidence: string | null;
-      /**
-       * Aisle
-       * @description Rayon du magasin 3D
-       */
-      aisle: string | null;
+      confidence: ('high' | 'medium' | 'low') | null;
       /**
        * Indicators
        * @description Indicateurs bruts, clés de GET /report (`indicators`)
@@ -1039,10 +2098,10 @@ export interface components {
       analysis: components['schemas']['TrendAnalysisRead'] | null;
       /**
        * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données servies
@@ -1068,10 +2127,10 @@ export interface components {
     TrendListRead: {
       /**
        * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données servies
@@ -1091,8 +2150,16 @@ export interface components {
      * @description Un arôme. `status` et `score` sont null en repli CSV (aucun modèle).
      */
     TrendRead: {
-      /** Id */
-      id: string;
+      /**
+       * Id
+       * @description Identifiant entier stable (Data/IA)
+       */
+      id: number;
+      /**
+       * Slug
+       * @description Nom technique lisible, jamais un identifiant
+       */
+      slug: string;
       /** Name */
       name: string;
       /** Family */
@@ -1109,19 +2176,14 @@ export interface components {
       score: number | null;
       /**
        * V1 Verdict
-       * @description Verdict de la règle V1 (`buzz`…)
+       * @description Verdict de la règle V1 (`durable`, `buzz`)
        */
       v1_verdict: string | null;
       /**
        * Confidence
-       * @description Niveau de confiance Data/IA
+       * @description Confiance Data/IA
        */
-      confidence: string | null;
-      /**
-       * Aisle
-       * @description Rayon du magasin 3D
-       */
-      aisle: string | null;
+      confidence: ('high' | 'medium' | 'low') | null;
       /**
        * Indicators
        * @description Indicateurs bruts, clés de GET /report (`indicators`)
@@ -1154,10 +2216,10 @@ export interface components {
     TrendReportRead: {
       /**
        * Origin
-       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle
+       * @description `data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache` : résultats pré-calculés de Data/IA (prévisions)
        * @enum {string}
        */
-      origin: 'data_ai' | 'csv_fallback';
+      origin: 'data_ai' | 'csv_fallback' | 'cache';
       /**
        * Data Date
        * @description Date des données servies
@@ -1187,6 +2249,17 @@ export interface components {
       input?: unknown;
       /** Context */
       ctx?: Record<string, never>;
+    };
+    /** VerdictReliability */
+    VerdictReliability: {
+      /** Coverage */
+      coverage?: number | null;
+      /** Cases */
+      cases?: number | null;
+      /** Accuracy */
+      accuracy?: number | null;
+      /** Accuracy Ci95 */
+      accuracy_ci95?: number[] | null;
     };
   };
   responses: never;
@@ -1357,8 +2430,8 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
-        /** @description Identifiant de l'arôme */
-        trend_id: string;
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
       };
       cookie?: never;
     };
@@ -1418,8 +2491,8 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
-        /** @description Identifiant de l'arôme */
-        trend_id: string;
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
       };
       cookie?: never;
     };
@@ -1525,182 +2598,6 @@ export interface operations {
       };
     };
   };
-  list_links_api_v1_showroom_links_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ShowroomLinkRead'][];
-        };
-      };
-      /** @description Base ou source de données injoignable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorRead'];
-        };
-      };
-    };
-  };
-  create_link_api_v1_showroom_links_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ShowroomLinkCreate'];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ShowroomLinkCreatedRead'];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['HTTPValidationError'];
-        };
-      };
-      /** @description Base ou source de données injoignable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorRead'];
-        };
-      };
-    };
-  };
-  revoke_link_api_v1_showroom_links__link_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        link_id: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Ressource inconnue */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorRead'];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['HTTPValidationError'];
-        };
-      };
-      /** @description Base ou source de données injoignable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorRead'];
-        };
-      };
-    };
-  };
-  read_showroom_api_v1_showroom__token__get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        token: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ShowroomRead'];
-        };
-      };
-      /** @description Ressource inconnue */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorRead'];
-        };
-      };
-      /** @description Lien showroom expiré ou révoqué */
-      410: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorRead'];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['HTTPValidationError'];
-        };
-      };
-      /** @description Base ou source de données injoignable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorRead'];
-        };
-      };
-    };
-  };
   simulate_api_v1_simulate_post: {
     parameters: {
       query?: never;
@@ -1721,6 +2618,556 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['SimulationRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+      /** @description Base ou source de données injoignable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+    };
+  };
+  read_forecast_api_v1_trends__trend_id__forecast_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | 'WORLD'
+          | 'FR'
+          | 'GB'
+          | 'DE'
+          | 'ES'
+          | 'IT'
+          | 'CH'
+          | 'US'
+          | 'CA'
+          | 'BR'
+          | 'MX'
+          | 'JP'
+          | 'KR'
+          | 'IN'
+          | 'TH'
+          | 'AU';
+      };
+      header?: never;
+      path: {
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_ForecastCard_'];
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  list_forecasts_api_v1_forecasts_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | 'WORLD'
+          | 'FR'
+          | 'GB'
+          | 'DE'
+          | 'ES'
+          | 'IT'
+          | 'CH'
+          | 'US'
+          | 'CA'
+          | 'BR'
+          | 'MX'
+          | 'JP'
+          | 'KR'
+          | 'IN'
+          | 'TH'
+          | 'AU';
+        horizon_months?: 3 | 6 | 12;
+        confidence?: ('high' | 'medium' | 'low') | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_list_ForecastItem__'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_scenarios_api_v1_trends__trend_id__scenarios_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | 'WORLD'
+          | 'FR'
+          | 'GB'
+          | 'DE'
+          | 'ES'
+          | 'IT'
+          | 'CH'
+          | 'US'
+          | 'CA'
+          | 'BR'
+          | 'MX'
+          | 'JP'
+          | 'KR'
+          | 'IN'
+          | 'TH'
+          | 'AU';
+      };
+      header?: never;
+      path: {
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_ScenarioCard_'];
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_radar_api_v1_diffusion_radar_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | (
+              | 'WORLD'
+              | 'FR'
+              | 'GB'
+              | 'DE'
+              | 'ES'
+              | 'IT'
+              | 'CH'
+              | 'US'
+              | 'CA'
+              | 'BR'
+              | 'MX'
+              | 'JP'
+              | 'KR'
+              | 'IN'
+              | 'TH'
+              | 'AU'
+            )
+          | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_list_RadarItem__'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_priorities_api_v1_priorities_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | 'WORLD'
+          | 'FR'
+          | 'GB'
+          | 'DE'
+          | 'ES'
+          | 'IT'
+          | 'CH'
+          | 'US'
+          | 'CA'
+          | 'BR'
+          | 'MX'
+          | 'JP'
+          | 'KR'
+          | 'IN'
+          | 'TH'
+          | 'AU';
+        segment?:
+          ('boissons' | 'laitier' | 'sucre' | 'sale' | 'nutrition') | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_Priorities_'];
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_region_priorities_api_v1_regions__region__priorities_get: {
+    parameters: {
+      query?: {
+        segment?:
+          ('boissons' | 'laitier' | 'sucre' | 'sale' | 'nutrition') | null;
+      };
+      header?: never;
+      path: {
+        region: 'europe' | 'ameriques' | 'asie_pacifique';
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_RegionPriorities_'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_signals_api_v1_signals_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | 'WORLD'
+          | 'FR'
+          | 'GB'
+          | 'DE'
+          | 'ES'
+          | 'IT'
+          | 'CH'
+          | 'US'
+          | 'CA'
+          | 'BR'
+          | 'MX'
+          | 'JP'
+          | 'KR'
+          | 'IN'
+          | 'TH'
+          | 'AU';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_Signals_'];
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_countries_api_v1_trends__trend_id__countries_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_list_CountryForecast__'];
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_reliability_api_v1_reliability_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ForecastRead_Reliability_'];
+        };
+      };
+    };
+  };
+  read_ai_health_api_v1_ai_health_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AiHealth'];
+        };
+      };
+      /** @description Base ou source de données injoignable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+    };
+  };
+  read_insight_api_v1_trends__trend_id__insight_get: {
+    parameters: {
+      query?: {
+        focus?: 'complete' | 'trend' | 'buzz' | 'emerging' | 'business';
+        use_llm?: boolean;
+      };
+      header?: never;
+      path: {
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Insight'];
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+      /** @description Base ou source de données injoignable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+    };
+  };
+  ask_api_v1_ask_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AskCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AskRead'];
         };
       };
       /** @description Validation Error */

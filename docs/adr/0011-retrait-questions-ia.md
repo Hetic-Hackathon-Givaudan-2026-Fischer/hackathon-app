@@ -1,6 +1,6 @@
 # 0011. Retirer les questions posées à l'IA
 
-- Statut : acceptée
+- Statut : acceptée (règle « pas d'Ollama » levée par [0016](0016-previsions-cache-ia-data.md))
 - Date : 2026-11-12
 - Décideurs : Arnaud Fischer
 
@@ -25,6 +25,6 @@ Règles :
 
 ## Conséquences
 
-- Positives : Docker seul prérequis ; `DATA_AI_URL` ne sert plus qu'aux tendances ; moins de code à maintenir.
+- Positives : Docker seul prérequis ; moins de code à maintenir. Depuis les ADR [0014](0014-insight-ia-generative.md) et [0016](0016-previsions-cache-ia-data.md), `DATA_AI_URL` sert aussi aux prévisions et à l'IA générative de Data/IA (Ollama tourne chez Data/IA, dans Compose), toujours sans table `questions`.
 - Négatives, à accepter : une base déjà créée garde sa table `questions` (inutile, sans effet) ; `DROP TABLE questions;` pour la retirer.
 - À revoir si : le prototype a besoin d'une IA générative (résumé, chat sur les tendances).

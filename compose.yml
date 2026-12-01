@@ -134,21 +134,48 @@ services:
         condition: service_healthy
 
   # L'API Data/IA (FlavorTrends), image publiée sur GHCR par le dépôt Matcha-Data
-  # à chaque push sur main (ADR 0015). Tirée, jamais construite ici : --build ne
-  # la concerne pas. pull_policy always : la dernière version de main à chaque up
+  # (ADR 0015). Tirée, jamais construite ici : --build ne la concerne pas. Tag
+  # figé sur le contrat v2 (ADR 0017) : un push sur leur main ne change rien ici
   data:
-    image: ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:latest
-    pull_policy: always
+    image: ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.1.0
+    pull_policy: missing
     environment:
-      # Explications IA : Ollama de la machine hôte, s'il tourne (sinon, le reste marche)
-      OLLAMA_HOST: http://host.docker.internal:11434
-      HEALTHCHECK_URL: http://localhost:8000/api/v1/health
-    extra_hosts:
-      - host.docker.internal:host-gateway
+      # Textes IA (insight, ask) : le service « ollama » ci-dessous (ADR 0016).
+      # Sans lui, Data/IA répond quand même, avec des textes calculés
+      OLLAMA_HOST: http://ollama:11434
+      LLM_MODEL: &llm-model ${LLM_MODEL:-qwen2.5:1.5b}
+      HEALTHCHECK_URL: http://localhost:8000/api/v2/health
     # Remplace celui de l'image (30 s) : même rythme que les autres services
     healthcheck: *python-healthcheck
     ports:
       - 127.0.0.1:8000:8000
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  # LLM local de Data/IA (CPU). Pas de port publié : un Ollama de l'hôte occupe
+  # souvent déjà le 11434. Modèles gardés dans le volume « ollama »
+  ollama:
+    image: ollama/ollama:0.5.7
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      <<: *healthcheck-timing
+      test: ['CMD', 'ollama', 'list']
+
+  # Télécharge le modèle au premier lancement (~1 Go), puis s'arrête. La stack
+  # démarre sans l'attendre : d'ici là, les textes IA sont des textes calculés
+  ollama-pull:
+    image: ollama/ollama:0.5.7
+    command: ['pull', *llm-model]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    volumes:
+      - ollama:/root/.ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: 'no'
 
   db:
     image: postgres:17
@@ -171,3 +198,7 @@ services:
       # vrai serveur démarré, pas au milieu du seed
       test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U app -d app']
       start_period: 60s
+
+volumes:
+  # Modèles Ollama : téléchargés une fois, gardés entre les relances
+  ollama:

@@ -1,7 +1,10 @@
 """Faux partagés par les tests : implémentent les Protocols sans base ni réseau."""
 
+from collections.abc import Awaitable, Callable
 from dataclasses import asdict, replace
 from datetime import UTC, date, datetime
+from itertools import count
+from typing import Any
 
 from app.core.errors import (
     DatabaseUnavailableError,
@@ -14,10 +17,8 @@ from app.services.ports import (
     DataStatus,
     ModelMetrics,
     NewDataIssue,
-    NewShowroomLink,
     Origin,
     ProductShare,
-    ShowroomLinkRecord,
     SimulationInput,
     SimulationResult,
     Sourced,
@@ -42,19 +43,23 @@ DATA_DATE = date(2026, 11, 10)
 FETCHED_AT = datetime(2026, 11, 12, 9, 0, tzinfo=UTC)
 
 
+_TREND_IDS = count(1)
+
+
 def make_trend(
-    trend_id: str,
+    slug: str,
     family: str = "epice",
     status: str | None = None,
     score: float | None = None,
     name: str | None = None,
     **indicators: float | None,
 ) -> TrendRecord:
-    """Un arôme de test ; indicateurs non précisés : absents (None)."""
+    """Un arôme de test, d'identifiant unique ; indicateurs non précisés : None."""
     values = dict.fromkeys(INDICATOR_KEYS) | indicators
     return TrendRecord(
-        id=trend_id,
-        name=name or trend_id.capitalize(),
+        id=next(_TREND_IDS),
+        slug=slug,
+        name=name or slug.capitalize(),
         family=family,
         indicators=values,
         status=status,
@@ -65,8 +70,8 @@ def make_trend(
 def with_product_types(trend: TrendRecord, main: str, *others: str) -> TrendRecord:
     """L'arôme présent dans `main` (type principal) et `others`."""
     shares = tuple(
-        ProductShare(type_id, type_id.capitalize(), 10, 0.5, "produits")
-        for type_id in (main, *others)
+        ProductShare(code, code.capitalize(), 10, 0.5, "products")
+        for code in (main, *others)
     )
     return replace(trend, main_product_type=main, product_types=shares)
 
@@ -106,7 +111,7 @@ class FakeTrendSource:
         self._check()
         return Sourced(list(self.trends), self._status)
 
-    async def get_trend(self, trend_id: str) -> Sourced[TrendRecord]:
+    async def get_trend(self, trend_id: int) -> Sourced[TrendRecord]:
         self._check()
         for trend in self.trends:
             if trend.id == trend_id:
@@ -145,7 +150,7 @@ class FakeSimulator:
         return self._result
 
 
-# --- Signalements et showroom -----------------------------------------------------
+# --- Signalements -----------------------------------------------------------------
 
 
 class FakeDataIssueRepository:
@@ -163,49 +168,11 @@ class FakeDataIssueRepository:
         return row
 
 
-class FakeShowroomLinkRepository:
-    """Garde aussi le hash du jeton, pour vérifier qu'aucun jeton clair n'entre."""
+class FailingSource:
+    """ForecastSource ou AiAssistant dont chaque appel échoue (Data/IA coupée)."""
 
-    def __init__(self) -> None:
-        self.rows: dict[int, ShowroomLinkRecord] = {}
-        self.hashes: dict[str, int] = {}
+    def __getattr__(self, name: str) -> Callable[..., Awaitable[Any]]:
+        async def fail(*_: Any) -> Any:
+            raise DataSourceUnavailableError("injoignable (ConnectError)")
 
-    async def add(self, link: NewShowroomLink) -> ShowroomLinkRecord:
-        record = ShowroomLinkRecord(
-            id=len(self.rows) + 1,
-            client_label=link.client_label,
-            families=link.families,
-            expires_at=link.expires_at,
-            revoked_at=None,
-            created_at=datetime.now(UTC),
-        )
-        self.rows[record.id] = record
-        self.hashes[link.token_hash] = record.id
-        return record
-
-    async def list_all(self) -> list[ShowroomLinkRecord]:
-        return sorted(self.rows.values(), key=lambda row: row.id, reverse=True)
-
-    async def get(self, link_id: int) -> ShowroomLinkRecord | None:
-        return self.rows.get(link_id)
-
-    async def find_by_hash(self, token_hash: str) -> ShowroomLinkRecord | None:
-        link_id = self.hashes.get(token_hash)
-        return self.rows.get(link_id) if link_id else None
-
-    async def revoke(self, link_id: int, at: datetime) -> ShowroomLinkRecord | None:
-        if link_id not in self.rows:
-            return None
-        self.rows[link_id] = replace(self.rows[link_id], revoked_at=at)
-        return self.rows[link_id]
-
-
-class FakeTokenGenerator:
-    """Jetons prévisibles : token-1, token-2…"""
-
-    def __init__(self) -> None:
-        self.count = 0
-
-    def new_token(self) -> str:
-        self.count += 1
-        return f"token-{self.count}"
+        return fail

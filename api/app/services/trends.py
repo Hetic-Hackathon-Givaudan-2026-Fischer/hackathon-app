@@ -61,7 +61,7 @@ class FamilyStat:
 class ProductTypeStat:
     """Un type de produit : arômes dont c'est le type principal, ou l'un des types."""
 
-    id: str
+    code: str
     label: str
     main_count: int
     any_count: int
@@ -86,7 +86,7 @@ def fold(text: str) -> str:
 def _has_product_type(trend: TrendRecord, product_type: str) -> bool:
     """Type principal ou secondaire, comme le filtre `category` de Data/IA."""
     return trend.main_product_type == product_type or any(
-        share.id == product_type for share in trend.product_types
+        share.code == product_type for share in trend.product_types
     )
 
 
@@ -98,7 +98,7 @@ def _matches(trend: TrendRecord, query: TrendQuery) -> bool:
     if query.product_type and not _has_product_type(trend, query.product_type):
         return False
     needle = fold(query.search or "")
-    return not needle or needle in fold(trend.name) or needle in fold(trend.id)
+    return not needle or needle in fold(trend.name) or needle in fold(trend.slug)
 
 
 def filter_trends(
@@ -163,11 +163,11 @@ def product_type_stats(trends: Iterable[TrendRecord]) -> list[ProductTypeStat]:
     for trend in trends:
         main[trend.main_product_type] += 1
         for share in trend.product_types:
-            labels.setdefault(share.id, share.label)
-            present[share.id] += 1
+            labels.setdefault(share.code, share.label)
+            present[share.code] += 1
     stats = [
-        ProductTypeStat(type_id, label, main[type_id], present[type_id])
-        for type_id, label in labels.items()
+        ProductTypeStat(code, label, main[code], present[code])
+        for code, label in labels.items()
     ]
     return sorted(stats, key=lambda stat: (-stat.any_count, stat.label))
 

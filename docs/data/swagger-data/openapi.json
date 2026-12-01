@@ -2,15 +2,15 @@
   "openapi": "3.1.0",
   "info": {
     "title": "FlavorTrends · API Data",
-    "description": "\nTendances d'arômes calculées sur **données réelles** (Google Trends, Open Food Facts, presse, réseaux, Wikipédia).\n\n- **V1** = règle simple « gros pic = buzz » (premier résultat).\n- **V2** = régression logistique validée en leave-one-flavor-out (modèle du prototype).\n- **MiroFish** = simulation séparée, `null` tant qu'aucune simulation n'a été exécutée.\n\n### Quelle route pour quoi ?\n| Besoin côté Tech | Route |\n|---|---|\n| Vérifier que l'API répond et la date des données | `GET /api/v1/health` |\n| Liste des 102 arômes (dashboard, rayons du supermarché 3D) | `GET /api/v1/trends` |\n| Fiche détaillée d'un arôme (courbe, preuves, points de vigilance) | `GET /api/v1/trends/{trend_id}` |\n| Fiabilité du modèle (panneau « validation ») | `GET /api/v1/model-metrics` |\n| Calculatrice « et si… » (variables saisies à la main) | `POST /api/v1/simulate` |\n| Indicateurs métier des 102 arômes (buzz score, trend status…) | `GET /api/v1/ai/indicators` |\n| Explication en langage simple d'un arôme (LLM local) | `GET /api/v1/trends/{trend_id}/insight` |\n\n### Erreurs\nToutes les erreurs renvoient un JSON `{\"detail\": \"...\"}`.\n`404` = identifiant inconnu · `422` = paramètre invalide (détail par champ) ·\n`503` = données ou modèle absents côté serveur · `500` = erreur inattendue (le champ `error` donne le type).\n\nLes données sont recalculées chaque nuit (3 h) ; `generated_at` (UTC) indique leur date.\n",
-    "version": "1.2.0"
+    "description": "\nTendances d'arômes calculées sur **données réelles** (Google Trends, Open Food Facts, presse, réseaux, Wikipédia).\n\n### Règles du contrat\n- Un arôme a un **`id` entier** stable (`GET /api/v2/flavors`) ; le `slug` est un champ lisible, jamais un identifiant.\n  Tout objet qui désigne un arôme porte `flavor_id` (entier) et `flavor_name`.\n- Clés et codes en anglais ; libellés et textes en français (`*_label`, `reason`, `texts`…).\n- Évolutions et probabilités en **ratio** (0.12 = +12 %) ; mois au format `YYYY-MM` (suffixe `_month`).\n- Erreurs : `{\"detail\": \"…\", \"code\": \"…\"}`. `flavor_not_found` (404, identifiant inconnu), `no_forecast` (404, arôme\n  connu sans prévision dans ce pays), `data_missing` (503), `unauthorized` (401), `internal_error` (500).\n  Les 422 (paramètre invalide) gardent le format FastAPI.\n- Clé `X-API-Key` exigée si le serveur définit `API_KEY`.\n\n### Délais\nRéponses immédiates (données pré-calculées), sauf l'IA sur processeur : `POST /ask` 10 à 50 s (`use_llm=false` :\nimmédiat), `/flavors/{id}/insight` 20 à 80 s la première fois, puis en cache.\n\nLes données sont celles de `data/sample` au moment du build de l'image ; `generated_at` (UTC) donne leur date.\n",
+    "version": "2.1.0"
   },
   "paths": {
-    "/api/v1/health": {
+    "/api/v2/health": {
       "get": {
         "tags": ["Système"],
-        "summary": "État de l'API et date des données",
-        "operationId": "health_api_v1_health_get",
+        "summary": "État de l'API et date des données (sans clé)",
+        "operationId": "health_api_v2_health_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -23,21 +23,29 @@
             }
           },
           "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
                 }
               }
             }
           },
           "500": {
-            "description": "Erreur inattendue",
+            "description": "Erreur inattendue, détail dans le journal du serveur",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
                 }
               }
             }
@@ -45,15 +53,20 @@
         }
       }
     },
-    "/api/v1/trends": {
+    "/api/v2/flavors": {
       "get": {
         "tags": ["Données"],
-        "summary": "Liste des arômes (dashboard et supermarché 3D)",
-        "description": "Route principale pour le front. Filtres optionnels, insensibles à la casse : `category` = identifiant d'un des 14 types de produits (ex. `glaces`, `desserts-lactes`) ; renvoie les arômes associés à ce type (principal ou secondaire). `status` = partie du statut (ex. `buzz`, `stable`). `include_series=true` ajoute la courbe de 104 semaines à chaque arôme (réponse plus lourde).",
-        "operationId": "list_trends_api_v1_trends_get",
+        "summary": "Liste des arômes",
+        "description": "Filtres en égalité stricte : `product_type` = code d'un type (principal ou secondaire), `status` = code.",
+        "operationId": "list_flavors_api_v2_flavors_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
-            "name": "category",
+            "name": "product_type",
             "in": "query",
             "required": false,
             "schema": {
@@ -65,7 +78,7 @@
                   "type": "null"
                 }
               ],
-              "title": "Category"
+              "title": "Product Type"
             }
           },
           {
@@ -75,6 +88,15 @@
             "schema": {
               "anyOf": [
                 {
+                  "enum": [
+                    "durable_rise",
+                    "buzz_rise",
+                    "uncertain_rise",
+                    "seasonal_rise",
+                    "declining",
+                    "stable",
+                    "insufficient_volume"
+                  ],
                   "type": "string"
                 },
                 {
@@ -82,16 +104,6 @@
                 }
               ],
               "title": "Status"
-            }
-          },
-          {
-            "name": "include_series",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "default": false,
-              "title": "Include Series"
             }
           }
         ],
@@ -101,25 +113,19 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TrendList"
+                  "$ref": "#/components/schemas/FlavorList"
                 }
               }
             }
           },
-          "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erreur inattendue",
-            "content": {
-              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 }
@@ -127,11 +133,49 @@
             }
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
             "content": {
               "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -139,11 +183,226 @@
         }
       }
     },
-    "/api/v1/product-types": {
+    "/api/v2/flavors/{flavor_id}": {
       "get": {
         "tags": ["Données"],
-        "summary": "Les 14 types de produits (rayons 3D) et leur nombre d'arômes",
-        "operationId": "product_types_api_v1_product_types_get",
+        "summary": "Fiche complète d'un arôme (avec sa courbe)",
+        "operationId": "get_flavor_api_v2_flavors__flavor_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "flavor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
+              "examples": [26],
+              "title": "Flavor Id"
+            },
+            "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlavorDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/flavors/{flavor_id}/packet": {
+      "get": {
+        "tags": ["Données"],
+        "summary": "Fiche Markdown prête pour MiroFish",
+        "operationId": "get_packet_api_v2_flavors__flavor_id__packet_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "flavor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
+              "examples": [26],
+              "title": "Flavor Id"
+            },
+            "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fiche Markdown",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {}
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/product-types": {
+      "get": {
+        "tags": ["Données"],
+        "summary": "Les 14 types de produits et leur nombre d'arômes",
+        "operationId": "product_types_api_v2_product_types_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -154,170 +413,66 @@
                     "$ref": "#/components/schemas/ProductTypeCount"
                   },
                   "type": "array",
-                  "title": "Response 200 Product Types Api V1 Product Types Get"
+                  "title": "Response Product Types Api V2 Product Types Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
                 }
               }
             }
           },
           "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
                 }
               }
             }
           },
           "500": {
-            "description": "Erreur inattendue",
+            "description": "Erreur inattendue, détail dans le journal du serveur",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
                 }
               }
             }
           }
-        }
-      }
-    },
-    "/api/v1/trends/{trend_id}": {
-      "get": {
-        "tags": ["Données"],
-        "summary": "Fiche complète d'un arôme (rapport détaillé)",
-        "description": "`trend_id` = identifiant anglais en minuscules, tel que renvoyé par /trends (ex. `matcha`, `curry`, `dragon_fruit`). Inclut la courbe Google Trends.",
-        "operationId": "get_trend_api_v1_trends__trend_id__get",
-        "parameters": [
+        },
+        "security": [
           {
-            "name": "trend_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Trend Id"
-            }
+            "APIKeyHeader": []
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Trend"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Identifiant inconnu",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erreur inattendue",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
+        ]
       }
     },
-    "/api/v1/trends/{trend_id}/packet": {
-      "get": {
-        "tags": ["Données"],
-        "summary": "Fiche Markdown prête pour MiroFish",
-        "operationId": "get_packet_api_v1_trends__trend_id__packet_get",
-        "parameters": [
-          {
-            "name": "trend_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Trend Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Fiche au format Markdown",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Identifiant inconnu",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erreur inattendue",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/model-metrics": {
+    "/api/v2/model-metrics": {
       "get": {
         "tags": ["Modèle"],
-        "summary": "Validation du modèle V2, comparé à V1 (matrice de confusion, F1, comparaisons)",
-        "operationId": "model_metrics_api_v1_model_metrics_get",
+        "summary": "Validation du modèle V2, comparé à V1",
+        "operationId": "model_metrics_api_v2_model_metrics_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -329,52 +484,263 @@
               }
             }
           },
-          "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
                 }
               }
             }
           },
           "500": {
-            "description": "Erreur inattendue",
+            "description": "Erreur inattendue, détail dans le journal du serveur",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
                 }
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
-    "/api/v1/ai/health": {
-      "get": {
-        "tags": ["IA"],
-        "summary": "État d'Ollama (LLM local) et modèle utilisé",
-        "operationId": "ai_health_api_v1_ai_health_get",
+    "/api/v2/simulate": {
+      "post": {
+        "tags": ["Modèle"],
+        "summary": "Probabilité V2 qu'une hausse soit durable",
+        "description": "Calculatrice « et si… ». Verdict : durable si probabilité ≥ 0,6 ; buzz si ≤ 0,4 ; sinon uncertain.",
+        "operationId": "simulate_api_v2_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                },
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                }
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
-    "/api/v1/ai/indicators": {
+    "/api/v2/ai/health": {
       "get": {
         "tags": ["IA"],
-        "summary": "Indicateurs métier des 102 arômes (instantané, sans LLM)",
-        "description": "Trend status, growth rate, buzz score, trend score, confiance. Calculés en Python à partir des données Data (aucun LLM, réponse immédiate). Définitions : voir /ai/insight.",
-        "operationId": "ai_indicators_api_v1_ai_indicators_get",
+        "summary": "État d'Ollama (LLM local) et modèle utilisé",
+        "description": "Lecture seule, toujours 200 : `reachable=false` si Ollama est arrêté. Préchargement : POST /ai/warmup.",
+        "operationId": "ai_health_api_v2_ai_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiHealth"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v2/ai/warmup": {
+      "post": {
+        "tags": ["IA"],
+        "summary": "Charge le modèle en mémoire avant la première question",
+        "operationId": "ai_warmup_api_v2_ai_warmup_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiWarmup"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v2/ai/indicators": {
+      "get": {
+        "tags": ["IA"],
+        "summary": "Indicateurs métier des arômes (sans LLM, immédiat)",
+        "operationId": "ai_indicators_api_v2_ai_indicators_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -385,49 +751,85 @@
                     "$ref": "#/components/schemas/Indicators"
                   },
                   "type": "array",
-                  "title": "Response 200 Ai Indicators Api V1 Ai Indicators Get"
+                  "title": "Response Ai Indicators Api V2 Ai Indicators Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
                 }
               }
             }
           },
           "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
                 }
               }
             }
           },
           "500": {
-            "description": "Erreur inattendue",
+            "description": "Erreur inattendue, détail dans le journal du serveur",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
                 }
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
       }
     },
-    "/api/v1/trends/{trend_id}/insight": {
+    "/api/v2/flavors/{flavor_id}/insight": {
       "get": {
         "tags": ["IA"],
-        "summary": "Explication métier d'un arôme par l'AI Trend Analyst (LLM local Ollama)",
-        "description": "Les chiffres et le statut sont calculés en Python ; le LLM ne rédige que le texte. Première génération : 20 à 60 s sur CPU, puis réponse instantanée (cache, invalidé à chaque recalcul nocturne des données). Si Ollama est indisponible, la réponse arrive quand même avec un texte modèle (`generated_by: fallback`) et la raison dans `llm_error`.\n\n`focus` : complete (défaut), trend, buzz, emerging, business. `refresh=true` force une nouvelle génération. `use_llm=false` = texte modèle immédiat.",
-        "operationId": "trend_insight_api_v1_trends__trend_id__insight_get",
+        "summary": "Explication métier d'un arôme rédigée par le LLM local",
+        "description": "Chiffres calculés en Python, texte rédigé par le LLM : 20 à 80 s la première fois sur processeur, puis cache.\nOllama indisponible : texte modèle (`generated_by: fallback`).",
+        "operationId": "flavor_insight_api_v2_flavors__flavor_id__insight_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
         "parameters": [
           {
-            "name": "trend_id",
+            "name": "flavor_id",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string",
-              "title": "Trend Id"
-            }
+              "type": "integer",
+              "minimum": 1,
+              "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
+              "examples": [26],
+              "title": "Flavor Id"
+            },
+            "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)"
           },
           {
             "name": "focus",
@@ -438,16 +840,6 @@
               "type": "string",
               "default": "complete",
               "title": "Focus"
-            }
-          },
-          {
-            "name": "refresh",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "default": false,
-              "title": "Refresh"
             }
           },
           {
@@ -472,30 +864,28 @@
               }
             }
           },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "404": {
-            "description": "Identifiant inconnu",
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Erreur inattendue",
-            "content": {
-              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 }
@@ -503,11 +893,49 @@
             }
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
             "content": {
               "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -515,17 +943,17 @@
         }
       }
     },
-    "/api/v1/simulate": {
+    "/api/v2/ask": {
       "post": {
-        "tags": ["Modèle"],
-        "summary": "Probabilité V2 qu'une hausse soit durable, pour des variables données",
-        "description": "Calculatrice « et si… » : ne renvoie PAS les données des arômes (pour ça : GET /api/v1/trends). V2 n'utilise que pic_ratio, volatilite_26s, acceleration et croissance_13s. Verdict : durable si probabilité ≥ 0,6 ; buzz probable si ≤ 0,4 ; sinon incertain.",
-        "operationId": "simulate_api_v1_simulate_post",
+        "tags": ["IA"],
+        "summary": "Une question en français, une réponse appuyée sur des faits",
+        "description": "Faits numérotés [F1]… calculés par le projet ; le LLM local rédige en les citant, sa réponse est refusée si\nelle invente un chiffre. Ollama absent ou trop lent : réponse calculée. `use_llm=false` : immédiat.\nAvec l'IA : 10 à 50 s sur processeur (chargement du modèle compris).",
+        "operationId": "ask_api_v2_ask_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SimulationRequest"
+                "$ref": "#/components/schemas/AskRequest"
               }
             }
           },
@@ -537,25 +965,168 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SimulationResponse"
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                },
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
                 }
               }
             }
           },
           "503": {
-            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
             "content": {
               "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v2/flavors/{flavor_id}/forecast": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Prévision d'un arôme à 3, 6 et 12 mois",
+        "description": "404 `flavor_not_found` : identifiant inconnu. 404 `no_forecast` : arôme trop peu recherché dans ce pays.",
+        "operationId": "flavor_forecast_api_v2_flavors__flavor_id__forecast_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "flavor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
+              "examples": [26],
+              "title": "Flavor Id"
+            },
+            "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)"
+          },
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastCard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           },
-          "500": {
-            "description": "Erreur inattendue",
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
             "content": {
               "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 }
@@ -563,27 +1134,1179 @@
             }
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
             "content": {
               "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           }
         }
       }
+    },
+    "/api/v2/forecasts": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Arômes d'un pays classés par évolution prévue",
+        "description": "`confidence=high` : directions les plus fiables (≈ 98 % justes à 3 mois sur 2019-2025).",
+        "operationId": "forecasts_api_v2_forecasts_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          },
+          {
+            "name": "horizon_months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [3, 6, 12],
+              "type": "integer",
+              "default": 3,
+              "title": "Horizon Months"
+            }
+          },
+          {
+            "name": "confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["high", "medium", "low"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confidence"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ForecastItem"
+                  },
+                  "title": "Response Forecasts Api V2 Forecasts Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/flavors/{flavor_id}/scenarios": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Scénarios haut, central et bas à 12 mois",
+        "description": "Texte rédigé à l'avance par le LLM local et contrôlé ; sinon texte calculé (`generated_by: fallback`).",
+        "operationId": "flavor_scenarios_api_v2_flavors__flavor_id__scenarios_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "flavor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
+              "examples": [26],
+              "title": "Flavor Id"
+            },
+            "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)"
+          },
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioCard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/diffusion/radar": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Arômes qui décollent dans un pays meneur, pas encore dans ses suiveurs",
+        "description": "`geo` filtre sur le pays suiveur (`follower_geo`).",
+        "operationId": "diffusion_radar_api_v2_diffusion_radar_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "WORLD",
+                    "FR",
+                    "GB",
+                    "DE",
+                    "ES",
+                    "IT",
+                    "CH",
+                    "US",
+                    "CA",
+                    "BR",
+                    "MX",
+                    "JP",
+                    "KR",
+                    "IN",
+                    "TH",
+                    "AU"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RadarItem"
+                  },
+                  "title": "Response Diffusion Radar Api V2 Diffusion Radar Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/priorities": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Que faire de chaque arôme dans un pays (act, watch, caution, decline)",
+        "operationId": "priorities_api_v2_priorities_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          },
+          {
+            "name": "segment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["boissons", "laitier", "sucre", "sale", "nutrition"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Segment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Priorities"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/regions/{region}/priorities": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Une région : pour chaque arôme, les pays où agir",
+        "operationId": "region_priorities_api_v2_regions__region__priorities_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "region",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": ["europe", "ameriques", "asie_pacifique"],
+              "type": "string",
+              "title": "Region"
+            }
+          },
+          {
+            "name": "segment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["boissons", "laitier", "sucre", "sale", "nutrition"],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Segment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionPriorities"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/signals": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Ce mois-ci dans un pays : directions sûres, hausses durables ou buzz",
+        "operationId": "signals_api_v2_signals_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Signals"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/flavors/{flavor_id}/countries": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Un arôme dans tous les pays où il est prévu",
+        "operationId": "flavor_countries_api_v2_flavors__flavor_id__countries_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "flavor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
+              "examples": [26],
+              "title": "Flavor Id"
+            },
+            "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CountryForecast"
+                  },
+                  "title": "Response Flavor Countries Api V2 Flavors  Flavor Id  Countries Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`flavor_not_found` : identifiant inconnu ; `no_forecast` : arôme connu, pas de prévision dans ce pays",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Arôme inconnu : 999 (identifiants : GET /api/v2/flavors)",
+                  "code": "flavor_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètre ou corps invalide : `loc` donne le champ, `msg` la raison",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": [
+                    {
+                      "type": "literal_error",
+                      "loc": ["query", "geo"],
+                      "msg": "Input should be 'WORLD', 'FR', …",
+                      "input": "XX"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/reliability": {
+      "get": {
+        "tags": ["Prévisions"],
+        "summary": "Fiabilité mesurée de tout ce que l'API affirme (test 2019-2025)",
+        "operationId": "reliability_api_v2_reliability_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reliability"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clé d'API absente ou invalide (en-tête X-API-Key)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Clé d'API absente ou invalide",
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Résultats jamais calculés sur ce serveur : ne pas réessayer en boucle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Résultats absents (previsions.json) : lancez flavortrends forecast / v4 / diffusion",
+                  "code": "data_missing"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue, détail dans le journal du serveur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "detail": "Erreur interne de l'API",
+                  "code": "internal_error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
     }
   },
   "components": {
     "schemas": {
-      "ErrorResponse": {
+      "Action": {
         "properties": {
-          "detail": {
+          "level": {
             "type": "string",
-            "title": "Detail",
-            "examples": ["Arôme inconnu : pitaya"]
+            "enum": ["act", "watch", "caution", "decline", "neutral"],
+            "title": "Level"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "measured_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Accuracy"
+          },
+          "accuracy_horizon_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy Horizon Months"
+          },
+          "evidence_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Note"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": ["level", "label", "reason"],
+        "title": "Action"
+      },
+      "AiHealth": {
+        "properties": {
+          "reachable": {
+            "type": "boolean",
+            "title": "Reachable"
+          },
+          "host": {
+            "type": "string",
+            "title": "Host"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "model_installed": {
+            "type": "boolean",
+            "title": "Model Installed"
+          },
+          "installed_models": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Installed Models"
           },
           "error": {
             "anyOf": [
@@ -594,20 +2317,699 @@
                 "type": "null"
               }
             ],
-            "title": "Error",
-            "description": "Type d'exception (erreurs 500 uniquement)"
+            "title": "Error"
           }
         },
         "type": "object",
-        "required": ["detail"],
+        "required": ["reachable", "host", "model", "model_installed"],
+        "title": "AiHealth"
+      },
+      "AiWarmup": {
+        "properties": {
+          "warmed": {
+            "type": "boolean",
+            "title": "Warmed",
+            "description": "false : Ollama injoignable ou modèle absent"
+          }
+        },
+        "type": "object",
+        "required": ["warmed"],
+        "title": "AiWarmup"
+      },
+      "AskFact": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "description": "Numéro du fait, cité [F1]… dans `answer`"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "flavor_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flavor Id"
+          },
+          "flavor_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flavor Slug"
+          },
+          "geo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geo"
+          }
+        },
+        "type": "object",
+        "required": ["id", "text"],
+        "title": "AskFact"
+      },
+      "AskInterpretation": {
+        "properties": {
+          "flavors": {
+            "items": {
+              "$ref": "#/components/schemas/FlavorRef"
+            },
+            "type": "array",
+            "title": "Flavors"
+          },
+          "geos": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ]
+            },
+            "type": "array",
+            "title": "Geos"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["europe", "ameriques", "asie_pacifique"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["boissons", "laitier", "sucre", "sale", "nutrition"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment"
+          },
+          "intent": {
+            "type": "string",
+            "enum": ["opportunity", "risk"],
+            "title": "Intent"
+          },
+          "horizon": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["3 mois", "6 mois", "12 mois"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon",
+            "description": "Prévision retenue d'après la date de la question (« début 2027 » -> « 3 mois »)"
+          }
+        },
+        "type": "object",
+        "required": ["flavors", "geos", "intent"],
+        "title": "AskInterpretation"
+      },
+      "AskRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Question",
+            "examples": ["Quels arômes lancer en boisson en Europe ?"]
+          },
+          "use_llm": {
+            "type": "boolean",
+            "title": "Use Llm",
+            "description": "false : réponse calculée seulement (immédiate)",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": ["question"],
+        "title": "AskRequest"
+      },
+      "AskResponse": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "interpretation": {
+            "$ref": "#/components/schemas/AskInterpretation"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "sources": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/AskFact"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "generated_by": {
+            "type": "string",
+            "enum": ["llm", "computed"],
+            "title": "Generated By"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem"
+          },
+          "seconds": {
+            "type": "number",
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "interpretation",
+          "answer",
+          "sources",
+          "facts",
+          "generated_by",
+          "attempts",
+          "seconds"
+        ],
+        "title": "AskResponse"
+      },
+      "BaselineScore": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy"
+          },
+          "balanced_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balanced Accuracy"
+          },
+          "buzz_recall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buzz Recall"
+          }
+        },
+        "type": "object",
+        "title": "BaselineScore"
+      },
+      "ConfidenceReliability": {
+        "properties": {
+          "horizon_months": {
+            "type": "integer",
+            "enum": [3, 6, 12],
+            "title": "Horizon Months"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "title": "Confidence"
+          },
+          "margin": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Margin"
+          },
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy"
+          }
+        },
+        "type": "object",
+        "required": ["horizon_months", "confidence"],
+        "title": "ConfidenceReliability"
+      },
+      "ConfusionMatrix": {
+        "properties": {
+          "durable_predicted_durable": {
+            "type": "integer",
+            "title": "Durable Predicted Durable"
+          },
+          "durable_predicted_buzz": {
+            "type": "integer",
+            "title": "Durable Predicted Buzz"
+          },
+          "buzz_predicted_durable": {
+            "type": "integer",
+            "title": "Buzz Predicted Durable"
+          },
+          "buzz_predicted_buzz": {
+            "type": "integer",
+            "title": "Buzz Predicted Buzz"
+          }
+        },
+        "type": "object",
+        "required": [
+          "durable_predicted_durable",
+          "durable_predicted_buzz",
+          "buzz_predicted_durable",
+          "buzz_predicted_buzz"
+        ],
+        "title": "ConfusionMatrix"
+      },
+      "CountryForecast": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          },
+          "horizons": {
+            "items": {
+              "$ref": "#/components/schemas/HorizonForecast"
+            },
+            "type": "array",
+            "title": "Horizons"
+          },
+          "current_rise_durability": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Durability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          }
+        },
+        "type": "object",
+        "required": ["geo", "geo_label", "flavor_name", "horizons", "action"],
+        "title": "CountryForecast"
+      },
+      "Curve": {
+        "properties": {
+          "index_base": {
+            "type": "string",
+            "title": "Index Base"
+          },
+          "history_start_month": {
+            "type": "string",
+            "title": "History Start Month"
+          },
+          "history": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "forecast_start_month": {
+            "type": "string",
+            "title": "Forecast Start Month"
+          },
+          "forecast": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Forecast"
+          },
+          "low": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Low"
+          },
+          "high": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "High"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index_base",
+          "history_start_month",
+          "history",
+          "forecast_start_month",
+          "forecast",
+          "low",
+          "high"
+        ],
+        "title": "Curve"
+      },
+      "DiffusionReliability": {
+        "properties": {
+          "lead_months_by_geo": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Lead Months By Geo",
+            "default": {}
+          },
+          "followed_12m_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Followed 12M Rate"
+          },
+          "base_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Rate"
+          }
+        },
+        "type": "object",
+        "title": "DiffusionReliability"
+      },
+      "Durability": {
+        "properties": {
+          "rise_since_month": {
+            "type": "string",
+            "title": "Rise Since Month"
+          },
+          "months_after_alert": {
+            "type": "integer",
+            "enum": [0, 3, 6],
+            "title": "Months After Alert"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": ["durable", "buzz", "uncertain"],
+            "title": "Verdict"
+          },
+          "durable_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Durable Probability"
+          },
+          "measured_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Accuracy"
+          }
+        },
+        "type": "object",
+        "required": ["rise_since_month", "months_after_alert", "verdict"],
+        "title": "Durability"
+      },
+      "DurabilityItem": {
+        "properties": {
+          "rise_since_month": {
+            "type": "string",
+            "title": "Rise Since Month"
+          },
+          "months_after_alert": {
+            "type": "integer",
+            "enum": [0, 3, 6],
+            "title": "Months After Alert"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": ["durable", "buzz", "uncertain"],
+            "title": "Verdict"
+          },
+          "durable_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Durable Probability"
+          },
+          "measured_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Accuracy"
+          },
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rise_since_month",
+          "months_after_alert",
+          "verdict",
+          "flavor_id",
+          "flavor_name"
+        ],
+        "title": "DurabilityItem"
+      },
+      "DurabilityReliability": {
+        "properties": {
+          "months_after_alert": {
+            "type": "integer",
+            "enum": [0, 3, 6],
+            "title": "Months After Alert"
+          },
+          "auc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auc"
+          },
+          "durable": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerdictReliability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "buzz": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerdictReliability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "base_durable_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Durable Rate"
+          }
+        },
+        "type": "object",
+        "required": ["months_after_alert"],
+        "title": "DurabilityReliability"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "description": "Phrase lisible, en français"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "flavor_not_found",
+              "no_forecast",
+              "data_missing",
+              "unauthorized",
+              "internal_error"
+            ],
+            "title": "Code",
+            "description": "Cas d'erreur, stable : à tester côté client"
+          }
+        },
+        "type": "object",
+        "required": ["detail", "code"],
         "title": "ErrorResponse"
       },
       "Evidence": {
         "properties": {
           "source": {
             "type": "string",
-            "title": "Source",
-            "examples": ["google_news"]
+            "title": "Source"
           },
           "date": {
             "anyOf": [
@@ -618,8 +3020,7 @@
                 "type": "null"
               }
             ],
-            "title": "Date",
-            "examples": ["2026-11-12"]
+            "title": "Date"
           },
           "title": {
             "anyOf": [
@@ -648,18 +3049,501 @@
         "required": ["source"],
         "title": "Evidence"
       },
-      "HTTPValidationError": {
+      "Flavor": {
         "properties": {
-          "detail": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [57]
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "Lisible, jamais utilisé comme identifiant",
+            "examples": ["matcha"]
+          },
+          "name_fr": {
+            "type": "string",
+            "title": "Name Fr"
+          },
+          "name_en": {
+            "type": "string",
+            "title": "Name En"
+          },
+          "family": {
+            "type": "string",
+            "title": "Family"
+          },
+          "main_product_type": {
+            "type": "string",
+            "title": "Main Product Type"
+          },
+          "product_types": {
             "items": {
-              "$ref": "#/components/schemas/ValidationError"
+              "$ref": "#/components/schemas/ProductType"
             },
             "type": "array",
-            "title": "Detail"
+            "title": "Product Types"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "durable_rise",
+              "buzz_rise",
+              "uncertain_rise",
+              "seasonal_rise",
+              "declining",
+              "stable",
+              "insufficient_volume"
+            ],
+            "title": "Status"
+          },
+          "status_label": {
+            "type": "string",
+            "title": "Status Label"
+          },
+          "scores": {
+            "$ref": "#/components/schemas/Scores"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "watch_points": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Watch Points"
           }
         },
         "type": "object",
-        "title": "HTTPValidationError"
+        "required": [
+          "id",
+          "slug",
+          "name_fr",
+          "name_en",
+          "family",
+          "main_product_type",
+          "product_types",
+          "status",
+          "status_label",
+          "scores",
+          "metrics",
+          "evidence",
+          "watch_points"
+        ],
+        "title": "Flavor"
+      },
+      "FlavorDetail": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [57]
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug",
+            "description": "Lisible, jamais utilisé comme identifiant",
+            "examples": ["matcha"]
+          },
+          "name_fr": {
+            "type": "string",
+            "title": "Name Fr"
+          },
+          "name_en": {
+            "type": "string",
+            "title": "Name En"
+          },
+          "family": {
+            "type": "string",
+            "title": "Family"
+          },
+          "main_product_type": {
+            "type": "string",
+            "title": "Main Product Type"
+          },
+          "product_types": {
+            "items": {
+              "$ref": "#/components/schemas/ProductType"
+            },
+            "type": "array",
+            "title": "Product Types"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "durable_rise",
+              "buzz_rise",
+              "uncertain_rise",
+              "seasonal_rise",
+              "declining",
+              "stable",
+              "insufficient_volume"
+            ],
+            "title": "Status"
+          },
+          "status_label": {
+            "type": "string",
+            "title": "Status Label"
+          },
+          "scores": {
+            "$ref": "#/components/schemas/Scores"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "watch_points": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Watch Points"
+          },
+          "weekly_search_index": {
+            "items": {
+              "$ref": "#/components/schemas/WeekPoint"
+            },
+            "type": "array",
+            "title": "Weekly Search Index",
+            "description": "Google Trends monde, 104 semaines (0-100)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name_fr",
+          "name_en",
+          "family",
+          "main_product_type",
+          "product_types",
+          "status",
+          "status_label",
+          "scores",
+          "metrics",
+          "evidence",
+          "watch_points",
+          "weekly_search_index"
+        ],
+        "title": "FlavorDetail"
+      },
+      "FlavorList": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "flavors": {
+            "items": {
+              "$ref": "#/components/schemas/Flavor"
+            },
+            "type": "array",
+            "title": "Flavors"
+          }
+        },
+        "type": "object",
+        "required": ["count", "generated_at", "flavors"],
+        "title": "FlavorList"
+      },
+      "FlavorRef": {
+        "properties": {
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_slug": {
+            "type": "string",
+            "title": "Flavor Slug"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          }
+        },
+        "type": "object",
+        "required": ["flavor_id", "flavor_slug", "flavor_name"],
+        "title": "FlavorRef"
+      },
+      "ForecastCard": {
+        "properties": {
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          },
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "data_until_month": {
+            "type": "string",
+            "title": "Data Until Month"
+          },
+          "baseline": {
+            "type": "string",
+            "title": "Baseline"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "horizons": {
+            "items": {
+              "$ref": "#/components/schemas/HorizonForecast"
+            },
+            "type": "array",
+            "title": "Horizons"
+          },
+          "curve": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Curve"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_rise_durability": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Durability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diffusion_radar": {
+            "items": {
+              "$ref": "#/components/schemas/RadarItem"
+            },
+            "type": "array",
+            "title": "Diffusion Radar"
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "product_launches": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductLaunches"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Segment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["europe", "ameriques", "asie_pacifique"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "flavor_name",
+          "geo",
+          "geo_label",
+          "data_until_month",
+          "baseline",
+          "horizons",
+          "diffusion_radar",
+          "action"
+        ],
+        "title": "ForecastCard"
+      },
+      "ForecastItem": {
+        "properties": {
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          },
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "horizon_months": {
+            "type": "integer",
+            "enum": [3, 6, 12],
+            "title": "Horizon Months"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "range_80": {
+            "$ref": "#/components/schemas/Range80"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["up", "down"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "title": "Confidence"
+          },
+          "measured_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Accuracy"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "flavor_name",
+          "geo",
+          "horizon_months",
+          "range_80",
+          "confidence"
+        ],
+        "title": "ForecastItem"
+      },
+      "ForecastReliability": {
+        "properties": {
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "horizons": {
+            "items": {
+              "$ref": "#/components/schemas/HorizonReliability"
+            },
+            "type": "array",
+            "title": "Horizons"
+          },
+          "confidence_levels": {
+            "items": {
+              "$ref": "#/components/schemas/ConfidenceReliability"
+            },
+            "type": "array",
+            "title": "Confidence Levels"
+          }
+        },
+        "type": "object",
+        "required": ["horizons", "confidence_levels"],
+        "title": "ForecastReliability"
       },
       "Health": {
         "properties": {
@@ -671,19 +3555,141 @@
           "generated_at": {
             "type": "string",
             "title": "Generated At",
-            "description": "Date de calcul des données (ISO 8601, UTC)",
-            "examples": ["2026-11-12T05:27:22+00:00"]
+            "description": "Date de calcul des données (ISO 8601, UTC)"
           },
-          "trends": {
+          "flavor_count": {
             "type": "integer",
-            "title": "Trends",
-            "description": "Nombre d'arômes disponibles",
-            "examples": [102]
+            "title": "Flavor Count"
           }
         },
         "type": "object",
-        "required": ["status", "generated_at", "trends"],
+        "required": ["status", "generated_at", "flavor_count"],
         "title": "Health"
+      },
+      "HorizonForecast": {
+        "properties": {
+          "horizon_months": {
+            "type": "integer",
+            "enum": [3, 6, 12],
+            "title": "Horizon Months"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change",
+            "description": "Vs les mêmes mois un an avant (ratio)"
+          },
+          "range_80": {
+            "$ref": "#/components/schemas/Range80"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["up", "down"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction",
+            "description": "null : non tranchée"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "title": "Confidence"
+          },
+          "measured_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Accuracy",
+            "description": "Directions justes 2019-2025 à ce niveau"
+          },
+          "direction_accuracy_all": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction Accuracy All"
+          },
+          "range_80_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range 80 Coverage"
+          }
+        },
+        "type": "object",
+        "required": ["horizon_months", "range_80", "confidence"],
+        "title": "HorizonForecast"
+      },
+      "HorizonReliability": {
+        "properties": {
+          "horizon_months": {
+            "type": "integer",
+            "enum": [3, 6, 12],
+            "title": "Horizon Months"
+          },
+          "gain_vs_last_year": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gain Vs Last Year",
+            "description": "Erreur en moins que « comme l'an dernier »"
+          },
+          "direction_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction Accuracy"
+          },
+          "range_80_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range 80 Coverage"
+          }
+        },
+        "type": "object",
+        "required": ["horizon_months"],
+        "title": "HorizonReliability"
       },
       "IndicatorDefinition": {
         "properties": {
@@ -702,15 +3708,15 @@
       },
       "Indicators": {
         "properties": {
-          "trend_id": {
-            "type": "string",
-            "title": "Trend Id"
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
           },
-          "aroma_name": {
+          "flavor_name": {
             "type": "string",
-            "title": "Aroma Name"
+            "title": "Flavor Name"
           },
-          "trend_status": {
+          "momentum": {
             "type": "string",
             "enum": [
               "exploding",
@@ -721,13 +3727,13 @@
               "declining",
               "insufficient_data"
             ],
-            "title": "Trend Status"
+            "title": "Momentum"
           },
-          "trend_status_reason": {
+          "momentum_reason": {
             "type": "string",
-            "title": "Trend Status Reason"
+            "title": "Momentum Reason"
           },
-          "growth_rate": {
+          "growth_13w": {
             "anyOf": [
               {
                 "type": "number"
@@ -736,8 +3742,8 @@
                 "type": "null"
               }
             ],
-            "title": "Growth Rate",
-            "description": "Évolution des recherches Google sur 13 semaines, en %"
+            "title": "Growth 13W",
+            "description": "Recherches Google sur 13 semaines (ratio)"
           },
           "buzz_score": {
             "anyOf": [
@@ -751,7 +3757,7 @@
               }
             ],
             "title": "Buzz Score",
-            "description": "Bêta : rang relatif de l'attention médiatique"
+            "description": "Rang relatif de l'attention médiatique"
           },
           "trend_score": {
             "anyOf": [
@@ -765,47 +3771,48 @@
               }
             ],
             "title": "Trend Score",
-            "description": "Bêta : rang relatif de la dynamique de recherche"
+            "description": "Rang relatif de la dynamique de recherche"
           },
-          "perennity_score_v2": {
+          "v2_durable_probability": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Perennity Score V2",
-            "description": "Modèle V2 : probabilité (0-100) que la hausse dure 1 an"
+            "title": "V2 Durable Probability"
           },
-          "confidence_level": {
+          "confidence": {
             "type": "string",
             "enum": ["high", "medium", "low"],
-            "title": "Confidence Level"
+            "title": "Confidence"
           }
         },
         "type": "object",
         "required": [
-          "trend_id",
-          "aroma_name",
-          "trend_status",
-          "trend_status_reason",
-          "confidence_level"
+          "flavor_id",
+          "flavor_name",
+          "momentum",
+          "momentum_reason",
+          "confidence"
         ],
         "title": "Indicators"
       },
       "Insight": {
         "properties": {
-          "trend_id": {
-            "type": "string",
-            "title": "Trend Id"
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
           },
-          "aroma_name": {
+          "flavor_name": {
             "type": "string",
-            "title": "Aroma Name"
+            "title": "Flavor Name"
           },
-          "trend_status": {
+          "momentum": {
             "type": "string",
             "enum": [
               "exploding",
@@ -816,13 +3823,13 @@
               "declining",
               "insufficient_data"
             ],
-            "title": "Trend Status"
+            "title": "Momentum"
           },
-          "trend_status_reason": {
+          "momentum_reason": {
             "type": "string",
-            "title": "Trend Status Reason"
+            "title": "Momentum Reason"
           },
-          "growth_rate": {
+          "growth_13w": {
             "anyOf": [
               {
                 "type": "number"
@@ -831,8 +3838,8 @@
                 "type": "null"
               }
             ],
-            "title": "Growth Rate",
-            "description": "Évolution des recherches Google sur 13 semaines, en %"
+            "title": "Growth 13W",
+            "description": "Recherches Google sur 13 semaines (ratio)"
           },
           "buzz_score": {
             "anyOf": [
@@ -846,7 +3853,7 @@
               }
             ],
             "title": "Buzz Score",
-            "description": "Bêta : rang relatif de l'attention médiatique"
+            "description": "Rang relatif de l'attention médiatique"
           },
           "trend_score": {
             "anyOf": [
@@ -860,28 +3867,29 @@
               }
             ],
             "title": "Trend Score",
-            "description": "Bêta : rang relatif de la dynamique de recherche"
+            "description": "Rang relatif de la dynamique de recherche"
           },
-          "perennity_score_v2": {
+          "v2_durable_probability": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Perennity Score V2",
-            "description": "Modèle V2 : probabilité (0-100) que la hausse dure 1 an"
+            "title": "V2 Durable Probability"
           },
-          "confidence_level": {
+          "confidence": {
             "type": "string",
             "enum": ["high", "medium", "low"],
-            "title": "Confidence Level"
+            "title": "Confidence"
           },
-          "trend_summary": {
+          "summary": {
             "type": "string",
-            "title": "Trend Summary"
+            "title": "Summary"
           },
           "evolution_explanation": {
             "type": "string",
@@ -924,8 +3932,7 @@
           "generated_by": {
             "type": "string",
             "enum": ["llm", "fallback"],
-            "title": "Generated By",
-            "description": "« llm » = texte rédigé par Ollama ; « fallback » = texte modèle (Ollama indisponible)"
+            "title": "Generated By"
           },
           "model": {
             "anyOf": [
@@ -947,8 +3954,7 @@
                 "type": "null"
               }
             ],
-            "title": "Llm Error",
-            "description": "Raison du repli, si generated_by = fallback"
+            "title": "Llm Error"
           },
           "llm_seconds": {
             "anyOf": [
@@ -963,16 +3969,14 @@
           },
           "llm_attempts": {
             "type": "integer",
-            "title": "Llm Attempts",
-            "description": "0 = LLM non appelé ; 2 = la première réponse a été corrigée"
+            "title": "Llm Attempts"
           },
           "warnings": {
             "items": {
               "type": "string"
             },
             "type": "array",
-            "title": "Warnings",
-            "description": "Avertissements éventuels sur la réponse"
+            "title": "Warnings"
           },
           "data_generated_at": {
             "type": "string",
@@ -985,12 +3989,12 @@
         },
         "type": "object",
         "required": [
-          "trend_id",
-          "aroma_name",
-          "trend_status",
-          "trend_status_reason",
-          "confidence_level",
-          "trend_summary",
+          "flavor_id",
+          "flavor_name",
+          "momentum",
+          "momentum_reason",
+          "confidence",
+          "summary",
           "evolution_explanation",
           "key_drivers",
           "business_opportunity",
@@ -1008,7 +4012,7 @@
       },
       "Metrics": {
         "properties": {
-          "search_growth_13w_pct": {
+          "search_growth_13w": {
             "anyOf": [
               {
                 "type": "number"
@@ -1017,10 +4021,10 @@
                 "type": "null"
               }
             ],
-            "title": "Search Growth 13W Pct",
-            "description": "Croissance Google Trends sur 13 semaines (%)"
+            "title": "Search Growth 13W",
+            "description": "Google Trends, 13 semaines (ratio)"
           },
-          "search_growth_52w_pct": {
+          "search_growth_52w": {
             "anyOf": [
               {
                 "type": "number"
@@ -1029,8 +4033,8 @@
                 "type": "null"
               }
             ],
-            "title": "Search Growth 52W Pct",
-            "description": "Croissance vs la même période l'an dernier (%)"
+            "title": "Search Growth 52W",
+            "description": "Vs la même période l'an dernier (ratio)"
           },
           "search_volatility_26w": {
             "anyOf": [
@@ -1041,8 +4045,7 @@
                 "type": "null"
               }
             ],
-            "title": "Search Volatility 26W",
-            "description": "Écart-type / moyenne sur 26 semaines"
+            "title": "Search Volatility 26W"
           },
           "search_spike_ratio": {
             "anyOf": [
@@ -1053,20 +4056,7 @@
                 "type": "null"
               }
             ],
-            "title": "Search Spike Ratio",
-            "description": "Pic des 13 dernières semaines / moyenne sur 26"
-          },
-          "popularity_vs_vanilla": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Popularity Vs Vanilla",
-            "description": "Obsolète, souvent null"
+            "title": "Search Spike Ratio"
           },
           "wikipedia_growth_12m_relative_pts": {
             "anyOf": [
@@ -1078,7 +4068,7 @@
               }
             ],
             "title": "Wikipedia Growth 12M Relative Pts",
-            "description": "Croissance Wikipédia sur 12 mois, en points au-dessus de la médiane des arômes"
+            "description": "Points au-dessus de la médiane"
           },
           "openfoodfacts_products_count": {
             "anyOf": [
@@ -1089,8 +4079,7 @@
                 "type": "null"
               }
             ],
-            "title": "Openfoodfacts Products Count",
-            "description": "Produits en rayon citant l'arôme"
+            "title": "Openfoodfacts Products Count"
           },
           "openfoodfacts_brands": {
             "anyOf": [
@@ -1156,8 +4145,7 @@
                 "type": "null"
               }
             ],
-            "title": "Sponsored Share 30D",
-            "description": "Part de contenus sponsorisés (0-1)"
+            "title": "Sponsored Share 30D"
           },
           "efsa_regulatory_status": {
             "anyOf": [
@@ -1168,21 +4156,19 @@
                 "type": "null"
               }
             ],
-            "title": "Efsa Regulatory Status",
-            "examples": ["non_verifie"]
+            "title": "Efsa Regulatory Status"
           }
         },
         "type": "object",
         "title": "Metrics"
       },
-      "MiroFish": {
+      "ModelMetrics": {
         "properties": {
-          "status": {
+          "model_version": {
             "type": "string",
-            "title": "Status",
-            "examples": ["fiche_prete"]
+            "title": "Model Version"
           },
-          "packet": {
+          "model_description": {
             "anyOf": [
               {
                 "type": "string"
@@ -1191,32 +4177,33 @@
                 "type": "null"
               }
             ],
-            "title": "Packet",
-            "description": "Chemin de la fiche ; contenu via /trends/{id}/packet"
+            "title": "Model Description"
           },
-          "simulation": {
+          "validation": {
+            "type": "string",
+            "title": "Validation"
+          },
+          "label_rule": {
             "anyOf": [
               {
-                "additionalProperties": true,
-                "type": "object"
+                "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Simulation"
-          }
-        },
-        "type": "object",
-        "required": ["status"],
-        "title": "MiroFish"
-      },
-      "ModelMetrics": {
-        "properties": {
-          "model_version": {
-            "type": "string",
-            "title": "Model Version",
-            "examples": ["V2"]
+            "title": "Label Rule"
+          },
+          "interpretation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interpretation"
           },
           "n_cases": {
             "type": "integer",
@@ -1226,17 +4213,13 @@
             "type": "integer",
             "title": "N Flavors"
           },
-          "n_perenne": {
+          "n_durable": {
             "type": "integer",
-            "title": "N Perenne"
+            "title": "N Durable"
           },
           "n_buzz": {
             "type": "integer",
             "title": "N Buzz"
-          },
-          "validation": {
-            "type": "string",
-            "title": "Validation"
           },
           "accuracy": {
             "type": "number",
@@ -1246,13 +4229,24 @@
             "type": "number",
             "title": "Balanced Accuracy"
           },
-          "buzz_detectes": {
+          "buzz_recall": {
             "type": "number",
-            "title": "Buzz Detectes"
+            "title": "Buzz Recall"
           },
-          "precision_buzz": {
+          "buzz_precision": {
             "type": "number",
-            "title": "Precision Buzz"
+            "title": "Buzz Precision"
+          },
+          "durable_f1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Durable F1"
           },
           "roc_auc": {
             "anyOf": [
@@ -1266,22 +4260,17 @@
             "title": "Roc Auc"
           },
           "confusion_matrix": {
-            "additionalProperties": {
-              "type": "integer"
-            },
-            "type": "object",
-            "title": "Confusion Matrix"
+            "$ref": "#/components/schemas/ConfusionMatrix"
           },
           "baselines": {
             "additionalProperties": {
-              "additionalProperties": {
-                "type": "number"
-              },
-              "type": "object"
+              "$ref": "#/components/schemas/BaselineScore"
+            },
+            "propertyNames": {
+              "enum": ["v1_spike_rule", "always_durable"]
             },
             "type": "object",
-            "title": "Baselines",
-            "description": "v1_regle_gros_pic, reference_toujours_perenne"
+            "title": "Baselines"
           },
           "features": {
             "items": {
@@ -1301,15 +4290,15 @@
         "type": "object",
         "required": [
           "model_version",
+          "validation",
           "n_cases",
           "n_flavors",
-          "n_perenne",
+          "n_durable",
           "n_buzz",
-          "validation",
           "accuracy",
           "balanced_accuracy",
-          "buzz_detectes",
-          "precision_buzz",
+          "buzz_recall",
+          "buzz_precision",
           "confusion_matrix",
           "baselines",
           "features",
@@ -1317,33 +4306,288 @@
         ],
         "title": "ModelMetrics"
       },
-      "ProductType": {
+      "Priorities": {
         "properties": {
-          "id": {
+          "geo": {
             "type": "string",
             "enum": [
-              "desserts-lactes",
-              "produits-laitiers",
-              "boissons",
-              "glaces",
-              "confiseries",
-              "chocolats",
-              "biscuits",
-              "viennoiseries",
-              "cereales",
-              "snacks",
-              "sauces",
-              "plats",
-              "vegetal",
-              "nutrition"
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
             ],
-            "title": "Id",
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "data_until_month": {
+            "type": "string",
+            "title": "Data Until Month"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["boissons", "laitier", "sucre", "sale", "nutrition"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment"
+          },
+          "segment_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Label"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/PriorityLevel"
+            },
+            "type": "array",
+            "title": "Levels",
+            "description": "Dans l'ordre : act, watch, caution, decline, neutral"
+          },
+          "evidence": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Evidence",
+            "description": "Tests de recherche qui justifient les règles (forme libre)",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": ["geo", "geo_label", "data_until_month", "rule", "levels"],
+        "title": "Priorities"
+      },
+      "PriorityItem": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": ["act", "watch", "caution", "decline", "neutral"],
+            "title": "Level"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "measured_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Accuracy"
+          },
+          "accuracy_horizon_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy Horizon Months"
+          },
+          "evidence_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Note"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          },
+          "change_3m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change 3M"
+          },
+          "product_launches": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductLaunches"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Segment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": ["level", "label", "reason", "flavor_id", "flavor_name"],
+        "title": "PriorityItem"
+      },
+      "PriorityLevel": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": ["act", "watch", "caution", "decline", "neutral"],
+            "title": "Level"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "definition": {
+            "type": "string",
+            "title": "Definition"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "flavors": {
+            "items": {
+              "$ref": "#/components/schemas/PriorityItem"
+            },
+            "type": "array",
+            "title": "Flavors"
+          }
+        },
+        "type": "object",
+        "required": ["level", "label", "definition", "count", "flavors"],
+        "title": "PriorityLevel"
+      },
+      "ProductLaunches": {
+        "properties": {
+          "new_products_12m": {
+            "type": "integer",
+            "title": "New Products 12M"
+          },
+          "share_12m": {
+            "type": "number",
+            "title": "Share 12M"
+          },
+          "share_prev_12m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Prev 12M"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage"
+          }
+        },
+        "type": "object",
+        "required": ["new_products_12m", "share_12m"],
+        "title": "ProductLaunches"
+      },
+      "ProductType": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code",
             "examples": ["boissons"]
           },
           "label": {
             "type": "string",
-            "title": "Label",
-            "examples": ["Boissons"]
+            "title": "Label"
           },
           "products": {
             "type": "integer",
@@ -1360,40 +4604,23 @@
               }
             ],
             "title": "Share",
-            "description": "Part des produits de l'arôme (0-1) ; null si basis = famille"
+            "description": "Part des produits de l'arôme ; null si basis = family"
           },
           "basis": {
             "type": "string",
-            "enum": ["produits", "famille"],
-            "title": "Basis",
-            "description": "« produits » = calculé sur les vrais produits ; « famille » = aucun produit, type déduit de la famille de l'arôme"
+            "enum": ["products", "family"],
+            "title": "Basis"
           }
         },
         "type": "object",
-        "required": ["id", "label", "products", "basis"],
+        "required": ["code", "label", "products", "basis"],
         "title": "ProductType"
       },
       "ProductTypeCount": {
         "properties": {
-          "id": {
+          "code": {
             "type": "string",
-            "enum": [
-              "desserts-lactes",
-              "produits-laitiers",
-              "boissons",
-              "glaces",
-              "confiseries",
-              "chocolats",
-              "biscuits",
-              "viennoiseries",
-              "cereales",
-              "snacks",
-              "sauces",
-              "plats",
-              "vegetal",
-              "nutrition"
-            ],
-            "title": "Id"
+            "title": "Code"
           },
           "label": {
             "type": "string",
@@ -1401,93 +4628,616 @@
           },
           "flavors_main": {
             "type": "integer",
-            "title": "Flavors Main",
-            "description": "Arômes dont c'est le type principal"
+            "title": "Flavors Main"
           },
           "flavors_any": {
             "type": "integer",
-            "title": "Flavors Any",
-            "description": "Arômes associés à ce type (principal ou secondaire)"
+            "title": "Flavors Any"
           }
         },
         "type": "object",
-        "required": ["id", "label", "flavors_main", "flavors_any"],
+        "required": ["code", "label", "flavors_main", "flavors_any"],
         "title": "ProductTypeCount"
       },
-      "Scores": {
+      "RadarItem": {
         "properties": {
-          "v1_rule_verdict": {
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          },
+          "leader_geo": {
+            "type": "string",
+            "title": "Leader Geo"
+          },
+          "takeoff_month": {
+            "type": "string",
+            "title": "Takeoff Month"
+          },
+          "follower_geo": {
+            "type": "string",
+            "title": "Follower Geo"
+          },
+          "typical_lead_months": {
+            "type": "integer",
+            "title": "Typical Lead Months"
+          },
+          "followed_12m_rate": {
             "anyOf": [
               {
-                "type": "string",
-                "enum": ["buzz", "perenne"]
+                "type": "number"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "V1 Rule Verdict",
-            "description": "V1 : « buzz » si pic ≥ 1,5 × la moyenne. null si l'arôme n'est pas en vraie hausse"
+            "title": "Followed 12M Rate"
           },
-          "v2_perennity_score": {
+          "base_rate": {
             "anyOf": [
               {
-                "type": "integer",
-                "maximum": 100.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Rate"
+          },
+          "lift": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lift"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "flavor_name",
+          "leader_geo",
+          "takeoff_month",
+          "follower_geo",
+          "typical_lead_months"
+        ],
+        "title": "RadarItem"
+      },
+      "Range80": {
+        "properties": {
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          }
+        },
+        "type": "object",
+        "title": "Range80"
+      },
+      "RegionCountry": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "measured_accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Accuracy"
+          }
+        },
+        "type": "object",
+        "required": ["geo", "geo_label", "reason"],
+        "title": "RegionCountry"
+      },
+      "RegionFlavor": {
+        "properties": {
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Segment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tracked_geos": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ]
+            },
+            "type": "array",
+            "title": "Tracked Geos"
+          },
+          "act": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Act"
+          },
+          "watch": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Watch"
+          },
+          "caution": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Caution"
+          },
+          "decline": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Decline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "flavor_name",
+          "tracked_geos",
+          "act",
+          "watch",
+          "caution",
+          "decline"
+        ],
+        "title": "RegionFlavor"
+      },
+      "RegionPriorities": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": ["europe", "ameriques", "asie_pacifique"],
+            "title": "Region"
+          },
+          "region_label": {
+            "type": "string",
+            "title": "Region Label"
+          },
+          "geos": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ]
+            },
+            "type": "array",
+            "title": "Geos"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["boissons", "laitier", "sucre", "sale", "nutrition"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment"
+          },
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "flavors": {
+            "items": {
+              "$ref": "#/components/schemas/RegionFlavor"
+            },
+            "type": "array",
+            "title": "Flavors"
+          }
+        },
+        "type": "object",
+        "required": ["region", "region_label", "geos", "rule", "flavors"],
+        "title": "RegionPriorities"
+      },
+      "Reliability": {
+        "properties": {
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "forecast": {
+            "$ref": "#/components/schemas/ForecastReliability"
+          },
+          "durability": {
+            "items": {
+              "$ref": "#/components/schemas/DurabilityReliability"
+            },
+            "type": "array",
+            "title": "Durability"
+          },
+          "diffusion": {
+            "$ref": "#/components/schemas/DiffusionReliability"
+          },
+          "action_level_evidence": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Action Level Evidence",
+            "default": {}
+          },
+          "post_test_verification": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Test Verification"
+          }
+        },
+        "type": "object",
+        "required": ["rule", "forecast", "durability", "diffusion"],
+        "title": "Reliability"
+      },
+      "ScenarioCard": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "flavor_id": {
+            "type": "integer",
+            "title": "Flavor Id"
+          },
+          "flavor_name": {
+            "type": "string",
+            "title": "Flavor Name"
+          },
+          "horizon_months": {
+            "type": "integer",
+            "const": 12,
+            "title": "Horizon Months"
+          },
+          "baseline": {
+            "type": "string",
+            "title": "Baseline"
+          },
+          "figures": {
+            "$ref": "#/components/schemas/ScenarioFigures"
+          },
+          "texts": {
+            "$ref": "#/components/schemas/ScenarioTexts"
+          },
+          "signals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Signals",
+            "default": []
+          },
+          "facts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facts",
+            "description": "Faits chiffrés donnés à l'IA (seule source du texte)"
+          },
+          "generated_by": {
+            "type": "string",
+            "enum": ["llm", "fallback"],
+            "title": "Generated By"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "llm_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Error"
+          },
+          "beyond_12_months": {
+            "type": "string",
+            "title": "Beyond 12 Months"
+          },
+          "up_to_date": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Up To Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo",
+          "flavor_id",
+          "flavor_name",
+          "horizon_months",
+          "baseline",
+          "figures",
+          "texts",
+          "generated_by",
+          "beyond_12_months"
+        ],
+        "title": "ScenarioCard"
+      },
+      "ScenarioFigures": {
+        "properties": {
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "central": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Central"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          }
+        },
+        "type": "object",
+        "title": "ScenarioFigures"
+      },
+      "ScenarioTexts": {
+        "properties": {
+          "high": {
+            "type": "string",
+            "title": "High"
+          },
+          "central": {
+            "type": "string",
+            "title": "Central"
+          },
+          "low": {
+            "type": "string",
+            "title": "Low"
+          },
+          "watch": {
+            "type": "string",
+            "title": "Watch"
+          }
+        },
+        "type": "object",
+        "required": ["high", "central", "low", "watch"],
+        "title": "ScenarioTexts"
+      },
+      "Scores": {
+        "properties": {
+          "v1_verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": ["durable", "buzz"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "V1 Verdict",
+            "description": "Règle V1 « gros pic = buzz »"
+          },
+          "v2_durable_probability": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
                 "minimum": 0.0
               },
               {
                 "type": "null"
               }
             ],
-            "title": "V2 Perennity Score",
-            "description": "V2 : probabilité (0-100) que la hausse soit durable. null hors hausse"
+            "title": "V2 Durable Probability",
+            "description": "Modèle V2 ; null hors hausse"
           },
-          "mirofish_simulation_score": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mirofish Simulation Score",
-            "description": "Toujours null (simulation non exécutée)"
-          },
-          "confidence_level": {
+          "confidence": {
             "type": "string",
-            "enum": ["haute", "moyenne", "basse"],
-            "title": "Confidence Level"
+            "enum": ["high", "medium", "low"],
+            "title": "Confidence"
           }
         },
         "type": "object",
-        "required": ["confidence_level"],
+        "required": ["confidence"],
         "title": "Scores"
       },
-      "Series": {
+      "Segment": {
         "properties": {
-          "google_trends_world_weekly": {
+          "main": {
+            "type": "string",
+            "enum": ["boissons", "laitier", "sucre", "sale", "nutrition"],
+            "title": "Main"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "all": {
             "items": {
-              "$ref": "#/components/schemas/SeriesPoint"
+              "$ref": "#/components/schemas/SegmentShare"
             },
             "type": "array",
-            "title": "Google Trends World Weekly",
-            "description": "104 semaines, monde"
+            "title": "All"
           }
         },
         "type": "object",
-        "required": ["google_trends_world_weekly"],
-        "title": "Series"
+        "required": ["main", "label", "all"],
+        "title": "Segment"
       },
-      "SeriesPoint": {
+      "SegmentShare": {
         "properties": {
-          "week": {
+          "code": {
             "type": "string",
-            "title": "Week",
-            "examples": ["2024-11-10"]
+            "enum": ["boissons", "laitier", "sucre", "sale", "nutrition"],
+            "title": "Code"
           },
-          "value": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "share": {
             "anyOf": [
               {
                 "type": "number"
@@ -1496,23 +5246,95 @@
                 "type": "null"
               }
             ],
-            "title": "Value",
-            "description": "Indice Google Trends (0-100)"
+            "title": "Share"
           }
         },
         "type": "object",
-        "required": ["week"],
-        "title": "SeriesPoint"
+        "required": ["code", "label"],
+        "title": "SegmentShare"
+      },
+      "Signals": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "data_until_month": {
+            "type": "string",
+            "title": "Data Until Month"
+          },
+          "sure_rises_3m": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastItem"
+            },
+            "type": "array",
+            "title": "Sure Rises 3M"
+          },
+          "sure_declines_3m": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastItem"
+            },
+            "type": "array",
+            "title": "Sure Declines 3M"
+          },
+          "durable_rises": {
+            "items": {
+              "$ref": "#/components/schemas/DurabilityItem"
+            },
+            "type": "array",
+            "title": "Durable Rises"
+          },
+          "likely_buzz": {
+            "items": {
+              "$ref": "#/components/schemas/DurabilityItem"
+            },
+            "type": "array",
+            "title": "Likely Buzz"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo",
+          "geo_label",
+          "data_until_month",
+          "sure_rises_3m",
+          "sure_declines_3m",
+          "durable_rises",
+          "likely_buzz"
+        ],
+        "title": "Signals"
       },
       "SimulationRequest": {
         "properties": {
-          "croissance_13s": {
+          "growth_13w": {
             "type": "number",
-            "title": "Croissance 13S",
-            "description": "croissance sur 13 semaines (0.45 = +45 %)",
+            "title": "Growth 13W",
+            "description": "Croissance sur 13 semaines (ratio)",
             "default": 0.45
           },
-          "croissance_52s": {
+          "volatility_26w": {
             "anyOf": [
               {
                 "type": "number"
@@ -1521,24 +5343,11 @@
                 "type": "null"
               }
             ],
-            "title": "Croissance 52S",
-            "description": "vs la même période l'an dernier",
-            "default": 0.3
-          },
-          "volatilite_26s": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Volatilite 26S",
-            "description": "écart-type / moyenne sur 26 semaines",
+            "title": "Volatility 26W",
+            "description": "Écart-type / moyenne sur 26 semaines",
             "default": 0.25
           },
-          "pic_ratio": {
+          "spike_ratio": {
             "anyOf": [
               {
                 "type": "number"
@@ -1547,8 +5356,8 @@
                 "type": "null"
               }
             ],
-            "title": "Pic Ratio",
-            "description": "pic des 13 dernières semaines / moyenne sur 26",
+            "title": "Spike Ratio",
+            "description": "Pic des 13 dernières semaines / moyenne sur 26",
             "default": 1.4
           },
           "acceleration": {
@@ -1561,52 +5370,25 @@
               }
             ],
             "title": "Acceleration",
-            "description": "moyenne 4 semaines / moyenne 13 semaines",
+            "description": "Moyenne 4 semaines / moyenne 13 semaines",
             "default": 1.1
-          },
-          "popularite_vs_ancre": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Popularite Vs Ancre",
-            "description": "non utilisé par V2 (conservé pour compatibilité)",
-            "default": 0.2
-          },
-          "produits_marche": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Produits Marche",
-            "description": "non utilisé par V2 (conservé pour compatibilité)",
-            "default": 3.0
           }
         },
         "type": "object",
         "title": "SimulationRequest",
-        "description": "Variables d'un arôme EN HAUSSE (mêmes définitions que les cas de référence)."
+        "description": "Variables d'un arôme EN HAUSSE : les quatre seules utilisées par le modèle V2."
       },
       "SimulationResponse": {
         "properties": {
-          "v2_probability_perenne": {
+          "durable_probability": {
             "type": "number",
             "maximum": 1.0,
             "minimum": 0.0,
-            "title": "V2 Probability Perenne",
-            "examples": [0.42]
+            "title": "Durable Probability"
           },
           "verdict": {
             "type": "string",
-            "enum": ["durable", "buzz probable", "incertain"],
+            "enum": ["durable", "buzz", "uncertain"],
             "title": "Verdict"
           },
           "note": {
@@ -1615,272 +5397,15 @@
           }
         },
         "type": "object",
-        "required": ["v2_probability_perenne", "verdict", "note"],
+        "required": ["durable_probability", "verdict", "note"],
         "title": "SimulationResponse"
       },
-      "Trend": {
+      "ValidationErrorItem": {
         "properties": {
-          "trend_id": {
+          "type": {
             "type": "string",
-            "title": "Trend Id",
-            "examples": ["matcha"]
+            "title": "Type"
           },
-          "aroma_name": {
-            "type": "string",
-            "title": "Aroma Name",
-            "examples": ["Matcha"]
-          },
-          "aroma_name_en": {
-            "type": "string",
-            "title": "Aroma Name En"
-          },
-          "family": {
-            "type": "string",
-            "title": "Family",
-            "examples": ["herbace"]
-          },
-          "category_3d_aisle": {
-            "type": "string",
-            "title": "Category 3D Aisle",
-            "description": "Libellé du type principal (= product_types[0].label)",
-            "examples": ["Boissons"]
-          },
-          "main_product_type": {
-            "type": "string",
-            "enum": [
-              "desserts-lactes",
-              "produits-laitiers",
-              "boissons",
-              "glaces",
-              "confiseries",
-              "chocolats",
-              "biscuits",
-              "viennoiseries",
-              "cereales",
-              "snacks",
-              "sauces",
-              "plats",
-              "vegetal",
-              "nutrition"
-            ],
-            "title": "Main Product Type",
-            "description": "Identifiant du type principal (rayon 3D)"
-          },
-          "product_types": {
-            "items": {
-              "$ref": "#/components/schemas/ProductType"
-            },
-            "type": "array",
-            "title": "Product Types",
-            "description": "Types de produits associés, du plus fréquent au moins fréquent : tout type qui pèse au moins 10 % des produits de l'arôme (et 2 produits), toujours au moins un"
-          },
-          "status_label": {
-            "type": "string",
-            "title": "Status Label",
-            "examples": [
-              "Stable",
-              "En hausse : probablement passager (buzz)",
-              "En baisse",
-              "En hausse saisonnière (niveau proche de l'an dernier)",
-              "Volume de recherche trop faible pour conclure"
-            ]
-          },
-          "scores": {
-            "$ref": "#/components/schemas/Scores"
-          },
-          "metrics": {
-            "$ref": "#/components/schemas/Metrics"
-          },
-          "evidence": {
-            "items": {
-              "$ref": "#/components/schemas/Evidence"
-            },
-            "type": "array",
-            "title": "Evidence",
-            "description": "Jusqu'à 6 titres réels récents (presse, YouTube)"
-          },
-          "watch_points": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Watch Points",
-            "description": "Points de vigilance en français"
-          },
-          "mirofish": {
-            "$ref": "#/components/schemas/MiroFish"
-          },
-          "data_origin": {
-            "type": "string",
-            "const": "reel",
-            "title": "Data Origin"
-          },
-          "series": {
-            "$ref": "#/components/schemas/Series"
-          }
-        },
-        "type": "object",
-        "required": [
-          "trend_id",
-          "aroma_name",
-          "aroma_name_en",
-          "family",
-          "category_3d_aisle",
-          "main_product_type",
-          "product_types",
-          "status_label",
-          "scores",
-          "metrics",
-          "evidence",
-          "watch_points",
-          "mirofish",
-          "data_origin",
-          "series"
-        ],
-        "title": "Trend"
-      },
-      "TrendList": {
-        "properties": {
-          "count": {
-            "type": "integer",
-            "title": "Count"
-          },
-          "generated_at": {
-            "type": "string",
-            "title": "Generated At"
-          },
-          "trends": {
-            "items": {
-              "$ref": "#/components/schemas/TrendSummary"
-            },
-            "type": "array",
-            "title": "Trends",
-            "description": "Avec include_series=true, chaque arôme a aussi `series`"
-          }
-        },
-        "type": "object",
-        "required": ["count", "generated_at", "trends"],
-        "title": "TrendList"
-      },
-      "TrendSummary": {
-        "properties": {
-          "trend_id": {
-            "type": "string",
-            "title": "Trend Id",
-            "examples": ["matcha"]
-          },
-          "aroma_name": {
-            "type": "string",
-            "title": "Aroma Name",
-            "examples": ["Matcha"]
-          },
-          "aroma_name_en": {
-            "type": "string",
-            "title": "Aroma Name En"
-          },
-          "family": {
-            "type": "string",
-            "title": "Family",
-            "examples": ["herbace"]
-          },
-          "category_3d_aisle": {
-            "type": "string",
-            "title": "Category 3D Aisle",
-            "description": "Libellé du type principal (= product_types[0].label)",
-            "examples": ["Boissons"]
-          },
-          "main_product_type": {
-            "type": "string",
-            "enum": [
-              "desserts-lactes",
-              "produits-laitiers",
-              "boissons",
-              "glaces",
-              "confiseries",
-              "chocolats",
-              "biscuits",
-              "viennoiseries",
-              "cereales",
-              "snacks",
-              "sauces",
-              "plats",
-              "vegetal",
-              "nutrition"
-            ],
-            "title": "Main Product Type",
-            "description": "Identifiant du type principal (rayon 3D)"
-          },
-          "product_types": {
-            "items": {
-              "$ref": "#/components/schemas/ProductType"
-            },
-            "type": "array",
-            "title": "Product Types",
-            "description": "Types de produits associés, du plus fréquent au moins fréquent : tout type qui pèse au moins 10 % des produits de l'arôme (et 2 produits), toujours au moins un"
-          },
-          "status_label": {
-            "type": "string",
-            "title": "Status Label",
-            "examples": [
-              "Stable",
-              "En hausse : probablement passager (buzz)",
-              "En baisse",
-              "En hausse saisonnière (niveau proche de l'an dernier)",
-              "Volume de recherche trop faible pour conclure"
-            ]
-          },
-          "scores": {
-            "$ref": "#/components/schemas/Scores"
-          },
-          "metrics": {
-            "$ref": "#/components/schemas/Metrics"
-          },
-          "evidence": {
-            "items": {
-              "$ref": "#/components/schemas/Evidence"
-            },
-            "type": "array",
-            "title": "Evidence",
-            "description": "Jusqu'à 6 titres réels récents (presse, YouTube)"
-          },
-          "watch_points": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Watch Points",
-            "description": "Points de vigilance en français"
-          },
-          "mirofish": {
-            "$ref": "#/components/schemas/MiroFish"
-          },
-          "data_origin": {
-            "type": "string",
-            "const": "reel",
-            "title": "Data Origin"
-          }
-        },
-        "type": "object",
-        "required": [
-          "trend_id",
-          "aroma_name",
-          "aroma_name_en",
-          "family",
-          "category_3d_aisle",
-          "main_product_type",
-          "product_types",
-          "status_label",
-          "scores",
-          "metrics",
-          "evidence",
-          "watch_points",
-          "mirofish",
-          "data_origin"
-        ],
-        "title": "TrendSummary"
-      },
-      "ValidationError": {
-        "properties": {
           "loc": {
             "items": {
               "anyOf": [
@@ -1893,27 +5418,135 @@
               ]
             },
             "type": "array",
-            "title": "Location"
+            "title": "Loc",
+            "examples": [["query", "geo"]]
           },
           "msg": {
             "type": "string",
-            "title": "Message"
-          },
-          "type": {
-            "type": "string",
-            "title": "Error Type"
+            "title": "Msg"
           },
           "input": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
             "title": "Input"
           },
           "ctx": {
-            "type": "object",
-            "title": "Context"
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ctx"
           }
         },
         "type": "object",
-        "required": ["loc", "msg", "type"],
-        "title": "ValidationError"
+        "required": ["type", "loc", "msg"],
+        "title": "ValidationErrorItem"
+      },
+      "ValidationErrorResponse": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationErrorItem"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": ["detail"],
+        "title": "ValidationErrorResponse"
+      },
+      "VerdictReliability": {
+        "properties": {
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coverage"
+          },
+          "cases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cases"
+          },
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy"
+          },
+          "accuracy_ci95": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy Ci95"
+          }
+        },
+        "type": "object",
+        "title": "VerdictReliability"
+      },
+      "WeekPoint": {
+        "properties": {
+          "week": {
+            "type": "string",
+            "title": "Week"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": ["week"],
+        "title": "WeekPoint"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "description": "Exigée si API_KEY est définie",
+        "in": "header",
+        "name": "X-API-Key"
       }
     }
   },
@@ -1928,11 +5561,15 @@
     },
     {
       "name": "IA",
-      "description": "AI Trend Analyst : explications métier rédigées par un LLM local (Ollama). Les chiffres viennent toujours de la Data, jamais du LLM."
+      "description": "Textes rédigés par un LLM local (Ollama) ; les chiffres viennent de la Data"
+    },
+    {
+      "name": "Prévisions",
+      "description": "Prévisions 3/6/12 mois, durabilité, diffusion, niveaux d'action ; chaque affirmation porte sa fiabilité mesurée sur 2019-2025"
     },
     {
       "name": "Système",
-      "description": "État de l'API"
+      "description": "État de l'API (sans clé)"
     }
   ]
 }

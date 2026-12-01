@@ -1,0 +1,44 @@
+brique,mesure,detail,periode,valeur,cas,ic95_bas,ic95_haut
+prévision,erreur en moins que « comme l'an dernier »,3 mois,test 2019-2025,0.384,,,
+prévision,erreur en moins que « comme l'an dernier »,6 mois,test 2019-2025,0.183,,,
+prévision,erreur en moins que « comme l'an dernier »,12 mois,test 2019-2025,0.047,,,
+prévision,réalité dans la fourchette à 80 %,3 mois,test 2019-2025,0.822,,,
+prévision,réalité dans la fourchette à 80 %,6 mois,test 2019-2025,0.817,,,
+prévision,réalité dans la fourchette à 80 %,12 mois,test 2019-2025,0.817,,,
+prévision,direction « très sûre » juste,3 mois,test 2019-2025,0.983,,,
+prévision,direction « sûre » juste,3 mois,test 2019-2025,0.948,,,
+prévision,direction « sûre » juste,6 mois,test 2019-2025,0.866,,,
+prévision,direction annoncée juste,3 mois,vérifié en conditions réelles 2026,0.968,565,0.95,0.98
+prévision,réalité dans la fourchette à 80 %,3 mois,vérifié en conditions réelles 2026,0.797,2202,,
+prévision,direction « sûre » juste,3 mois,vérifié en conditions réelles 2026,0.965,481,,
+prévision,direction « très sûre » juste,3 mois,vérifié en conditions réelles 2026,0.988,84,,
+prévision,direction annoncée juste,6 mois,vérifié en conditions réelles 2026,0.897,116,0.828,0.94
+prévision,réalité dans la fourchette à 80 %,6 mois,vérifié en conditions réelles 2026,0.845,1097,,
+prévision,direction « sûre » juste,6 mois,vérifié en conditions réelles 2026,0.897,116,,
+prévision,direction annoncée juste,3 mois,test 2019-2025 (même calcul),0.952,3873,0.945,0.959
+prévision,réalité dans la fourchette à 80 %,3 mois,test 2019-2025 (même calcul),0.822,14447,,
+prévision,direction « sûre » juste,3 mois,test 2019-2025 (même calcul),0.941,2896,,
+prévision,direction « très sûre » juste,3 mois,test 2019-2025 (même calcul),0.985,977,,
+prévision,direction annoncée juste,6 mois,test 2019-2025 (même calcul),0.873,1983,0.858,0.887
+prévision,réalité dans la fourchette à 80 %,6 mois,test 2019-2025 (même calcul),0.817,14423,,
+prévision,direction « sûre » juste,6 mois,test 2019-2025 (même calcul),0.873,1983,,
+agir (hausse durable),verdict « durable » juste,à l'alerte,test 2019-2025,0.869,976,0.842,0.895
+agir (hausse durable),hausses durables au hasard (référence),à l'alerte,test 2019-2025,0.755,,,
+agir (hausse durable),verdict « durable » juste,3 mois après l'alerte,test 2019-2025,0.895,1204,0.873,0.916
+prudence (buzz probable),verdict « buzz » juste,3 mois après l'alerte,test 2019-2025,0.663,243,0.59,0.727
+agir (hausse durable),hausses durables au hasard (référence),3 mois après l'alerte,test 2019-2025,0.753,,,
+agir (hausse durable),verdict « durable » juste,6 mois après l'alerte,test 2019-2025,0.901,1777,0.885,0.918
+prudence (buzz probable),verdict « buzz » juste,6 mois après l'alerte,test 2019-2025,0.629,420,0.58,0.673
+agir (hausse durable),hausses durables au hasard (référence),6 mois après l'alerte,test 2019-2025,0.756,,,
+calendrier,mois de pic retrouvé à un mois près,très saisonnier,test 2019-2025,0.841,2705,,
+calendrier,mois de pic retrouvé à un mois près,saisonnier,test 2019-2025,0.587,1869,,
+calendrier,mois de pic retrouvé à un mois près,peu saisonnier,test 2019-2025,0.391,1694,,
+calendrier,mois de pic retrouvé à un mois près,au hasard,test 2019-2025,0.25,,,
+cycle de vie,chute de plus de 20 % l'année suivante,tous,test 2019-2025,0.067,15492,,
+cycle de vie,chute de plus de 20 % l'année suivante,décollage,test 2019-2025,0.143,707,,
+cycle de vie,chute de plus de 20 % l'année suivante,croissance,test 2019-2025,0.056,4177,,
+cycle de vie,chute de plus de 20 % l'année suivante,maturité,test 2019-2025,0.035,7517,,
+cycle de vie,chute de plus de 20 % l'année suivante,reprise,test 2019-2025,0.115,742,,
+cycle de vie,chute de plus de 20 % l'année suivante,déclin,test 2019-2025,0.152,2349,,
+diffusion,décollage du meneur suivi dans les 12 mois,toutes paires,test 2019-2025,0.073,,,
+diffusion,décollage suivi dans les 12 mois au hasard (référence),toutes paires,test 2019-2025,0.051,,,

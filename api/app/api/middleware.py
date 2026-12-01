@@ -1,4 +1,4 @@
-"""Middleware ASGI : request_id, log d'accès masqué, 500 générique."""
+"""Middleware ASGI : request_id, log d'accès, 500 générique."""
 
 import logging
 import re
@@ -14,15 +14,9 @@ from app.core.logging import request_id_var
 REQUEST_ID_HEADER = "X-Request-ID"
 # Un request_id venu du client n'est repris que s'il est court et inoffensif
 _VALID_REQUEST_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
-# /api/v1/showroom/<jeton> : le jeton ne doit jamais apparaître dans les logs
-_SHOWROOM_TOKEN = re.compile(r"^(/api/v1/showroom/)(?!links(?:/|$))[^/]+")
 
 access_logger = logging.getLogger("app.access")
 logger = logging.getLogger(__name__)
-
-
-def mask_path(path: str) -> str:
-    return _SHOWROOM_TOKEN.sub(r"\1***", path)
 
 
 def request_id_from(scope: Scope) -> str:
@@ -36,11 +30,11 @@ def _log_access(scope: Scope, status: int, started: float) -> None:
     access_logger.info(
         "%s %s %s",
         scope["method"],
-        mask_path(scope["path"]),
+        scope["path"],
         status,
         extra={
             "method": scope["method"],
-            "path": mask_path(scope["path"]),
+            "path": scope["path"],
             "status": status,
             "duration_ms": round((time.perf_counter() - started) * 1000, 1),
         },

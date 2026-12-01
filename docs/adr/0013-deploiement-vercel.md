@@ -17,12 +17,12 @@ Il faut une URL publique pour la démo et les liens showroom ([0010](0010-liens-
 
 Option 2, dans [`vercel.json`](../../vercel.json) :
 
-| Service | Racine | Public sur | Rôle                                                          |
-| ------- | ------ | ---------- | ------------------------------------------------------------- |
-| `api`   | `api/` | `/api/*`   | FastAPI (`app/main.py`, `app`), chemin reçu tel quel.         |
-| `web`   | `web/` | `/*`       | Build Vite statique ; repli sur `index.html` (`/showroom/…`). |
+| Service | Racine | Public sur | Rôle                                                  |
+| ------- | ------ | ---------- | ----------------------------------------------------- |
+| `api`   | `api/` | `/api/*`   | FastAPI (`app/main.py`, `app`), chemin reçu tel quel. |
+| `web`   | `web/` | `/*`       | Build Vite statique ; repli sur `index.html`.         |
 
-Variables à définir dans Vercel (jamais dans le dépôt) : `DATABASE_URL`, `PUBLIC_WEB_URL` (domaine Vercel), `DATA_AI_URL`, `DATA_AI_KEY`.
+Variables à définir dans Vercel (jamais dans le dépôt) : `DATABASE_URL`, `DATA_AI_URL`, `DATA_AI_KEY` (`PUBLIC_WEB_URL` retirée par l'[ADR 0018](0018-retrait-liens-showroom.md)).
 
 Règles :
 

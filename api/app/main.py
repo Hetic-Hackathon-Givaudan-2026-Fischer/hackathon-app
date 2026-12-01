@@ -12,13 +12,12 @@ from app.core.logging import configure_logging
 from app.db.session import create_engine, create_session_factory
 
 DESCRIPTION = """
-Interface interne Givaudan : tendances d'arômes, rapport d'analyse, showroom.
+Interface interne Givaudan : tendances d'arômes, rapport d'analyse, prévisions.
 
 - **Tendances** : lues dans l'API Data/IA (`DATA_AI_URL`), ou dans le CSV de
   repli quand elle est vide ou injoignable. Chaque réponse porte `origin`
   (`data_ai` | `csv_fallback`) et `data_date`.
 - **Rapport** : provenance, traitements et qualité des données ; signalements.
-- **Showroom** : liens temporaires, sans compte, en lecture seule.
 
 Chaque réponse porte un en-tête `X-Request-ID`, à communiquer au support.
 """
@@ -28,7 +27,6 @@ TAGS = [
     {"name": "dashboard", "description": "KPI et familles d'arômes."},
     {"name": "tendances", "description": "Arômes : liste filtrable, fiche détaillée."},
     {"name": "rapport", "description": "Provenance, qualité, modèle ; signalements."},
-    {"name": "showroom", "description": "Liens showroom temporaires (ADR 0010)."},
 ]
 
 

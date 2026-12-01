@@ -69,8 +69,8 @@ function ProductTypes({ shares, main }: ProductTypesProps) {
       <ul className="mt-2 flex flex-wrap gap-2 text-[12px]">
         {shares.map((share) => (
           <li
-            key={share.id}
-            className={`rounded-full px-2.5 py-1 ${share.id === main ? 'bg-[#E6F2F1] font-medium text-[#008075]' : 'bg-[#F4F4F5] text-[#3F3F46]'}`}
+            key={share.code}
+            className={`rounded-full px-2.5 py-1 ${share.code === main ? 'bg-[#E6F2F1] font-medium text-[#008075]' : 'bg-[#F4F4F5] text-[#3F3F46]'}`}
           >
             {share.label} · {shareText(share)}
           </li>

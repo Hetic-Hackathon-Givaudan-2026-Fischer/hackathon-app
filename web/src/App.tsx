@@ -3,12 +3,12 @@ import { Dashboard } from './components/dashboard/Dashboard';
 import { InternalImmersive } from './components/immersive/InternalImmersive';
 
 /**
- * Interface interne : on arrive dans le magasin. Le dashboard reste monté
- * (filtres conservés) et se rouvre avec Tab ; le moteur 3D n'existe que
- * pendant la visite.
+ * Interface interne : on arrive sur le dashboard ; le magasin s'ouvre depuis
+ * la barre latérale ou avec Tab. Le dashboard reste monté (filtres conservés) ;
+ * le moteur 3D n'existe que pendant la visite.
  */
 export function App() {
-  const [immersive, setImmersive] = useState(true);
+  const [immersive, setImmersive] = useState(false);
   const openImmersive = useCallback(() => setImmersive(true), []);
   const closeImmersive = useCallback(() => setImmersive(false), []);
 

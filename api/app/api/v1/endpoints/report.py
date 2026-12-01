@@ -1,8 +1,7 @@
-from typing import Annotated
-
-from fastapi import APIRouter, Path, status
+from fastapi import APIRouter, status
 
 from app.api.deps import IssueServiceDep, RequestIdDep, TraceabilityServiceDep
+from app.api.params import TrendId
 from app.api.responses import error_responses
 from app.schemas.report import (
     DataIssueCreate,
@@ -14,8 +13,6 @@ from app.schemas.report import (
 from app.services.ports import DataIssueRecord
 
 router = APIRouter(prefix="/report", tags=["rapport"])
-
-TrendId = Annotated[str, Path(max_length=100, description="Identifiant de l'arôme")]
 
 
 @router.get("", summary="Provenance et qualité du jeu de données")

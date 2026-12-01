@@ -114,9 +114,9 @@ export function categoryOf(object: THREE.Object3D | null): Category | null {
 }
 
 /** Arôme porté par le produit visé, ou null. */
-export function trendIdOf(object: THREE.Object3D | null): string | null {
+export function trendIdOf(object: THREE.Object3D | null): number | null {
   return carried(object, (data) =>
-    typeof data.trendId === 'string' ? data.trendId : null,
+    typeof data.trendId === 'number' ? data.trendId : null,
   );
 }
 

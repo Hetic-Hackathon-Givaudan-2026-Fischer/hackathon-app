@@ -4,7 +4,14 @@ import type { SimulationCreate, SimulationRead } from '../../api/types';
 import { useSubmission, type Submission } from '../../hooks/useSubmission';
 import { formatShare } from '../../lib/format';
 import { Modal } from './Modal';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, CARD, EYEBROW, FIELD } from './ui';
+import {
+  BUTTON_PRIMARY,
+  BUTTON_SECONDARY,
+  CARD,
+  EYEBROW,
+  FIELD,
+  VERDICTS,
+} from './ui';
 
 type Variable = keyof SimulationCreate;
 type Values = Partial<Record<Variable, string>>;
@@ -12,19 +19,10 @@ type Values = Partial<Record<Variable, string>>;
 // Variables du modèle V2 ; champ vide : valeur type de l'API (cas de référence)
 const VARIABLES: ReadonlyArray<[Variable, label: string, hint: string]> = [
   ['growth_13w', 'Croissance 13 semaines', '0,45 = +45 %'],
-  ['growth_52w', 'Croissance sur un an', 'vs la même période l’an dernier'],
   ['volatility_26w', 'Volatilité 26 semaines', 'écart-type / moyenne'],
   ['spike_ratio', 'Ratio de pic', 'pic 13 sem. / moyenne 26 sem.'],
   ['acceleration', 'Accélération', 'moyenne 4 sem. / moyenne 13 sem.'],
-  ['popularity_vs_anchor', 'Popularité vs vanille', 'niveau de recherche'],
-  ['market_products_log', 'Produits en rayon', 'log(1 + nombre de produits)'],
 ];
-
-const VERDICT_TONES: Record<SimulationRead['verdict'], string> = {
-  durable: 'bg-[#ECFDF5] text-[#047857]',
-  incertain: 'bg-[#F4F4F5] text-[#3F3F46]',
-  'buzz probable': 'bg-[#FFFBEB] text-[#B45309]',
-};
 
 /** Champs remplis seulement : l'API complète les autres. */
 function toBody(values: Values): SimulationCreate {
@@ -134,9 +132,9 @@ function SimulationOutcome({
           {formatShare(probability)}
         </span>
         <span
-          className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${VERDICT_TONES[verdict]}`}
+          className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${VERDICTS[verdict].tone}`}
         >
-          {verdict}
+          {VERDICTS[verdict].label}
         </span>
       </div>
       <p className="mt-1 text-[12px] text-[#71717A]">

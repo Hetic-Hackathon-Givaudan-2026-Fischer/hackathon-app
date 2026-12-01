@@ -8,13 +8,10 @@ from app.services.ports import SimulationInput, SimulationResult, SimulationVerd
 
 
 class SimulationCreate(BaseModel):
-    """Variables d'un arôme EN HAUSSE ; valeurs par défaut : un cas type."""
+    """Variables d'un arôme EN HAUSSE, les 4 du modèle V2 ; défauts : un cas type."""
 
     growth_13w: float = Field(
         default=0.45, description="Croissance sur 13 semaines (0.45 = +45 %)"
-    )
-    growth_52w: float | None = Field(
-        default=0.3, description="Croissance vs la même période l'an dernier"
     )
     volatility_26w: float | None = Field(
         default=0.25, description="Écart-type / moyenne sur 26 semaines"
@@ -24,12 +21,6 @@ class SimulationCreate(BaseModel):
     )
     acceleration: float | None = Field(
         default=1.1, description="Moyenne 4 semaines / moyenne 13 semaines"
-    )
-    popularity_vs_anchor: float | None = Field(
-        default=0.2, description="Niveau de recherche / vanille"
-    )
-    market_products_log: float | None = Field(
-        default=3.0, description="log(1 + nombre de produits en rayon)"
     )
 
     def to_input(self) -> SimulationInput:

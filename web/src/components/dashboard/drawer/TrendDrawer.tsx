@@ -1,4 +1,4 @@
-import type { TrendDetailRead } from '../../../api/types';
+import type { GeoCode, TrendDetailRead } from '../../../api/types';
 import { useTrend, useTrendReport } from '../../../hooks/useTrendsApi';
 import { ORIGIN_LABELS, familyLabel, formatDate } from '../../../lib/format';
 import { Modal } from '../Modal';
@@ -6,22 +6,27 @@ import { ErrorState, LoadingState } from '../states';
 import { StatusBadge } from '../StatusBadge';
 import { BUTTON_SECONDARY, EYEBROW } from '../ui';
 import { AnalysisSection } from './AnalysisSection';
+import { ForecastSection } from './ForecastSection';
+import { InsightSection } from './InsightSection';
+import { ScenariosSection } from './ScenariosSection';
 import { IndicatorSources } from './IndicatorSources';
 import { IssueForm } from './IssueForm';
 import { ModelSection } from './ModelSection';
 import { SignalsSection } from './SignalsSection';
 
 interface TrendDrawerProps {
-  trendId: string;
+  trendId: number;
+  /** Pays des prévisions : celui choisi sur la page Prévisions. */
+  geo: GeoCode;
   /** Dashboard visible : sinon (3D ouverte), Échap ne ferme pas la fiche. */
   active: boolean;
   onClose: () => void;
   onEnter3D: () => void;
 }
 
-/** Fiche d'un arôme : `/trends/{id}` (modèle, série) + `/report/trends/{id}` (sources). */
+/** Fiche d'un arôme : prévision Data/IA, puis `/trends/{id}` (modèle, série) et ses sources. */
 export function TrendDrawer(props: TrendDrawerProps) {
-  const { trendId, active, onClose, onEnter3D } = props;
+  const { trendId, geo, active, onClose, onEnter3D } = props;
   const trend = useTrend(trendId);
   const report = useTrendReport(trendId);
   const detail = trend.loading ? undefined : trend.data;
@@ -48,6 +53,9 @@ export function TrendDrawer(props: TrendDrawerProps) {
               Origine : {ORIGIN_LABELS[detail.origin]} · données du{' '}
               {formatDate(detail.data_date)}
             </p>
+            <ForecastSection trendId={detail.id} geo={geo} />
+            <ScenariosSection trendId={detail.id} geo={geo} />
+            <InsightSection trendId={detail.id} />
             <ModelSection trend={detail} />
             <AnalysisSection trend={detail} />
             <IndicatorSources report={report} />

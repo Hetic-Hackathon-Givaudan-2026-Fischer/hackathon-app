@@ -17,7 +17,7 @@ export interface Category {
 
 /** Arôme posé sur un produit. Le nom imprimé vient des données. */
 export interface ShelfFlavor {
-  id: string;
+  id: number;
   name: string;
 }
 
@@ -30,7 +30,7 @@ export type ShelfStock = Readonly<Record<string, readonly ShelfFlavor[]>>;
  */
 export interface ScannedProduct {
   category: Category;
-  trendId: string;
+  trendId: number;
 }
 
 /** Une ligne de la fiche de scan : un arôme et ses données, déjà mises en forme. */

@@ -2,12 +2,11 @@ openapi: 3.1.0
 info:
   title: API Hackathon
   description:
-    "\nInterface interne Givaudan : tendances d'arômes, rapport d'analyse, showroom.\n\
+    "\nInterface interne Givaudan : tendances d'arômes, rapport d'analyse, prévisions.\n\
     \n- **Tendances** : lues dans l'API Data/IA (`DATA_AI_URL`), ou dans le CSV de\n  repli\
     \ quand elle est vide ou injoignable. Chaque réponse porte `origin`\n  (`data_ai` | `csv_fallback`)\
     \ et `data_date`.\n- **Rapport** : provenance, traitements et qualité des données ; signalements.\n\
-    - **Showroom** : liens temporaires, sans compte, en lecture seule.\n\nChaque réponse porte\
-    \ un en-tête `X-Request-ID`, à communiquer au support.\n"
+    \nChaque réponse porte un en-tête `X-Request-ID`, à communiquer au support.\n"
   version: 1.0.0
 paths:
   /api/v1/health:
@@ -217,11 +216,11 @@ paths:
           in: path
           required: true
           schema:
-            type: string
-            maxLength: 100
-            description: Identifiant de l'arôme
+            type: integer
+            minimum: 1
+            description: Identifiant entier de l'arôme
             title: Trend Id
-          description: Identifiant de l'arôme
+          description: Identifiant entier de l'arôme
       responses:
         '200':
           description: Successful Response
@@ -267,11 +266,11 @@ paths:
           in: path
           required: true
           schema:
-            type: string
-            maxLength: 100
-            description: Identifiant de l'arôme
+            type: integer
+            minimum: 1
+            description: Identifiant entier de l'arôme
             title: Trend Id
-          description: Identifiant de l'arôme
+          description: Identifiant entier de l'arôme
       responses:
         '200':
           description: Successful Response
@@ -345,142 +344,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/showroom/links:
-    get:
-      tags:
-        - showroom
-      summary: Liens showroom
-      description: Tous les liens, le plus récent en premier, avec leur état ; sans jeton.
-      operationId: list_links_api_v1_showroom_links_get
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                items:
-                  $ref: '#/components/schemas/ShowroomLinkRead'
-                type: array
-                title: Response List Links Api V1 Showroom Links Get
-        '503':
-          description: Base ou source de données injoignable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorRead'
-    post:
-      tags:
-        - showroom
-      summary: Créer un lien showroom
-      description: Le jeton et l'URL ne sont renvoyés qu'ici, une seule fois.
-      operationId: create_link_api_v1_showroom_links_post
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ShowroomLinkCreate'
-        required: true
-      responses:
-        '201':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ShowroomLinkCreatedRead'
-        '503':
-          description: Base ou source de données injoignable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorRead'
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/showroom/links/{link_id}:
-    delete:
-      tags:
-        - showroom
-      summary: Révoquer un lien showroom
-      description: Le lien répond ensuite `410` ; révoquer deux fois ne change rien.
-      operationId: revoke_link_api_v1_showroom_links__link_id__delete
-      parameters:
-        - name: link_id
-          in: path
-          required: true
-          schema:
-            type: integer
-            minimum: 1
-            title: Link Id
-      responses:
-        '204':
-          description: Successful Response
-        '404':
-          description: Ressource inconnue
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorRead'
-        '503':
-          description: Base ou source de données injoignable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorRead'
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-  /api/v1/showroom/{token}:
-    get:
-      tags:
-        - showroom
-      summary: Vue client d'un lien showroom
-      description: 'Lecture seule : les arômes du périmètre du lien, ni dashboard ni rapport.'
-      operationId: read_showroom_api_v1_showroom__token__get
-      parameters:
-        - name: token
-          in: path
-          required: true
-          schema:
-            type: string
-            maxLength: 100
-            title: Token
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ShowroomRead'
-        '404':
-          description: Ressource inconnue
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorRead'
-        '410':
-          description: Lien showroom expiré ou révoqué
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorRead'
-        '503':
-          description: Base ou source de données injoignable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorRead'
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
   /api/v1/simulate:
     post:
       tags:
@@ -513,30 +376,939 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/trends/{trend_id}/forecast:
+    get:
+      tags:
+        - prévisions
+      summary: Prévision d'un arôme à 3, 6 et 12 mois
+      description: '`404` : arôme inconnu ou trop peu recherché dans ce pays (pas une panne).'
+      operationId: read_forecast_api_v1_trends__trend_id__forecast_get
+      parameters:
+        - name: trend_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            description: Identifiant entier de l'arôme
+            title: Trend Id
+          description: Identifiant entier de l'arôme
+        - name: geo
+          in: query
+          required: false
+          schema:
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+            type: string
+            default: WORLD
+            title: Geo
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_ForecastCard_'
+        '404':
+          description: Ressource inconnue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/forecasts:
+    get:
+      tags:
+        - prévisions
+      summary: Arômes d'un pays classés par évolution prévue
+      operationId: list_forecasts_api_v1_forecasts_get
+      parameters:
+        - name: geo
+          in: query
+          required: false
+          schema:
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+            type: string
+            default: WORLD
+            title: Geo
+        - name: horizon_months
+          in: query
+          required: false
+          schema:
+            enum:
+              - 3
+              - 6
+              - 12
+            type: integer
+            default: 3
+            title: Horizon Months
+        - name: confidence
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - enum:
+                  - high
+                  - medium
+                  - low
+                type: string
+              - type: 'null'
+            title: Confidence
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_list_ForecastItem__'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/trends/{trend_id}/scenarios:
+    get:
+      tags:
+        - prévisions
+      summary: Scénarios haut, central et bas à 12 mois
+      description: Texte rédigé à l'avance par le LLM de Data/IA (`generated_by`).
+      operationId: read_scenarios_api_v1_trends__trend_id__scenarios_get
+      parameters:
+        - name: trend_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            description: Identifiant entier de l'arôme
+            title: Trend Id
+          description: Identifiant entier de l'arôme
+        - name: geo
+          in: query
+          required: false
+          schema:
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+            type: string
+            default: WORLD
+            title: Geo
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_ScenarioCard_'
+        '404':
+          description: Ressource inconnue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/diffusion/radar:
+    get:
+      tags:
+        - prévisions
+      summary: Arômes qui décollent dans un pays meneur
+      description: '`geo` : pays à surveiller (suiveur).'
+      operationId: read_radar_api_v1_diffusion_radar_get
+      parameters:
+        - name: geo
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - enum:
+                  - WORLD
+                  - FR
+                  - GB
+                  - DE
+                  - ES
+                  - IT
+                  - CH
+                  - US
+                  - CA
+                  - BR
+                  - MX
+                  - JP
+                  - KR
+                  - IN
+                  - TH
+                  - AU
+                type: string
+              - type: 'null'
+            title: Geo
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_list_RadarItem__'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/priorities:
+    get:
+      tags:
+        - prévisions
+      summary: Que faire de chaque arôme dans un pays (agir, surveiller…)
+      operationId: read_priorities_api_v1_priorities_get
+      parameters:
+        - name: geo
+          in: query
+          required: false
+          schema:
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+            type: string
+            default: WORLD
+            title: Geo
+        - name: segment
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - enum:
+                  - boissons
+                  - laitier
+                  - sucre
+                  - sale
+                  - nutrition
+                type: string
+              - type: 'null'
+            title: Segment
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_Priorities_'
+        '404':
+          description: Ressource inconnue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/regions/{region}/priorities:
+    get:
+      tags:
+        - prévisions
+      summary: Pays où agir, par arôme, dans une région
+      operationId: read_region_priorities_api_v1_regions__region__priorities_get
+      parameters:
+        - name: region
+          in: path
+          required: true
+          schema:
+            enum:
+              - europe
+              - ameriques
+              - asie_pacifique
+            type: string
+            title: Region
+        - name: segment
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - enum:
+                  - boissons
+                  - laitier
+                  - sucre
+                  - sale
+                  - nutrition
+                type: string
+              - type: 'null'
+            title: Segment
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_RegionPriorities_'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/signals:
+    get:
+      tags:
+        - prévisions
+      summary: 'Ce mois-ci dans un pays : directions sûres, durable ou buzz'
+      operationId: read_signals_api_v1_signals_get
+      parameters:
+        - name: geo
+          in: query
+          required: false
+          schema:
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+            type: string
+            default: WORLD
+            title: Geo
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_Signals_'
+        '404':
+          description: Ressource inconnue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/trends/{trend_id}/countries:
+    get:
+      tags:
+        - prévisions
+      summary: Un arôme dans tous les pays
+      operationId: read_countries_api_v1_trends__trend_id__countries_get
+      parameters:
+        - name: trend_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            description: Identifiant entier de l'arôme
+            title: Trend Id
+          description: Identifiant entier de l'arôme
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_list_CountryForecast__'
+        '404':
+          description: Ressource inconnue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/reliability:
+    get:
+      tags:
+        - prévisions
+      summary: Fiabilité mesurée de chaque affirmation
+      description: 'Cache : sans AUC, couverture ni marges (absentes des CSV).'
+      operationId: read_reliability_api_v1_reliability_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastRead_Reliability_'
+  /api/v1/ai/health:
+    get:
+      tags:
+        - ia
+      summary: État d'Ollama chez Data/IA
+      description: '`reachable: false` : Ollama coupé, les textes deviennent des textes modèles.'
+      operationId: read_ai_health_api_v1_ai_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AiHealth'
+        '503':
+          description: Base ou source de données injoignable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+  /api/v1/trends/{trend_id}/insight:
+    get:
+      tags:
+        - ia
+      summary: Explication d'un arôme rédigée par l'IA
+      description: 20 à 60 s la première fois (LLM sur processeur), puis en cache chez Data/IA.
+      operationId: read_insight_api_v1_trends__trend_id__insight_get
+      parameters:
+        - name: trend_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            description: Identifiant entier de l'arôme
+            title: Trend Id
+          description: Identifiant entier de l'arôme
+        - name: focus
+          in: query
+          required: false
+          schema:
+            enum:
+              - complete
+              - trend
+              - buzz
+              - emerging
+              - business
+            type: string
+            default: complete
+            title: Focus
+        - name: use_llm
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+            title: Use Llm
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Insight'
+        '404':
+          description: Ressource inconnue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '503':
+          description: Base ou source de données injoignable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/ask:
+    post:
+      tags:
+        - ia
+      summary: Question en français, réponse appuyée sur des faits
+      description: "10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate."
+      operationId: ask_api_v1_ask_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskCreate'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskRead'
+        '503':
+          description: Base ou source de données injoignable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
 components:
   schemas:
+    Action:
+      properties:
+        level:
+          type: string
+          enum:
+            - act
+            - watch
+            - caution
+            - decline
+            - neutral
+          title: Level
+        label:
+          type: string
+          title: Label
+        reason:
+          type: string
+          title: Reason
+        measured_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Measured Accuracy
+        accuracy_horizon_months:
+          anyOf:
+            - type: integer
+            - type: 'null'
+          title: Accuracy Horizon Months
+        evidence_note:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Evidence Note
+        score:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Score
+      type: object
+      required:
+        - level
+        - label
+        - reason
+      title: Action
+    AiHealth:
+      properties:
+        reachable:
+          type: boolean
+          title: Reachable
+          description: Ollama répond-il ?
+        host:
+          type: string
+          title: Host
+        model:
+          type: string
+          title: Model
+        model_installed:
+          type: boolean
+          title: Model Installed
+        installed_models:
+          anyOf:
+            - items:
+                type: string
+              type: array
+            - type: 'null'
+          title: Installed Models
+        error:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Error
+      type: object
+      required:
+        - reachable
+        - host
+        - model
+        - model_installed
+      title: AiHealth
+    AskCreate:
+      properties:
+        question:
+          type: string
+          maxLength: 300
+          minLength: 3
+          title: Question
+        use_llm:
+          type: boolean
+          title: Use Llm
+          description: 'false : réponse calculée, immédiate'
+          default: true
+      type: object
+      required:
+        - question
+      title: AskCreate
+    AskFact:
+      properties:
+        id:
+          type: integer
+          title: Id
+          description: Numéro du fait, cité [F1]… dans `answer`
+        text:
+          type: string
+          title: Text
+        flavor_id:
+          anyOf:
+            - type: integer
+            - type: 'null'
+          title: Flavor Id
+        flavor_slug:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Flavor Slug
+        geo:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Geo
+      type: object
+      required:
+        - id
+        - text
+      title: AskFact
+    AskInterpretation:
+      properties:
+        flavors:
+          items:
+            $ref: '#/components/schemas/FlavorRef'
+          type: array
+          title: Flavors
+        geos:
+          items:
+            type: string
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+          type: array
+          title: Geos
+        region:
+          anyOf:
+            - type: string
+              enum:
+                - europe
+                - ameriques
+                - asie_pacifique
+            - type: 'null'
+          title: Region
+        segment:
+          anyOf:
+            - type: string
+              enum:
+                - boissons
+                - laitier
+                - sucre
+                - sale
+                - nutrition
+            - type: 'null'
+          title: Segment
+        intent:
+          type: string
+          enum:
+            - opportunity
+            - risk
+          title: Intent
+      type: object
+      required:
+        - flavors
+        - geos
+        - intent
+      title: AskInterpretation
+    AskRead:
+      properties:
+        question:
+          type: string
+          title: Question
+        interpretation:
+          $ref: '#/components/schemas/AskInterpretation'
+        answer:
+          type: string
+          title: Answer
+        sources:
+          items:
+            type: integer
+          type: array
+          title: Sources
+        facts:
+          items:
+            $ref: '#/components/schemas/AskFact'
+          type: array
+          title: Facts
+        generated_by:
+          type: string
+          enum:
+            - llm
+            - computed
+          title: Generated By
+        model:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Model
+        attempts:
+          type: integer
+          title: Attempts
+        problem:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Problem
+        seconds:
+          type: number
+          title: Seconds
+      type: object
+      required:
+        - question
+        - interpretation
+        - answer
+        - sources
+        - facts
+        - generated_by
+        - attempts
+        - seconds
+      title: AskRead
+    ConfidenceReliability:
+      properties:
+        horizon_months:
+          type: integer
+          enum:
+            - 3
+            - 6
+            - 12
+          title: Horizon Months
+        confidence:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          title: Confidence
+        margin:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Margin
+        accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Accuracy
+      type: object
+      required:
+        - horizon_months
+        - confidence
+      title: ConfidenceReliability
     ConfusionMatrixRead:
       properties:
-        perennial_predicted_perennial:
+        durable_predicted_durable:
           type: integer
-          title: Perennial Predicted Perennial
-        perennial_predicted_buzz:
+          title: Durable Predicted Durable
+        durable_predicted_buzz:
           type: integer
-          title: Perennial Predicted Buzz
-        buzz_predicted_perennial:
+          title: Durable Predicted Buzz
+        buzz_predicted_durable:
           type: integer
-          title: Buzz Predicted Perennial
+          title: Buzz Predicted Durable
         buzz_predicted_buzz:
           type: integer
           title: Buzz Predicted Buzz
       type: object
       required:
-        - perennial_predicted_perennial
-        - perennial_predicted_buzz
-        - buzz_predicted_perennial
+        - durable_predicted_durable
+        - durable_predicted_buzz
+        - buzz_predicted_durable
         - buzz_predicted_buzz
       title: ConfusionMatrixRead
-      description: Cas réels (pérenne / buzz) croisés avec la prédiction du modèle.
+      description: Cas réels (durable / buzz) croisés avec la prédiction du modèle.
+    CountryForecast:
+      properties:
+        geo:
+          type: string
+          enum:
+            - WORLD
+            - FR
+            - GB
+            - DE
+            - ES
+            - IT
+            - CH
+            - US
+            - CA
+            - BR
+            - MX
+            - JP
+            - KR
+            - IN
+            - TH
+            - AU
+          title: Geo
+        geo_label:
+          type: string
+          title: Geo Label
+        flavor_name:
+          type: string
+          title: Flavor Name
+        horizons:
+          items:
+            $ref: '#/components/schemas/HorizonForecast'
+          type: array
+          title: Horizons
+        current_rise_durability:
+          anyOf:
+            - $ref: '#/components/schemas/Durability'
+            - type: 'null'
+        action:
+          $ref: '#/components/schemas/Action'
+      type: object
+      required:
+        - geo
+        - geo_label
+        - flavor_name
+        - horizons
+        - action
+      title: CountryForecast
+    Curve:
+      properties:
+        index_base:
+          type: string
+          title: Index Base
+        history_start_month:
+          type: string
+          title: History Start Month
+        history:
+          items:
+            type: number
+          type: array
+          title: History
+        forecast_start_month:
+          type: string
+          title: Forecast Start Month
+        forecast:
+          items:
+            type: number
+          type: array
+          title: Forecast
+        low:
+          items:
+            type: number
+          type: array
+          title: Low
+        high:
+          items:
+            type: number
+          type: array
+          title: High
+      type: object
+      required:
+        - index_base
+        - history_start_month
+        - history
+        - forecast_start_month
+        - forecast
+        - low
+        - high
+      title: Curve
     DashboardSummaryRead:
       properties:
         origin:
@@ -544,8 +1316,11 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
         data_date:
           anyOf:
             - type: string
@@ -594,8 +1369,8 @@ components:
       properties:
         trend_id:
           anyOf:
-            - type: string
-              maxLength: 100
+            - type: integer
+              minimum: 1.0
             - type: 'null'
           title: Trend Id
           description: 'Arôme concerné ; absent : le rapport global'
@@ -625,7 +1400,7 @@ components:
           title: Id
         trend_id:
           anyOf:
-            - type: string
+            - type: integer
             - type: 'null'
           title: Trend Id
         message:
@@ -645,6 +1420,7 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Data Origin
           description: Origine des données au signalement
         status:
@@ -676,6 +1452,7 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
         data_date:
           anyOf:
@@ -714,8 +1491,11 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
         data_date:
           anyOf:
             - type: string
@@ -763,6 +1543,135 @@ components:
         - quality
       title: DatasetReportRead
       description: Provenance et qualité de tout le jeu de données.
+    DiffusionReliability:
+      properties:
+        lead_months_by_geo:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Lead Months By Geo
+          default: {}
+        followed_12m_rate:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Followed 12M Rate
+        base_rate:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Base Rate
+      type: object
+      title: DiffusionReliability
+    Durability:
+      properties:
+        rise_since_month:
+          type: string
+          title: Rise Since Month
+        months_after_alert:
+          type: integer
+          enum:
+            - 0
+            - 3
+            - 6
+          title: Months After Alert
+        verdict:
+          type: string
+          enum:
+            - durable
+            - buzz
+            - uncertain
+          title: Verdict
+        durable_probability:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Durable Probability
+        measured_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Measured Accuracy
+      type: object
+      required:
+        - rise_since_month
+        - months_after_alert
+        - verdict
+      title: Durability
+    DurabilityItem:
+      properties:
+        rise_since_month:
+          type: string
+          title: Rise Since Month
+        months_after_alert:
+          type: integer
+          enum:
+            - 0
+            - 3
+            - 6
+          title: Months After Alert
+        verdict:
+          type: string
+          enum:
+            - durable
+            - buzz
+            - uncertain
+          title: Verdict
+        durable_probability:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Durable Probability
+        measured_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Measured Accuracy
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+      type: object
+      required:
+        - rise_since_month
+        - months_after_alert
+        - verdict
+        - flavor_id
+        - flavor_name
+      title: DurabilityItem
+    DurabilityReliability:
+      properties:
+        months_after_alert:
+          type: integer
+          enum:
+            - 0
+            - 3
+            - 6
+          title: Months After Alert
+        auc:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Auc
+        durable:
+          anyOf:
+            - $ref: '#/components/schemas/VerdictReliability'
+            - type: 'null'
+        buzz:
+          anyOf:
+            - $ref: '#/components/schemas/VerdictReliability'
+            - type: 'null'
+        base_durable_rate:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Base Durable Rate
+      type: object
+      required:
+        - months_after_alert
+      title: DurabilityReliability
     ErrorRead:
       properties:
         detail:
@@ -809,8 +1718,11 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
         data_date:
           anyOf:
             - type: string
@@ -849,6 +1761,459 @@ components:
         - trend_count
         - average_growth
       title: FamilyRead
+    FlavorRef:
+      properties:
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_slug:
+          type: string
+          title: Flavor Slug
+        flavor_name:
+          type: string
+          title: Flavor Name
+      type: object
+      required:
+        - flavor_id
+        - flavor_slug
+        - flavor_name
+      title: FlavorRef
+    ForecastCard:
+      properties:
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+        geo:
+          type: string
+          enum:
+            - WORLD
+            - FR
+            - GB
+            - DE
+            - ES
+            - IT
+            - CH
+            - US
+            - CA
+            - BR
+            - MX
+            - JP
+            - KR
+            - IN
+            - TH
+            - AU
+          title: Geo
+        geo_label:
+          type: string
+          title: Geo Label
+        data_until_month:
+          type: string
+          title: Data Until Month
+        baseline:
+          type: string
+          title: Baseline
+        method:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Method
+        horizons:
+          items:
+            $ref: '#/components/schemas/HorizonForecast'
+          type: array
+          title: Horizons
+        curve:
+          anyOf:
+            - $ref: '#/components/schemas/Curve'
+            - type: 'null'
+        current_rise_durability:
+          anyOf:
+            - $ref: '#/components/schemas/Durability'
+            - type: 'null'
+        diffusion_radar:
+          items:
+            $ref: '#/components/schemas/RadarItem'
+          type: array
+          title: Diffusion Radar
+        action:
+          $ref: '#/components/schemas/Action'
+        product_launches:
+          anyOf:
+            - $ref: '#/components/schemas/ProductLaunches'
+            - type: 'null'
+        segment:
+          anyOf:
+            - $ref: '#/components/schemas/Segment'
+            - type: 'null'
+        region:
+          anyOf:
+            - type: string
+              enum:
+                - europe
+                - ameriques
+                - asie_pacifique
+            - type: 'null'
+          title: Region
+      type: object
+      required:
+        - flavor_id
+        - flavor_name
+        - geo
+        - geo_label
+        - data_until_month
+        - baseline
+        - horizons
+        - diffusion_radar
+        - action
+      title: ForecastCard
+    ForecastItem:
+      properties:
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+        geo:
+          type: string
+          enum:
+            - WORLD
+            - FR
+            - GB
+            - DE
+            - ES
+            - IT
+            - CH
+            - US
+            - CA
+            - BR
+            - MX
+            - JP
+            - KR
+            - IN
+            - TH
+            - AU
+          title: Geo
+        horizon_months:
+          type: integer
+          enum:
+            - 3
+            - 6
+            - 12
+          title: Horizon Months
+        change:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Change
+        range_80:
+          $ref: '#/components/schemas/Range80'
+        direction:
+          anyOf:
+            - type: string
+              enum:
+                - up
+                - down
+            - type: 'null'
+          title: Direction
+        confidence:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          title: Confidence
+        measured_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Measured Accuracy
+      type: object
+      required:
+        - flavor_id
+        - flavor_name
+        - geo
+        - horizon_months
+        - range_80
+        - confidence
+      title: ForecastItem
+    ForecastRead_ForecastCard_:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          $ref: '#/components/schemas/ForecastCard'
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[ForecastCard]
+    ForecastRead_Priorities_:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          $ref: '#/components/schemas/Priorities'
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[Priorities]
+    ForecastRead_RegionPriorities_:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          $ref: '#/components/schemas/RegionPriorities'
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[RegionPriorities]
+    ForecastRead_Reliability_:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          $ref: '#/components/schemas/Reliability'
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[Reliability]
+    ForecastRead_ScenarioCard_:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          $ref: '#/components/schemas/ScenarioCard'
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[ScenarioCard]
+    ForecastRead_Signals_:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          $ref: '#/components/schemas/Signals'
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[Signals]
+    ForecastRead_list_CountryForecast__:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          items:
+            $ref: '#/components/schemas/CountryForecast'
+          type: array
+          title: Data
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[list[CountryForecast]]
+    ForecastRead_list_ForecastItem__:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          items:
+            $ref: '#/components/schemas/ForecastItem'
+          type: array
+          title: Data
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[list[ForecastItem]]
+    ForecastRead_list_RadarItem__:
+      properties:
+        origin:
+          type: string
+          enum:
+            - data_ai
+            - csv_fallback
+            - cache
+          title: Origin
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
+        data_date:
+          anyOf:
+            - type: string
+              format: date
+            - type: 'null'
+          title: Data Date
+          description: Date des données servies
+        data:
+          items:
+            $ref: '#/components/schemas/RadarItem'
+          type: array
+          title: Data
+      type: object
+      required:
+        - origin
+        - data_date
+        - data
+      title: ForecastRead[list[RadarItem]]
+    ForecastReliability:
+      properties:
+        method:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Method
+        horizons:
+          items:
+            $ref: '#/components/schemas/HorizonReliability'
+          type: array
+          title: Horizons
+        confidence_levels:
+          items:
+            $ref: '#/components/schemas/ConfidenceReliability'
+          type: array
+          title: Confidence Levels
+      type: object
+      required:
+        - horizons
+        - confidence_levels
+      title: ForecastReliability
     HTTPValidationError:
       properties:
         detail:
@@ -883,6 +2248,103 @@ components:
         - data_ai
       title: HealthRead
       description: API démarrée et base joignable. L'état Data/IA est informatif seulement.
+    HorizonForecast:
+      properties:
+        horizon_months:
+          type: integer
+          enum:
+            - 3
+            - 6
+            - 12
+          title: Horizon Months
+        change:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Change
+          description: Vs les mêmes mois un an avant
+        range_80:
+          $ref: '#/components/schemas/Range80'
+        direction:
+          anyOf:
+            - type: string
+              enum:
+                - up
+                - down
+            - type: 'null'
+          title: Direction
+          description: 'null : non tranchée'
+        confidence:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          title: Confidence
+        measured_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Measured Accuracy
+          description: Directions justes 2019-2025 à ce niveau
+        direction_accuracy_all:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Direction Accuracy All
+        range_80_coverage:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Range 80 Coverage
+      type: object
+      required:
+        - horizon_months
+        - range_80
+        - confidence
+      title: HorizonForecast
+    HorizonReliability:
+      properties:
+        horizon_months:
+          type: integer
+          enum:
+            - 3
+            - 6
+            - 12
+          title: Horizon Months
+        gain_vs_last_year:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Gain Vs Last Year
+          description: Erreur en moins que « comme l'an dernier »
+        direction_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Direction Accuracy
+        range_80_coverage:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Range 80 Coverage
+      type: object
+      required:
+        - horizon_months
+      title: HorizonReliability
+    IndicatorDefinition:
+      properties:
+        type:
+          type: string
+          title: Type
+        definition:
+          type: string
+          title: Definition
+      type: object
+      required:
+        - type
+        - definition
+      title: IndicatorDefinition
     IndicatorSourceRead:
       properties:
         key:
@@ -913,6 +2375,156 @@ components:
         - source_label
         - period
       title: IndicatorSourceRead
+    Insight:
+      properties:
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+        momentum:
+          type: string
+          enum:
+            - exploding
+            - emerging
+            - growing
+            - seasonal
+            - stable
+            - declining
+            - insufficient_data
+          title: Momentum
+        momentum_reason:
+          type: string
+          title: Momentum Reason
+        growth_13w:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Growth 13W
+          description: Ratio (0.12 = +12 %)
+        buzz_score:
+          anyOf:
+            - type: integer
+              maximum: 100.0
+              minimum: 0.0
+            - type: 'null'
+          title: Buzz Score
+        trend_score:
+          anyOf:
+            - type: integer
+              maximum: 100.0
+              minimum: 0.0
+            - type: 'null'
+          title: Trend Score
+        v2_durable_probability:
+          anyOf:
+            - type: number
+              maximum: 1.0
+              minimum: 0.0
+            - type: 'null'
+          title: V2 Durable Probability
+        confidence:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          title: Confidence
+        summary:
+          type: string
+          title: Summary
+        evolution_explanation:
+          type: string
+          title: Evolution Explanation
+        key_drivers:
+          items:
+            type: string
+          type: array
+          title: Key Drivers
+        business_opportunity:
+          type: string
+          title: Business Opportunity
+        recommendation:
+          type: string
+          title: Recommendation
+        data_limitations:
+          items:
+            type: string
+          type: array
+          title: Data Limitations
+        indicator_definitions:
+          additionalProperties:
+            $ref: '#/components/schemas/IndicatorDefinition'
+          type: object
+          title: Indicator Definitions
+        focus:
+          type: string
+          enum:
+            - complete
+            - trend
+            - buzz
+            - emerging
+            - business
+          title: Focus
+        generated_by:
+          type: string
+          enum:
+            - llm
+            - fallback
+          title: Generated By
+          description: 'À afficher : « rédigé par une IA » ou « texte modèle »'
+        model:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Model
+        llm_error:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Llm Error
+        llm_seconds:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Llm Seconds
+        llm_attempts:
+          type: integer
+          title: Llm Attempts
+        warnings:
+          items:
+            type: string
+          type: array
+          title: Warnings
+        data_generated_at:
+          type: string
+          title: Data Generated At
+        cached:
+          type: boolean
+          title: Cached
+      type: object
+      required:
+        - flavor_id
+        - flavor_name
+        - momentum
+        - momentum_reason
+        - confidence
+        - summary
+        - evolution_explanation
+        - key_drivers
+        - business_opportunity
+        - recommendation
+        - data_limitations
+        - indicator_definitions
+        - focus
+        - generated_by
+        - llm_attempts
+        - warnings
+        - data_generated_at
+        - cached
+      title: Insight
+      description: "Explication d'un arôme : chiffres calculés, texte du LLM (ou texte modèle)."
     ModelReportRead:
       properties:
         available:
@@ -935,7 +2547,7 @@ components:
             - type: string
             - type: 'null'
           title: Label Rule
-          description: Définition d'un buzz / d'un pérenne
+          description: Définition d'un buzz / d'un durable
         interpretation:
           anyOf:
             - type: string
@@ -1003,7 +2615,7 @@ components:
             - type: number
             - type: 'null'
           title: F1
-          description: F1 de la classe pérenne (modèle seulement)
+          description: F1 de la classe durable (modèle seulement)
         roc_auc:
           anyOf:
             - type: number
@@ -1024,7 +2636,171 @@ components:
         - roc_auc
         - confusion
       title: ModelScoreRead
-      description: Le modèle V2 ou une référence (V1, « toujours pérenne »).
+      description: Le modèle V2 ou une référence (V1, « toujours durable »).
+    Priorities:
+      properties:
+        geo:
+          type: string
+          enum:
+            - WORLD
+            - FR
+            - GB
+            - DE
+            - ES
+            - IT
+            - CH
+            - US
+            - CA
+            - BR
+            - MX
+            - JP
+            - KR
+            - IN
+            - TH
+            - AU
+          title: Geo
+        geo_label:
+          type: string
+          title: Geo Label
+        data_until_month:
+          type: string
+          title: Data Until Month
+        segment:
+          anyOf:
+            - type: string
+              enum:
+                - boissons
+                - laitier
+                - sucre
+                - sale
+                - nutrition
+            - type: 'null'
+          title: Segment
+        segment_label:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Segment Label
+        rule:
+          type: string
+          title: Rule
+        levels:
+          items:
+            $ref: '#/components/schemas/PriorityLevel'
+          type: array
+          title: Levels
+          description: "Dans l'ordre : act, watch, caution, decline, neutral"
+        evidence:
+          additionalProperties: true
+          type: object
+          title: Evidence
+          description: Tests qui justifient les règles (forme libre ; vide en cache)
+          default: {}
+      type: object
+      required:
+        - geo
+        - geo_label
+        - data_until_month
+        - rule
+        - levels
+      title: Priorities
+    PriorityItem:
+      properties:
+        level:
+          type: string
+          enum:
+            - act
+            - watch
+            - caution
+            - decline
+            - neutral
+          title: Level
+        label:
+          type: string
+          title: Label
+        reason:
+          type: string
+          title: Reason
+        measured_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Measured Accuracy
+        accuracy_horizon_months:
+          anyOf:
+            - type: integer
+            - type: 'null'
+          title: Accuracy Horizon Months
+        evidence_note:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Evidence Note
+        score:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Score
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+        change_3m:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Change 3M
+        product_launches:
+          anyOf:
+            - $ref: '#/components/schemas/ProductLaunches'
+            - type: 'null'
+        segment:
+          anyOf:
+            - $ref: '#/components/schemas/Segment'
+            - type: 'null'
+      type: object
+      required:
+        - level
+        - label
+        - reason
+        - flavor_id
+        - flavor_name
+      title: PriorityItem
+    PriorityLevel:
+      properties:
+        level:
+          type: string
+          enum:
+            - act
+            - watch
+            - caution
+            - decline
+            - neutral
+          title: Level
+        label:
+          type: string
+          title: Label
+        definition:
+          type: string
+          title: Definition
+        count:
+          type: integer
+          title: Count
+        flavors:
+          items:
+            $ref: '#/components/schemas/PriorityItem'
+          type: array
+          title: Flavors
+      type: object
+      required:
+        - level
+        - label
+        - definition
+        - count
+        - flavors
+      title: PriorityLevel
     ProcessingStepRead:
       properties:
         order:
@@ -1048,11 +2824,44 @@ components:
         - version
         - description
       title: ProcessingStepRead
+    ProductLaunches:
+      properties:
+        new_products_12m:
+          type: integer
+          title: New Products 12M
+        share_12m:
+          type: number
+          title: Share 12M
+        share_prev_12m:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Share Prev 12M
+        period:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Period
+        source:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Source
+        usage:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Usage
+      type: object
+      required:
+        - new_products_12m
+        - share_12m
+      title: ProductLaunches
     ProductShareRead:
       properties:
-        id:
+        code:
           type: string
-          title: Id
+          title: Code
           description: Type de produit (`boissons`, `glaces`…)
         label:
           type: string
@@ -1066,17 +2875,17 @@ components:
             - type: number
             - type: 'null'
           title: Share
-          description: Part des produits de l'arôme (0-1) ; null si basis = famille
+          description: Part des produits de l'arôme (0-1) ; null si basis = family
         basis:
           type: string
           enum:
-            - produits
-            - famille
+            - products
+            - family
           title: Basis
-          description: '`produits` : vrais produits ; `famille` : déduit de la famille'
+          description: '`products` : vrais produits ; `family` : déduit de la famille'
       type: object
       required:
-        - id
+        - code
         - label
         - products
         - share
@@ -1089,8 +2898,11 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
         data_date:
           anyOf:
             - type: string
@@ -1112,9 +2924,9 @@ components:
       description: Types de produits (rayons) ; vide en repli CSV.
     ProductTypeRead:
       properties:
-        id:
+        code:
           type: string
-          title: Id
+          title: Code
         label:
           type: string
           title: Label
@@ -1128,7 +2940,7 @@ components:
           description: Arômes présents dans ce type
       type: object
       required:
-        - id
+        - code
         - label
         - main_count
         - any_count
@@ -1164,6 +2976,437 @@ components:
         - threshold
         - status
       title: QualityMetricRead
+    RadarItem:
+      properties:
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+        leader_geo:
+          type: string
+          title: Leader Geo
+        takeoff_month:
+          type: string
+          title: Takeoff Month
+        follower_geo:
+          type: string
+          title: Follower Geo
+        typical_lead_months:
+          type: integer
+          title: Typical Lead Months
+        followed_12m_rate:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Followed 12M Rate
+        base_rate:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Base Rate
+        lift:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Lift
+      type: object
+      required:
+        - flavor_id
+        - flavor_name
+        - leader_geo
+        - takeoff_month
+        - follower_geo
+        - typical_lead_months
+      title: RadarItem
+    Range80:
+      properties:
+        low:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Low
+        high:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: High
+      type: object
+      title: Range80
+    RegionCountry:
+      properties:
+        geo:
+          type: string
+          enum:
+            - WORLD
+            - FR
+            - GB
+            - DE
+            - ES
+            - IT
+            - CH
+            - US
+            - CA
+            - BR
+            - MX
+            - JP
+            - KR
+            - IN
+            - TH
+            - AU
+          title: Geo
+        geo_label:
+          type: string
+          title: Geo Label
+        reason:
+          type: string
+          title: Reason
+        measured_accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Measured Accuracy
+      type: object
+      required:
+        - geo
+        - geo_label
+        - reason
+      title: RegionCountry
+    RegionFlavor:
+      properties:
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+        segment:
+          anyOf:
+            - $ref: '#/components/schemas/Segment'
+            - type: 'null'
+        tracked_geos:
+          items:
+            type: string
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+          type: array
+          title: Tracked Geos
+        act:
+          items:
+            $ref: '#/components/schemas/RegionCountry'
+          type: array
+          title: Act
+        watch:
+          items:
+            $ref: '#/components/schemas/RegionCountry'
+          type: array
+          title: Watch
+        caution:
+          items:
+            $ref: '#/components/schemas/RegionCountry'
+          type: array
+          title: Caution
+        decline:
+          items:
+            $ref: '#/components/schemas/RegionCountry'
+          type: array
+          title: Decline
+      type: object
+      required:
+        - flavor_id
+        - flavor_name
+        - tracked_geos
+        - act
+        - watch
+        - caution
+        - decline
+      title: RegionFlavor
+    RegionPriorities:
+      properties:
+        region:
+          type: string
+          enum:
+            - europe
+            - ameriques
+            - asie_pacifique
+          title: Region
+        region_label:
+          type: string
+          title: Region Label
+        geos:
+          items:
+            type: string
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+          type: array
+          title: Geos
+        segment:
+          anyOf:
+            - type: string
+              enum:
+                - boissons
+                - laitier
+                - sucre
+                - sale
+                - nutrition
+            - type: 'null'
+          title: Segment
+        rule:
+          type: string
+          title: Rule
+        flavors:
+          items:
+            $ref: '#/components/schemas/RegionFlavor'
+          type: array
+          title: Flavors
+      type: object
+      required:
+        - region
+        - region_label
+        - geos
+        - rule
+        - flavors
+      title: RegionPriorities
+    Reliability:
+      properties:
+        rule:
+          type: string
+          title: Rule
+        forecast:
+          $ref: '#/components/schemas/ForecastReliability'
+        durability:
+          items:
+            $ref: '#/components/schemas/DurabilityReliability'
+          type: array
+          title: Durability
+        diffusion:
+          $ref: '#/components/schemas/DiffusionReliability'
+        action_level_evidence:
+          additionalProperties: true
+          type: object
+          title: Action Level Evidence
+          default: {}
+        post_test_verification:
+          anyOf:
+            - additionalProperties: true
+              type: object
+            - type: 'null'
+          title: Post Test Verification
+      type: object
+      required:
+        - rule
+        - forecast
+        - durability
+        - diffusion
+      title: Reliability
+    ScenarioCard:
+      properties:
+        geo:
+          type: string
+          enum:
+            - WORLD
+            - FR
+            - GB
+            - DE
+            - ES
+            - IT
+            - CH
+            - US
+            - CA
+            - BR
+            - MX
+            - JP
+            - KR
+            - IN
+            - TH
+            - AU
+          title: Geo
+        flavor_id:
+          type: integer
+          title: Flavor Id
+        flavor_name:
+          type: string
+          title: Flavor Name
+        horizon_months:
+          type: integer
+          const: 12
+          title: Horizon Months
+        baseline:
+          type: string
+          title: Baseline
+        figures:
+          $ref: '#/components/schemas/ScenarioFigures'
+        texts:
+          $ref: '#/components/schemas/ScenarioTexts'
+        signals:
+          items:
+            type: string
+          type: array
+          title: Signals
+          default: []
+        facts:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Facts
+          description: Faits chiffrés donnés à l'IA
+        generated_by:
+          type: string
+          enum:
+            - llm
+            - fallback
+          title: Generated By
+        model:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Model
+        llm_error:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Llm Error
+        beyond_12_months:
+          type: string
+          title: Beyond 12 Months
+        up_to_date:
+          anyOf:
+            - type: boolean
+            - type: 'null'
+          title: Up To Date
+      type: object
+      required:
+        - geo
+        - flavor_id
+        - flavor_name
+        - horizon_months
+        - baseline
+        - figures
+        - texts
+        - generated_by
+        - beyond_12_months
+      title: ScenarioCard
+    ScenarioFigures:
+      properties:
+        high:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: High
+        central:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Central
+        low:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Low
+      type: object
+      title: ScenarioFigures
+    ScenarioTexts:
+      properties:
+        high:
+          type: string
+          title: High
+        central:
+          type: string
+          title: Central
+        low:
+          type: string
+          title: Low
+        watch:
+          type: string
+          title: Watch
+      type: object
+      required:
+        - high
+        - central
+        - low
+        - watch
+      title: ScenarioTexts
+    Segment:
+      properties:
+        main:
+          type: string
+          enum:
+            - boissons
+            - laitier
+            - sucre
+            - sale
+            - nutrition
+          title: Main
+        label:
+          type: string
+          title: Label
+        all:
+          items:
+            $ref: '#/components/schemas/SegmentShare'
+          type: array
+          title: All
+      type: object
+      required:
+        - main
+        - label
+        - all
+      title: Segment
+    SegmentShare:
+      properties:
+        code:
+          type: string
+          enum:
+            - boissons
+            - laitier
+            - sucre
+            - sale
+            - nutrition
+          title: Code
+        label:
+          type: string
+          title: Label
+        share:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Share
+          description: null en repli (cache)
+      type: object
+      required:
+        - code
+        - label
+      title: SegmentShare
     SeriesPointRead:
       properties:
         period:
@@ -1178,215 +3421,64 @@ components:
         - period
         - value
       title: SeriesPointRead
-    ShowroomLinkCreate:
+    Signals:
       properties:
-        client_label:
-          type: string
-          maxLength: 200
-          minLength: 1
-          title: Client Label
-          examples:
-            - Nestlé — équipe desserts
-        families:
-          items:
-            type: string
-            maxLength: 100
-            minLength: 1
-          type: array
-          maxItems: 50
-          title: Families
-          description: "Familles d'arômes visibles ; vide : toutes"
-        ttl_hours:
-          anyOf:
-            - type: integer
-              maximum: 720.0
-              minimum: 1.0
-            - type: 'null'
-          title: Ttl Hours
-          description: 'Durée de vie ; absent : SHOWROOM_LINK_TTL_HOURS'
-      type: object
-      required:
-        - client_label
-      title: ShowroomLinkCreate
-      description: Corps de POST /showroom/links.
-    ShowroomLinkCreatedRead:
-      properties:
-        id:
-          type: integer
-          title: Id
-        client_label:
-          type: string
-          title: Client Label
-        families:
-          items:
-            type: string
-          type: array
-          title: Families
-        expires_at:
-          type: string
-          format: date-time
-          title: Expires At
-        revoked_at:
-          anyOf:
-            - type: string
-              format: date-time
-            - type: 'null'
-          title: Revoked At
-        created_at:
-          type: string
-          format: date-time
-          title: Created At
-        state:
+        geo:
           type: string
           enum:
-            - active
-            - expired
-            - revoked
-          title: State
-        token:
+            - WORLD
+            - FR
+            - GB
+            - DE
+            - ES
+            - IT
+            - CH
+            - US
+            - CA
+            - BR
+            - MX
+            - JP
+            - KR
+            - IN
+            - TH
+            - AU
+          title: Geo
+        geo_label:
           type: string
-          title: Token
-        url:
+          title: Geo Label
+        data_until_month:
           type: string
-          title: Url
-      type: object
-      required:
-        - id
-        - client_label
-        - families
-        - expires_at
-        - revoked_at
-        - created_at
-        - state
-        - token
-        - url
-      title: ShowroomLinkCreatedRead
-      description: "Réponse de création : le jeton et l'URL ne seront plus jamais renvoyés."
-    ShowroomLinkRead:
-      properties:
-        id:
-          type: integer
-          title: Id
-        client_label:
-          type: string
-          title: Client Label
-        families:
+          title: Data Until Month
+        sure_rises_3m:
           items:
-            type: string
+            $ref: '#/components/schemas/ForecastItem'
           type: array
-          title: Families
-        expires_at:
-          type: string
-          format: date-time
-          title: Expires At
-        revoked_at:
-          anyOf:
-            - type: string
-              format: date-time
-            - type: 'null'
-          title: Revoked At
-        created_at:
-          type: string
-          format: date-time
-          title: Created At
-        state:
-          type: string
-          enum:
-            - active
-            - expired
-            - revoked
-          title: State
-      type: object
-      required:
-        - id
-        - client_label
-        - families
-        - expires_at
-        - revoked_at
-        - created_at
-        - state
-      title: ShowroomLinkRead
-      description: Un lien showroom, sans son jeton (montré une seule fois, à la création).
-    ShowroomRead:
-      properties:
-        origin:
-          type: string
-          enum:
-            - data_ai
-            - csv_fallback
-          title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
-        data_date:
-          anyOf:
-            - type: string
-              format: date
-            - type: 'null'
-          title: Data Date
-          description: Date des données servies
-        client_label:
-          type: string
-          title: Client Label
-        expires_at:
-          type: string
-          format: date-time
-          title: Expires At
-        families:
+          title: Sure Rises 3M
+        sure_declines_3m:
           items:
-            type: string
+            $ref: '#/components/schemas/ForecastItem'
           type: array
-          title: Families
-        trends:
+          title: Sure Declines 3M
+        durable_rises:
           items:
-            $ref: '#/components/schemas/ShowroomTrendRead'
+            $ref: '#/components/schemas/DurabilityItem'
           type: array
-          title: Trends
+          title: Durable Rises
+        likely_buzz:
+          items:
+            $ref: '#/components/schemas/DurabilityItem'
+          type: array
+          title: Likely Buzz
       type: object
       required:
-        - origin
-        - data_date
-        - client_label
-        - expires_at
-        - families
-        - trends
-      title: ShowroomRead
-      description: Vue client d'un lien showroom, en lecture seule.
-    ShowroomTrendRead:
-      properties:
-        id:
-          type: string
-          title: Id
-        name:
-          type: string
-          title: Name
-        family:
-          type: string
-          title: Family
-        aisle:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Aisle
-          description: Rayon du magasin 3D
-        status:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Status
-        score:
-          anyOf:
-            - type: number
-            - type: 'null'
-          title: Score
-      type: object
-      required:
-        - id
-        - name
-        - family
-        - aisle
-        - status
-        - score
-      title: ShowroomTrendRead
-      description: "Ce que la vue immersive affiche d'un arôme : rien du rapport interne."
+        - geo
+        - geo_label
+        - data_until_month
+        - sure_rises_3m
+        - sure_declines_3m
+        - durable_rises
+        - likely_buzz
+      title: Signals
     SimulationCreate:
       properties:
         growth_13w:
@@ -1394,13 +3486,6 @@ components:
           title: Growth 13W
           description: Croissance sur 13 semaines (0.45 = +45 %)
           default: 0.45
-        growth_52w:
-          anyOf:
-            - type: number
-            - type: 'null'
-          title: Growth 52W
-          description: Croissance vs la même période l'an dernier
-          default: 0.3
         volatility_26w:
           anyOf:
             - type: number
@@ -1422,23 +3507,11 @@ components:
           title: Acceleration
           description: Moyenne 4 semaines / moyenne 13 semaines
           default: 1.1
-        popularity_vs_anchor:
-          anyOf:
-            - type: number
-            - type: 'null'
-          title: Popularity Vs Anchor
-          description: Niveau de recherche / vanille
-          default: 0.2
-        market_products_log:
-          anyOf:
-            - type: number
-            - type: 'null'
-          title: Market Products Log
-          description: log(1 + nombre de produits en rayon)
-          default: 3.0
       type: object
       title: SimulationCreate
-      description: "Variables d'un arôme EN HAUSSE ; valeurs par défaut : un cas type."
+      description:
+        "Variables d'un arôme EN HAUSSE, les 4 du modèle V2 ; défauts : un cas
+        type."
     SimulationRead:
       properties:
         probability:
@@ -1451,8 +3524,8 @@ components:
           type: string
           enum:
             - durable
-            - buzz probable
-            - incertain
+            - buzz
+            - uncertain
           title: Verdict
         note:
           type: string
@@ -1523,8 +3596,13 @@ components:
     TrendDetailRead:
       properties:
         id:
-          type: string
+          type: integer
           title: Id
+          description: Identifiant entier stable (Data/IA)
+        slug:
+          type: string
+          title: Slug
+          description: Nom technique lisible, jamais un identifiant
         name:
           type: string
           title: Name
@@ -1548,19 +3626,17 @@ components:
             - type: string
             - type: 'null'
           title: V1 Verdict
-          description: Verdict de la règle V1 (`buzz`…)
+          description: Verdict de la règle V1 (`durable`, `buzz`)
         confidence:
           anyOf:
             - type: string
+              enum:
+                - high
+                - medium
+                - low
             - type: 'null'
           title: Confidence
-          description: Niveau de confiance Data/IA
-        aisle:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Aisle
-          description: Rayon du magasin 3D
+          description: Confiance Data/IA
         indicators:
           additionalProperties:
             anyOf:
@@ -1597,8 +3673,11 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
         data_date:
           anyOf:
             - type: string
@@ -1627,13 +3706,13 @@ components:
       type: object
       required:
         - id
+        - slug
         - name
         - family
         - status
         - score
         - v1_verdict
         - confidence
-        - aisle
         - indicators
         - name_en
         - main_product_type
@@ -1653,8 +3732,11 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
         data_date:
           anyOf:
             - type: string
@@ -1688,8 +3770,13 @@ components:
     TrendRead:
       properties:
         id:
-          type: string
+          type: integer
           title: Id
+          description: Identifiant entier stable (Data/IA)
+        slug:
+          type: string
+          title: Slug
+          description: Nom technique lisible, jamais un identifiant
         name:
           type: string
           title: Name
@@ -1713,19 +3800,17 @@ components:
             - type: string
             - type: 'null'
           title: V1 Verdict
-          description: Verdict de la règle V1 (`buzz`…)
+          description: Verdict de la règle V1 (`durable`, `buzz`)
         confidence:
           anyOf:
             - type: string
+              enum:
+                - high
+                - medium
+                - low
             - type: 'null'
           title: Confidence
-          description: Niveau de confiance Data/IA
-        aisle:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Aisle
-          description: Rayon du magasin 3D
+          description: Confiance Data/IA
         indicators:
           additionalProperties:
             anyOf:
@@ -1760,13 +3845,13 @@ components:
       type: object
       required:
         - id
+        - slug
         - name
         - family
         - status
         - score
         - v1_verdict
         - confidence
-        - aisle
         - indicators
         - name_en
         - main_product_type
@@ -1781,8 +3866,11 @@ components:
           enum:
             - data_ai
             - csv_fallback
+            - cache
           title: Origin
-          description: '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle'
+          description:
+            '`data_ai` : API Data/IA ; `csv_fallback` : CSV, sans modèle ; `cache`
+            : résultats pré-calculés de Data/IA (prévisions)'
         data_date:
           anyOf:
             - type: string
@@ -1848,6 +3936,32 @@ components:
         - msg
         - type
       title: ValidationError
+    VerdictReliability:
+      properties:
+        coverage:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Coverage
+        cases:
+          anyOf:
+            - type: integer
+            - type: 'null'
+          title: Cases
+        accuracy:
+          anyOf:
+            - type: number
+            - type: 'null'
+          title: Accuracy
+        accuracy_ci95:
+          anyOf:
+            - items:
+                type: number
+              type: array
+            - type: 'null'
+          title: Accuracy Ci95
+      type: object
+      title: VerdictReliability
 tags:
   - name: santé
     description: Healthcheck de l'API, de la base et de Data/IA.
@@ -1857,5 +3971,3 @@ tags:
     description: 'Arômes : liste filtrable, fiche détaillée.'
   - name: rapport
     description: Provenance, qualité, modèle ; signalements.
-  - name: showroom
-    description: Liens showroom temporaires (ADR 0010).

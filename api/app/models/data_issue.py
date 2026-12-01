@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Identity, Text, func
+from sqlalchemy import DateTime, Identity, Integer, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base
@@ -13,7 +13,7 @@ class DataIssue(Base):
     __mapper_args__ = {"eager_defaults": True}  # noqa: RUF012
 
     id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
-    trend_id: Mapped[str | None] = mapped_column(Text)
+    trend_id: Mapped[int | None] = mapped_column(Integer)
     message: Mapped[str] = mapped_column(Text)
     contact: Mapped[str | None] = mapped_column(Text)
     request_id: Mapped[str] = mapped_column(Text)

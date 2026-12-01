@@ -31,8 +31,8 @@ class JsonFormatter(logging.Formatter):
 def configure_logging(level: int = logging.INFO) -> None:
     """Un seul handler JSON sur la racine ; uvicorn y remonte.
 
-    Le log d'accès d'uvicorn est coupé : il afficherait les jetons showroom
-    présents dans l'URL. Notre middleware le remplace, chemin masqué.
+    Le log d'accès d'uvicorn est coupé : notre middleware le remplace, en JSON
+    et avec le request_id.
     """
     handler = logging.StreamHandler()
     handler.setFormatter(JsonFormatter())

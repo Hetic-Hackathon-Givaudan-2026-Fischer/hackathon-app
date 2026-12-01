@@ -46,7 +46,7 @@ Quel ADR lire avant de toucher à :
 | `web/`, dépendances npm du front         | [0007](0007-front-react.md)                       |
 | appels réseau et types du front          | [0012](0012-types-front-openapi.md)               |
 | tendances, Data/IA, CSV de repli         | [0008](0008-source-tendances-repli.md) (proposée) |
-| liens showroom                           | [0010](0010-liens-showroom.md) (proposée)         |
+| liens showroom                           | [0018](0018-retrait-liens-showroom.md) (retrait)  |
 
 Écarts entre le skill FastAPI et ce dépôt (l'ADR gagne) :
 

@@ -1,0 +1,17 @@
+geo,pays,region,region_libelle,aromes_prevus
+WORLD,monde,,,85
+FR,France,europe,Europe,64
+GB,Royaume-Uni,europe,Europe,74
+DE,Allemagne,europe,Europe,79
+ES,Espagne,europe,Europe,71
+IT,Italie,europe,Europe,62
+CH,Suisse,europe,Europe,80
+US,États-Unis,ameriques,Amériques,74
+CA,Canada,ameriques,Amériques,80
+BR,Brésil,ameriques,Amériques,59
+MX,Mexique,ameriques,Amériques,71
+JP,Japon,asie_pacifique,Asie-Pacifique,65
+KR,Corée du Sud,asie_pacifique,Asie-Pacifique,53
+IN,Inde,asie_pacifique,Asie-Pacifique,56
+TH,Thaïlande,asie_pacifique,Asie-Pacifique,53
+AU,Australie,asie_pacifique,Asie-Pacifique,80

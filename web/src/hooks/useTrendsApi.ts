@@ -1,17 +1,22 @@
 // Ressources de l'API pour les vues : une par route, toutes via `useApiResource`.
 import {
+  fetchAiHealth,
   fetchAllTrends,
+  fetchForecast,
+  fetchPriorities,
+  fetchRadar,
+  fetchScenarios,
+  fetchSignals,
   fetchDatasetReport,
   fetchFamilies,
   fetchHealth,
   fetchProductTypes,
-  fetchShowroom,
   fetchSummary,
   fetchTrend,
   fetchTrendReport,
   fetchTrends,
 } from '../api/endpoints';
-import type { TrendListQuery } from '../api/types';
+import type { GeoCode, SegmentCode, TrendListQuery } from '../api/types';
 import { useApiResource } from './useApiResource';
 
 export const useHealth = () =>
@@ -37,17 +42,20 @@ export const useTrendList = (query: TrendListQuery) =>
     load: (signal) => fetchTrends(query, signal),
   });
 
-export const useTrend = (trendId: string | null) =>
+export const useTrend = (trendId: number | null) =>
   useApiResource(
-    trendId
-      ? { key: trendId, load: (signal) => fetchTrend(trendId, signal) }
+    trendId !== null
+      ? { key: String(trendId), load: (signal) => fetchTrend(trendId, signal) }
       : null,
   );
 
-export const useTrendReport = (trendId: string | null) =>
+export const useTrendReport = (trendId: number | null) =>
   useApiResource(
-    trendId
-      ? { key: trendId, load: (signal) => fetchTrendReport(trendId, signal) }
+    trendId !== null
+      ? {
+          key: String(trendId),
+          load: (signal) => fetchTrendReport(trendId, signal),
+        }
       : null,
   );
 
@@ -55,9 +63,35 @@ export const useTrendReport = (trendId: string | null) =>
 export const useAllTrends = () =>
   useApiResource({ key: 'all-trends', load: fetchAllTrends });
 
-/** Vue client d'un lien showroom : sa seule route, en lecture seule. */
-export const useShowroom = (token: string) =>
+// Prévisions Data/IA : une clé par pays (et segment), relancées au changement
+
+export const useForecast = (trendId: number, geo: GeoCode) =>
   useApiResource({
-    key: token,
-    load: (signal) => fetchShowroom(token, signal),
+    key: `${trendId}/${geo}`,
+    load: (signal) => fetchForecast(trendId, geo, signal),
   });
+
+export const useScenarios = (trendId: number, geo: GeoCode) =>
+  useApiResource({
+    key: `${trendId}/${geo}`,
+    load: (signal) => fetchScenarios(trendId, geo, signal),
+  });
+
+export const usePriorities = (geo: GeoCode, segment?: SegmentCode) =>
+  useApiResource({
+    key: `${geo}/${segment ?? ''}`,
+    load: (signal) => fetchPriorities(geo, segment, signal),
+  });
+
+export const useSignals = (geo: GeoCode) =>
+  useApiResource({ key: geo, load: (signal) => fetchSignals(geo, signal) });
+
+/** Monde : tous les décollages ; un pays : ceux qu'il devrait suivre. */
+export const useRadar = (geo: GeoCode) =>
+  useApiResource({
+    key: geo,
+    load: (signal) => fetchRadar(geo === 'WORLD' ? undefined : geo, signal),
+  });
+
+export const useAiHealth = () =>
+  useApiResource({ key: 'ai-health', load: fetchAiHealth });

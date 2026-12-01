@@ -14,7 +14,3 @@ class DataSourceUnavailableError(Exception):
 
 class NotFoundError(Exception):
     """La ressource demandée n'existe pas (404)."""
-
-
-class GoneError(Exception):
-    """La ressource a existé mais n'est plus servie (410)."""

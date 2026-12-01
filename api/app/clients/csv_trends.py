@@ -15,7 +15,7 @@ CSV_EXPORT_DATE: date | None = None
 
 
 def clean_header(name: str) -> str:
-    """Retire le préfixe de type du CSV : `mS#arome_id` → `arome_id`."""
+    """Retire le préfixe de type du CSV : `mS#slug` → `slug`."""
     return name.rpartition("#")[2].strip()
 
 
@@ -27,7 +27,8 @@ def parse_number(value: str | None) -> float | None:
 
 def _to_record(row: dict[str, str]) -> TrendRecord:
     return TrendRecord(
-        id=row["arome_id"].strip(),
+        id=int(row["id"]),
+        slug=row["slug"].strip(),
         name=row["arome"].strip(),
         family=row["famille"].strip(),
         # Seules les colonnes présentes : un indicateur absent n'est pas « vide »
@@ -64,7 +65,7 @@ class CsvTrendSource:
     async def list_trends(self) -> Sourced[list[TrendRecord]]:
         return Sourced(list(self._trends), await self.data_status())
 
-    async def get_trend(self, trend_id: str) -> Sourced[TrendRecord]:
+    async def get_trend(self, trend_id: int) -> Sourced[TrendRecord]:
         trend = self._by_id.get(trend_id)
         if trend is None:
             raise NotFoundError(f"Arôme inconnu : {trend_id}")

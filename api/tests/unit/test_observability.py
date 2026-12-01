@@ -3,21 +3,8 @@ import logging
 
 import pytest
 
-from app.api.middleware import mask_path, request_id_from
+from app.api.middleware import request_id_from
 from app.core.logging import JsonFormatter, request_id_var
-
-
-@pytest.mark.parametrize(
-    ("path", "expected"),
-    [
-        ("/api/v1/showroom/s3cr3t-T0ken", "/api/v1/showroom/***"),
-        ("/api/v1/showroom/links", "/api/v1/showroom/links"),
-        ("/api/v1/showroom/links/3", "/api/v1/showroom/links/3"),
-        ("/api/v1/trends/acai", "/api/v1/trends/acai"),
-    ],
-)
-def test_showroom_token_is_masked(path: str, expected: str) -> None:
-    assert mask_path(path) == expected
 
 
 def scope(request_id: str) -> dict:

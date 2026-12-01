@@ -10,9 +10,9 @@ interface ImmersiveViewProps {
   describe: DescribeProduct;
   /** Arômes à imprimer, déjà filtrés par type de produit. */
   stock: ShelfStock;
-  /** Retour au dashboard (touche Tab) ; absent côté showroom client. */
-  onBack?: () => void;
-  /** Bandeau au-dessus de la scène (ex. client du showroom). */
+  /** Retour au dashboard (touche Tab). */
+  onBack: () => void;
+  /** Bandeau au-dessus de la scène (ex. erreur de chargement). */
   children?: ReactNode;
 }
 
@@ -28,16 +28,16 @@ export function ImmersiveView({
 
   const back = useCallback(() => {
     exit();
-    onBack?.();
+    onBack();
   }, [exit, onBack]);
 
-  useWindowKey('Tab', onBack ? back : undefined, true);
+  useWindowKey('Tab', back, true);
 
   return (
     <div className="fixed inset-0 bg-ink">
       <div ref={stageRef} className="size-full" />
       <div className="pointer-events-none fixed inset-0 z-10">
-        <Overlay playing={playing} onBack={onBack ? back : undefined} />
+        <Overlay playing={playing} onBack={back} />
         <Crosshair visible={playing && !reading} />
       </div>
       {children}

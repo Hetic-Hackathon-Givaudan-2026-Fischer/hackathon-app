@@ -1,0 +1,1275 @@
+geo,pays,flavor_id,arome,etape,depuis,risque_chute_20_pct_test,hausse_an_suivant_test
+AU,Australie,acai,Açaï,déclin,2026-02,0.152,0.578
+BR,Brésil,acai,Açaï,maturité,2025-08,0.035,0.672
+CA,Canada,acai,Açaï,reprise,2025-03,0.115,0.694
+CH,Suisse,acai,Açaï,croissance,2026-04,0.056,0.664
+DE,Allemagne,acai,Açaï,décollage,2026-09,0.143,0.644
+ES,Espagne,acai,Açaï,croissance,2025-02,0.056,0.664
+FR,France,acai,Açaï,reprise,2026-10,0.115,0.694
+GB,Royaume-Uni,acai,Açaï,reprise,2023-04,0.115,0.694
+IT,Italie,acai,Açaï,déclin,2026-05,0.152,0.578
+JP,Japon,acai,Açaï,déclin,2026-02,0.152,0.578
+KR,Corée du Sud,acai,Açaï,croissance,2026-08,0.056,0.664
+TH,Thaïlande,acai,Açaï,déclin,2025-08,0.152,0.578
+US,États-Unis,acai,Açaï,déclin,2022-07,0.152,0.578
+WORLD,monde,acai,Açaï,maturité,2026-03,0.035,0.672
+AU,Australie,almond,Amande,maturité,2016-08,0.035,0.672
+BR,Brésil,almond,Amande,maturité,2020-11,0.035,0.672
+CA,Canada,almond,Amande,maturité,2024-04,0.035,0.672
+CH,Suisse,almond,Amande,maturité,2022-09,0.035,0.672
+DE,Allemagne,almond,Amande,maturité,2022-12,0.035,0.672
+ES,Espagne,almond,Amande,déclin,2026-10,0.152,0.578
+FR,France,almond,Amande,déclin,2026-02,0.152,0.578
+GB,Royaume-Uni,almond,Amande,croissance,2025-05,0.056,0.664
+IN,Inde,almond,Amande,maturité,2023-07,0.035,0.672
+IT,Italie,almond,Amande,déclin,2026-04,0.152,0.578
+JP,Japon,almond,Amande,maturité,2022-06,0.035,0.672
+KR,Corée du Sud,almond,Amande,reprise,2025-12,0.115,0.694
+MX,Mexique,almond,Amande,déclin,2025-07,0.152,0.578
+TH,Thaïlande,almond,Amande,maturité,2022-07,0.035,0.672
+US,États-Unis,almond,Amande,maturité,2018-11,0.035,0.672
+WORLD,monde,almond,Amande,maturité,2018-03,0.035,0.672
+AU,Australie,apricot,Abricot,maturité,2015-12,0.035,0.672
+BR,Brésil,apricot,Abricot,maturité,2026-09,0.035,0.672
+CA,Canada,apricot,Abricot,maturité,2026-06,0.035,0.672
+CH,Suisse,apricot,Abricot,maturité,2026-03,0.035,0.672
+DE,Allemagne,apricot,Abricot,maturité,2026-08,0.035,0.672
+ES,Espagne,apricot,Abricot,croissance,2025-05,0.056,0.664
+FR,France,apricot,Abricot,maturité,2024-07,0.035,0.672
+GB,Royaume-Uni,apricot,Abricot,maturité,2026-09,0.035,0.672
+IN,Inde,apricot,Abricot,déclin,2026-10,0.152,0.578
+IT,Italie,apricot,Abricot,croissance,2026-07,0.056,0.664
+JP,Japon,apricot,Abricot,déclin,2026-05,0.152,0.578
+KR,Corée du Sud,apricot,Abricot,croissance,2026-05,0.056,0.664
+TH,Thaïlande,apricot,Abricot,maturité,2025-12,0.035,0.672
+US,États-Unis,apricot,Abricot,maturité,2023-04,0.035,0.672
+WORLD,monde,apricot,Abricot,maturité,2024-08,0.035,0.672
+AU,Australie,banana,Banane,maturité,2016-06,0.035,0.672
+BR,Brésil,banana,Banane,maturité,2024-10,0.035,0.672
+CA,Canada,banana,Banane,maturité,2016-02,0.035,0.672
+CH,Suisse,banana,Banane,croissance,2024-12,0.056,0.664
+DE,Allemagne,banana,Banane,croissance,2026-05,0.056,0.664
+ES,Espagne,banana,Banane,croissance,2024-12,0.056,0.664
+FR,France,banana,Banane,maturité,2025-10,0.035,0.672
+GB,Royaume-Uni,banana,Banane,croissance,2025-09,0.056,0.664
+IN,Inde,banana,Banane,croissance,2024-12,0.056,0.664
+IT,Italie,banana,Banane,croissance,2025-01,0.056,0.664
+JP,Japon,banana,Banane,maturité,2025-11,0.035,0.672
+KR,Corée du Sud,banana,Banane,croissance,2025-11,0.056,0.664
+MX,Mexique,banana,Banane,croissance,2026-06,0.056,0.664
+TH,Thaïlande,banana,Banane,maturité,2026-01,0.035,0.672
+US,États-Unis,banana,Banane,croissance,2026-01,0.056,0.664
+WORLD,monde,banana,Banane,maturité,2026-09,0.035,0.672
+AU,Australie,barbecue,Barbecue,maturité,2022-01,0.035,0.672
+BR,Brésil,barbecue,Barbecue,déclin,2023-08,0.152,0.578
+CA,Canada,barbecue,Barbecue,maturité,2015-08,0.035,0.672
+CH,Suisse,barbecue,Barbecue,maturité,2022-04,0.035,0.672
+DE,Allemagne,barbecue,Barbecue,maturité,2023-05,0.035,0.672
+ES,Espagne,barbecue,Barbecue,déclin,2023-02,0.152,0.578
+FR,France,barbecue,Barbecue,maturité,2022-10,0.035,0.672
+GB,Royaume-Uni,barbecue,Barbecue,maturité,2024-04,0.035,0.672
+IN,Inde,barbecue,Barbecue,reprise,2026-09,0.115,0.694
+JP,Japon,barbecue,Barbecue,maturité,2026-03,0.035,0.672
+KR,Corée du Sud,barbecue,Barbecue,maturité,2026-01,0.035,0.672
+MX,Mexique,barbecue,Barbecue,déclin,2023-01,0.152,0.578
+TH,Thaïlande,barbecue,Barbecue,maturité,2026-07,0.035,0.672
+US,États-Unis,barbecue,Barbecue,maturité,2014-06,0.035,0.672
+WORLD,monde,barbecue,Barbecue,maturité,2024-05,0.035,0.672
+AU,Australie,basil,Basilic,maturité,2014-12,0.035,0.672
+CA,Canada,basil,Basilic,maturité,2022-05,0.035,0.672
+CH,Suisse,basil,Basilic,maturité,2023-03,0.035,0.672
+DE,Allemagne,basil,Basilic,maturité,2021-09,0.035,0.672
+ES,Espagne,basil,Basilic,maturité,2016-09,0.035,0.672
+FR,France,basil,Basilic,maturité,2021-04,0.035,0.672
+GB,Royaume-Uni,basil,Basilic,maturité,2023-04,0.035,0.672
+IN,Inde,basil,Basilic,maturité,2026-06,0.035,0.672
+IT,Italie,basil,Basilic,maturité,2023-04,0.035,0.672
+JP,Japon,basil,Basilic,maturité,2023-05,0.035,0.672
+MX,Mexique,basil,Basilic,maturité,2017-10,0.035,0.672
+TH,Thaïlande,basil,Basilic,croissance,2025-04,0.056,0.664
+US,États-Unis,basil,Basilic,maturité,2023-04,0.035,0.672
+WORLD,monde,basil,Basilic,maturité,2010-10,0.035,0.672
+AU,Australie,bergamot,Bergamote,croissance,2026-01,0.056,0.664
+BR,Brésil,bergamot,Bergamote,croissance,2024-11,0.056,0.664
+CA,Canada,bergamot,Bergamote,croissance,2026-03,0.056,0.664
+CH,Suisse,bergamot,Bergamote,maturité,2024-01,0.035,0.672
+DE,Allemagne,bergamot,Bergamote,maturité,2026-01,0.035,0.672
+GB,Royaume-Uni,bergamot,Bergamote,croissance,2026-01,0.056,0.664
+IN,Inde,bergamot,Bergamote,croissance,2026-08,0.056,0.664
+IT,Italie,bergamot,Bergamote,maturité,2019-10,0.035,0.672
+TH,Thaïlande,bergamot,Bergamote,croissance,2024-07,0.056,0.664
+US,États-Unis,bergamot,Bergamote,croissance,2023-05,0.056,0.664
+WORLD,monde,bergamot,Bergamote,croissance,2025-08,0.056,0.664
+AU,Australie,black_garlic,Ail noir,maturité,2026-03,0.035,0.672
+CA,Canada,black_garlic,Ail noir,croissance,2026-09,0.056,0.664
+ES,Espagne,black_garlic,Ail noir,déclin,2018-09,0.152,0.578
+FR,France,black_garlic,Ail noir,maturité,2023-09,0.035,0.672
+GB,Royaume-Uni,black_garlic,Ail noir,croissance,2025-12,0.056,0.664
+JP,Japon,black_garlic,Ail noir,déclin,2023-06,0.152,0.578
+MX,Mexique,black_garlic,Ail noir,déclin,2022-10,0.152,0.578
+US,États-Unis,black_garlic,Ail noir,maturité,2023-06,0.035,0.672
+WORLD,monde,black_garlic,Ail noir,maturité,2022-10,0.035,0.672
+AU,Australie,black_pepper,Poivre noir,maturité,2024-09,0.035,0.672
+BR,Brésil,black_pepper,Poivre noir,maturité,2025-05,0.035,0.672
+CA,Canada,black_pepper,Poivre noir,déclin,2024-03,0.152,0.578
+CH,Suisse,black_pepper,Poivre noir,maturité,2023-05,0.035,0.672
+DE,Allemagne,black_pepper,Poivre noir,maturité,2020-06,0.035,0.672
+ES,Espagne,black_pepper,Poivre noir,croissance,2026-09,0.056,0.664
+FR,France,black_pepper,Poivre noir,reprise,2025-08,0.115,0.694
+GB,Royaume-Uni,black_pepper,Poivre noir,maturité,2026-07,0.035,0.672
+IN,Inde,black_pepper,Poivre noir,maturité,2025-03,0.035,0.672
+IT,Italie,black_pepper,Poivre noir,déclin,2026-09,0.152,0.578
+JP,Japon,black_pepper,Poivre noir,maturité,2024-02,0.035,0.672
+KR,Corée du Sud,black_pepper,Poivre noir,maturité,2026-05,0.035,0.672
+MX,Mexique,black_pepper,Poivre noir,reprise,2026-07,0.115,0.694
+TH,Thaïlande,black_pepper,Poivre noir,reprise,2025-11,0.115,0.694
+US,États-Unis,black_pepper,Poivre noir,reprise,2026-07,0.115,0.694
+WORLD,monde,black_pepper,Poivre noir,maturité,2026-09,0.035,0.672
+AU,Australie,black_sesame,Sésame noir,croissance,2025-05,0.056,0.664
+BR,Brésil,black_sesame,Sésame noir,reprise,2025-06,0.115,0.694
+CA,Canada,black_sesame,Sésame noir,croissance,2025-12,0.056,0.664
+CH,Suisse,black_sesame,Sésame noir,croissance,2025-12,0.056,0.664
+DE,Allemagne,black_sesame,Sésame noir,croissance,2025-11,0.056,0.664
+ES,Espagne,black_sesame,Sésame noir,reprise,2025-07,0.115,0.694
+FR,France,black_sesame,Sésame noir,maturité,2026-09,0.035,0.672
+GB,Royaume-Uni,black_sesame,Sésame noir,croissance,2025-11,0.056,0.664
+IT,Italie,black_sesame,Sésame noir,croissance,2026-07,0.056,0.664
+JP,Japon,black_sesame,Sésame noir,maturité,2014-02,0.035,0.672
+KR,Corée du Sud,black_sesame,Sésame noir,croissance,2025-09,0.056,0.664
+MX,Mexique,black_sesame,Sésame noir,croissance,2025-11,0.056,0.664
+TH,Thaïlande,black_sesame,Sésame noir,déclin,2024-01,0.152,0.578
+US,États-Unis,black_sesame,Sésame noir,croissance,2025-12,0.056,0.664
+WORLD,monde,black_sesame,Sésame noir,maturité,2017-11,0.035,0.672
+AU,Australie,blackcurrant,Cassis,maturité,2026-02,0.035,0.672
+CA,Canada,blackcurrant,Cassis,maturité,2020-08,0.035,0.672
+CH,Suisse,blackcurrant,Cassis,maturité,2025-09,0.035,0.672
+DE,Allemagne,blackcurrant,Cassis,maturité,2026-07,0.035,0.672
+ES,Espagne,blackcurrant,Cassis,maturité,2024-09,0.035,0.672
+FR,France,blackcurrant,Cassis,maturité,2019-02,0.035,0.672
+GB,Royaume-Uni,blackcurrant,Cassis,maturité,2021-05,0.035,0.672
+IN,Inde,blackcurrant,Cassis,déclin,2025-09,0.152,0.578
+IT,Italie,blackcurrant,Cassis,maturité,2016-06,0.035,0.672
+JP,Japon,blackcurrant,Cassis,déclin,2026-06,0.152,0.578
+MX,Mexique,blackcurrant,Cassis,maturité,2025-01,0.035,0.672
+US,États-Unis,blackcurrant,Cassis,maturité,2026-04,0.035,0.672
+WORLD,monde,blackcurrant,Cassis,maturité,2019-12,0.035,0.672
+AU,Australie,blood_orange,Orange sanguine,maturité,2026-08,0.035,0.672
+CA,Canada,blood_orange,Orange sanguine,croissance,2025-06,0.056,0.664
+CH,Suisse,blood_orange,Orange sanguine,croissance,2025-01,0.056,0.664
+DE,Allemagne,blood_orange,Orange sanguine,maturité,2026-06,0.035,0.672
+ES,Espagne,blood_orange,Orange sanguine,croissance,2026-02,0.056,0.664
+GB,Royaume-Uni,blood_orange,Orange sanguine,croissance,2025-02,0.056,0.664
+JP,Japon,blood_orange,Orange sanguine,reprise,2026-04,0.115,0.694
+MX,Mexique,blood_orange,Orange sanguine,maturité,2026-10,0.035,0.672
+US,États-Unis,blood_orange,Orange sanguine,maturité,2025-09,0.035,0.672
+WORLD,monde,blood_orange,Orange sanguine,croissance,2024-12,0.056,0.664
+AU,Australie,blueberry,Myrtille,croissance,2026-03,0.056,0.664
+BR,Brésil,blueberry,Myrtille,croissance,2026-08,0.056,0.664
+CA,Canada,blueberry,Myrtille,croissance,2026-10,0.056,0.664
+CH,Suisse,blueberry,Myrtille,croissance,2025-04,0.056,0.664
+DE,Allemagne,blueberry,Myrtille,croissance,2025-02,0.056,0.664
+ES,Espagne,blueberry,Myrtille,croissance,2026-06,0.056,0.664
+FR,France,blueberry,Myrtille,reprise,2023-09,0.115,0.694
+GB,Royaume-Uni,blueberry,Myrtille,croissance,2025-02,0.056,0.664
+IN,Inde,blueberry,Myrtille,croissance,2024-09,0.056,0.664
+IT,Italie,blueberry,Myrtille,décollage,2026-07,0.143,0.644
+JP,Japon,blueberry,Myrtille,croissance,2026-06,0.056,0.664
+KR,Corée du Sud,blueberry,Myrtille,croissance,2026-05,0.056,0.664
+MX,Mexique,blueberry,Myrtille,croissance,2024-05,0.056,0.664
+TH,Thaïlande,blueberry,Myrtille,reprise,2025-03,0.115,0.694
+US,États-Unis,blueberry,Myrtille,maturité,2021-04,0.035,0.672
+WORLD,monde,blueberry,Myrtille,croissance,2025-06,0.056,0.664
+AU,Australie,bubble_tea,Bubble tea,déclin,2025-09,0.152,0.578
+BR,Brésil,bubble_tea,Bubble tea,reprise,2025-08,0.115,0.694
+CA,Canada,bubble_tea,Bubble tea,déclin,2024-07,0.152,0.578
+CH,Suisse,bubble_tea,Bubble tea,déclin,2023-08,0.152,0.578
+DE,Allemagne,bubble_tea,Bubble tea,déclin,2023-05,0.152,0.578
+ES,Espagne,bubble_tea,Bubble tea,déclin,2026-08,0.152,0.578
+FR,France,bubble_tea,Bubble tea,déclin,2024-01,0.152,0.578
+IT,Italie,bubble_tea,Bubble tea,déclin,2024-06,0.152,0.578
+KR,Corée du Sud,bubble_tea,Bubble tea,reprise,2026-03,0.115,0.694
+MX,Mexique,bubble_tea,Bubble tea,déclin,2025-10,0.152,0.578
+TH,Thaïlande,bubble_tea,Bubble tea,déclin,2025-09,0.152,0.578
+US,États-Unis,bubble_tea,Bubble tea,déclin,2024-09,0.152,0.578
+AU,Australie,calamansi,Calamansi,maturité,2026-04,0.035,0.672
+CA,Canada,calamansi,Calamansi,maturité,2026-09,0.035,0.672
+CH,Suisse,calamansi,Calamansi,maturité,2026-09,0.035,0.672
+DE,Allemagne,calamansi,Calamansi,maturité,2026-03,0.035,0.672
+FR,France,calamansi,Calamansi,maturité,2024-12,0.035,0.672
+GB,Royaume-Uni,calamansi,Calamansi,croissance,2026-08,0.056,0.664
+US,États-Unis,calamansi,Calamansi,croissance,2026-03,0.056,0.664
+WORLD,monde,calamansi,Calamansi,maturité,2026-08,0.035,0.672
+AU,Australie,chai,Chaï,maturité,2019-12,0.035,0.672
+BR,Brésil,chai,Chaï,maturité,2026-07,0.035,0.672
+CA,Canada,chai,Chaï,maturité,2026-10,0.035,0.672
+CH,Suisse,chai,Chaï,maturité,2026-05,0.035,0.672
+DE,Allemagne,chai,Chaï,maturité,2026-10,0.035,0.672
+ES,Espagne,chai,Chaï,maturité,2026-05,0.035,0.672
+FR,France,chai,Chaï,croissance,2023-01,0.056,0.664
+GB,Royaume-Uni,chai,Chaï,maturité,2026-04,0.035,0.672
+IT,Italie,chai,Chaï,croissance,2023-11,0.056,0.664
+JP,Japon,chai,Chaï,maturité,2022-04,0.035,0.672
+KR,Corée du Sud,chai,Chaï,croissance,2026-02,0.056,0.664
+MX,Mexique,chai,Chaï,maturité,2020-07,0.035,0.672
+US,États-Unis,chai,Chaï,croissance,2025-11,0.056,0.664
+WORLD,monde,chai,Chaï,maturité,2024-05,0.035,0.672
+AU,Australie,chamomile,Camomille,maturité,2021-06,0.035,0.672
+BR,Brésil,chamomile,Camomille,croissance,2026-03,0.056,0.664
+CA,Canada,chamomile,Camomille,maturité,2022-01,0.035,0.672
+CH,Suisse,chamomile,Camomille,maturité,2026-07,0.035,0.672
+ES,Espagne,chamomile,Camomille,croissance,2026-09,0.056,0.664
+FR,France,chamomile,Camomille,maturité,2025-01,0.035,0.672
+GB,Royaume-Uni,chamomile,Camomille,maturité,2021-06,0.035,0.672
+IN,Inde,chamomile,Camomille,maturité,2026-01,0.035,0.672
+IT,Italie,chamomile,Camomille,croissance,2026-10,0.056,0.664
+JP,Japon,chamomile,Camomille,maturité,2026-09,0.035,0.672
+KR,Corée du Sud,chamomile,Camomille,croissance,2026-02,0.056,0.664
+MX,Mexique,chamomile,Camomille,décollage,2023-07,0.143,0.644
+TH,Thaïlande,chamomile,Camomille,maturité,2026-06,0.035,0.672
+US,États-Unis,chamomile,Camomille,croissance,2024-07,0.056,0.664
+WORLD,monde,chamomile,Camomille,croissance,2024-03,0.056,0.664
+AU,Australie,cheesecake,Cheesecake,croissance,2024-05,0.056,0.664
+BR,Brésil,cheesecake,Cheesecake,maturité,2019-06,0.035,0.672
+CA,Canada,cheesecake,Cheesecake,maturité,2012-04,0.035,0.672
+CH,Suisse,cheesecake,Cheesecake,maturité,2021-12,0.035,0.672
+DE,Allemagne,cheesecake,Cheesecake,maturité,2021-12,0.035,0.672
+ES,Espagne,cheesecake,Cheesecake,maturité,2025-03,0.035,0.672
+FR,France,cheesecake,Cheesecake,maturité,2026-01,0.035,0.672
+GB,Royaume-Uni,cheesecake,Cheesecake,déclin,2024-04,0.152,0.578
+IN,Inde,cheesecake,Cheesecake,croissance,2025-05,0.056,0.664
+IT,Italie,cheesecake,Cheesecake,déclin,2021-07,0.152,0.578
+JP,Japon,cheesecake,Cheesecake,maturité,2026-09,0.035,0.672
+KR,Corée du Sud,cheesecake,Cheesecake,croissance,2025-02,0.056,0.664
+MX,Mexique,cheesecake,Cheesecake,reprise,2026-02,0.115,0.694
+TH,Thaïlande,cheesecake,Cheesecake,déclin,2026-04,0.152,0.578
+US,États-Unis,cheesecake,Cheesecake,croissance,2026-02,0.056,0.664
+WORLD,monde,cheesecake,Cheesecake,maturité,2024-05,0.035,0.672
+AU,Australie,cherry,Cerise,maturité,2026-05,0.035,0.672
+BR,Brésil,cherry,Cerise,croissance,2022-06,0.056,0.664
+CA,Canada,cherry,Cerise,maturité,2026-05,0.035,0.672
+CH,Suisse,cherry,Cerise,croissance,2026-06,0.056,0.664
+DE,Allemagne,cherry,Cerise,croissance,2026-06,0.056,0.664
+ES,Espagne,cherry,Cerise,croissance,2022-12,0.056,0.664
+FR,France,cherry,Cerise,maturité,2023-05,0.035,0.672
+GB,Royaume-Uni,cherry,Cerise,maturité,2026-08,0.035,0.672
+IN,Inde,cherry,Cerise,maturité,2025-09,0.035,0.672
+IT,Italie,cherry,Cerise,reprise,2026-02,0.115,0.694
+JP,Japon,cherry,Cerise,maturité,2019-07,0.035,0.672
+KR,Corée du Sud,cherry,Cerise,maturité,2026-05,0.035,0.672
+MX,Mexique,cherry,Cerise,croissance,2023-03,0.056,0.664
+TH,Thaïlande,cherry,Cerise,croissance,2023-05,0.056,0.664
+US,États-Unis,cherry,Cerise,maturité,2026-03,0.035,0.672
+WORLD,monde,cherry,Cerise,maturité,2026-10,0.035,0.672
+AU,Australie,chili,Piment,maturité,2015-02,0.035,0.672
+BR,Brésil,chili,Piment,déclin,2025-02,0.152,0.578
+CA,Canada,chili,Piment,maturité,2023-06,0.035,0.672
+CH,Suisse,chili,Piment,déclin,2026-05,0.152,0.578
+DE,Allemagne,chili,Piment,déclin,2025-09,0.152,0.578
+ES,Espagne,chili,Piment,déclin,2023-11,0.152,0.578
+FR,France,chili,Piment,maturité,2025-02,0.035,0.672
+GB,Royaume-Uni,chili,Piment,maturité,2018-03,0.035,0.672
+IN,Inde,chili,Piment,maturité,2024-04,0.035,0.672
+IT,Italie,chili,Piment,maturité,2023-04,0.035,0.672
+JP,Japon,chili,Piment,maturité,2024-02,0.035,0.672
+KR,Corée du Sud,chili,Piment,maturité,2020-07,0.035,0.672
+MX,Mexique,chili,Piment,maturité,2024-08,0.035,0.672
+TH,Thaïlande,chili,Piment,maturité,2026-08,0.035,0.672
+US,États-Unis,chili,Piment,maturité,2026-03,0.035,0.672
+WORLD,monde,chili,Piment,maturité,2023-04,0.035,0.672
+AU,Australie,chocolate,Chocolat,croissance,2025-01,0.056,0.664
+BR,Brésil,chocolate,Chocolat,maturité,2018-04,0.035,0.672
+CA,Canada,chocolate,Chocolat,croissance,2025-01,0.056,0.664
+CH,Suisse,chocolate,Chocolat,maturité,2026-01,0.035,0.672
+DE,Allemagne,chocolate,Chocolat,croissance,2022-01,0.056,0.664
+ES,Espagne,chocolate,Chocolat,maturité,2015-08,0.035,0.672
+FR,France,chocolate,Chocolat,maturité,2018-05,0.035,0.672
+GB,Royaume-Uni,chocolate,Chocolat,croissance,2025-03,0.056,0.664
+IN,Inde,chocolate,Chocolat,maturité,2012-12,0.035,0.672
+IT,Italie,chocolate,Chocolat,maturité,2015-03,0.035,0.672
+JP,Japon,chocolate,Chocolat,maturité,2024-06,0.035,0.672
+KR,Corée du Sud,chocolate,Chocolat,croissance,2023-06,0.056,0.664
+MX,Mexique,chocolate,Chocolat,maturité,2023-04,0.035,0.672
+TH,Thaïlande,chocolate,Chocolat,croissance,2024-11,0.056,0.664
+US,États-Unis,chocolate,Chocolat,croissance,2022-11,0.056,0.664
+WORLD,monde,chocolate,Chocolat,maturité,2026-03,0.035,0.672
+AU,Australie,cinnamon,Cannelle,croissance,2024-04,0.056,0.664
+BR,Brésil,cinnamon,Cannelle,maturité,2020-09,0.035,0.672
+CA,Canada,cinnamon,Cannelle,croissance,2025-10,0.056,0.664
+CH,Suisse,cinnamon,Cannelle,croissance,2024-04,0.056,0.664
+DE,Allemagne,cinnamon,Cannelle,maturité,2026-10,0.035,0.672
+ES,Espagne,cinnamon,Cannelle,croissance,2025-09,0.056,0.664
+FR,France,cinnamon,Cannelle,croissance,2026-10,0.056,0.664
+GB,Royaume-Uni,cinnamon,Cannelle,croissance,2024-05,0.056,0.664
+IN,Inde,cinnamon,Cannelle,maturité,2024-02,0.035,0.672
+IT,Italie,cinnamon,Cannelle,croissance,2024-12,0.056,0.664
+JP,Japon,cinnamon,Cannelle,maturité,2025-05,0.035,0.672
+MX,Mexique,cinnamon,Cannelle,croissance,2025-07,0.056,0.664
+TH,Thaïlande,cinnamon,Cannelle,maturité,2026-03,0.035,0.672
+US,États-Unis,cinnamon,Cannelle,croissance,2022-01,0.056,0.664
+WORLD,monde,cinnamon,Cannelle,maturité,2024-11,0.035,0.672
+BR,Brésil,coconut,Noix de coco,reprise,2026-09,0.115,0.694
+CA,Canada,coconut,Noix de coco,maturité,2024-10,0.035,0.672
+CH,Suisse,coconut,Noix de coco,croissance,2026-09,0.056,0.664
+DE,Allemagne,coconut,Noix de coco,croissance,2026-09,0.056,0.664
+ES,Espagne,coconut,Noix de coco,maturité,2024-02,0.035,0.672
+FR,France,coconut,Noix de coco,déclin,2026-05,0.152,0.578
+IT,Italie,coconut,Noix de coco,croissance,2026-09,0.056,0.664
+JP,Japon,coconut,Noix de coco,croissance,2024-02,0.056,0.664
+KR,Corée du Sud,coconut,Noix de coco,croissance,2026-06,0.056,0.664
+MX,Mexique,coconut,Noix de coco,croissance,2026-09,0.056,0.664
+TH,Thaïlande,coconut,Noix de coco,reprise,2026-09,0.115,0.694
+WORLD,monde,coconut,Noix de coco,maturité,2024-09,0.035,0.672
+AU,Australie,coffee,Café,maturité,2024-02,0.035,0.672
+BR,Brésil,coffee,Café,maturité,2023-05,0.035,0.672
+CA,Canada,coffee,Café,croissance,2026-07,0.056,0.664
+CH,Suisse,coffee,Café,croissance,2026-10,0.056,0.664
+DE,Allemagne,coffee,Café,croissance,2023-05,0.056,0.664
+ES,Espagne,coffee,Café,croissance,2022-08,0.056,0.664
+FR,France,coffee,Café,croissance,2021-11,0.056,0.664
+GB,Royaume-Uni,coffee,Café,croissance,2025-05,0.056,0.664
+IN,Inde,coffee,Café,croissance,2021-10,0.056,0.664
+IT,Italie,coffee,Café,croissance,2025-11,0.056,0.664
+JP,Japon,coffee,Café,maturité,2020-07,0.035,0.672
+KR,Corée du Sud,coffee,Café,croissance,2025-12,0.056,0.664
+MX,Mexique,coffee,Café,croissance,2026-10,0.056,0.664
+TH,Thaïlande,coffee,Café,maturité,2024-07,0.035,0.672
+US,États-Unis,coffee,Café,croissance,2025-10,0.056,0.664
+WORLD,monde,coffee,Café,croissance,2025-12,0.056,0.664
+AU,Australie,coriander,Coriandre,maturité,2016-02,0.035,0.672
+BR,Brésil,coriander,Coriandre,maturité,2021-08,0.035,0.672
+CA,Canada,coriander,Coriandre,maturité,2015-09,0.035,0.672
+CH,Suisse,coriander,Coriandre,maturité,2020-09,0.035,0.672
+DE,Allemagne,coriander,Coriandre,maturité,2020-06,0.035,0.672
+FR,France,coriander,Coriandre,maturité,2021-06,0.035,0.672
+GB,Royaume-Uni,coriander,Coriandre,maturité,2021-05,0.035,0.672
+IN,Inde,coriander,Coriandre,maturité,2021-04,0.035,0.672
+IT,Italie,coriander,Coriandre,maturité,2017-04,0.035,0.672
+KR,Corée du Sud,coriander,Coriandre,maturité,2025-06,0.035,0.672
+MX,Mexique,coriander,Coriandre,maturité,2020-10,0.035,0.672
+TH,Thaïlande,coriander,Coriandre,maturité,2022-09,0.035,0.672
+US,États-Unis,coriander,Coriandre,maturité,2021-05,0.035,0.672
+WORLD,monde,coriander,Coriandre,maturité,2021-04,0.035,0.672
+AU,Australie,cotton_candy,Barbe à papa,maturité,2020-03,0.035,0.672
+BR,Brésil,cotton_candy,Barbe à papa,maturité,2021-11,0.035,0.672
+CA,Canada,cotton_candy,Barbe à papa,maturité,2019-01,0.035,0.672
+CH,Suisse,cotton_candy,Barbe à papa,maturité,2025-06,0.035,0.672
+DE,Allemagne,cotton_candy,Barbe à papa,maturité,2025-06,0.035,0.672
+ES,Espagne,cotton_candy,Barbe à papa,maturité,2016-04,0.035,0.672
+FR,France,cotton_candy,Barbe à papa,maturité,2024-03,0.035,0.672
+GB,Royaume-Uni,cotton_candy,Barbe à papa,maturité,2023-01,0.035,0.672
+IN,Inde,cotton_candy,Barbe à papa,déclin,2025-04,0.152,0.578
+IT,Italie,cotton_candy,Barbe à papa,déclin,2026-03,0.152,0.578
+JP,Japon,cotton_candy,Barbe à papa,maturité,2025-08,0.035,0.672
+KR,Corée du Sud,cotton_candy,Barbe à papa,maturité,2026-04,0.035,0.672
+MX,Mexique,cotton_candy,Barbe à papa,maturité,2022-09,0.035,0.672
+TH,Thaïlande,cotton_candy,Barbe à papa,reprise,2026-09,0.115,0.694
+US,États-Unis,cotton_candy,Barbe à papa,croissance,2025-11,0.056,0.664
+WORLD,monde,cotton_candy,Barbe à papa,maturité,2018-08,0.035,0.672
+AU,Australie,cranberry,Canneberge,maturité,2025-11,0.035,0.672
+BR,Brésil,cranberry,Canneberge,maturité,2020-08,0.035,0.672
+CA,Canada,cranberry,Canneberge,maturité,2015-01,0.035,0.672
+CH,Suisse,cranberry,Canneberge,maturité,2026-06,0.035,0.672
+DE,Allemagne,cranberry,Canneberge,croissance,2024-08,0.056,0.664
+ES,Espagne,cranberry,Canneberge,croissance,2026-05,0.056,0.664
+FR,France,cranberry,Canneberge,maturité,2022-01,0.035,0.672
+GB,Royaume-Uni,cranberry,Canneberge,maturité,2018-08,0.035,0.672
+IT,Italie,cranberry,Canneberge,maturité,2025-02,0.035,0.672
+JP,Japon,cranberry,Canneberge,maturité,2022-06,0.035,0.672
+KR,Corée du Sud,cranberry,Canneberge,croissance,2025-12,0.056,0.664
+MX,Mexique,cranberry,Canneberge,maturité,2026-10,0.035,0.672
+US,États-Unis,cranberry,Canneberge,maturité,2007-12,0.035,0.672
+WORLD,monde,cranberry,Canneberge,maturité,2007-12,0.035,0.672
+AU,Australie,cucumber,Concombre,maturité,2025-09,0.035,0.672
+BR,Brésil,cucumber,Concombre,décollage,2024-07,0.143,0.644
+CA,Canada,cucumber,Concombre,maturité,2023-04,0.035,0.672
+CH,Suisse,cucumber,Concombre,maturité,2025-07,0.035,0.672
+DE,Allemagne,cucumber,Concombre,maturité,2025-05,0.035,0.672
+ES,Espagne,cucumber,Concombre,maturité,2018-11,0.035,0.672
+FR,France,cucumber,Concombre,maturité,2021-04,0.035,0.672
+GB,Royaume-Uni,cucumber,Concombre,maturité,2025-08,0.035,0.672
+IN,Inde,cucumber,Concombre,maturité,2023-02,0.035,0.672
+IT,Italie,cucumber,Concombre,croissance,2026-04,0.056,0.664
+JP,Japon,cucumber,Concombre,maturité,2023-06,0.035,0.672
+KR,Corée du Sud,cucumber,Concombre,déclin,2026-08,0.152,0.578
+MX,Mexique,cucumber,Concombre,maturité,2021-04,0.035,0.672
+TH,Thaïlande,cucumber,Concombre,maturité,2018-04,0.035,0.672
+US,États-Unis,cucumber,Concombre,maturité,2016-09,0.035,0.672
+WORLD,monde,cucumber,Concombre,maturité,2018-07,0.035,0.672
+AU,Australie,curry,Curry,maturité,2026-04,0.035,0.672
+BR,Brésil,curry,Curry,croissance,2026-01,0.056,0.664
+CA,Canada,curry,Curry,maturité,2026-09,0.035,0.672
+CH,Suisse,curry,Curry,maturité,2026-03,0.035,0.672
+DE,Allemagne,curry,Curry,maturité,2026-06,0.035,0.672
+ES,Espagne,curry,Curry,maturité,2024-01,0.035,0.672
+FR,France,curry,Curry,maturité,2026-05,0.035,0.672
+GB,Royaume-Uni,curry,Curry,maturité,2018-08,0.035,0.672
+IN,Inde,curry,Curry,maturité,2026-09,0.035,0.672
+IT,Italie,curry,Curry,croissance,2026-04,0.056,0.664
+JP,Japon,curry,Curry,maturité,2020-07,0.035,0.672
+KR,Corée du Sud,curry,Curry,croissance,2026-03,0.056,0.664
+MX,Mexique,curry,Curry,croissance,2026-02,0.056,0.664
+TH,Thaïlande,curry,Curry,maturité,2026-08,0.035,0.672
+US,États-Unis,curry,Curry,croissance,2025-11,0.056,0.664
+WORLD,monde,curry,Curry,maturité,2026-04,0.035,0.672
+AU,Australie,dill,Aneth,maturité,2026-02,0.035,0.672
+CA,Canada,dill,Aneth,maturité,2024-09,0.035,0.672
+CH,Suisse,dill,Aneth,maturité,2023-03,0.035,0.672
+DE,Allemagne,dill,Aneth,maturité,2014-12,0.035,0.672
+ES,Espagne,dill,Aneth,maturité,2025-04,0.035,0.672
+GB,Royaume-Uni,dill,Aneth,maturité,2025-11,0.035,0.672
+IN,Inde,dill,Aneth,déclin,2026-09,0.152,0.578
+IT,Italie,dill,Aneth,maturité,2025-03,0.035,0.672
+KR,Corée du Sud,dill,Aneth,déclin,2026-10,0.152,0.578
+MX,Mexique,dill,Aneth,maturité,2024-12,0.035,0.672
+TH,Thaïlande,dill,Aneth,maturité,2025-11,0.035,0.672
+US,États-Unis,dill,Aneth,maturité,2026-04,0.035,0.672
+WORLD,monde,dill,Aneth,maturité,2023-04,0.035,0.672
+AU,Australie,dragon_fruit,Pitaya,maturité,2022-02,0.035,0.672
+BR,Brésil,dragon_fruit,Pitaya,déclin,2026-03,0.152,0.578
+CA,Canada,dragon_fruit,Pitaya,maturité,2025-09,0.035,0.672
+CH,Suisse,dragon_fruit,Pitaya,maturité,2025-12,0.035,0.672
+DE,Allemagne,dragon_fruit,Pitaya,maturité,2026-02,0.035,0.672
+FR,France,dragon_fruit,Pitaya,maturité,2026-08,0.035,0.672
+GB,Royaume-Uni,dragon_fruit,Pitaya,maturité,2026-05,0.035,0.672
+IN,Inde,dragon_fruit,Pitaya,déclin,2025-11,0.152,0.578
+IT,Italie,dragon_fruit,Pitaya,maturité,2025-01,0.035,0.672
+JP,Japon,dragon_fruit,Pitaya,reprise,2026-09,0.115,0.694
+MX,Mexique,dragon_fruit,Pitaya,maturité,2024-09,0.035,0.672
+TH,Thaïlande,dragon_fruit,Pitaya,déclin,2016-11,0.152,0.578
+US,États-Unis,dragon_fruit,Pitaya,maturité,2024-04,0.035,0.672
+WORLD,monde,dragon_fruit,Pitaya,maturité,2024-04,0.035,0.672
+AU,Australie,dulce_de_leche,Confiture de lait,maturité,2026-08,0.035,0.672
+BR,Brésil,dulce_de_leche,Confiture de lait,maturité,2026-10,0.035,0.672
+CA,Canada,dulce_de_leche,Confiture de lait,maturité,2024-01,0.035,0.672
+CH,Suisse,dulce_de_leche,Confiture de lait,maturité,2024-08,0.035,0.672
+ES,Espagne,dulce_de_leche,Confiture de lait,maturité,2018-11,0.035,0.672
+FR,France,dulce_de_leche,Confiture de lait,maturité,2024-04,0.035,0.672
+GB,Royaume-Uni,dulce_de_leche,Confiture de lait,croissance,2026-02,0.056,0.664
+IN,Inde,dulce_de_leche,Confiture de lait,décollage,2026-02,0.143,0.644
+JP,Japon,dulce_de_leche,Confiture de lait,reprise,2025-10,0.115,0.694
+MX,Mexique,dulce_de_leche,Confiture de lait,maturité,2026-06,0.035,0.672
+US,États-Unis,dulce_de_leche,Confiture de lait,croissance,2026-02,0.056,0.664
+WORLD,monde,dulce_de_leche,Confiture de lait,maturité,2024-05,0.035,0.672
+ES,Espagne,elderflower,Fleur de sureau,maturité,2026-10,0.035,0.672
+FR,France,elderflower,Fleur de sureau,déclin,2026-09,0.152,0.578
+GB,Royaume-Uni,elderflower,Fleur de sureau,reprise,2026-09,0.115,0.694
+JP,Japon,elderflower,Fleur de sureau,maturité,2022-02,0.035,0.672
+WORLD,monde,elderflower,Fleur de sureau,déclin,2023-09,0.152,0.578
+AU,Australie,fig,Figue,maturité,2022-10,0.035,0.672
+BR,Brésil,fig,Figue,maturité,2025-06,0.035,0.672
+CA,Canada,fig,Figue,maturité,2025-09,0.035,0.672
+CH,Suisse,fig,Figue,maturité,2023-07,0.035,0.672
+DE,Allemagne,fig,Figue,croissance,2026-10,0.056,0.664
+ES,Espagne,fig,Figue,maturité,2021-03,0.035,0.672
+FR,France,fig,Figue,maturité,2025-09,0.035,0.672
+GB,Royaume-Uni,fig,Figue,maturité,2025-09,0.035,0.672
+IN,Inde,fig,Figue,déclin,2026-03,0.152,0.578
+IT,Italie,fig,Figue,maturité,2023-08,0.035,0.672
+JP,Japon,fig,Figue,maturité,2023-08,0.035,0.672
+KR,Corée du Sud,fig,Figue,maturité,2026-07,0.035,0.672
+MX,Mexique,fig,Figue,maturité,2021-01,0.035,0.672
+TH,Thaïlande,fig,Figue,croissance,2025-04,0.056,0.664
+US,États-Unis,fig,Figue,maturité,2025-03,0.035,0.672
+WORLD,monde,fig,Figue,maturité,2023-06,0.035,0.672
+AU,Australie,gochujang,Gochujang,croissance,2023-05,0.056,0.664
+CA,Canada,gochujang,Gochujang,croissance,2023-04,0.056,0.664
+CH,Suisse,gochujang,Gochujang,croissance,2023-07,0.056,0.664
+DE,Allemagne,gochujang,Gochujang,croissance,2025-07,0.056,0.664
+ES,Espagne,gochujang,Gochujang,croissance,2025-07,0.056,0.664
+GB,Royaume-Uni,gochujang,Gochujang,croissance,2023-11,0.056,0.664
+JP,Japon,gochujang,Gochujang,maturité,2023-08,0.035,0.672
+KR,Corée du Sud,gochujang,Gochujang,reprise,2025-03,0.115,0.694
+MX,Mexique,gochujang,Gochujang,croissance,2022-11,0.056,0.664
+TH,Thaïlande,gochujang,Gochujang,déclin,2021-05,0.152,0.578
+WORLD,monde,gochujang,Gochujang,croissance,2023-11,0.056,0.664
+AU,Australie,grapefruit,Pamplemousse,maturité,2018-03,0.035,0.672
+BR,Brésil,grapefruit,Pamplemousse,maturité,2026-05,0.035,0.672
+CA,Canada,grapefruit,Pamplemousse,maturité,2015-12,0.035,0.672
+CH,Suisse,grapefruit,Pamplemousse,maturité,2026-04,0.035,0.672
+DE,Allemagne,grapefruit,Pamplemousse,maturité,2026-05,0.035,0.672
+ES,Espagne,grapefruit,Pamplemousse,maturité,2026-06,0.035,0.672
+FR,France,grapefruit,Pamplemousse,maturité,2026-04,0.035,0.672
+GB,Royaume-Uni,grapefruit,Pamplemousse,maturité,2018-06,0.035,0.672
+IT,Italie,grapefruit,Pamplemousse,maturité,2026-04,0.035,0.672
+JP,Japon,grapefruit,Pamplemousse,maturité,2026-04,0.035,0.672
+KR,Corée du Sud,grapefruit,Pamplemousse,maturité,2026-05,0.035,0.672
+MX,Mexique,grapefruit,Pamplemousse,maturité,2026-06,0.035,0.672
+TH,Thaïlande,grapefruit,Pamplemousse,maturité,2024-10,0.035,0.672
+US,États-Unis,grapefruit,Pamplemousse,maturité,2021-07,0.035,0.672
+WORLD,monde,grapefruit,Pamplemousse,maturité,2026-03,0.035,0.672
+AU,Australie,green_apple,Pomme verte,maturité,2020-04,0.035,0.672
+BR,Brésil,green_apple,Pomme verte,maturité,2022-10,0.035,0.672
+CA,Canada,green_apple,Pomme verte,maturité,2025-04,0.035,0.672
+CH,Suisse,green_apple,Pomme verte,maturité,2026-03,0.035,0.672
+DE,Allemagne,green_apple,Pomme verte,maturité,2026-09,0.035,0.672
+ES,Espagne,green_apple,Pomme verte,maturité,2021-02,0.035,0.672
+FR,France,green_apple,Pomme verte,maturité,2025-04,0.035,0.672
+GB,Royaume-Uni,green_apple,Pomme verte,maturité,2025-10,0.035,0.672
+IN,Inde,green_apple,Pomme verte,maturité,2024-05,0.035,0.672
+IT,Italie,green_apple,Pomme verte,maturité,2024-03,0.035,0.672
+JP,Japon,green_apple,Pomme verte,maturité,2021-02,0.035,0.672
+KR,Corée du Sud,green_apple,Pomme verte,croissance,2026-07,0.056,0.664
+MX,Mexique,green_apple,Pomme verte,maturité,2022-06,0.035,0.672
+TH,Thaïlande,green_apple,Pomme verte,maturité,2025-01,0.035,0.672
+US,États-Unis,green_apple,Pomme verte,maturité,2020-04,0.035,0.672
+WORLD,monde,green_apple,Pomme verte,maturité,2011-12,0.035,0.672
+AU,Australie,guava,Goyave,maturité,2026-06,0.035,0.672
+BR,Brésil,guava,Goyave,maturité,2023-03,0.035,0.672
+CA,Canada,guava,Goyave,croissance,2024-09,0.056,0.664
+CH,Suisse,guava,Goyave,croissance,2022-05,0.056,0.664
+DE,Allemagne,guava,Goyave,croissance,2025-02,0.056,0.664
+ES,Espagne,guava,Goyave,croissance,2025-09,0.056,0.664
+FR,France,guava,Goyave,croissance,2025-12,0.056,0.664
+GB,Royaume-Uni,guava,Goyave,croissance,2026-02,0.056,0.664
+IN,Inde,guava,Goyave,maturité,2023-08,0.035,0.672
+IT,Italie,guava,Goyave,croissance,2026-06,0.056,0.664
+JP,Japon,guava,Goyave,maturité,2026-10,0.035,0.672
+KR,Corée du Sud,guava,Goyave,décollage,2026-09,0.143,0.644
+MX,Mexique,guava,Goyave,reprise,2026-02,0.115,0.694
+TH,Thaïlande,guava,Goyave,croissance,2025-04,0.056,0.664
+US,États-Unis,guava,Goyave,croissance,2026-02,0.056,0.664
+WORLD,monde,guava,Goyave,croissance,2026-02,0.056,0.664
+AU,Australie,harissa,Harissa,maturité,2021-11,0.035,0.672
+CA,Canada,harissa,Harissa,maturité,2021-09,0.035,0.672
+CH,Suisse,harissa,Harissa,maturité,2023-03,0.035,0.672
+DE,Allemagne,harissa,Harissa,déclin,2026-10,0.152,0.578
+FR,France,harissa,Harissa,maturité,2025-10,0.035,0.672
+GB,Royaume-Uni,harissa,Harissa,maturité,2022-04,0.035,0.672
+JP,Japon,harissa,Harissa,déclin,2023-08,0.152,0.578
+US,États-Unis,harissa,Harissa,maturité,2026-06,0.035,0.672
+WORLD,monde,harissa,Harissa,maturité,2021-11,0.035,0.672
+AU,Australie,hazelnut,Noisette,maturité,2016-01,0.035,0.672
+BR,Brésil,hazelnut,Noisette,croissance,2024-10,0.056,0.664
+CA,Canada,hazelnut,Noisette,maturité,2020-08,0.035,0.672
+CH,Suisse,hazelnut,Noisette,maturité,2023-04,0.035,0.672
+DE,Allemagne,hazelnut,Noisette,croissance,2021-04,0.056,0.664
+ES,Espagne,hazelnut,Noisette,maturité,2022-11,0.035,0.672
+FR,France,hazelnut,Noisette,maturité,2022-03,0.035,0.672
+GB,Royaume-Uni,hazelnut,Noisette,maturité,2020-02,0.035,0.672
+IN,Inde,hazelnut,Noisette,maturité,2025-07,0.035,0.672
+IT,Italie,hazelnut,Noisette,maturité,2021-05,0.035,0.672
+JP,Japon,hazelnut,Noisette,maturité,2026-08,0.035,0.672
+MX,Mexique,hazelnut,Noisette,croissance,2024-07,0.056,0.664
+TH,Thaïlande,hazelnut,Noisette,croissance,2026-04,0.056,0.664
+US,États-Unis,hazelnut,Noisette,maturité,2020-03,0.035,0.672
+WORLD,monde,hazelnut,Noisette,maturité,2021-06,0.035,0.672
+AU,Australie,hibiscus,Hibiscus,croissance,2023-09,0.056,0.664
+BR,Brésil,hibiscus,Hibiscus,reprise,2025-04,0.115,0.694
+CA,Canada,hibiscus,Hibiscus,croissance,2024-03,0.056,0.664
+CH,Suisse,hibiscus,Hibiscus,croissance,2025-05,0.056,0.664
+DE,Allemagne,hibiscus,Hibiscus,croissance,2025-05,0.056,0.664
+ES,Espagne,hibiscus,Hibiscus,croissance,2026-02,0.056,0.664
+GB,Royaume-Uni,hibiscus,Hibiscus,croissance,2024-09,0.056,0.664
+IN,Inde,hibiscus,Hibiscus,croissance,2024-05,0.056,0.664
+JP,Japon,hibiscus,Hibiscus,croissance,2025-07,0.056,0.664
+MX,Mexique,hibiscus,Hibiscus,croissance,2025-12,0.056,0.664
+TH,Thaïlande,hibiscus,Hibiscus,croissance,2024-09,0.056,0.664
+US,États-Unis,hibiscus,Hibiscus,croissance,2023-02,0.056,0.664
+WORLD,monde,hibiscus,Hibiscus,croissance,2025-10,0.056,0.664
+AU,Australie,hojicha,Hojicha,croissance,2026-03,0.056,0.664
+CA,Canada,hojicha,Hojicha,décollage,2025-01,0.143,0.644
+CH,Suisse,hojicha,Hojicha,décollage,2024-11,0.143,0.644
+DE,Allemagne,hojicha,Hojicha,décollage,2025-08,0.143,0.644
+GB,Royaume-Uni,hojicha,Hojicha,décollage,2025-12,0.143,0.644
+IT,Italie,hojicha,Hojicha,décollage,2026-01,0.143,0.644
+JP,Japon,hojicha,Hojicha,croissance,2026-06,0.056,0.664
+TH,Thaïlande,hojicha,Hojicha,croissance,2024-12,0.056,0.664
+US,États-Unis,hojicha,Hojicha,décollage,2025-03,0.143,0.644
+WORLD,monde,hojicha,Hojicha,croissance,2024-08,0.056,0.664
+AU,Australie,honey,Miel,maturité,2026-03,0.035,0.672
+BR,Brésil,honey,Miel,maturité,2020-04,0.035,0.672
+CA,Canada,honey,Miel,maturité,2025-11,0.035,0.672
+CH,Suisse,honey,Miel,maturité,2019-12,0.035,0.672
+DE,Allemagne,honey,Miel,maturité,2025-10,0.035,0.672
+ES,Espagne,honey,Miel,maturité,2018-10,0.035,0.672
+FR,France,honey,Miel,maturité,2020-01,0.035,0.672
+GB,Royaume-Uni,honey,Miel,maturité,2026-10,0.035,0.672
+IN,Inde,honey,Miel,maturité,2020-04,0.035,0.672
+IT,Italie,honey,Miel,maturité,2020-01,0.035,0.672
+JP,Japon,honey,Miel,maturité,2024-01,0.035,0.672
+KR,Corée du Sud,honey,Miel,maturité,2026-10,0.035,0.672
+MX,Mexique,honey,Miel,croissance,2026-07,0.056,0.664
+TH,Thaïlande,honey,Miel,maturité,2023-04,0.035,0.672
+US,États-Unis,honey,Miel,maturité,2024-08,0.035,0.672
+WORLD,monde,honey,Miel,maturité,2018-08,0.035,0.672
+AU,Australie,hot_honey,Miel piquant,décollage,2025-02,0.143,0.644
+CA,Canada,hot_honey,Miel piquant,croissance,2026-03,0.056,0.664
+DE,Allemagne,hot_honey,Miel piquant,décollage,2026-07,0.143,0.644
+GB,Royaume-Uni,hot_honey,Miel piquant,décollage,2025-01,0.143,0.644
+IN,Inde,hot_honey,Miel piquant,déclin,2026-01,0.152,0.578
+IT,Italie,hot_honey,Miel piquant,décollage,2026-03,0.143,0.644
+KR,Corée du Sud,hot_honey,Miel piquant,décollage,2025-12,0.143,0.644
+MX,Mexique,hot_honey,Miel piquant,décollage,2026-05,0.143,0.644
+US,États-Unis,hot_honey,Miel piquant,croissance,2025-02,0.056,0.664
+WORLD,monde,hot_honey,Miel piquant,croissance,2022-03,0.056,0.664
+AU,Australie,jalapeno,Jalapeño,maturité,2021-09,0.035,0.672
+BR,Brésil,jalapeno,Jalapeño,maturité,2021-10,0.035,0.672
+CA,Canada,jalapeno,Jalapeño,maturité,2021-08,0.035,0.672
+CH,Suisse,jalapeno,Jalapeño,maturité,2021-12,0.035,0.672
+DE,Allemagne,jalapeno,Jalapeño,maturité,2023-04,0.035,0.672
+ES,Espagne,jalapeno,Jalapeño,maturité,2022-09,0.035,0.672
+FR,France,jalapeno,Jalapeño,croissance,2026-01,0.056,0.664
+GB,Royaume-Uni,jalapeno,Jalapeño,maturité,2021-07,0.035,0.672
+IN,Inde,jalapeno,Jalapeño,maturité,2022-01,0.035,0.672
+JP,Japon,jalapeno,Jalapeño,maturité,2026-01,0.035,0.672
+KR,Corée du Sud,jalapeno,Jalapeño,maturité,2026-08,0.035,0.672
+MX,Mexique,jalapeno,Jalapeño,maturité,2021-11,0.035,0.672
+US,États-Unis,jalapeno,Jalapeño,maturité,2021-04,0.035,0.672
+WORLD,monde,jalapeno,Jalapeño,maturité,2018-12,0.035,0.672
+AU,Australie,jasmine,Jasmin,maturité,2022-05,0.035,0.672
+BR,Brésil,jasmine,Jasmin,maturité,2026-04,0.035,0.672
+CA,Canada,jasmine,Jasmin,maturité,2018-08,0.035,0.672
+CH,Suisse,jasmine,Jasmin,maturité,2024-01,0.035,0.672
+DE,Allemagne,jasmine,Jasmin,croissance,2025-07,0.056,0.664
+ES,Espagne,jasmine,Jasmin,maturité,2023-01,0.035,0.672
+FR,France,jasmine,Jasmin,maturité,2023-04,0.035,0.672
+GB,Royaume-Uni,jasmine,Jasmin,maturité,2022-08,0.035,0.672
+IN,Inde,jasmine,Jasmin,déclin,2023-08,0.152,0.578
+IT,Italie,jasmine,Jasmin,maturité,2020-03,0.035,0.672
+JP,Japon,jasmine,Jasmin,maturité,2025-01,0.035,0.672
+KR,Corée du Sud,jasmine,Jasmin,croissance,2026-01,0.056,0.664
+MX,Mexique,jasmine,Jasmin,maturité,2022-07,0.035,0.672
+TH,Thaïlande,jasmine,Jasmin,déclin,2024-06,0.152,0.578
+US,États-Unis,jasmine,Jasmin,maturité,2021-04,0.035,0.672
+WORLD,monde,jasmine,Jasmin,maturité,2021-05,0.035,0.672
+AU,Australie,kimchi,Kimchi,maturité,2023-05,0.035,0.672
+CA,Canada,kimchi,Kimchi,maturité,2023-03,0.035,0.672
+CH,Suisse,kimchi,Kimchi,maturité,2026-10,0.035,0.672
+DE,Allemagne,kimchi,Kimchi,maturité,2026-10,0.035,0.672
+ES,Espagne,kimchi,Kimchi,croissance,2026-05,0.056,0.664
+FR,France,kimchi,Kimchi,croissance,2016-06,0.056,0.664
+GB,Royaume-Uni,kimchi,Kimchi,maturité,2026-08,0.035,0.672
+IN,Inde,kimchi,Kimchi,croissance,2026-03,0.056,0.664
+JP,Japon,kimchi,Kimchi,maturité,2022-08,0.035,0.672
+KR,Corée du Sud,kimchi,Kimchi,reprise,2025-06,0.115,0.694
+MX,Mexique,kimchi,Kimchi,croissance,2026-04,0.056,0.664
+TH,Thaïlande,kimchi,Kimchi,reprise,2026-09,0.115,0.694
+US,États-Unis,kimchi,Kimchi,croissance,2026-06,0.056,0.664
+WORLD,monde,kimchi,Kimchi,maturité,2023-03,0.035,0.672
+AU,Australie,kiwi,Kiwi,croissance,2021-12,0.056,0.664
+BR,Brésil,kiwi,Kiwi,maturité,2026-07,0.035,0.672
+CA,Canada,kiwi,Kiwi,croissance,2024-12,0.056,0.664
+CH,Suisse,kiwi,Kiwi,maturité,2026-09,0.035,0.672
+DE,Allemagne,kiwi,Kiwi,maturité,2026-10,0.035,0.672
+ES,Espagne,kiwi,Kiwi,croissance,2023-11,0.056,0.664
+FR,France,kiwi,Kiwi,maturité,2020-08,0.035,0.672
+GB,Royaume-Uni,kiwi,Kiwi,croissance,2023-02,0.056,0.664
+IN,Inde,kiwi,Kiwi,déclin,2025-12,0.152,0.578
+IT,Italie,kiwi,Kiwi,croissance,2021-09,0.056,0.664
+JP,Japon,kiwi,Kiwi,maturité,2022-12,0.035,0.672
+KR,Corée du Sud,kiwi,Kiwi,croissance,2024-06,0.056,0.664
+MX,Mexique,kiwi,Kiwi,maturité,2026-06,0.035,0.672
+TH,Thaïlande,kiwi,Kiwi,maturité,2018-12,0.035,0.672
+US,États-Unis,kiwi,Kiwi,croissance,2024-11,0.056,0.664
+WORLD,monde,kiwi,Kiwi,croissance,2024-11,0.056,0.664
+AU,Australie,lavender,Lavande,maturité,2019-12,0.035,0.672
+BR,Brésil,lavender,Lavande,maturité,2025-12,0.035,0.672
+CA,Canada,lavender,Lavande,maturité,2020-01,0.035,0.672
+CH,Suisse,lavender,Lavande,maturité,2026-06,0.035,0.672
+DE,Allemagne,lavender,Lavande,maturité,2026-07,0.035,0.672
+ES,Espagne,lavender,Lavande,maturité,2022-03,0.035,0.672
+FR,France,lavender,Lavande,maturité,2021-06,0.035,0.672
+GB,Royaume-Uni,lavender,Lavande,maturité,2026-06,0.035,0.672
+IN,Inde,lavender,Lavande,croissance,2021-03,0.056,0.664
+IT,Italie,lavender,Lavande,maturité,2021-05,0.035,0.672
+JP,Japon,lavender,Lavande,maturité,2022-09,0.035,0.672
+KR,Corée du Sud,lavender,Lavande,croissance,2025-04,0.056,0.664
+MX,Mexique,lavender,Lavande,croissance,2026-07,0.056,0.664
+TH,Thaïlande,lavender,Lavande,maturité,2026-02,0.035,0.672
+US,États-Unis,lavender,Lavande,maturité,2026-06,0.035,0.672
+WORLD,monde,lavender,Lavande,maturité,2026-05,0.035,0.672
+AU,Australie,lemon,Citron,maturité,2014-12,0.035,0.672
+BR,Brésil,lemon,Citron,déclin,2025-11,0.152,0.578
+CA,Canada,lemon,Citron,maturité,2016-02,0.035,0.672
+CH,Suisse,lemon,Citron,maturité,2017-02,0.035,0.672
+DE,Allemagne,lemon,Citron,maturité,2025-09,0.035,0.672
+ES,Espagne,lemon,Citron,reprise,2026-05,0.115,0.694
+FR,France,lemon,Citron,déclin,2026-05,0.152,0.578
+GB,Royaume-Uni,lemon,Citron,maturité,2022-05,0.035,0.672
+IN,Inde,lemon,Citron,croissance,2026-09,0.056,0.664
+IT,Italie,lemon,Citron,maturité,2017-05,0.035,0.672
+JP,Japon,lemon,Citron,maturité,2023-01,0.035,0.672
+KR,Corée du Sud,lemon,Citron,croissance,2026-03,0.056,0.664
+MX,Mexique,lemon,Citron,déclin,2026-10,0.152,0.578
+TH,Thaïlande,lemon,Citron,croissance,2026-08,0.056,0.664
+US,États-Unis,lemon,Citron,maturité,2016-04,0.035,0.672
+WORLD,monde,lemon,Citron,maturité,2018-06,0.035,0.672
+BR,Brésil,lemongrass,Citronnelle,maturité,2024-06,0.035,0.672
+CA,Canada,lemongrass,Citronnelle,maturité,2024-10,0.035,0.672
+CH,Suisse,lemongrass,Citronnelle,maturité,2024-06,0.035,0.672
+DE,Allemagne,lemongrass,Citronnelle,maturité,2021-04,0.035,0.672
+FR,France,lemongrass,Citronnelle,maturité,2025-07,0.035,0.672
+JP,Japon,lemongrass,Citronnelle,maturité,2021-03,0.035,0.672
+MX,Mexique,lemongrass,Citronnelle,croissance,2026-10,0.056,0.664
+TH,Thaïlande,lemongrass,Citronnelle,déclin,2015-10,0.152,0.578
+WORLD,monde,lemongrass,Citronnelle,maturité,2021-12,0.035,0.672
+AU,Australie,lime,Citron vert,maturité,2026-09,0.035,0.672
+BR,Brésil,lime,Citron vert,reprise,2026-09,0.115,0.694
+CA,Canada,lime,Citron vert,croissance,2024-07,0.056,0.664
+CH,Suisse,lime,Citron vert,maturité,2025-11,0.035,0.672
+DE,Allemagne,lime,Citron vert,croissance,2024-08,0.056,0.664
+ES,Espagne,lime,Citron vert,maturité,2025-03,0.035,0.672
+FR,France,lime,Citron vert,maturité,2025-07,0.035,0.672
+GB,Royaume-Uni,lime,Citron vert,maturité,2026-09,0.035,0.672
+IN,Inde,lime,Citron vert,croissance,2024-04,0.056,0.664
+IT,Italie,lime,Citron vert,croissance,2024-06,0.056,0.664
+JP,Japon,lime,Citron vert,maturité,2020-07,0.035,0.672
+KR,Corée du Sud,lime,Citron vert,déclin,2024-09,0.152,0.578
+MX,Mexique,lime,Citron vert,déclin,2023-10,0.152,0.578
+TH,Thaïlande,lime,Citron vert,maturité,2026-07,0.035,0.672
+US,États-Unis,lime,Citron vert,croissance,2024-06,0.056,0.664
+WORLD,monde,lime,Citron vert,croissance,2024-12,0.056,0.664
+AU,Australie,lychee,Litchi,maturité,2024-01,0.035,0.672
+CA,Canada,lychee,Litchi,maturité,2026-08,0.035,0.672
+CH,Suisse,lychee,Litchi,maturité,2009-05,0.035,0.672
+DE,Allemagne,lychee,Litchi,maturité,2024-01,0.035,0.672
+ES,Espagne,lychee,Litchi,maturité,2026-01,0.035,0.672
+FR,France,lychee,Litchi,maturité,2023-12,0.035,0.672
+IN,Inde,lychee,Litchi,maturité,2022-07,0.035,0.672
+JP,Japon,lychee,Litchi,maturité,2026-08,0.035,0.672
+KR,Corée du Sud,lychee,Litchi,croissance,2023-09,0.056,0.664
+MX,Mexique,lychee,Litchi,maturité,2024-06,0.035,0.672
+TH,Thaïlande,lychee,Litchi,maturité,2026-03,0.035,0.672
+US,États-Unis,lychee,Litchi,croissance,2026-09,0.056,0.664
+WORLD,monde,lychee,Litchi,maturité,2024-05,0.035,0.672
+AU,Australie,mango,Mangue,croissance,2024-12,0.056,0.664
+BR,Brésil,mango,Mangue,croissance,2026-05,0.056,0.664
+CA,Canada,mango,Mangue,maturité,2026-07,0.035,0.672
+CH,Suisse,mango,Mangue,croissance,2022-08,0.056,0.664
+DE,Allemagne,mango,Mangue,croissance,2025-05,0.056,0.664
+ES,Espagne,mango,Mangue,croissance,2024-12,0.056,0.664
+FR,France,mango,Mangue,maturité,2021-05,0.035,0.672
+GB,Royaume-Uni,mango,Mangue,croissance,2024-05,0.056,0.664
+IN,Inde,mango,Mangue,maturité,2023-04,0.035,0.672
+IT,Italie,mango,Mangue,croissance,2025-04,0.056,0.664
+JP,Japon,mango,Mangue,décollage,2025-12,0.143,0.644
+KR,Corée du Sud,mango,Mangue,reprise,2026-09,0.115,0.694
+MX,Mexique,mango,Mangue,maturité,2023-05,0.035,0.672
+TH,Thaïlande,mango,Mangue,croissance,2024-07,0.056,0.664
+US,États-Unis,mango,Mangue,croissance,2025-01,0.056,0.664
+WORLD,monde,mango,Mangue,croissance,2025-03,0.056,0.664
+AU,Australie,maple,Érable,croissance,2026-01,0.056,0.664
+BR,Brésil,maple,Érable,maturité,2026-06,0.035,0.672
+CA,Canada,maple,Érable,maturité,2023-11,0.035,0.672
+CH,Suisse,maple,Érable,maturité,2023-03,0.035,0.672
+DE,Allemagne,maple,Érable,maturité,2021-12,0.035,0.672
+FR,France,maple,Érable,maturité,2021-04,0.035,0.672
+GB,Royaume-Uni,maple,Érable,croissance,2026-07,0.056,0.664
+JP,Japon,maple,Érable,déclin,2024-02,0.152,0.578
+KR,Corée du Sud,maple,Érable,reprise,2026-07,0.115,0.694
+TH,Thaïlande,maple,Érable,croissance,2025-06,0.056,0.664
+US,États-Unis,maple,Érable,maturité,2023-04,0.035,0.672
+WORLD,monde,maple,Érable,maturité,2007-12,0.035,0.672
+AU,Australie,marshmallow,Guimauve,maturité,2025-11,0.035,0.672
+BR,Brésil,marshmallow,Guimauve,déclin,2025-09,0.152,0.578
+CA,Canada,marshmallow,Guimauve,maturité,2025-04,0.035,0.672
+CH,Suisse,marshmallow,Guimauve,reprise,2026-10,0.115,0.694
+DE,Allemagne,marshmallow,Guimauve,reprise,2026-09,0.115,0.694
+ES,Espagne,marshmallow,Guimauve,déclin,2026-02,0.152,0.578
+FR,France,marshmallow,Guimauve,croissance,2026-01,0.056,0.664
+GB,Royaume-Uni,marshmallow,Guimauve,maturité,2024-03,0.035,0.672
+IN,Inde,marshmallow,Guimauve,déclin,2021-12,0.152,0.578
+IT,Italie,marshmallow,Guimauve,déclin,2026-10,0.152,0.578
+JP,Japon,marshmallow,Guimauve,croissance,2026-05,0.056,0.664
+KR,Corée du Sud,marshmallow,Guimauve,reprise,2025-12,0.115,0.694
+MX,Mexique,marshmallow,Guimauve,déclin,2026-01,0.152,0.578
+US,États-Unis,marshmallow,Guimauve,maturité,2022-07,0.035,0.672
+WORLD,monde,marshmallow,Guimauve,déclin,2026-02,0.152,0.578
+AU,Australie,matcha,Matcha,décollage,2025-02,0.143,0.644
+BR,Brésil,matcha,Matcha,croissance,2025-07,0.056,0.664
+CA,Canada,matcha,Matcha,croissance,2026-04,0.056,0.664
+CH,Suisse,matcha,Matcha,croissance,2026-07,0.056,0.664
+DE,Allemagne,matcha,Matcha,décollage,2025-03,0.143,0.644
+ES,Espagne,matcha,Matcha,croissance,2023-09,0.056,0.664
+FR,France,matcha,Matcha,croissance,2025-11,0.056,0.664
+GB,Royaume-Uni,matcha,Matcha,décollage,2025-02,0.143,0.644
+IN,Inde,matcha,Matcha,décollage,2025-11,0.143,0.644
+IT,Italie,matcha,Matcha,croissance,2023-07,0.056,0.664
+JP,Japon,matcha,Matcha,croissance,2026-05,0.056,0.664
+KR,Corée du Sud,matcha,Matcha,décollage,2025-08,0.143,0.644
+MX,Mexique,matcha,Matcha,croissance,2022-11,0.056,0.664
+TH,Thaïlande,matcha,Matcha,décollage,2025-02,0.143,0.644
+US,États-Unis,matcha,Matcha,croissance,2023-04,0.056,0.664
+WORLD,monde,matcha,Matcha,croissance,2023-12,0.056,0.664
+AU,Australie,melon,Melon,maturité,2026-01,0.035,0.672
+BR,Brésil,melon,Melon,déclin,2025-03,0.152,0.578
+CA,Canada,melon,Melon,maturité,2022-10,0.035,0.672
+CH,Suisse,melon,Melon,déclin,2026-06,0.152,0.578
+DE,Allemagne,melon,Melon,déclin,2026-08,0.152,0.578
+ES,Espagne,melon,Melon,déclin,2026-07,0.152,0.578
+FR,France,melon,Melon,déclin,2026-08,0.152,0.578
+GB,Royaume-Uni,melon,Melon,maturité,2026-04,0.035,0.672
+IN,Inde,melon,Melon,maturité,2026-04,0.035,0.672
+IT,Italie,melon,Melon,déclin,2026-06,0.152,0.578
+JP,Japon,melon,Melon,déclin,2025-10,0.152,0.578
+KR,Corée du Sud,melon,Melon,croissance,2025-07,0.056,0.664
+MX,Mexique,melon,Melon,déclin,2026-06,0.152,0.578
+TH,Thaïlande,melon,Melon,déclin,2023-10,0.152,0.578
+US,États-Unis,melon,Melon,maturité,2024-05,0.035,0.672
+WORLD,monde,melon,Melon,maturité,2023-04,0.035,0.672
+AU,Australie,miso,Miso,maturité,2026-09,0.035,0.672
+BR,Brésil,miso,Miso,croissance,2024-09,0.056,0.664
+CA,Canada,miso,Miso,croissance,2024-06,0.056,0.664
+CH,Suisse,miso,Miso,croissance,2022-10,0.056,0.664
+DE,Allemagne,miso,Miso,croissance,2017-04,0.056,0.664
+ES,Espagne,miso,Miso,croissance,2023-08,0.056,0.664
+FR,France,miso,Miso,croissance,2023-04,0.056,0.664
+GB,Royaume-Uni,miso,Miso,croissance,2023-12,0.056,0.664
+IN,Inde,miso,Miso,croissance,2026-07,0.056,0.664
+JP,Japon,miso,Miso,maturité,2024-09,0.035,0.672
+KR,Corée du Sud,miso,Miso,maturité,2026-09,0.035,0.672
+MX,Mexique,miso,Miso,croissance,2023-08,0.056,0.664
+TH,Thaïlande,miso,Miso,croissance,2025-01,0.056,0.664
+US,États-Unis,miso,Miso,croissance,2023-08,0.056,0.664
+WORLD,monde,miso,Miso,croissance,2023-07,0.056,0.664
+AU,Australie,mojito,Mojito,déclin,2023-10,0.152,0.578
+CA,Canada,mojito,Mojito,maturité,2026-06,0.035,0.672
+ES,Espagne,mojito,Mojito,déclin,2023-06,0.152,0.578
+FR,France,mojito,Mojito,déclin,2018-06,0.152,0.578
+IN,Inde,mojito,Mojito,déclin,2025-09,0.152,0.578
+IT,Italie,mojito,Mojito,déclin,2025-07,0.152,0.578
+JP,Japon,mojito,Mojito,déclin,2023-08,0.152,0.578
+KR,Corée du Sud,mojito,Mojito,déclin,2026-06,0.152,0.578
+MX,Mexique,mojito,Mojito,déclin,2025-06,0.152,0.578
+TH,Thaïlande,mojito,Mojito,déclin,2023-07,0.152,0.578
+US,États-Unis,mojito,Mojito,déclin,2023-01,0.152,0.578
+WORLD,monde,mojito,Mojito,déclin,2026-06,0.152,0.578
+AU,Australie,nori,Nori,maturité,2023-10,0.035,0.672
+BR,Brésil,nori,Nori,croissance,2024-05,0.056,0.664
+CA,Canada,nori,Nori,maturité,2024-01,0.035,0.672
+CH,Suisse,nori,Nori,maturité,2026-09,0.035,0.672
+DE,Allemagne,nori,Nori,croissance,2026-09,0.056,0.664
+ES,Espagne,nori,Nori,maturité,2025-01,0.035,0.672
+FR,France,nori,Nori,maturité,2026-10,0.035,0.672
+GB,Royaume-Uni,nori,Nori,maturité,2024-03,0.035,0.672
+IN,Inde,nori,Nori,croissance,2026-08,0.056,0.664
+IT,Italie,nori,Nori,croissance,2026-04,0.056,0.664
+JP,Japon,nori,Nori,maturité,2024-03,0.035,0.672
+KR,Corée du Sud,nori,Nori,reprise,2026-02,0.115,0.694
+MX,Mexique,nori,Nori,croissance,2026-04,0.056,0.664
+TH,Thaïlande,nori,Nori,déclin,2026-01,0.152,0.578
+US,États-Unis,nori,Nori,maturité,2024-02,0.035,0.672
+WORLD,monde,nori,Nori,maturité,2024-01,0.035,0.672
+BR,Brésil,orange_blossom,Fleur d'oranger,maturité,2022-12,0.035,0.672
+AU,Australie,pandan,Pandan,croissance,2024-11,0.056,0.664
+CA,Canada,pandan,Pandan,croissance,2026-10,0.056,0.664
+DE,Allemagne,pandan,Pandan,croissance,2026-01,0.056,0.664
+FR,France,pandan,Pandan,croissance,2026-01,0.056,0.664
+IN,Inde,pandan,Pandan,reprise,2026-10,0.115,0.694
+TH,Thaïlande,pandan,Pandan,déclin,2024-03,0.152,0.578
+WORLD,monde,pandan,Pandan,déclin,2021-04,0.152,0.578
+AU,Australie,passion_fruit,Fruit de la passion,maturité,2026-08,0.035,0.672
+BR,Brésil,passion_fruit,Fruit de la passion,reprise,2025-06,0.115,0.694
+CA,Canada,passion_fruit,Fruit de la passion,maturité,2026-07,0.035,0.672
+CH,Suisse,passion_fruit,Fruit de la passion,maturité,2020-03,0.035,0.672
+DE,Allemagne,passion_fruit,Fruit de la passion,maturité,2024-05,0.035,0.672
+ES,Espagne,passion_fruit,Fruit de la passion,maturité,2025-03,0.035,0.672
+FR,France,passion_fruit,Fruit de la passion,reprise,2025-11,0.115,0.694
+GB,Royaume-Uni,passion_fruit,Fruit de la passion,reprise,2026-01,0.115,0.694
+IN,Inde,passion_fruit,Fruit de la passion,reprise,2026-09,0.115,0.694
+IT,Italie,passion_fruit,Fruit de la passion,maturité,2026-01,0.035,0.672
+JP,Japon,passion_fruit,Fruit de la passion,maturité,2022-06,0.035,0.672
+KR,Corée du Sud,passion_fruit,Fruit de la passion,maturité,2026-01,0.035,0.672
+MX,Mexique,passion_fruit,Fruit de la passion,maturité,2023-07,0.035,0.672
+TH,Thaïlande,passion_fruit,Fruit de la passion,reprise,2026-09,0.115,0.694
+US,États-Unis,passion_fruit,Fruit de la passion,maturité,2026-04,0.035,0.672
+WORLD,monde,passion_fruit,Fruit de la passion,maturité,2026-04,0.035,0.672
+AU,Australie,peach,Pêche,croissance,2025-02,0.056,0.664
+BR,Brésil,peach,Pêche,maturité,2024-11,0.035,0.672
+CA,Canada,peach,Pêche,maturité,2018-07,0.035,0.672
+CH,Suisse,peach,Pêche,croissance,2026-10,0.056,0.664
+DE,Allemagne,peach,Pêche,maturité,2026-06,0.035,0.672
+ES,Espagne,peach,Pêche,maturité,2025-07,0.035,0.672
+FR,France,peach,Pêche,déclin,2024-08,0.152,0.578
+GB,Royaume-Uni,peach,Pêche,croissance,2025-02,0.056,0.664
+IT,Italie,peach,Pêche,maturité,2020-07,0.035,0.672
+JP,Japon,peach,Pêche,déclin,2024-07,0.152,0.578
+KR,Corée du Sud,peach,Pêche,maturité,2015-06,0.035,0.672
+MX,Mexique,peach,Pêche,maturité,2024-02,0.035,0.672
+TH,Thaïlande,peach,Pêche,déclin,2023-09,0.152,0.578
+US,États-Unis,peach,Pêche,maturité,2018-08,0.035,0.672
+WORLD,monde,peach,Pêche,maturité,2023-05,0.035,0.672
+AU,Australie,peanut_butter,Beurre de cacahuète,croissance,2025-04,0.056,0.664
+BR,Brésil,peanut_butter,Beurre de cacahuète,déclin,2025-12,0.152,0.578
+CA,Canada,peanut_butter,Beurre de cacahuète,maturité,2015-07,0.035,0.672
+CH,Suisse,peanut_butter,Beurre de cacahuète,maturité,2025-06,0.035,0.672
+DE,Allemagne,peanut_butter,Beurre de cacahuète,maturité,2020-10,0.035,0.672
+ES,Espagne,peanut_butter,Beurre de cacahuète,maturité,2023-01,0.035,0.672
+FR,France,peanut_butter,Beurre de cacahuète,maturité,2026-06,0.035,0.672
+GB,Royaume-Uni,peanut_butter,Beurre de cacahuète,maturité,2026-07,0.035,0.672
+IN,Inde,peanut_butter,Beurre de cacahuète,maturité,2024-03,0.035,0.672
+IT,Italie,peanut_butter,Beurre de cacahuète,maturité,2023-04,0.035,0.672
+JP,Japon,peanut_butter,Beurre de cacahuète,maturité,2021-11,0.035,0.672
+KR,Corée du Sud,peanut_butter,Beurre de cacahuète,croissance,2023-07,0.056,0.664
+MX,Mexique,peanut_butter,Beurre de cacahuète,croissance,2026-10,0.056,0.664
+TH,Thaïlande,peanut_butter,Beurre de cacahuète,croissance,2026-09,0.056,0.664
+US,États-Unis,peanut_butter,Beurre de cacahuète,maturité,2014-06,0.035,0.672
+WORLD,monde,peanut_butter,Beurre de cacahuète,maturité,2014-06,0.035,0.672
+AU,Australie,pear,Poire,maturité,2014-03,0.035,0.672
+BR,Brésil,pear,Poire,maturité,2022-09,0.035,0.672
+CA,Canada,pear,Poire,maturité,2025-07,0.035,0.672
+CH,Suisse,pear,Poire,reprise,2026-09,0.115,0.694
+DE,Allemagne,pear,Poire,maturité,2026-08,0.035,0.672
+ES,Espagne,pear,Poire,reprise,2026-07,0.115,0.694
+GB,Royaume-Uni,pear,Poire,maturité,2025-01,0.035,0.672
+IN,Inde,pear,Poire,maturité,2023-12,0.035,0.672
+IT,Italie,pear,Poire,reprise,2026-01,0.115,0.694
+KR,Corée du Sud,pear,Poire,reprise,2026-02,0.115,0.694
+MX,Mexique,pear,Poire,reprise,2025-10,0.115,0.694
+US,États-Unis,pear,Poire,maturité,2007-12,0.035,0.672
+WORLD,monde,pear,Poire,maturité,2026-04,0.035,0.672
+AU,Australie,pickle,Cornichon,déclin,2023-10,0.152,0.578
+CA,Canada,pickle,Cornichon,déclin,2024-01,0.152,0.578
+CH,Suisse,pickle,Cornichon,maturité,2024-01,0.035,0.672
+DE,Allemagne,pickle,Cornichon,maturité,2025-09,0.035,0.672
+ES,Espagne,pickle,Cornichon,croissance,2024-05,0.056,0.664
+FR,France,pickle,Cornichon,maturité,2024-04,0.035,0.672
+GB,Royaume-Uni,pickle,Cornichon,déclin,2023-09,0.152,0.578
+IT,Italie,pickle,Cornichon,croissance,2025-12,0.056,0.664
+JP,Japon,pickle,Cornichon,reprise,2026-04,0.115,0.694
+KR,Corée du Sud,pickle,Cornichon,déclin,2026-07,0.152,0.578
+MX,Mexique,pickle,Cornichon,maturité,2025-12,0.035,0.672
+US,États-Unis,pickle,Cornichon,déclin,2023-08,0.152,0.578
+WORLD,monde,pickle,Cornichon,déclin,2026-09,0.152,0.578
+AU,Australie,pineapple,Ananas,maturité,2023-04,0.035,0.672
+BR,Brésil,pineapple,Ananas,maturité,2025-07,0.035,0.672
+CA,Canada,pineapple,Ananas,maturité,2018-09,0.035,0.672
+CH,Suisse,pineapple,Ananas,maturité,2023-04,0.035,0.672
+DE,Allemagne,pineapple,Ananas,maturité,2023-08,0.035,0.672
+ES,Espagne,pineapple,Ananas,maturité,2023-05,0.035,0.672
+FR,France,pineapple,Ananas,maturité,2023-04,0.035,0.672
+GB,Royaume-Uni,pineapple,Ananas,maturité,2022-11,0.035,0.672
+IN,Inde,pineapple,Ananas,maturité,2023-06,0.035,0.672
+IT,Italie,pineapple,Ananas,maturité,2026-05,0.035,0.672
+JP,Japon,pineapple,Ananas,maturité,2024-05,0.035,0.672
+KR,Corée du Sud,pineapple,Ananas,maturité,2026-09,0.035,0.672
+MX,Mexique,pineapple,Ananas,maturité,2023-06,0.035,0.672
+TH,Thaïlande,pineapple,Ananas,maturité,2023-05,0.035,0.672
+US,États-Unis,pineapple,Ananas,maturité,2018-10,0.035,0.672
+WORLD,monde,pineapple,Ananas,maturité,2023-04,0.035,0.672
+AU,Australie,pistachio,Pistache,maturité,2026-09,0.035,0.672
+CA,Canada,pistachio,Pistache,croissance,2024-06,0.056,0.664
+CH,Suisse,pistachio,Pistache,croissance,2020-09,0.056,0.664
+DE,Allemagne,pistachio,Pistache,croissance,2019-05,0.056,0.664
+ES,Espagne,pistachio,Pistache,croissance,2025-03,0.056,0.664
+FR,France,pistachio,Pistache,croissance,2026-04,0.056,0.664
+GB,Royaume-Uni,pistachio,Pistache,maturité,2026-05,0.035,0.672
+IN,Inde,pistachio,Pistache,maturité,2025-10,0.035,0.672
+IT,Italie,pistachio,Pistache,déclin,2024-04,0.152,0.578
+JP,Japon,pistachio,Pistache,déclin,2026-08,0.152,0.578
+KR,Corée du Sud,pistachio,Pistache,décollage,2026-01,0.143,0.644
+MX,Mexique,pistachio,Pistache,croissance,2022-10,0.056,0.664
+US,États-Unis,pistachio,Pistache,croissance,2023-07,0.056,0.664
+WORLD,monde,pistachio,Pistache,croissance,2024-05,0.056,0.664
+AU,Australie,pomegranate,Grenade,maturité,2026-09,0.035,0.672
+BR,Brésil,pomegranate,Grenade,croissance,2026-01,0.056,0.664
+CA,Canada,pomegranate,Grenade,maturité,2026-10,0.035,0.672
+CH,Suisse,pomegranate,Grenade,maturité,2018-12,0.035,0.672
+DE,Allemagne,pomegranate,Grenade,maturité,2025-09,0.035,0.672
+ES,Espagne,pomegranate,Grenade,maturité,2018-06,0.035,0.672
+IN,Inde,pomegranate,Grenade,croissance,2026-08,0.056,0.664
+IT,Italie,pomegranate,Grenade,maturité,2025-10,0.035,0.672
+KR,Corée du Sud,pomegranate,Grenade,reprise,2025-12,0.115,0.694
+MX,Mexique,pomegranate,Grenade,croissance,2026-08,0.056,0.664
+TH,Thaïlande,pomegranate,Grenade,déclin,2026-01,0.152,0.578
+US,États-Unis,pomegranate,Grenade,croissance,2025-07,0.056,0.664
+WORLD,monde,pomegranate,Grenade,maturité,2018-04,0.035,0.672
+AU,Australie,praline,Praliné,maturité,2026-01,0.035,0.672
+CA,Canada,praline,Praliné,maturité,2015-11,0.035,0.672
+CH,Suisse,praline,Praliné,reprise,2026-03,0.115,0.694
+FR,France,praline,Praliné,déclin,2026-09,0.152,0.578
+GB,Royaume-Uni,praline,Praliné,maturité,2019-02,0.035,0.672
+JP,Japon,praline,Praliné,maturité,2026-02,0.035,0.672
+KR,Corée du Sud,praline,Praliné,maturité,2025-11,0.035,0.672
+TH,Thaïlande,praline,Praliné,croissance,2025-12,0.056,0.664
+US,États-Unis,praline,Praliné,maturité,2017-11,0.035,0.672
+WORLD,monde,praline,Praliné,reprise,2025-11,0.115,0.694
+AU,Australie,pumpkin_spice,Pumpkin spice,maturité,2026-10,0.035,0.672
+CA,Canada,pumpkin_spice,Pumpkin spice,maturité,2026-08,0.035,0.672
+CH,Suisse,pumpkin_spice,Pumpkin spice,croissance,2024-10,0.056,0.664
+DE,Allemagne,pumpkin_spice,Pumpkin spice,maturité,2026-10,0.035,0.672
+ES,Espagne,pumpkin_spice,Pumpkin spice,croissance,2026-08,0.056,0.664
+FR,France,pumpkin_spice,Pumpkin spice,croissance,2025-09,0.056,0.664
+GB,Royaume-Uni,pumpkin_spice,Pumpkin spice,maturité,2026-09,0.035,0.672
+IN,Inde,pumpkin_spice,Pumpkin spice,croissance,2021-06,0.056,0.664
+KR,Corée du Sud,pumpkin_spice,Pumpkin spice,croissance,2026-09,0.056,0.664
+MX,Mexique,pumpkin_spice,Pumpkin spice,croissance,2025-10,0.056,0.664
+US,États-Unis,pumpkin_spice,Pumpkin spice,maturité,2026-07,0.035,0.672
+WORLD,monde,pumpkin_spice,Pumpkin spice,maturité,2026-10,0.035,0.672
+AU,Australie,raspberry,Framboise,maturité,2023-12,0.035,0.672
+BR,Brésil,raspberry,Framboise,croissance,2024-10,0.056,0.664
+CA,Canada,raspberry,Framboise,maturité,2023-07,0.035,0.672
+CH,Suisse,raspberry,Framboise,déclin,2023-04,0.152,0.578
+DE,Allemagne,raspberry,Framboise,déclin,2025-12,0.152,0.578
+ES,Espagne,raspberry,Framboise,déclin,2026-06,0.152,0.578
+FR,France,raspberry,Framboise,déclin,2026-09,0.152,0.578
+GB,Royaume-Uni,raspberry,Framboise,déclin,2022-02,0.152,0.578
+IN,Inde,raspberry,Framboise,déclin,2023-03,0.152,0.578
+IT,Italie,raspberry,Framboise,déclin,2025-12,0.152,0.578
+JP,Japon,raspberry,Framboise,déclin,2022-11,0.152,0.578
+KR,Corée du Sud,raspberry,Framboise,déclin,2023-06,0.152,0.578
+MX,Mexique,raspberry,Framboise,croissance,2025-08,0.056,0.664
+TH,Thaïlande,raspberry,Framboise,déclin,2023-01,0.152,0.578
+US,États-Unis,raspberry,Framboise,maturité,2024-03,0.035,0.672
+WORLD,monde,raspberry,Framboise,maturité,2021-11,0.035,0.672
+AU,Australie,rose,Rose,maturité,2022-12,0.035,0.672
+CA,Canada,rose,Rose,maturité,2023-08,0.035,0.672
+CH,Suisse,rose,Rose,maturité,2026-10,0.035,0.672
+DE,Allemagne,rose,Rose,déclin,2026-09,0.152,0.578
+FR,France,rose,Rose,déclin,2026-10,0.152,0.578
+GB,Royaume-Uni,rose,Rose,déclin,2026-05,0.152,0.578
+IN,Inde,rose,Rose,croissance,2025-12,0.056,0.664
+IT,Italie,rose,Rose,maturité,2023-09,0.035,0.672
+JP,Japon,rose,Rose,déclin,2022-01,0.152,0.578
+KR,Corée du Sud,rose,Rose,maturité,2026-03,0.035,0.672
+MX,Mexique,rose,Rose,déclin,2024-02,0.152,0.578
+US,États-Unis,rose,Rose,déclin,2024-07,0.152,0.578
+WORLD,monde,rose,Rose,maturité,2021-07,0.035,0.672
+AU,Australie,rosemary,Romarin,maturité,2025-10,0.035,0.672
+BR,Brésil,rosemary,Romarin,maturité,2023-03,0.035,0.672
+CA,Canada,rosemary,Romarin,maturité,2025-09,0.035,0.672
+CH,Suisse,rosemary,Romarin,maturité,2025-11,0.035,0.672
+DE,Allemagne,rosemary,Romarin,maturité,2025-12,0.035,0.672
+ES,Espagne,rosemary,Romarin,maturité,2023-04,0.035,0.672
+FR,France,rosemary,Romarin,déclin,2026-10,0.152,0.578
+GB,Royaume-Uni,rosemary,Romarin,déclin,2026-09,0.152,0.578
+IN,Inde,rosemary,Romarin,croissance,2026-05,0.056,0.664
+IT,Italie,rosemary,Romarin,maturité,2025-06,0.035,0.672
+JP,Japon,rosemary,Romarin,maturité,2023-05,0.035,0.672
+KR,Corée du Sud,rosemary,Romarin,croissance,2026-03,0.056,0.664
+MX,Mexique,rosemary,Romarin,maturité,2025-04,0.035,0.672
+TH,Thaïlande,rosemary,Romarin,maturité,2026-03,0.035,0.672
+US,États-Unis,rosemary,Romarin,maturité,2025-08,0.035,0.672
+WORLD,monde,rosemary,Romarin,maturité,2025-10,0.035,0.672
+AU,Australie,saffron,Safran,croissance,2026-05,0.056,0.664
+BR,Brésil,saffron,Safran,déclin,2026-09,0.152,0.578
+CA,Canada,saffron,Safran,maturité,2020-03,0.035,0.672
+CH,Suisse,saffron,Safran,croissance,2023-10,0.056,0.664
+DE,Allemagne,saffron,Safran,croissance,2026-05,0.056,0.664
+ES,Espagne,saffron,Safran,reprise,2026-08,0.115,0.694
+FR,France,saffron,Safran,maturité,2026-04,0.035,0.672
+GB,Royaume-Uni,saffron,Safran,reprise,2026-04,0.115,0.694
+IN,Inde,saffron,Safran,maturité,2021-07,0.035,0.672
+IT,Italie,saffron,Safran,déclin,2024-05,0.152,0.578
+JP,Japon,saffron,Safran,croissance,2026-08,0.056,0.664
+KR,Corée du Sud,saffron,Safran,croissance,2026-01,0.056,0.664
+MX,Mexique,saffron,Safran,croissance,2026-10,0.056,0.664
+US,États-Unis,saffron,Safran,croissance,2024-12,0.056,0.664
+WORLD,monde,saffron,Safran,maturité,2020-04,0.035,0.672
+AU,Australie,salt_vinegar,Sel et vinaigre,croissance,2026-03,0.056,0.664
+CA,Canada,salt_vinegar,Sel et vinaigre,maturité,2026-06,0.035,0.672
+DE,Allemagne,salt_vinegar,Sel et vinaigre,croissance,2026-04,0.056,0.664
+ES,Espagne,salt_vinegar,Sel et vinaigre,décollage,2026-07,0.143,0.644
+GB,Royaume-Uni,salt_vinegar,Sel et vinaigre,maturité,2023-01,0.035,0.672
+MX,Mexique,salt_vinegar,Sel et vinaigre,décollage,2025-12,0.143,0.644
+US,États-Unis,salt_vinegar,Sel et vinaigre,croissance,2025-10,0.056,0.664
+AU,Australie,salted_caramel,Caramel beurre salé,maturité,2025-07,0.035,0.672
+BR,Brésil,salted_caramel,Caramel beurre salé,croissance,2025-03,0.056,0.664
+CA,Canada,salted_caramel,Caramel beurre salé,croissance,2026-06,0.056,0.664
+CH,Suisse,salted_caramel,Caramel beurre salé,maturité,2023-12,0.035,0.672
+DE,Allemagne,salted_caramel,Caramel beurre salé,maturité,2023-07,0.035,0.672
+ES,Espagne,salted_caramel,Caramel beurre salé,croissance,2021-08,0.056,0.664
+GB,Royaume-Uni,salted_caramel,Caramel beurre salé,maturité,2025-04,0.035,0.672
+IN,Inde,salted_caramel,Caramel beurre salé,croissance,2025-11,0.056,0.664
+IT,Italie,salted_caramel,Caramel beurre salé,maturité,2026-10,0.035,0.672
+JP,Japon,salted_caramel,Caramel beurre salé,décollage,2026-01,0.143,0.644
+KR,Corée du Sud,salted_caramel,Caramel beurre salé,croissance,2026-08,0.056,0.664
+MX,Mexique,salted_caramel,Caramel beurre salé,croissance,2025-04,0.056,0.664
+US,États-Unis,salted_caramel,Caramel beurre salé,croissance,2026-09,0.056,0.664
+WORLD,monde,salted_caramel,Caramel beurre salé,croissance,2026-04,0.056,0.664
+AU,Australie,sea_buckthorn,Argousier,croissance,2026-05,0.056,0.664
+CA,Canada,sea_buckthorn,Argousier,croissance,2024-08,0.056,0.664
+CH,Suisse,sea_buckthorn,Argousier,croissance,2026-07,0.056,0.664
+DE,Allemagne,sea_buckthorn,Argousier,maturité,2025-10,0.035,0.672
+ES,Espagne,sea_buckthorn,Argousier,croissance,2022-11,0.056,0.664
+GB,Royaume-Uni,sea_buckthorn,Argousier,croissance,2025-03,0.056,0.664
+IN,Inde,sea_buckthorn,Argousier,décollage,2025-07,0.143,0.644
+IT,Italie,sea_buckthorn,Argousier,croissance,2026-08,0.056,0.664
+JP,Japon,sea_buckthorn,Argousier,déclin,2026-06,0.152,0.578
+KR,Corée du Sud,sea_buckthorn,Argousier,décollage,2026-01,0.143,0.644
+MX,Mexique,sea_buckthorn,Argousier,croissance,2025-02,0.056,0.664
+TH,Thaïlande,sea_buckthorn,Argousier,croissance,2025-12,0.056,0.664
+WORLD,monde,sea_buckthorn,Argousier,croissance,2025-03,0.056,0.664
+AU,Australie,shiso,Shiso,maturité,2021-10,0.035,0.672
+BR,Brésil,shiso,Shiso,maturité,2023-12,0.035,0.672
+CA,Canada,shiso,Shiso,maturité,2021-06,0.035,0.672
+CH,Suisse,shiso,Shiso,croissance,2024-02,0.056,0.664
+DE,Allemagne,shiso,Shiso,croissance,2024-09,0.056,0.664
+ES,Espagne,shiso,Shiso,maturité,2026-04,0.035,0.672
+FR,France,shiso,Shiso,maturité,2025-04,0.035,0.672
+GB,Royaume-Uni,shiso,Shiso,maturité,2022-07,0.035,0.672
+IN,Inde,shiso,Shiso,reprise,2026-09,0.115,0.694
+IT,Italie,shiso,Shiso,croissance,2024-09,0.056,0.664
+JP,Japon,shiso,Shiso,maturité,2023-06,0.035,0.672
+MX,Mexique,shiso,Shiso,croissance,2026-08,0.056,0.664
+TH,Thaïlande,shiso,Shiso,déclin,2024-09,0.152,0.578
+US,États-Unis,shiso,Shiso,maturité,2021-12,0.035,0.672
+WORLD,monde,shiso,Shiso,maturité,2023-05,0.035,0.672
+CH,Suisse,sichuan_pepper,Poivre du Sichuan,maturité,2025-11,0.035,0.672
+DE,Allemagne,sichuan_pepper,Poivre du Sichuan,croissance,2025-09,0.056,0.664
+ES,Espagne,sichuan_pepper,Poivre du Sichuan,croissance,2026-09,0.056,0.664
+JP,Japon,sichuan_pepper,Poivre du Sichuan,reprise,2025-11,0.115,0.694
+MX,Mexique,sichuan_pepper,Poivre du Sichuan,croissance,2026-05,0.056,0.664
+TH,Thaïlande,sichuan_pepper,Poivre du Sichuan,maturité,2021-04,0.035,0.672
+AU,Australie,speculoos,Spéculoos,croissance,2025-01,0.056,0.664
+CA,Canada,speculoos,Spéculoos,croissance,2025-07,0.056,0.664
+CH,Suisse,speculoos,Spéculoos,maturité,2022-03,0.035,0.672
+DE,Allemagne,speculoos,Spéculoos,maturité,2022-11,0.035,0.672
+ES,Espagne,speculoos,Spéculoos,maturité,2026-09,0.035,0.672
+FR,France,speculoos,Spéculoos,déclin,2026-04,0.152,0.578
+GB,Royaume-Uni,speculoos,Spéculoos,croissance,2026-05,0.056,0.664
+IT,Italie,speculoos,Spéculoos,croissance,2026-01,0.056,0.664
+MX,Mexique,speculoos,Spéculoos,maturité,2022-01,0.035,0.672
+US,États-Unis,speculoos,Spéculoos,croissance,2026-05,0.056,0.664
+WORLD,monde,speculoos,Spéculoos,maturité,2021-04,0.035,0.672
+AU,Australie,sriracha,Sriracha,maturité,2020-06,0.035,0.672
+BR,Brésil,sriracha,Sriracha,croissance,2026-07,0.056,0.664
+CA,Canada,sriracha,Sriracha,déclin,2024-10,0.152,0.578
+CH,Suisse,sriracha,Sriracha,maturité,2026-06,0.035,0.672
+DE,Allemagne,sriracha,Sriracha,maturité,2026-07,0.035,0.672
+ES,Espagne,sriracha,Sriracha,maturité,2025-08,0.035,0.672
+FR,France,sriracha,Sriracha,croissance,2020-11,0.056,0.664
+GB,Royaume-Uni,sriracha,Sriracha,maturité,2024-01,0.035,0.672
+IT,Italie,sriracha,Sriracha,croissance,2026-03,0.056,0.664
+KR,Corée du Sud,sriracha,Sriracha,déclin,2026-09,0.152,0.578
+MX,Mexique,sriracha,Sriracha,maturité,2026-10,0.035,0.672
+TH,Thaïlande,sriracha,Sriracha,déclin,2025-03,0.152,0.578
+US,États-Unis,sriracha,Sriracha,déclin,2024-09,0.152,0.578
+WORLD,monde,sriracha,Sriracha,maturité,2024-10,0.035,0.672
+AU,Australie,strawberry,Fraise,maturité,2019-09,0.035,0.672
+BR,Brésil,strawberry,Fraise,reprise,2025-09,0.115,0.694
+CA,Canada,strawberry,Fraise,maturité,2023-07,0.035,0.672
+CH,Suisse,strawberry,Fraise,reprise,2025-06,0.115,0.694
+DE,Allemagne,strawberry,Fraise,maturité,2025-04,0.035,0.672
+ES,Espagne,strawberry,Fraise,reprise,2025-07,0.115,0.694
+GB,Royaume-Uni,strawberry,Fraise,maturité,2021-05,0.035,0.672
+IN,Inde,strawberry,Fraise,maturité,2023-07,0.035,0.672
+JP,Japon,strawberry,Fraise,maturité,2022-02,0.035,0.672
+KR,Corée du Sud,strawberry,Fraise,croissance,2025-06,0.056,0.664
+MX,Mexique,strawberry,Fraise,maturité,2025-11,0.035,0.672
+TH,Thaïlande,strawberry,Fraise,reprise,2026-02,0.115,0.694
+US,États-Unis,strawberry,Fraise,maturité,2023-04,0.035,0.672
+WORLD,monde,strawberry,Fraise,maturité,2024-08,0.035,0.672
+AU,Australie,sumac,Sumac,croissance,2026-01,0.056,0.664
+BR,Brésil,sumac,Sumac,maturité,2021-10,0.035,0.672
+CA,Canada,sumac,Sumac,croissance,2026-01,0.056,0.664
+CH,Suisse,sumac,Sumac,croissance,2023-10,0.056,0.664
+DE,Allemagne,sumac,Sumac,croissance,2025-07,0.056,0.664
+ES,Espagne,sumac,Sumac,maturité,2026-10,0.035,0.672
+FR,France,sumac,Sumac,maturité,2021-04,0.035,0.672
+IT,Italie,sumac,Sumac,maturité,2026-10,0.035,0.672
+MX,Mexique,sumac,Sumac,déclin,2026-05,0.152,0.578
+US,États-Unis,sumac,Sumac,croissance,2026-01,0.056,0.664
+WORLD,monde,sumac,Sumac,croissance,2026-01,0.056,0.664
+AU,Australie,tamarind,Tamarin,maturité,2026-01,0.035,0.672
+BR,Brésil,tamarind,Tamarin,maturité,2024-03,0.035,0.672
+CA,Canada,tamarind,Tamarin,maturité,2026-07,0.035,0.672
+CH,Suisse,tamarind,Tamarin,croissance,2023-03,0.056,0.664
+DE,Allemagne,tamarind,Tamarin,maturité,2024-06,0.035,0.672
+IN,Inde,tamarind,Tamarin,reprise,2026-04,0.115,0.694
+KR,Corée du Sud,tamarind,Tamarin,maturité,2026-02,0.035,0.672
+MX,Mexique,tamarind,Tamarin,maturité,2020-07,0.035,0.672
+TH,Thaïlande,tamarind,Tamarin,déclin,2023-12,0.152,0.578
+US,États-Unis,tamarind,Tamarin,maturité,2024-11,0.035,0.672
+WORLD,monde,tamarind,Tamarin,maturité,2025-06,0.035,0.672
+AU,Australie,thyme,Thym,maturité,2018-10,0.035,0.672
+BR,Brésil,thyme,Thym,décollage,2025-05,0.143,0.644
+CA,Canada,thyme,Thym,maturité,2020-04,0.035,0.672
+CH,Suisse,thyme,Thym,croissance,2025-05,0.056,0.664
+DE,Allemagne,thyme,Thym,croissance,2026-04,0.056,0.664
+ES,Espagne,thyme,Thym,croissance,2026-01,0.056,0.664
+FR,France,thyme,Thym,croissance,2026-05,0.056,0.664
+GB,Royaume-Uni,thyme,Thym,maturité,2019-02,0.035,0.672
+IN,Inde,thyme,Thym,déclin,2024-03,0.152,0.578
+IT,Italie,thyme,Thym,croissance,2025-04,0.056,0.664
+JP,Japon,thyme,Thym,reprise,2026-03,0.115,0.694
+US,États-Unis,thyme,Thym,maturité,2023-07,0.035,0.672
+WORLD,monde,thyme,Thym,maturité,2018-12,0.035,0.672
+AU,Australie,tiramisu,Tiramisu,croissance,2025-09,0.056,0.664
+CA,Canada,tiramisu,Tiramisu,croissance,2026-09,0.056,0.664
+CH,Suisse,tiramisu,Tiramisu,maturité,2021-10,0.035,0.672
+DE,Allemagne,tiramisu,Tiramisu,maturité,2026-09,0.035,0.672
+ES,Espagne,tiramisu,Tiramisu,maturité,2025-09,0.035,0.672
+FR,France,tiramisu,Tiramisu,maturité,2025-04,0.035,0.672
+IT,Italie,tiramisu,Tiramisu,déclin,2021-10,0.152,0.578
+WORLD,monde,tiramisu,Tiramisu,croissance,2026-09,0.056,0.664
+AU,Australie,tonka,Fève tonka,croissance,2023-11,0.056,0.664
+BR,Brésil,tonka,Fève tonka,croissance,2025-10,0.056,0.664
+CH,Suisse,tonka,Fève tonka,maturité,2020-09,0.035,0.672
+DE,Allemagne,tonka,Fève tonka,maturité,2022-02,0.035,0.672
+ES,Espagne,tonka,Fève tonka,croissance,2021-11,0.056,0.664
+FR,France,tonka,Fève tonka,maturité,2026-03,0.035,0.672
+GB,Royaume-Uni,tonka,Fève tonka,maturité,2026-04,0.035,0.672
+IN,Inde,tonka,Fève tonka,croissance,2026-07,0.056,0.664
+IT,Italie,tonka,Fève tonka,maturité,2026-05,0.035,0.672
+MX,Mexique,tonka,Fève tonka,maturité,2026-05,0.035,0.672
+WORLD,monde,tonka,Fève tonka,croissance,2025-07,0.056,0.664
+AU,Australie,truffle,Truffe,maturité,2018-07,0.035,0.672
+BR,Brésil,truffle,Truffe,décollage,2025-09,0.143,0.644
+CA,Canada,truffle,Truffe,maturité,2026-10,0.035,0.672
+CH,Suisse,truffle,Truffe,maturité,2025-05,0.035,0.672
+DE,Allemagne,truffle,Truffe,croissance,2024-05,0.056,0.664
+ES,Espagne,truffle,Truffe,maturité,2026-09,0.035,0.672
+FR,France,truffle,Truffe,maturité,2021-12,0.035,0.672
+GB,Royaume-Uni,truffle,Truffe,croissance,2023-09,0.056,0.664
+IN,Inde,truffle,Truffe,croissance,2024-02,0.056,0.664
+IT,Italie,truffle,Truffe,maturité,2025-12,0.035,0.672
+JP,Japon,truffle,Truffe,maturité,2025-02,0.035,0.672
+KR,Corée du Sud,truffle,Truffe,croissance,2025-11,0.056,0.664
+MX,Mexique,truffle,Truffe,maturité,2026-08,0.035,0.672
+TH,Thaïlande,truffle,Truffe,maturité,2024-07,0.035,0.672
+US,États-Unis,truffle,Truffe,déclin,2026-01,0.152,0.578
+WORLD,monde,truffle,Truffe,croissance,2022-05,0.056,0.664
+AU,Australie,ube,Ube,croissance,2025-04,0.056,0.664
+BR,Brésil,ube,Ube,décollage,2026-09,0.143,0.644
+CA,Canada,ube,Ube,croissance,2026-06,0.056,0.664
+CH,Suisse,ube,Ube,décollage,2025-04,0.143,0.644
+DE,Allemagne,ube,Ube,décollage,2026-05,0.143,0.644
+ES,Espagne,ube,Ube,décollage,2026-03,0.143,0.644
+GB,Royaume-Uni,ube,Ube,décollage,2025-09,0.143,0.644
+IN,Inde,ube,Ube,croissance,2025-07,0.056,0.664
+IT,Italie,ube,Ube,décollage,2026-04,0.143,0.644
+JP,Japon,ube,Ube,décollage,2024-07,0.143,0.644
+KR,Corée du Sud,ube,Ube,décollage,2026-06,0.143,0.644
+US,États-Unis,ube,Ube,croissance,2025-07,0.056,0.664
+WORLD,monde,ube,Ube,croissance,2023-09,0.056,0.664
+AU,Australie,vanilla,Vanille,croissance,2024-12,0.056,0.664
+BR,Brésil,vanilla,Vanille,croissance,2025-04,0.056,0.664
+CA,Canada,vanilla,Vanille,croissance,2025-02,0.056,0.664
+CH,Suisse,vanilla,Vanille,croissance,2024-12,0.056,0.664
+DE,Allemagne,vanilla,Vanille,croissance,2024-09,0.056,0.664
+ES,Espagne,vanilla,Vanille,croissance,2025-03,0.056,0.664
+FR,France,vanilla,Vanille,croissance,2025-05,0.056,0.664
+GB,Royaume-Uni,vanilla,Vanille,croissance,2025-03,0.056,0.664
+IN,Inde,vanilla,Vanille,reprise,2024-01,0.115,0.694
+IT,Italie,vanilla,Vanille,croissance,2025-08,0.056,0.664
+JP,Japon,vanilla,Vanille,croissance,2026-04,0.056,0.664
+KR,Corée du Sud,vanilla,Vanille,croissance,2025-12,0.056,0.664
+MX,Mexique,vanilla,Vanille,croissance,2026-05,0.056,0.664
+TH,Thaïlande,vanilla,Vanille,déclin,2026-07,0.152,0.578
+US,États-Unis,vanilla,Vanille,croissance,2025-01,0.056,0.664
+WORLD,monde,vanilla,Vanille,croissance,2025-02,0.056,0.664
+AU,Australie,watermelon,Pastèque,maturité,2025-04,0.035,0.672
+BR,Brésil,watermelon,Pastèque,déclin,2025-04,0.152,0.578
+CA,Canada,watermelon,Pastèque,maturité,2023-06,0.035,0.672
+CH,Suisse,watermelon,Pastèque,maturité,2026-09,0.035,0.672
+DE,Allemagne,watermelon,Pastèque,maturité,2024-06,0.035,0.672
+ES,Espagne,watermelon,Pastèque,maturité,2026-08,0.035,0.672
+GB,Royaume-Uni,watermelon,Pastèque,croissance,2026-07,0.056,0.664
+IN,Inde,watermelon,Pastèque,croissance,2026-08,0.056,0.664
+IT,Italie,watermelon,Pastèque,croissance,2026-07,0.056,0.664
+JP,Japon,watermelon,Pastèque,déclin,2024-11,0.152,0.578
+KR,Corée du Sud,watermelon,Pastèque,maturité,2026-06,0.035,0.672
+MX,Mexique,watermelon,Pastèque,maturité,2023-12,0.035,0.672
+TH,Thaïlande,watermelon,Pastèque,déclin,2026-01,0.152,0.578
+US,États-Unis,watermelon,Pastèque,maturité,2025-01,0.035,0.672
+WORLD,monde,watermelon,Pastèque,maturité,2024-11,0.035,0.672
+AU,Australie,zaatar,Zaatar,maturité,2026-10,0.035,0.672
+CA,Canada,zaatar,Zaatar,croissance,2026-06,0.056,0.664
+CH,Suisse,zaatar,Zaatar,maturité,2026-09,0.035,0.672
+ES,Espagne,zaatar,Zaatar,croissance,2026-05,0.056,0.664
+FR,France,zaatar,Zaatar,croissance,2020-04,0.056,0.664
+KR,Corée du Sud,zaatar,Zaatar,décollage,2026-02,0.143,0.644
+MX,Mexique,zaatar,Zaatar,croissance,2026-06,0.056,0.664
+TH,Thaïlande,zaatar,Zaatar,décollage,2026-08,0.143,0.644
+US,États-Unis,zaatar,Zaatar,croissance,2026-09,0.056,0.664

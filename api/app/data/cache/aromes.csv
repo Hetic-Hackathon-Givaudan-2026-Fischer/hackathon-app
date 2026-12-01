@@ -1,0 +1,103 @@
+id,flavor_id,arome,arome_en,famille,marche_principal,marche_principal_libelle,marches
+53,acai,Açaï,Açaí,fruits_exotiques,nutrition,Nutrition et santé,nutrition|boissons|laitier
+91,almond,Amande,Almond,fruits_a_coque,laitier,Produits laitiers et glaces,laitier|sucre|nutrition
+46,apricot,Abricot,Apricot,fruits_noyau,boissons,Boissons,boissons|sucre|laitier
+50,banana,Banane,Banana,fruits_exotiques,boissons,Boissons,boissons|nutrition|laitier|sucre
+98,barbecue,Barbecue,Barbecue,fume,sale,"Salé : snacks, sauces, plats",sale
+25,basil,Basilic,Basil,herbace,sale,"Salé : snacks, sauces, plats",sale
+6,bergamot,Bergamote,Bergamot,agrumes,boissons,Boissons,boissons|sale
+95,black_garlic,Ail noir,Black garlic,umami,sale,"Salé : snacks, sauces, plats",sale
+68,black_pepper,Poivre noir,Black pepper,epice,sale,"Salé : snacks, sauces, plats",sale
+36,black_sesame,Sésame noir,Black sesame,torrefie,sale,"Salé : snacks, sauces, plats",sale|sucre
+42,blackcurrant,Cassis,Blackcurrant,fruits_rouges,boissons,Boissons,boissons|sucre
+3,blood_orange,Orange sanguine,Blood orange,agrumes,boissons,Boissons,boissons
+41,blueberry,Myrtille,Blueberry,fruits_rouges,laitier,Produits laitiers et glaces,laitier|sucre|boissons
+102,bubble_tea,Bubble tea,Bubble tea,the,boissons,Boissons,boissons
+5,calamansi,Calamansi,Calamansi,agrumes,boissons,Boissons,boissons|sale
+28,cardamom,Cardamome,Cardamom,epice,sale,"Salé : snacks, sauces, plats",sale|boissons
+70,chai,Chaï,Chai,epice,boissons,Boissons,boissons
+58,chamomile,Camomille,Chamomile,floral,boissons,Boissons,boissons
+86,cheesecake,Cheesecake,Cheesecake,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|nutrition
+16,cherry,Cerise,Cherry,fruits_rouges,boissons,Boissons,boissons|sucre
+30,chili,Piment,Chili pepper,epice,sale,"Salé : snacks, sauces, plats",sale
+81,chocolate,Chocolat,Chocolate,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+29,cinnamon,Cannelle,Cinnamon,epice,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|sale|boissons
+12,coconut,Noix de coco,Coconut,fruits_exotiques,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|laitier|boissons
+93,coffee,Café,Coffee,torrefie,boissons,Boissons,boissons
+61,coriander,Coriandre,Coriander,herbace,sale,"Salé : snacks, sauces, plats",sale
+89,cotton_candy,Barbe à papa,Cotton candy,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+43,cranberry,Canneberge,Cranberry,fruits_rouges,boissons,Boissons,boissons|sucre|nutrition
+19,cucumber,Concombre,Cucumber,vegetal,sale,"Salé : snacks, sauces, plats",sale|boissons
+72,curry,Curry,Curry,epice,sale,"Salé : snacks, sauces, plats",sale
+62,dill,Aneth,Dill,herbace,sale,"Salé : snacks, sauces, plats",sale
+11,dragon_fruit,Pitaya,Dragon fruit,fruits_exotiques,boissons,Boissons,boissons|laitier
+87,dulce_de_leche,Confiture de lait,Dulce de leche,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|laitier
+21,elderflower,Fleur de sureau,Elderflower,floral,boissons,Boissons,boissons
+45,fig,Figue,Fig,fruits_frais,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|sale|laitier
+27,ginger,Gingembre,Ginger,epice,,,
+74,gochujang,Gochujang,Gochujang,epice,sale,"Salé : snacks, sauces, plats",sale|laitier
+4,grapefruit,Pamplemousse,Grapefruit,agrumes,boissons,Boissons,boissons
+48,green_apple,Pomme verte,Green apple,fruits_frais,boissons,Boissons,boissons|sale
+10,guava,Goyave,Guava,fruits_exotiques,boissons,Boissons,boissons
+73,harissa,Harissa,Harissa,epice,sale,"Salé : snacks, sauces, plats",sale
+90,hazelnut,Noisette,Hazelnut,fruits_a_coque,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+20,hibiscus,Hibiscus,Hibiscus,floral,boissons,Boissons,boissons|sucre
+37,hojicha,Hojicha,Hojicha,torrefie,boissons,Boissons,boissons
+82,honey,Miel,Honey,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+80,hot_honey,Miel piquant,Hot honey,epice,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|laitier
+79,jalapeno,Jalapeño,Jalapeño,epice,sale,"Salé : snacks, sauces, plats",sale|laitier
+57,jasmine,Jasmin,Jasmine,floral,boissons,Boissons,boissons|sale|sucre
+99,kimchi,Kimchi,Kimchi,fermente,sale,"Salé : snacks, sauces, plats",sale
+51,kiwi,Kiwi,Kiwi,fruits_exotiques,boissons,Boissons,boissons|sucre|laitier
+22,lavender,Lavande,Lavender,floral,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|boissons
+39,lemon,Citron,Lemon,agrumes,boissons,Boissons,boissons|sale
+63,lemongrass,Citronnelle,Lemongrass,herbace,sale,"Salé : snacks, sauces, plats",sale|boissons
+2,lime,Citron vert,Lime,agrumes,boissons,Boissons,boissons|sale
+9,lychee,Litchi,Lychee,fruits_exotiques,boissons,Boissons,boissons
+8,mango,Mangue,Mango,fruits_exotiques,boissons,Boissons,boissons|laitier
+83,maple,Érable,Maple,gourmand,boissons,Boissons,boissons|sucre
+88,marshmallow,Guimauve,Marshmallow,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+26,matcha,Matcha,Matcha,herbace,boissons,Boissons,boissons
+52,melon,Melon,Melon,fruits_frais,boissons,Boissons,boissons|sucre|nutrition
+24,mint,Menthe,Mint,herbace,,,
+38,miso,Miso,Miso,umami,sale,"Salé : snacks, sauces, plats",sale
+101,mojito,Mojito,Mojito,cocktail,boissons,Boissons,boissons
+96,nori,Nori,Nori,umami,sale,"Salé : snacks, sauces, plats",sale
+55,orange_blossom,Fleur d'oranger,Orange blossom,floral,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|boissons
+65,pandan,Pandan,Pandan,herbace,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+7,passion_fruit,Fruit de la passion,Passion fruit,fruits_exotiques,boissons,Boissons,boissons|laitier
+17,peach,Pêche,Peach,fruits_noyau,boissons,Boissons,boissons|laitier
+92,peanut_butter,Beurre de cacahuète,Peanut butter,fruits_a_coque,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|nutrition
+47,pear,Poire,Pear,fruits_frais,boissons,Boissons,boissons
+100,pickle,Cornichon,Pickle,fermente,sale,"Salé : snacks, sauces, plats",sale
+49,pineapple,Ananas,Pineapple,fruits_exotiques,boissons,Boissons,boissons
+35,pistachio,Pistache,Pistachio,fruits_a_coque,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|nutrition|laitier
+40,pomegranate,Grenade,Pomegranate,fruits_rouges,boissons,Boissons,boissons|nutrition
+84,praline,Praliné,Praline,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+71,pumpkin_spice,Pumpkin spice,Pumpkin spice,epice,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|boissons|nutrition
+15,raspberry,Framboise,Raspberry,fruits_rouges,boissons,Boissons,boissons|sucre|laitier
+23,rose,Rose,Rose,floral,boissons,Boissons,boissons
+59,rosemary,Romarin,Rosemary,herbace,sale,"Salé : snacks, sauces, plats",sale
+67,saffron,Safran,Saffron,epice,sale,"Salé : snacks, sauces, plats",sale|boissons|sucre
+97,salt_vinegar,Sel et vinaigre,Salt and vinegar,umami,sale,"Salé : snacks, sauces, plats",sale
+32,salted_caramel,Caramel beurre salé,Salted caramel,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|nutrition|laitier
+44,sea_buckthorn,Argousier,Sea buckthorn,fruits_rouges,nutrition,Nutrition et santé,nutrition|sucre
+64,shiso,Shiso,Shiso,herbace,laitier,Produits laitiers et glaces,laitier
+69,sichuan_pepper,Poivre du Sichuan,Sichuan pepper,epice,sale,"Salé : snacks, sauces, plats",sale
+33,speculoos,Spéculoos,Speculoos,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre
+75,sriracha,Sriracha,Sriracha,epice,sale,"Salé : snacks, sauces, plats",sale
+14,strawberry,Fraise,Strawberry,fruits_rouges,laitier,Produits laitiers et glaces,laitier|sucre|boissons|nutrition
+78,sumac,Sumac,Sumac,epice,sale,"Salé : snacks, sauces, plats",sale
+54,tamarind,Tamarin,Tamarind,fruits_exotiques,sale,"Salé : snacks, sauces, plats",sale
+60,thyme,Thym,Thyme,herbace,sale,"Salé : snacks, sauces, plats",sale
+85,tiramisu,Tiramisu,Tiramisu,gourmand,laitier,Produits laitiers et glaces,laitier|sucre
+34,tonka,Fève tonka,Tonka bean,gourmand,laitier,Produits laitiers et glaces,laitier
+94,truffle,Truffe,Truffle,umami,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|sale
+66,turmeric,Curcuma,Turmeric,epice,,,
+13,ube,Ube,Ube,fruits_exotiques,boissons,Boissons,boissons|laitier|sucre
+31,vanilla,Vanille,Vanilla,gourmand,sucre,"Sucré : confiserie, chocolat, biscuits, petit-déjeuner",sucre|laitier|nutrition
+56,violet,Violette,Violet,floral,,,
+76,wasabi,Wasabi,Wasabi,epice,,,
+18,watermelon,Pastèque,Watermelon,fruits_frais,boissons,Boissons,boissons|sucre
+1,yuzu,Yuzu,Yuzu,agrumes,,,
+77,zaatar,Zaatar,Za'atar,epice,sale,"Salé : snacks, sauces, plats",sale|sucre
