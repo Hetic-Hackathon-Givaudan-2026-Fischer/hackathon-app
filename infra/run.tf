@@ -1,4 +1,10 @@
-# API Data/IA, sans Ollama : textes calculés (ADR 0019)
+locals {
+  # Construite depuis infra/ollama/Dockerfile (README §7) ; changer le tag à chaque nouvelle image
+  ollama_image = "${local.registry}/ollama:0.5.7-qwen2.5-1.5b"
+}
+
+# API Data/IA + Ollama en sidecar (ADR 0021) : Data/IA le joint sur 127.0.0.1:11434,
+# sa valeur par défaut. Ollama n'est pas exposé, aucun réseau ni IAM à ajouter.
 resource "google_cloud_run_v2_service" "data" {
   name                = "data"
   location            = var.region
@@ -12,7 +18,9 @@ resource "google_cloud_run_v2_service" "data" {
     }
 
     containers {
-      image = var.data_image
+      name       = "data"
+      image      = var.data_image
+      depends_on = ["ollama"]
 
       ports {
         container_port = 8000
@@ -33,6 +41,28 @@ resource "google_cloud_run_v2_service" "data" {
             version = "latest"
           }
         }
+      }
+    }
+
+    # LLM sur processeur : 4 vCPU pour ~10-25 s par réponse ; modèle (~1 Go) chargé en mémoire
+    containers {
+      name  = "ollama"
+      image = local.ollama_image
+
+      resources {
+        limits = {
+          cpu    = "4"
+          memory = "4Gi"
+        }
+      }
+
+      # data ne démarre qu'une fois Ollama à l'écoute
+      startup_probe {
+        tcp_socket {
+          port = 11434
+        }
+        period_seconds    = 2
+        failure_threshold = 30
       }
     }
   }

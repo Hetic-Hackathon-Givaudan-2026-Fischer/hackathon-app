@@ -1,6 +1,6 @@
 # 0019. Déployer sur Google Cloud Run : un service app (API + front), un service Data/IA
 
-- Statut : acceptée (complétée par [0020](0020-cloud-sql-opentofu.md) : base sur Cloud SQL au lieu de Supabase)
+- Statut : acceptée (complétée par [0020](0020-cloud-sql-opentofu.md) : base sur Cloud SQL au lieu de Supabase ; par [0021](0021-ollama-sidecar-cloud-run.md) : Ollama en sidecar de `data`)
 - Date : 2026-12-01
 - Décideurs : Arnaud Fischer
 
@@ -42,7 +42,7 @@ Règles :
 - Secrets dans Secret Manager, injectés avec `--set-secrets` : `DATABASE_URL` et `DATA_AI_KEY` côté `app`, la même clé en `API_KEY` côté `data`. Le compte de service de Cloud Run reçoit `roles/secretmanager.secretAccessor`. Jamais de secret dans le dépôt, une image ou une ligne de commande.
 - `DATA_AI_URL` de `app` = URL du service `data`, en `--set-env-vars`.
 - ~~`--max-instances=3` sur `app` (3 × 15 = 45 connexions, sous les 60 de Supabase gratuit)~~ 1 instance au plus sur `app` (25 connexions sur Cloud SQL `db-f1-micro`, [ADR 0020](0020-cloud-sql-opentofu.md)), `2` sur `data`.
-- Ollama non déployé : `data` répond avec ses textes calculés.
+- ~~Ollama non déployé : `data` répond avec ses textes calculés.~~ Ollama en sidecar de `data`, modèle dans l'image ([ADR 0021](0021-ollama-sidecar-cloud-run.md)).
 
 ## Conséquences
 

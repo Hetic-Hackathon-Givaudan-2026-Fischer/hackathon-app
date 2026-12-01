@@ -32,19 +32,19 @@ Le cadre des agents (priorités, quel ADR lire, écarts avec les skills) est dan
 - Lis l'ADR concerné avant d'ajouter une dépendance ou de changer de composant.
 - Ne contredis pas un ADR « acceptée ». Pour en changer : nouvel ADR « proposée » depuis [`0000-modele.md`](docs/adr/0000-modele.md), puis arrête-toi.
 
-| Sujet                                                    | ADR                                                                                               |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Couches de l'API, SQLAlchemy async, pas d'Alembic        | [0004](docs/adr/0004-backend-fastapi.md)                                                          |
-| Tests (3 niveaux, faux, fixtures)                        | [0003](docs/adr/0003-tests.md)                                                                    |
-| Front React + three.js impératif                         | [0007](docs/adr/0007-front-react.md)                                                              |
-| Types du front générés depuis `openapi.yaml`             | [0012](docs/adr/0012-types-front-openapi.md)                                                      |
-| Tendances : Data/IA, CSV de repli, `origin`              | [0008](docs/adr/0008-source-tendances-repli.md)                                                   |
-| Prévisions (cache) et IA générative (relais, sans cache) | [0014](docs/adr/0014-insight-ia-generative.md), [0016](docs/adr/0016-previsions-cache-ia-data.md) |
-| Contrat Data/IA v2 (ID entiers, anglais, erreurs)        | [0017](docs/adr/0017-refacto-api-data-ia-v2.md)                                                   |
-| Image Data/IA tirée de GHCR, tag figé                    | [0015](docs/adr/0015-api-data-image-ghcr.md)                                                      |
-| Déploiement Cloud Run, Cloud SQL, OpenTofu, IAM          | [0019](docs/adr/0019-deploiement-cloud-run.md), [0020](docs/adr/0020-cloud-sql-opentofu.md)       |
-| CI et sécurité                                           | [0005](docs/adr/0005-ci-securite.md)                                                              |
-| Retraits : questions IA, liens showroom                  | [0011](docs/adr/0011-retrait-questions-ia.md), [0018](docs/adr/0018-retrait-liens-showroom.md)    |
+| Sujet                                                    | ADR                                                                                                                                            |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Couches de l'API, SQLAlchemy async, pas d'Alembic        | [0004](docs/adr/0004-backend-fastapi.md)                                                                                                       |
+| Tests (3 niveaux, faux, fixtures)                        | [0003](docs/adr/0003-tests.md)                                                                                                                 |
+| Front React + three.js impératif                         | [0007](docs/adr/0007-front-react.md)                                                                                                           |
+| Types du front générés depuis `openapi.yaml`             | [0012](docs/adr/0012-types-front-openapi.md)                                                                                                   |
+| Tendances : Data/IA, CSV de repli, `origin`              | [0008](docs/adr/0008-source-tendances-repli.md)                                                                                                |
+| Prévisions (cache) et IA générative (relais, sans cache) | [0014](docs/adr/0014-insight-ia-generative.md), [0016](docs/adr/0016-previsions-cache-ia-data.md)                                              |
+| Contrat Data/IA v2 (ID entiers, anglais, erreurs)        | [0017](docs/adr/0017-refacto-api-data-ia-v2.md)                                                                                                |
+| Image Data/IA tirée de GHCR, tag figé                    | [0015](docs/adr/0015-api-data-image-ghcr.md)                                                                                                   |
+| Déploiement Cloud Run, Cloud SQL, OpenTofu, IAM, Ollama  | [0019](docs/adr/0019-deploiement-cloud-run.md), [0020](docs/adr/0020-cloud-sql-opentofu.md), [0021](docs/adr/0021-ollama-sidecar-cloud-run.md) |
+| CI et sécurité                                           | [0005](docs/adr/0005-ci-securite.md)                                                                                                           |
+| Retraits : questions IA, liens showroom                  | [0011](docs/adr/0011-retrait-questions-ia.md), [0018](docs/adr/0018-retrait-liens-showroom.md)                                                 |
 
 ## Règles de dev
 
