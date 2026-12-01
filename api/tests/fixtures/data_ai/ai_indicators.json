@@ -1,0 +1,57 @@
+[
+  {
+    "flavor_id": 72,
+    "flavor_name": "Curry",
+    "momentum": "exploding",
+    "momentum_reason": "hausse soudaine : le pic récent atteint 3.8 fois la moyenne",
+    "growth_13w": 0.27,
+    "buzz_score": 85,
+    "trend_score": 99,
+    "v2_durable_probability": 0.02,
+    "confidence": "high"
+  },
+  {
+    "flavor_id": 53,
+    "flavor_name": "Açaï",
+    "momentum": "stable",
+    "momentum_reason": "recherches stables sur les 3 derniers mois",
+    "growth_13w": -0.079,
+    "buzz_score": 26,
+    "trend_score": 73,
+    "v2_durable_probability": null,
+    "confidence": "high"
+  },
+  {
+    "flavor_id": 46,
+    "flavor_name": "Abricot",
+    "momentum": "declining",
+    "momentum_reason": "recherches en baisse sur les 3 derniers mois",
+    "growth_13w": -0.234,
+    "buzz_score": 29,
+    "trend_score": 25,
+    "v2_durable_probability": null,
+    "confidence": "high"
+  },
+  {
+    "flavor_id": 6,
+    "flavor_name": "Bergamote",
+    "momentum": "insufficient_data",
+    "momentum_reason": "volume de recherche trop faible pour conclure",
+    "growth_13w": null,
+    "buzz_score": 10,
+    "trend_score": null,
+    "v2_durable_probability": null,
+    "confidence": "low"
+  },
+  {
+    "flavor_id": 30,
+    "flavor_name": "Piment",
+    "momentum": "seasonal",
+    "momentum_reason": "hausse récente, mais au même niveau que l'an dernier à la même période",
+    "growth_13w": 0.219,
+    "buzz_score": 93,
+    "trend_score": 68,
+    "v2_durable_probability": null,
+    "confidence": "high"
+  }
+]

@@ -1,0 +1,472 @@
+{
+  "count": 5,
+  "generated_at": "2026-11-23T13:37:30.104360+00:00",
+  "flavors": [
+    {
+      "id": 72,
+      "slug": "curry",
+      "name_fr": "Curry",
+      "name_en": "Curry",
+      "family": "epice",
+      "main_product_type": "plats",
+      "product_types": [
+        {
+          "code": "plats",
+          "label": "Plats préparés et produits traiteur",
+          "products": 158,
+          "share": 0.431,
+          "basis": "products"
+        },
+        {
+          "code": "sauces",
+          "label": "Sauces et condiments",
+          "products": 139,
+          "share": 0.379,
+          "basis": "products"
+        }
+      ],
+      "status": "buzz_rise",
+      "status_label": "En hausse : probablement passager (buzz)",
+      "scores": {
+        "v1_verdict": "buzz",
+        "v2_durable_probability": 0.02,
+        "confidence": "high"
+      },
+      "metrics": {
+        "search_growth_13w": 0.27,
+        "search_growth_52w": 0.555,
+        "search_volatility_26w": 0.594,
+        "search_spike_ratio": 3.82,
+        "wikipedia_growth_12m_relative_pts": 1.9,
+        "openfoodfacts_products_count": 659,
+        "openfoodfacts_brands": 380,
+        "openfoodfacts_countries": 47,
+        "press_mentions_30d": 92,
+        "social_mentions_30d": 1358,
+        "youtube_views_30d": 762037,
+        "sponsored_share_30d": 0.002,
+        "efsa_regulatory_status": "non_verifie"
+      },
+      "evidence": [
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "Ghar wali Spicy Mutton curry🔥🥘 || The flavor hunt #muttoncurry #mutton #cookingshorts #shorts",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "The Best Coconut-Lime Curry Marinade Recipe: Elevate Your Protein with a Tropical Twist! #spicerally",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "Spicy Fish Curry, bursting with flavor! 😋 #FishCurry #Seafood #IndianFood #Foodie #Delicious ❤️",
+          "url": null
+        },
+        {
+          "source": "google_news",
+          "date": "2026-11-23",
+          "title": "I Tried Amy Poehler’s Chicken Curry, and I’m Already Looking Forward to the Leftovers",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtSUQ5bkd3MjA0QWctQTQzel9OWEtPNkROLTFjeEJlQzNfUzRUV2ZCNmFIbWNyanY0dzl5NUc4b0wyLVhSNm8zMC1ucEZsb0NsZWxuQ2tlVnJuUi1SakRpb1ZnWWc?oc=5"
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "🥘 Authentic Indian Mixed Vegetable Curry Recipe",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "\"Full of flavor, spicy &delicious fish curry\" 🐟🐠",
+          "url": null
+        }
+      ],
+      "watch_points": [
+        "Courbe de recherche irrégulière (volatilité 0.59) : risque d'effet de mode.",
+        "Pic récent marqué (pic = 3.8 × la moyenne) : forme typique d'un buzz.",
+        "Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable."
+      ]
+    },
+    {
+      "id": 53,
+      "slug": "acai",
+      "name_fr": "Açaï",
+      "name_en": "Açaí",
+      "family": "fruits_exotiques",
+      "main_product_type": "nutrition",
+      "product_types": [
+        {
+          "code": "nutrition",
+          "label": "Produits nutritionnels et sportifs",
+          "products": 11,
+          "share": 0.306,
+          "basis": "products"
+        },
+        {
+          "code": "boissons",
+          "label": "Boissons",
+          "products": 11,
+          "share": 0.306,
+          "basis": "products"
+        },
+        {
+          "code": "produits-laitiers",
+          "label": "Produits laitiers",
+          "products": 6,
+          "share": 0.167,
+          "basis": "products"
+        }
+      ],
+      "status": "stable",
+      "status_label": "Stable",
+      "scores": {
+        "v1_verdict": null,
+        "v2_durable_probability": null,
+        "confidence": "high"
+      },
+      "metrics": {
+        "search_growth_13w": -0.079,
+        "search_growth_52w": 0.114,
+        "search_volatility_26w": 0.076,
+        "search_spike_ratio": 1.03,
+        "wikipedia_growth_12m_relative_pts": 13.7,
+        "openfoodfacts_products_count": 58,
+        "openfoodfacts_brands": 45,
+        "openfoodfacts_countries": 20,
+        "press_mentions_30d": 10,
+        "social_mentions_30d": 99,
+        "youtube_views_30d": 42895,
+        "sponsored_share_30d": 0.028,
+        "efsa_regulatory_status": "non_verifie"
+      },
+      "evidence": [
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "Unboxin Doxin - Starbucks Pink Drink, Strawberry Acai + Coconut Milk Flavor",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-22",
+          "title": "💜 PROVANDO O PONTO ROXO AÇAÍ! 😍👑",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-21",
+          "title": "Resenha: Cobertura Para Sorvete E Açai Sabor Leite Condensado 1.3kg",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-20",
+          "title": "EXPLOSÃO DE SABOR/SEM LEITE CONDENSADO RECHEIO INRRESISTIVEL!",
+          "url": null
+        },
+        {
+          "source": "google_news",
+          "date": "2026-11-19",
+          "title": "Secrets of a superfruit: The açaí genome gets decoded",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSlZoQTA2bVRwV2x4dFNXMU04ZEhJZ2hMcTNnSkpLRFpVS0hXSGh6a3lncHFIMDNjanU0YVA3OXpMSkJNbFpoZEdIQk45QXRxYlBvOV9sWTR2bU1INUdYT3VkUUppaE5JZ2RIWUstdS1NMXY5aVQ5d0EwTXBHa3RSTFlJZmlXQVVVN1pkd3VzaFhTM1BTWThIR2h6VE1qQUNQWWFhSUpxYUJRdU9pMjlJ?oc=5"
+        },
+        {
+          "source": "google_news",
+          "date": "2026-11-19",
+          "title": "Kenetik Investor Dave Asprey Launches Signature Blueberry Açaí Flavor",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWWI2LTVUZXdRa2NoTnZsdWk5LS15MWhpZmR4N0x6WjBONHk5Ny03M0J0TjhqM0N5QjJoekhfcU05WWo0S3dQdGltMGF6eDQtd2ItdDRJMFhtSnM5VTZYdWR6eHNFb0p6WW51QmZCRjRrQUJ2UlgwUFVCRm5wNDhYeC1KVjZOaDdHd3VhSWlvdllmdlY1bW1ySUROelA1RXY1NW9PeWhCNnRyQQ?oc=5"
+        }
+      ],
+      "watch_points": [
+        "Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable."
+      ]
+    },
+    {
+      "id": 46,
+      "slug": "apricot",
+      "name_fr": "Abricot",
+      "name_en": "Apricot",
+      "family": "fruits_noyau",
+      "main_product_type": "boissons",
+      "product_types": [
+        {
+          "code": "boissons",
+          "label": "Boissons",
+          "products": 79,
+          "share": 0.361,
+          "basis": "products"
+        },
+        {
+          "code": "cereales",
+          "label": "Céréales et produits du petit-déjeuner",
+          "products": 43,
+          "share": 0.196,
+          "basis": "products"
+        },
+        {
+          "code": "produits-laitiers",
+          "label": "Produits laitiers",
+          "products": 42,
+          "share": 0.192,
+          "basis": "products"
+        },
+        {
+          "code": "biscuits",
+          "label": "Biscuits et pâtisseries",
+          "products": 29,
+          "share": 0.132,
+          "basis": "products"
+        }
+      ],
+      "status": "declining",
+      "status_label": "En baisse",
+      "scores": {
+        "v1_verdict": null,
+        "v2_durable_probability": null,
+        "confidence": "high"
+      },
+      "metrics": {
+        "search_growth_13w": -0.234,
+        "search_growth_52w": -0.026,
+        "search_volatility_26w": 0.184,
+        "search_spike_ratio": 1.12,
+        "wikipedia_growth_12m_relative_pts": 6.2,
+        "openfoodfacts_products_count": 316,
+        "openfoodfacts_brands": 177,
+        "openfoodfacts_countries": 35,
+        "press_mentions_30d": 5,
+        "social_mentions_30d": 339,
+        "youtube_views_30d": 83622,
+        "sponsored_share_30d": 0.003,
+        "efsa_regulatory_status": "non_verifie"
+      },
+      "evidence": [
+        {
+          "source": "google_news",
+          "date": "2026-11-23",
+          "title": "Contexto Answer Today, November 23, 2026: APRICOT (#1527)",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1oQ005ZnlwWW9rOFloXzhFdWFzOTRoTDQxajgzOXd0N3dZM3BHbUljNms2RzdtcFllQkVjZ1ZRQnJIbU5WLV84NWxwOUpWRGNaT29jYVAxOHYwY09LSWZIMjdhblNNVmlGODVXMjBoX2hSVjVtS09KbDJkbw?oc=5"
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-21",
+          "title": "Apricot Pips in Vodka - How to make your own Amaretto Almond Flavoured Liqueur",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-21",
+          "title": "新疆天然晾晒小红杏干！原色原味，酸甜可口，连杏仁都是甜的",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-20",
+          "title": "A pie for every kind of craving. 🥧✨",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-20",
+          "title": "How to Make the JUICIEST Joojeh Chicken 🍗🤯 Flavor Bomb with Chef Ayesha",
+          "url": null
+        },
+        {
+          "source": "google_news",
+          "date": "2026-11-19",
+          "title": "Apricot Oil Market Size Set to Reach $347.70 Million by 2032 Driven by Clean-Label Personal Care and Agricultural Side-Stream Valorization – Mordor Intelligence",
+          "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPTHpya3drRHhlNXpaenpSci1yYlpyM0R4TGNmd253blJNRXplQjFPa2VtU3RoMUJfUkswUkJyX1ZuUXhQaUlTbGF5ZFpwUEZaZU5KNkpPODBNVzNKQk16U2xBd0JaNFZoaldlN2xiNHN2cmZyR1BMUDFaeV9vWTVieEJBaXBVS0lCckRjUktMNkVmUU8zeXpaVGFiT0FwSFFtUzJXQmI4b2JEYmw2RjhvLXlQZTM0cDczOElTbnkwMktzUk5QREZkR21qMVFVMlp2dWtQWHlJRVcwc05GVnI1VGFmQUNTa2FfUEYxTDRXVHpDNGxyelhHbnh4Zm9FVXZlRDlRTVVDSmpkbTdISUF0V1RMa0prc3VLZ3VZNThZSlMzZ2FpZ0gxMWpRZWs4c08tYTFFMDBySzM2YXRxWlM5WjBBMVo?oc=5"
+        }
+      ],
+      "watch_points": [
+        "Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable."
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "bergamot",
+      "name_fr": "Bergamote",
+      "name_en": "Bergamot",
+      "family": "agrumes",
+      "main_product_type": "boissons",
+      "product_types": [
+        {
+          "code": "boissons",
+          "label": "Boissons",
+          "products": 11,
+          "share": 0.579,
+          "basis": "products"
+        },
+        {
+          "code": "sauces",
+          "label": "Sauces et condiments",
+          "products": 2,
+          "share": 0.105,
+          "basis": "products"
+        }
+      ],
+      "status": "insufficient_volume",
+      "status_label": "Volume de recherche trop faible pour conclure",
+      "scores": {
+        "v1_verdict": null,
+        "v2_durable_probability": null,
+        "confidence": "low"
+      },
+      "metrics": {
+        "search_growth_13w": null,
+        "search_growth_52w": null,
+        "search_volatility_26w": null,
+        "search_spike_ratio": null,
+        "wikipedia_growth_12m_relative_pts": -2.1,
+        "openfoodfacts_products_count": 24,
+        "openfoodfacts_brands": 14,
+        "openfoodfacts_countries": 7,
+        "press_mentions_30d": 0,
+        "social_mentions_30d": 129,
+        "youtube_views_30d": 3815,
+        "sponsored_share_30d": 0.016,
+        "efsa_regulatory_status": "non_verifie"
+      },
+      "evidence": [
+        {
+          "source": "youtube",
+          "date": "2026-11-17",
+          "title": "Citrus Bergamot Gummies for Heart Health",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-17",
+          "title": "🍒✨ 𝘾𝙝𝙚𝙧𝙧𝙮 & 𝘽𝙚𝙧𝙜𝙖𝙢𝙤𝙩 𝙏𝙚𝙖 𝘾𝙖𝙠𝙚 🍋🫖",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-16",
+          "title": "Precision Slicing Chilled Multi Flavored Mochi Truffles Revealing Velvety Liquid Chocolate Centers",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-16",
+          "title": "Tokyo Fog",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-10",
+          "title": "SPECIALTY COFFEE & INFUSED COFFEE EXPERIMENT: NASTAR AND BANANA WITH A MEDIUM TO DARK ROAST? ☕",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-09",
+          "title": "You've Smelled Bergamot, Even If You've Never Seen One",
+          "url": null
+        }
+      ],
+      "watch_points": [
+        "Volume de recherche Google Trends trop faible pour mesurer une tendance fiable.",
+        "Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable."
+      ]
+    },
+    {
+      "id": 30,
+      "slug": "chili",
+      "name_fr": "Piment",
+      "name_en": "Chili pepper",
+      "family": "epice",
+      "main_product_type": "plats",
+      "product_types": [
+        {
+          "code": "plats",
+          "label": "Plats préparés et produits traiteur",
+          "products": 583,
+          "share": 0.395,
+          "basis": "products"
+        },
+        {
+          "code": "sauces",
+          "label": "Sauces et condiments",
+          "products": 478,
+          "share": 0.324,
+          "basis": "products"
+        },
+        {
+          "code": "snacks",
+          "label": "Snacks et produits apéritifs",
+          "products": 226,
+          "share": 0.153,
+          "basis": "products"
+        }
+      ],
+      "status": "seasonal_rise",
+      "status_label": "En hausse saisonnière (niveau proche de l'an dernier)",
+      "scores": {
+        "v1_verdict": null,
+        "v2_durable_probability": null,
+        "confidence": "high"
+      },
+      "metrics": {
+        "search_growth_13w": 0.219,
+        "search_growth_52w": 0.001,
+        "search_volatility_26w": 0.154,
+        "search_spike_ratio": 1.27,
+        "wikipedia_growth_12m_relative_pts": -0.2,
+        "openfoodfacts_products_count": 2383,
+        "openfoodfacts_brands": 1242,
+        "openfoodfacts_countries": 90,
+        "press_mentions_30d": 78,
+        "social_mentions_30d": 1679,
+        "youtube_views_30d": 1489155,
+        "sponsored_share_30d": 0.005,
+        "efsa_regulatory_status": "non_verifie"
+      },
+      "evidence": [
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "BBQ mutton boti #shorts#trends#food##cooking#everyone",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "fish with garlic-chili sambal. simple steps. unforgettable flavor. by you.",
+          "url": null
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "GIANT CHILI-COATED PORK BELLY SLAB THICK, JUICY & FULL OF FLAVOR #asmr #mukbang #pork #porkbelly",
+          "url": null
+        },
+        {
+          "source": "google_news",
+          "date": "2026-11-23",
+          "title": "Attention, ce plat de légumes « Comme j’aime » présente une « teneur en piment non conforme »",
+          "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOV3FYTXpYOHdORVRvZUFPLWd0S0RhaFJ2cDMwR3B6aTFydnlDc1NCOVZBcWtqclNYZThlTnRJN21JejZKM2E5MXVBeVpxV2J2c3A1V3Y0Y3FCbklUcEFNc0NuWkpmTFlkMm94dHFqX1k3czJYRmJuajMtWUhua1FTLXMxVnVuQXBoQWVzY2E5dF80Zk1WaVlXemt3c05ISjRDRU45RkZRem03LURRVkFnRW1ZeXVXVWk0X01Tb3dmVHFoVGlPQ3BVbW43YXpzNlh2cWswb0I4QjJaX1JrTkVtYlpQSF9KdDlWR2dZbzd5YzFQQnVZeTJUWHdRalYyLUYxNHJwRVJOOUdGMjNLUjBVX1J6RQ?oc=5"
+        },
+        {
+          "source": "youtube",
+          "date": "2026-11-23",
+          "title": "🌿 Unlock Secret Flavors With These Indian Spices",
+          "url": null
+        },
+        {
+          "source": "google_news",
+          "date": "2026-11-23",
+          "title": "«Le plat peut être très relevé» : rappel d’un repas Comme J’aime à la «teneur en piment non conforme»",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQSXg1QjFNbmdSc21kSEZaUWh6aG5uNVBJZDRaYlBEblBZSVB2UFJnejBqYmk0R21KZGRMdkxscXd4UURtT09CeEVwajlKQmNsLV90Y1lWdUI3SnZwVjgyWjhuQWhGVm1KZDZWWXdiRGVyNDNXNUt6bWRlX2xhR0Q5Z09tR3IzLXRHclR4bW9va1JCdUZqYlZoR09sUjJhbFVUMF9GakptOXlSZHIwbE9hSnhwdjBxMHBEVktkeEFrNDh5bzluX0FxRnJxUlo0Yms?oc=5"
+        }
+      ],
+      "watch_points": [
+        "Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "flavor_id": 13,
+  "flavor_name": "Ube",
+  "momentum": "stable",
+  "momentum_reason": "recherches stables sur les 3 derniers mois",
+  "growth_13w": 0.038,
+  "buzz_score": 44,
+  "trend_score": 92,
+  "v2_durable_probability": null,
+  "confidence": "medium",
+  "summary": "Ube est stable : recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "Les recherches Google évoluent de +4 % sur 3 mois et de +42 % par rapport à l'an dernier.",
+  "key_drivers": [
+    "Recherches Google : +4 % sur 3 mois",
+    "38 produits en rayon, 27 marques",
+    "26 articles et 277 posts sur 30 jours"
+  ],
+  "business_opportunity": "Hypothèse : à confirmer avec les équipes marketing selon les types de produits où l'arôme est déjà présent.",
+  "recommendation": "Pas de hausse ni de baisse marquée : arôme installé, à maintenir dans le portefeuille ; pas de signal de nouvelle tendance.",
+  "data_limitations": [
+    "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
+    "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
+  ],
+  "indicator_definitions": {
+    "momentum": {
+      "type": "calculé (règle bêta)",
+      "definition": "Dérivé du statut Data. Vraie hausse (≥ +20 % sur 3 mois ET vs l'an dernier) : « exploding » si le pic récent ≥ 2.0 × la moyenne, « emerging » si moins de 20 produits en rayon, sinon « growing ». Sinon : seasonal, stable, declining, ou insufficient_data (volume de recherche trop faible)."
+    },
+    "growth_13w": {
+      "type": "calculé (pipeline Data)",
+      "definition": "Évolution des recherches Google (monde) sur les 13 dernières semaines, en ratio (0.12 = +12 %)."
+    },
+    "buzz_score": {
+      "type": "bêta (rang relatif)",
+      "definition": "Attention médiatique sur 30 jours, comparée aux 102 arômes : moyenne des rangs (0-100) des mentions presse, des mentions réseaux sociaux et des vues YouTube. 80 = plus visible que 80 % des arômes. Ce n'est pas une mesure absolue."
+    },
+    "trend_score": {
+      "type": "bêta (rang relatif)",
+      "definition": "Dynamique de recherche comparée aux autres arômes : moyenne des rangs (0-100) de la croissance sur 3 mois et de la croissance vs l'an dernier. null si le volume est trop faible."
+    },
+    "v2_durable_probability": {
+      "type": "calculé (modèle V2 validé)",
+      "definition": "Probabilité (0-1) que la hausse tienne encore dans 1 an. N'existe que pour un arôme en vraie hausse."
+    },
+    "confidence": {
+      "type": "calculé (pipeline Data)",
+      "definition": "Quantité de données disponibles : high = beaucoup de mentions et de produits, low = peu de signaux."
+    }
+  },
+  "focus": "complete",
+  "generated_by": "fallback",
+  "model": null,
+  "llm_error": null,
+  "llm_seconds": null,
+  "llm_attempts": 0,
+  "warnings": [],
+  "data_generated_at": "2026-11-23T13:37:30.104360+00:00",
+  "cached": false
+}

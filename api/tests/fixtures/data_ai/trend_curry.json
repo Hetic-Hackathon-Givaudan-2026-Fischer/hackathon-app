@@ -1,0 +1,507 @@
+{
+  "id": 72,
+  "slug": "curry",
+  "name_fr": "Curry",
+  "name_en": "Curry",
+  "family": "epice",
+  "main_product_type": "plats",
+  "product_types": [
+    {
+      "code": "plats",
+      "label": "Plats préparés et produits traiteur",
+      "products": 158,
+      "share": 0.431,
+      "basis": "products"
+    },
+    {
+      "code": "sauces",
+      "label": "Sauces et condiments",
+      "products": 139,
+      "share": 0.379,
+      "basis": "products"
+    }
+  ],
+  "status": "buzz_rise",
+  "status_label": "En hausse : probablement passager (buzz)",
+  "scores": {
+    "v1_verdict": "buzz",
+    "v2_durable_probability": 0.02,
+    "confidence": "high"
+  },
+  "metrics": {
+    "search_growth_13w": 0.27,
+    "search_growth_52w": 0.555,
+    "search_volatility_26w": 0.594,
+    "search_spike_ratio": 3.82,
+    "wikipedia_growth_12m_relative_pts": 1.9,
+    "openfoodfacts_products_count": 659,
+    "openfoodfacts_brands": 380,
+    "openfoodfacts_countries": 47,
+    "press_mentions_30d": 92,
+    "social_mentions_30d": 1358,
+    "youtube_views_30d": 762037,
+    "sponsored_share_30d": 0.002,
+    "efsa_regulatory_status": "non_verifie"
+  },
+  "evidence": [
+    {
+      "source": "youtube",
+      "date": "2026-11-23",
+      "title": "Ghar wali Spicy Mutton curry🔥🥘 || The flavor hunt #muttoncurry #mutton #cookingshorts #shorts",
+      "url": null
+    },
+    {
+      "source": "youtube",
+      "date": "2026-11-23",
+      "title": "The Best Coconut-Lime Curry Marinade Recipe: Elevate Your Protein with a Tropical Twist! #spicerally",
+      "url": null
+    },
+    {
+      "source": "youtube",
+      "date": "2026-11-23",
+      "title": "Spicy Fish Curry, bursting with flavor! 😋 #FishCurry #Seafood #IndianFood #Foodie #Delicious ❤️",
+      "url": null
+    },
+    {
+      "source": "google_news",
+      "date": "2026-11-23",
+      "title": "I Tried Amy Poehler’s Chicken Curry, and I’m Already Looking Forward to the Leftovers",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtSUQ5bkd3MjA0QWctQTQzel9OWEtPNkROLTFjeEJlQzNfUzRUV2ZCNmFIbWNyanY0dzl5NUc4b0wyLVhSNm8zMC1ucEZsb0NsZWxuQ2tlVnJuUi1SakRpb1ZnWWc?oc=5"
+    },
+    {
+      "source": "youtube",
+      "date": "2026-11-23",
+      "title": "🥘 Authentic Indian Mixed Vegetable Curry Recipe",
+      "url": null
+    },
+    {
+      "source": "youtube",
+      "date": "2026-11-23",
+      "title": "\"Full of flavor, spicy &delicious fish curry\" 🐟🐠",
+      "url": null
+    }
+  ],
+  "watch_points": [
+    "Courbe de recherche irrégulière (volatilité 0.59) : risque d'effet de mode.",
+    "Pic récent marqué (pic = 3.8 × la moyenne) : forme typique d'un buzz.",
+    "Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable."
+  ],
+  "weekly_search_index": [
+    {
+      "week": "2024-11-10",
+      "value": 20.0
+    },
+    {
+      "week": "2024-11-17",
+      "value": 20.0
+    },
+    {
+      "week": "2024-11-24",
+      "value": 17.0
+    },
+    {
+      "week": "2024-12-01",
+      "value": 18.0
+    },
+    {
+      "week": "2024-12-08",
+      "value": 17.0
+    },
+    {
+      "week": "2024-12-15",
+      "value": 17.0
+    },
+    {
+      "week": "2024-12-22",
+      "value": 20.0
+    },
+    {
+      "week": "2024-12-29",
+      "value": 21.0
+    },
+    {
+      "week": "2025-01-05",
+      "value": 20.0
+    },
+    {
+      "week": "2025-01-12",
+      "value": 20.0
+    },
+    {
+      "week": "2025-01-19",
+      "value": 19.0
+    },
+    {
+      "week": "2025-01-26",
+      "value": 20.0
+    },
+    {
+      "week": "2025-02-02",
+      "value": 21.0
+    },
+    {
+      "week": "2025-02-09",
+      "value": 19.0
+    },
+    {
+      "week": "2025-02-16",
+      "value": 20.0
+    },
+    {
+      "week": "2025-02-23",
+      "value": 21.0
+    },
+    {
+      "week": "2025-03-02",
+      "value": 22.0
+    },
+    {
+      "week": "2025-03-09",
+      "value": 22.0
+    },
+    {
+      "week": "2025-03-16",
+      "value": 21.0
+    },
+    {
+      "week": "2025-03-23",
+      "value": 20.0
+    },
+    {
+      "week": "2025-03-30",
+      "value": 21.0
+    },
+    {
+      "week": "2025-04-06",
+      "value": 19.0
+    },
+    {
+      "week": "2025-04-13",
+      "value": 19.0
+    },
+    {
+      "week": "2025-04-20",
+      "value": 19.0
+    },
+    {
+      "week": "2025-04-27",
+      "value": 21.0
+    },
+    {
+      "week": "2025-05-04",
+      "value": 26.0
+    },
+    {
+      "week": "2025-05-11",
+      "value": 22.0
+    },
+    {
+      "week": "2025-05-18",
+      "value": 17.0
+    },
+    {
+      "week": "2025-05-25",
+      "value": 15.0
+    },
+    {
+      "week": "2025-06-01",
+      "value": 17.0
+    },
+    {
+      "week": "2025-06-08",
+      "value": 16.0
+    },
+    {
+      "week": "2025-06-15",
+      "value": 15.0
+    },
+    {
+      "week": "2025-06-22",
+      "value": 16.0
+    },
+    {
+      "week": "2025-06-29",
+      "value": 16.0
+    },
+    {
+      "week": "2025-07-06",
+      "value": 16.0
+    },
+    {
+      "week": "2025-07-13",
+      "value": 17.0
+    },
+    {
+      "week": "2025-07-20",
+      "value": 17.0
+    },
+    {
+      "week": "2025-07-27",
+      "value": 17.0
+    },
+    {
+      "week": "2025-08-03",
+      "value": 18.0
+    },
+    {
+      "week": "2025-08-10",
+      "value": 17.0
+    },
+    {
+      "week": "2025-08-17",
+      "value": 17.0
+    },
+    {
+      "week": "2025-08-24",
+      "value": 17.0
+    },
+    {
+      "week": "2025-08-31",
+      "value": 17.0
+    },
+    {
+      "week": "2025-09-07",
+      "value": 18.0
+    },
+    {
+      "week": "2025-09-14",
+      "value": 17.0
+    },
+    {
+      "week": "2025-09-21",
+      "value": 17.0
+    },
+    {
+      "week": "2025-09-28",
+      "value": 19.0
+    },
+    {
+      "week": "2025-10-05",
+      "value": 21.0
+    },
+    {
+      "week": "2025-10-12",
+      "value": 21.0
+    },
+    {
+      "week": "2025-10-19",
+      "value": 24.0
+    },
+    {
+      "week": "2025-10-26",
+      "value": 20.0
+    },
+    {
+      "week": "2025-11-02",
+      "value": 20.0
+    },
+    {
+      "week": "2025-11-09",
+      "value": 24.0
+    },
+    {
+      "week": "2025-11-16",
+      "value": 23.0
+    },
+    {
+      "week": "2025-11-23",
+      "value": 21.0
+    },
+    {
+      "week": "2025-11-30",
+      "value": 23.0
+    },
+    {
+      "week": "2025-12-07",
+      "value": 21.0
+    },
+    {
+      "week": "2025-12-14",
+      "value": 21.0
+    },
+    {
+      "week": "2025-12-21",
+      "value": 21.0
+    },
+    {
+      "week": "2025-12-28",
+      "value": 23.0
+    },
+    {
+      "week": "2026-01-04",
+      "value": 24.0
+    },
+    {
+      "week": "2026-01-11",
+      "value": 24.0
+    },
+    {
+      "week": "2026-01-18",
+      "value": 22.0
+    },
+    {
+      "week": "2026-01-25",
+      "value": 24.0
+    },
+    {
+      "week": "2026-02-01",
+      "value": 28.0
+    },
+    {
+      "week": "2026-02-08",
+      "value": 39.0
+    },
+    {
+      "week": "2026-02-15",
+      "value": 49.0
+    },
+    {
+      "week": "2026-02-22",
+      "value": 31.0
+    },
+    {
+      "week": "2026-03-01",
+      "value": 19.0
+    },
+    {
+      "week": "2026-03-08",
+      "value": 20.0
+    },
+    {
+      "week": "2026-03-15",
+      "value": 22.0
+    },
+    {
+      "week": "2026-03-22",
+      "value": 25.0
+    },
+    {
+      "week": "2026-03-29",
+      "value": 25.0
+    },
+    {
+      "week": "2026-04-05",
+      "value": 27.0
+    },
+    {
+      "week": "2026-04-12",
+      "value": 25.0
+    },
+    {
+      "week": "2026-04-19",
+      "value": 22.0
+    },
+    {
+      "week": "2026-04-26",
+      "value": 20.0
+    },
+    {
+      "week": "2026-05-03",
+      "value": 21.0
+    },
+    {
+      "week": "2026-05-10",
+      "value": 23.0
+    },
+    {
+      "week": "2026-05-17",
+      "value": 23.0
+    },
+    {
+      "week": "2026-05-24",
+      "value": 23.0
+    },
+    {
+      "week": "2026-05-31",
+      "value": 26.0
+    },
+    {
+      "week": "2026-06-07",
+      "value": 25.0
+    },
+    {
+      "week": "2026-06-14",
+      "value": 26.0
+    },
+    {
+      "week": "2026-06-21",
+      "value": 24.0
+    },
+    {
+      "week": "2026-06-28",
+      "value": 17.0
+    },
+    {
+      "week": "2026-07-05",
+      "value": 18.0
+    },
+    {
+      "week": "2026-07-12",
+      "value": 18.0
+    },
+    {
+      "week": "2026-07-19",
+      "value": 20.0
+    },
+    {
+      "week": "2026-07-26",
+      "value": 27.0
+    },
+    {
+      "week": "2026-08-02",
+      "value": 30.0
+    },
+    {
+      "week": "2026-08-09",
+      "value": 26.0
+    },
+    {
+      "week": "2026-08-16",
+      "value": 22.0
+    },
+    {
+      "week": "2026-08-23",
+      "value": 100.0
+    },
+    {
+      "week": "2026-08-30",
+      "value": 37.0
+    },
+    {
+      "week": "2026-09-06",
+      "value": 29.0
+    },
+    {
+      "week": "2026-09-13",
+      "value": 32.0
+    },
+    {
+      "week": "2026-09-20",
+      "value": 22.0
+    },
+    {
+      "week": "2026-09-27",
+      "value": 18.0
+    },
+    {
+      "week": "2026-10-04",
+      "value": 18.0
+    },
+    {
+      "week": "2026-10-11",
+      "value": 17.0
+    },
+    {
+      "week": "2026-10-18",
+      "value": 19.0
+    },
+    {
+      "week": "2026-10-25",
+      "value": 20.0
+    },
+    {
+      "week": "2026-11-01",
+      "value": 21.0
+    }
+  ]
+}

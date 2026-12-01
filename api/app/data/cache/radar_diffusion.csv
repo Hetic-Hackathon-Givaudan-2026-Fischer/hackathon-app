@@ -1,0 +1,36 @@
+flavor_id,arome,decollage_pays,decollage_mois,a_surveiller_pays,avance_typique_mois,suivi_12_mois_mesure,taux_de_base
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,ES,1,0.194,0.055
+chai,Chaï,BR,2026-07,AU,7,0.065,0.019
+nori,Nori,BR,2026-07,AU,7,0.065,0.019
+blueberry,Myrtille,IT,2026-07,IN,12,0.184,0.06
+chai,Chaï,BR,2026-07,ES,2,0.161,0.055
+nori,Nori,BR,2026-07,ES,2,0.161,0.055
+curry,Curry,TH,2026-08,BR,3,0.114,0.045
+chai,Chaï,BR,2026-07,CH,1,0.161,0.066
+nori,Nori,BR,2026-07,CH,1,0.161,0.066
+blueberry,Myrtille,IT,2026-07,US,6,0.053,0.023
+thyme,Thym,DE,2026-07,TH,3,0.116,0.051
+salted_caramel,Caramel beurre salé,DE,2026-05,TH,3,0.116,0.051
+blueberry,Myrtille,IT,2026-07,TH,1,0.105,0.051
+speculoos,Spéculoos,GB,2026-05,TH,2,0.103,0.051
+curry,Curry,TH,2026-08,CA,1,0.057,0.029
+curry,Curry,TH,2026-08,MX,2,0.114,0.058
+speculoos,Spéculoos,GB,2026-05,MX,1,0.103,0.058
+elderflower,Fleur de sureau,ES,2026-05,IN,2,0.105,0.06
+speculoos,Spéculoos,GB,2026-05,CH,1,0.103,0.066
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,IN,1,0.083,0.06
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,GB,11,0.056,0.042
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,TH,1,0.056,0.051
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,FR,1,0.056,0.06
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,CH,1,0.056,0.066
+acai,Açaï,CH,2026-08,KR,2,0.044,0.063
+blueberry,Myrtille,CH,2026-08,KR,2,0.044,0.063
+thyme,Thym,CH,2026-08,KR,2,0.044,0.063
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,BR,1,0.028,0.045
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,IT,1,0.028,0.055
+chai,Chaï,BR,2026-07,DE,1,0.032,0.063
+nori,Nori,BR,2026-07,DE,1,0.032,0.063
+curry,Curry,TH,2026-08,CH,2,0.029,0.066
+curry,Curry,TH,2026-08,AU,1,0.0,0.019
+speculoos,Spéculoos,GB,2026-05,IT,3,0.0,0.055
+sichuan_pepper,Poivre du Sichuan,JP,2026-05,US,1,0.0,0.023

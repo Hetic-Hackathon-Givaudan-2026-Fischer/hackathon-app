@@ -1,0 +1,1107 @@
+geo,pays,flavor_id,arome,marche_principal,niveau,libelle,raison,fiabilite_mesuree,horizon_fiabilite,score,hausse_depuis,verdict_durabilite,probabilite_durable,avis_durabilite,nouveaux_produits_12_mois,part_produits_12_mois,part_produits_12_mois_avant
+WORLD,monde,ube,Ube,boissons,agir,Agir maintenant,"Ube (monde) : hausse en cours depuis 2026-03, jugée durable (probabilité 87 %).",0.901,6 mois après l'alerte,0.869,2026-03,durable,0.869,à +6 mois,205,0.0003,0.0001
+WORLD,monde,coconut,Noix de coco,sucre,surveiller,Surveiller,Noix de coco (monde) : hausse sûre à 3 mois (+44 %) ; pas encore de verdict de durée.,0.948,3 mois,0.438,,,,,4400,0.0056,0.0053
+WORLD,monde,hot_honey,Miel piquant,sucre,agir,Agir maintenant,"Miel piquant (monde) : hausse en cours depuis 2026-02, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.756,2026-02,durable,0.756,à +6 mois,518,0.0007,0.0005
+WORLD,monde,blueberry,Myrtille,laitier,agir,Agir maintenant,"Myrtille (monde) : hausse en cours depuis 2026-09, jugée durable (probabilité 60 %).",0.869,6 mois après l'alerte,0.596,2026-09,durable,0.596,à l'alerte,1949,0.0025,0.0026
+WORLD,monde,hojicha,Hojicha,boissons,neutre,Rien à signaler,Hojicha (monde) : rien de tranché ce mois-ci.,,,,,,,,43,0.0001,0.0
+WORLD,monde,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (monde) : rien de tranché ce mois-ci.,,,,,,,,418,0.0005,0.0003
+WORLD,monde,kiwi,Kiwi,boissons,surveiller,Surveiller,Kiwi (monde) : hausse sûre à 3 mois (+14 %) ; pas encore de verdict de durée.,0.948,3 mois,0.136,,,,,625,0.0008,0.0007
+WORLD,monde,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (monde) : rien de tranché ce mois-ci.,,,,,,,,2801,0.0036,0.0039
+WORLD,monde,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (monde) : hausse en cours depuis 2026-04, jugée durable (probabilité 82 %).",0.901,6 mois après l'alerte,0.825,2026-04,durable,0.825,à +6 mois,5127,0.0066,0.0059
+WORLD,monde,salted_caramel,Caramel beurre salé,sucre,surveiller,Surveiller,Caramel beurre salé (monde) : hausse sûre à 3 mois (+11 %) ; pas encore de verdict de durée.,0.948,3 mois,0.107,2026-05,incertain,0.393,à +3 mois,1348,0.0017,0.0019
+WORLD,monde,sea_buckthorn,Argousier,nutrition,agir,Agir maintenant,"Argousier (monde) : hausse en cours depuis 2026-10, jugée durable (probabilité 75 %).",0.869,6 mois après l'alerte,0.75,2026-10,durable,0.75,à l'alerte,28,0.0,0.0
+WORLD,monde,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (monde) : rien de tranché ce mois-ci.,,,,,,,,1970,0.0025,0.0027
+WORLD,monde,maple,Érable,boissons,surveiller,Surveiller,Érable (monde) : hausse sûre à 3 mois (+10 %) ; pas encore de verdict de durée.,0.948,3 mois,0.102,,,,,1435,0.0018,0.0017
+WORLD,monde,cucumber,Concombre,sale,surveiller,Surveiller,Concombre (monde) : hausse sûre à 3 mois (+9 %) ; pas encore de verdict de durée.,0.948,3 mois,0.091,,,,,295,0.0004,0.0003
+WORLD,monde,pomegranate,Grenade,boissons,neutre,Rien à signaler,Grenade (monde) : rien de tranché ce mois-ci.,,,,,,,,464,0.0006,0.0007
+WORLD,monde,chai,Chaï,boissons,agir,Agir maintenant,"Chaï (monde) : hausse en cours depuis 2026-09, jugée durable (probabilité 75 %).",0.869,6 mois après l'alerte,0.754,2026-09,durable,0.754,à l'alerte,434,0.0006,0.0006
+WORLD,monde,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (monde) : rien de tranché ce mois-ci.,,,,,,,,383,0.0005,0.0006
+WORLD,monde,elderflower,Fleur de sureau,boissons,neutre,Rien à signaler,Fleur de sureau (monde) : rien de tranché ce mois-ci.,,,,,,,,186,0.0002,0.0001
+WORLD,monde,cotton_candy,Barbe à papa,sucre,surveiller,Surveiller,Barbe à papa (monde) : hausse sûre à 3 mois (+7 %) ; pas encore de verdict de durée.,0.948,3 mois,0.072,,,,,201,0.0003,0.0002
+WORLD,monde,pumpkin_spice,Pumpkin spice,sucre,neutre,Rien à signaler,Pumpkin spice (monde) : rien de tranché ce mois-ci.,,,,,,,,323,0.0004,0.0004
+WORLD,monde,pear,Poire,boissons,neutre,Rien à signaler,Poire (monde) : rien de tranché ce mois-ci.,,,,,,,,673,0.0009,0.0006
+WORLD,monde,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (monde) : rien de tranché ce mois-ci.,,,,,,,,679,0.0009,0.0008
+WORLD,monde,fig,Figue,sucre,surveiller,Surveiller,Figue (monde) : hausse sûre à 3 mois (+6 %) ; pas encore de verdict de durée.,0.948,3 mois,0.063,,,,,346,0.0004,0.0003
+WORLD,monde,kimchi,Kimchi,sale,agir,Agir maintenant,"Kimchi (monde) : hausse en cours depuis 2026-02, jugée durable (probabilité 58 %).",0.901,6 mois après l'alerte,0.585,2026-02,durable,0.585,à +6 mois,589,0.0008,0.0006
+WORLD,monde,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (monde) : rien de tranché ce mois-ci.,,,,,,,,2909,0.0037,0.0035
+WORLD,monde,thyme,Thym,sale,neutre,Rien à signaler,Thym (monde) : rien de tranché ce mois-ci.,,,,,,,,346,0.0004,0.0002
+WORLD,monde,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (monde) : rien de tranché ce mois-ci.,,,,,,,,3778,0.0048,0.0057
+WORLD,monde,lemon,Citron,boissons,neutre,Rien à signaler,Citron (monde) : rien de tranché ce mois-ci.,,,,,,,,5259,0.0067,0.0055
+WORLD,monde,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (monde) : rien de tranché ce mois-ci.,,,,,,,,931,0.0012,0.0013
+WORLD,monde,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (monde) : rien de tranché ce mois-ci.,,,,,,,,1018,0.0013,0.0014
+WORLD,monde,dill,Aneth,sale,neutre,Rien à signaler,Aneth (monde) : rien de tranché ce mois-ci.,,,,,,,,702,0.0009,0.0008
+WORLD,monde,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (monde) : rien de tranché ce mois-ci.,,,,,,,,1258,0.0016,0.002
+WORLD,monde,nori,Nori,sale,neutre,Rien à signaler,Nori (monde) : rien de tranché ce mois-ci.,,,,,,,,722,0.0009,0.0008
+WORLD,monde,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (monde) : rien de tranché ce mois-ci.,,,,,,,,71,0.0001,0.0
+WORLD,monde,honey,Miel,sucre,neutre,Rien à signaler,Miel (monde) : rien de tranché ce mois-ci.,,,,,,,,6528,0.0083,0.0064
+WORLD,monde,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (monde) : rien de tranché ce mois-ci.,,,,,,,,1531,0.002,0.0009
+WORLD,monde,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (monde) : rien de tranché ce mois-ci.,,,,,,,,22057,0.0282,0.0268
+WORLD,monde,calamansi,Calamansi,boissons,neutre,Rien à signaler,Calamansi (monde) : rien de tranché ce mois-ci.,,,,,,,,35,0.0,0.0
+WORLD,monde,almond,Amande,laitier,neutre,Rien à signaler,Amande (monde) : rien de tranché ce mois-ci.,,,,,,,,2169,0.0028,0.0028
+WORLD,monde,black_sesame,Sésame noir,sale,agir,Agir maintenant,"Sésame noir (monde) : hausse en cours depuis 2026-02, jugée durable (probabilité 79 %).",0.901,6 mois après l'alerte,0.787,2026-02,durable,0.787,à +6 mois,200,0.0003,0.0002
+WORLD,monde,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (monde) : rien de tranché ce mois-ci.,,,,,,,,6007,0.0077,0.0076
+WORLD,monde,basil,Basilic,sale,neutre,Rien à signaler,Basilic (monde) : rien de tranché ce mois-ci.,,,,,,,,1156,0.0015,0.0013
+WORLD,monde,guava,Goyave,boissons,agir,Agir maintenant,"Goyave (monde) : hausse en cours depuis 2026-02, jugée durable (probabilité 71 %).",0.901,6 mois après l'alerte,0.711,2026-02,durable,0.711,à +6 mois,395,0.0005,0.0004
+WORLD,monde,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (monde) : rien de tranché ce mois-ci.,,,,2026-05,incertain,0.463,à +3 mois,2115,0.0027,0.0028
+WORLD,monde,coffee,Café,boissons,neutre,Rien à signaler,Café (monde) : rien de tranché ce mois-ci.,,,,,,,,4265,0.0055,0.0054
+WORLD,monde,tamarind,Tamarin,sale,neutre,Rien à signaler,Tamarin (monde) : rien de tranché ce mois-ci.,,,,,,,,110,0.0001,0.0002
+WORLD,monde,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (monde) : rien de tranché ce mois-ci.,,,,,,,,2163,0.0028,0.0031
+WORLD,monde,jasmine,Jasmin,boissons,neutre,Rien à signaler,Jasmin (monde) : rien de tranché ce mois-ci.,,,,,,,,554,0.0007,0.0006
+WORLD,monde,speculoos,Spéculoos,sucre,neutre,Rien à signaler,Spéculoos (monde) : rien de tranché ce mois-ci.,,,,,,,,595,0.0008,0.0004
+WORLD,monde,lemongrass,Citronnelle,sale,neutre,Rien à signaler,Citronnelle (monde) : rien de tranché ce mois-ci.,,,,,,,,125,0.0002,0.0002
+WORLD,monde,acai,Açaï,nutrition,neutre,Rien à signaler,Açaï (monde) : rien de tranché ce mois-ci.,,,,,,,,273,0.0003,0.0004
+WORLD,monde,harissa,Harissa,sale,neutre,Rien à signaler,Harissa (monde) : rien de tranché ce mois-ci.,,,,,,,,176,0.0002,0.0002
+WORLD,monde,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (monde) : rien de tranché ce mois-ci.,,,,,,,,543,0.0007,0.0005
+WORLD,monde,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (monde) : rien de tranché ce mois-ci.,,,,,,,,136,0.0002,0.0001
+WORLD,monde,watermelon,Pastèque,boissons,neutre,Rien à signaler,Pastèque (monde) : rien de tranché ce mois-ci.,,,,,,,,914,0.0012,0.0011
+WORLD,monde,melon,Melon,boissons,neutre,Rien à signaler,Melon (monde) : rien de tranché ce mois-ci.,,,,,,,,358,0.0005,0.0003
+WORLD,monde,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (monde) : rien de tranché ce mois-ci.,,,,,,,,12,0.0,0.0
+WORLD,monde,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (monde) : hausse en cours depuis 2026-01, jugée durable (probabilité 75 %).",0.901,6 mois après l'alerte,0.746,2026-01,durable,0.746,à +6 mois,1036,0.0013,0.0011
+WORLD,monde,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (monde) : rien de tranché ce mois-ci.,,,,,,,,2363,0.003,0.0027
+WORLD,monde,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (monde) : rien de tranché ce mois-ci.,,,,,,,,548,0.0007,0.0006
+WORLD,monde,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (monde) : rien de tranché ce mois-ci.,,,,,,,,1037,0.0013,0.001
+WORLD,monde,miso,Miso,sale,neutre,Rien à signaler,Miso (monde) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.507,à +6 mois,386,0.0005,0.0004
+WORLD,monde,black_garlic,Ail noir,sale,neutre,Rien à signaler,Ail noir (monde) : rien de tranché ce mois-ci.,,,,,,,,199,0.0003,0.0002
+WORLD,monde,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (monde) : rien de tranché ce mois-ci.,,,,,,,,33,0.0,0.0
+WORLD,monde,curry,Curry,sale,prudence,Prudence : buzz probable,"Curry (monde) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 29 %).",0.629,6 mois après l'alerte,0.707,2026-02,buzz,0.293,à +6 mois,2327,0.003,0.0029
+WORLD,monde,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (monde) : rien de tranché ce mois-ci.,,,,,,,,529,0.0007,0.0006
+WORLD,monde,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (monde) : rien de tranché ce mois-ci.,,,,,,,,784,0.001,0.0008
+WORLD,monde,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (monde) : rien de tranché ce mois-ci.,,,,,,,,384,0.0005,0.0005
+WORLD,monde,saffron,Safran,sale,neutre,Rien à signaler,Safran (monde) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.523,à +6 mois,122,0.0002,0.0001
+WORLD,monde,apricot,Abricot,boissons,neutre,Rien à signaler,Abricot (monde) : rien de tranché ce mois-ci.,,,,,,,,713,0.0009,0.0005
+WORLD,monde,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (monde) : rien de tranché ce mois-ci.,,,,,,,,1804,0.0023,0.002
+WORLD,monde,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (monde) : rien de tranché ce mois-ci.,,,,,,,,2266,0.0029,0.0027
+WORLD,monde,hibiscus,Hibiscus,boissons,neutre,Rien à signaler,Hibiscus (monde) : rien de tranché ce mois-ci.,,,,,,,,287,0.0004,0.0002
+WORLD,monde,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (monde) : rien de tranché ce mois-ci.,,,,,,,,417,0.0005,0.0004
+WORLD,monde,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (monde) : rien de tranché ce mois-ci.,,,,,,,,4629,0.0059,0.0053
+WORLD,monde,dulce_de_leche,Confiture de lait,sucre,prudence,Prudence : buzz probable,"Confiture de lait (monde) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 27 %).",0.629,6 mois après l'alerte,0.731,2026-02,buzz,0.269,à +6 mois,216,0.0003,0.0003
+WORLD,monde,banana,Banane,boissons,neutre,Rien à signaler,Banane (monde) : rien de tranché ce mois-ci.,,,,,,,,2462,0.0032,0.0035
+WORLD,monde,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (monde) : rien de tranché ce mois-ci.,,,,,,,,69,0.0001,0.0001
+WORLD,monde,pistachio,Pistache,sucre,neutre,Rien à signaler,Pistache (monde) : rien de tranché ce mois-ci.,,,,,,,,1944,0.0025,0.0016
+WORLD,monde,rose,Rose,boissons,recul,En recul,Rose (monde) : baisse sûre des recherches à 3 mois (-9 %).,0.948,3 mois,0.089,,,,,1405,0.0018,0.0008
+WORLD,monde,mojito,Mojito,boissons,neutre,Rien à signaler,Mojito (monde) : rien de tranché ce mois-ci.,,,,,,,,257,0.0003,0.0002
+WORLD,monde,praline,Praliné,sucre,neutre,Rien à signaler,Praliné (monde) : rien de tranché ce mois-ci.,,,,,,,,533,0.0007,0.0004
+WORLD,monde,strawberry,Fraise,laitier,neutre,Rien à signaler,Fraise (monde) : rien de tranché ce mois-ci.,,,,,,,,5703,0.0073,0.0075
+WORLD,monde,chili,Piment,sale,recul,En recul,Piment (monde) : baisse sûre des recherches à 3 mois (-13 %).,0.948,3 mois,0.126,,,,,4833,0.0062,0.007
+WORLD,monde,lavender,Lavande,sucre,recul,En recul,Lavande (monde) : baisse sûre des recherches à 3 mois (-14 %).,0.948,3 mois,0.137,,,,,282,0.0004,0.0002
+FR,France,cinnamon,Cannelle,sucre,surveiller,Surveiller,Cannelle (France) : hausse sûre à 3 mois (+35 %) ; pas encore de verdict de durée.,0.948,3 mois,0.352,,,,,151,0.0013,0.0004
+FR,France,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (France) : rien de tranché ce mois-ci.,,,,,,,,343,0.0029,0.0005
+FR,France,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (France) : rien de tranché ce mois-ci.,,,,,,,,309,0.0026,0.0003
+FR,France,saffron,Safran,sale,neutre,Rien à signaler,Safran (France) : rien de tranché ce mois-ci.,,,,,,,,43,0.0004,0.0001
+FR,France,coffee,Café,boissons,neutre,Rien à signaler,Café (France) : rien de tranché ce mois-ci.,,,,,,,,896,0.0075,0.0023
+FR,France,jasmine,Jasmin,boissons,neutre,Rien à signaler,Jasmin (France) : rien de tranché ce mois-ci.,,,,,,,,60,0.0005,0.0002
+FR,France,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (France) : rien de tranché ce mois-ci.,,,,,,,,247,0.0021,0.0006
+FR,France,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (France) : rien de tranché ce mois-ci.,,,,,,,,163,0.0014,0.0006
+FR,France,chai,Chaï,boissons,neutre,Rien à signaler,Chaï (France) : rien de tranché ce mois-ci.,,,,,,,,87,0.0007,0.0001
+FR,France,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (France) : rien de tranché ce mois-ci.,,,,,,,,1196,0.01,0.0029
+FR,France,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (France) : rien de tranché ce mois-ci.,,,,,,,,69,0.0006,0.0002
+FR,France,blueberry,Myrtille,laitier,agir,Agir maintenant,"Myrtille (France) : hausse en cours depuis 2026-01, jugée durable (probabilité 67 %).",0.901,6 mois après l'alerte,0.671,2026-01,durable,0.671,à +6 mois,382,0.0032,0.0006
+FR,France,coconut,Noix de coco,sucre,neutre,Rien à signaler,Noix de coco (France) : rien de tranché ce mois-ci.,,,,,,,,872,0.0073,0.0023
+FR,France,sriracha,Sriracha,sale,prudence,Prudence : buzz probable,"Sriracha (France) : hausse en cours depuis 2026-03, probablement passagère (probabilité d'être durable 29 %).",0.629,6 mois après l'alerte,0.707,2026-03,buzz,0.293,à +6 mois,39,0.0003,0.0001
+FR,France,mango,Mangue,boissons,neutre,Rien à signaler,Mangue (France) : rien de tranché ce mois-ci.,,,,,,,,636,0.0053,0.0015
+FR,France,speculoos,Spéculoos,sucre,neutre,Rien à signaler,Spéculoos (France) : rien de tranché ce mois-ci.,,,,,,,,141,0.0012,0.0003
+FR,France,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (France) : hausse en cours depuis 2026-02, jugée durable (probabilité 67 %).",0.901,6 mois après l'alerte,0.672,2026-02,durable,0.672,à +6 mois,121,0.001,0.0003
+FR,France,lemongrass,Citronnelle,sale,neutre,Rien à signaler,Citronnelle (France) : rien de tranché ce mois-ci.,,,,,,,,16,0.0001,0.0001
+FR,France,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (France) : rien de tranché ce mois-ci.,,,,,,,,1,0.0,0.0
+FR,France,tiramisu,Tiramisu,laitier,neutre,Rien à signaler,Tiramisu (France) : rien de tranché ce mois-ci.,,,,,,,,115,0.001,0.0003
+FR,France,kiwi,Kiwi,boissons,neutre,Rien à signaler,Kiwi (France) : rien de tranché ce mois-ci.,,,,,,,,115,0.001,0.0002
+FR,France,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (France) : rien de tranché ce mois-ci.,,,,,,,,101,0.0008,0.0002
+FR,France,pumpkin_spice,Pumpkin spice,sucre,neutre,Rien à signaler,Pumpkin spice (France) : rien de tranché ce mois-ci.,,,,,,,,17,0.0001,0.0
+FR,France,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (France) : rien de tranché ce mois-ci.,,,,,,,,404,0.0034,0.0009
+FR,France,basil,Basilic,sale,neutre,Rien à signaler,Basilic (France) : rien de tranché ce mois-ci.,,,,,,,,372,0.0031,0.0009
+FR,France,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (France) : rien de tranché ce mois-ci.,,,,,,,,122,0.001,0.0003
+FR,France,apricot,Abricot,boissons,neutre,Rien à signaler,Abricot (France) : rien de tranché ce mois-ci.,,,,,,,,412,0.0034,0.0009
+FR,France,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (France) : rien de tranché ce mois-ci.,,,,,,,,4914,0.0411,0.012
+FR,France,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (France) : rien de tranché ce mois-ci.,,,,,,,,37,0.0003,0.0002
+FR,France,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (France) : rien de tranché ce mois-ci.,,,,,,,,33,0.0003,0.0
+FR,France,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (France) : rien de tranché ce mois-ci.,,,,,,,,661,0.0055,0.0017
+FR,France,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (France) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.393,à +6 mois,48,0.0004,0.0002
+FR,France,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (France) : rien de tranché ce mois-ci.,,,,,,,,36,0.0003,0.0
+FR,France,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (France) : rien de tranché ce mois-ci.,,,,,,,,826,0.0069,0.0019
+FR,France,zaatar,Zaatar,sale,agir,Agir maintenant,"Zaatar (France) : hausse en cours depuis 2026-02, jugée durable (probabilité 75 %).",0.901,6 mois après l'alerte,0.748,2026-02,durable,0.748,à +6 mois,13,0.0001,0.0
+FR,France,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (France) : rien de tranché ce mois-ci.,,,,,,,,246,0.0021,0.0006
+FR,France,honey,Miel,sucre,neutre,Rien à signaler,Miel (France) : rien de tranché ce mois-ci.,,,,,,,,2072,0.0173,0.0026
+FR,France,fig,Figue,sucre,neutre,Rien à signaler,Figue (France) : rien de tranché ce mois-ci.,,,,,,,,155,0.0013,0.0004
+FR,France,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (France) : rien de tranché ce mois-ci.,,,,,,,,86,0.0007,0.0003
+FR,France,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (France) : rien de tranché ce mois-ci.,,,,,,,,99,0.0008,0.0003
+FR,France,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (France) : rien de tranché ce mois-ci.,,,,,,,,24,0.0002,0.0
+FR,France,sumac,Sumac,sale,neutre,Rien à signaler,Sumac (France) : rien de tranché ce mois-ci.,,,,,,,,5,0.0,0.0
+FR,France,black_pepper,Poivre noir,sale,agir,Agir maintenant,"Poivre noir (France) : hausse en cours depuis 2025-12, jugée durable (probabilité 61 %).",0.901,6 mois après l'alerte,0.612,2025-12,durable,0.612,à +6 mois,359,0.003,0.0011
+FR,France,lemon,Citron,boissons,neutre,Rien à signaler,Citron (France) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.469,à +6 mois,1471,0.0123,0.0034
+FR,France,miso,Miso,sale,neutre,Rien à signaler,Miso (France) : rien de tranché ce mois-ci.,,,,,,,,51,0.0004,0.0001
+FR,France,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (France) : rien de tranché ce mois-ci.,,,,,,,,34,0.0003,0.0001
+FR,France,bubble_tea,Bubble tea,boissons,neutre,Rien à signaler,Bubble tea (France) : rien de tranché ce mois-ci.,,,,,,,,46,0.0004,0.0001
+FR,France,pistachio,Pistache,sucre,neutre,Rien à signaler,Pistache (France) : rien de tranché ce mois-ci.,,,,,,,,513,0.0043,0.0009
+FR,France,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (France) : rien de tranché ce mois-ci.,,,,,,,,120,0.001,0.0003
+FR,France,banana,Banane,boissons,recul,En recul,Banane (France) : baisse sûre des recherches à 3 mois (-13 %).,0.948,3 mois,0.133,,,,,353,0.0029,0.0009
+FR,France,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (France) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.333,à +6 mois,50,0.0004,0.0001
+FR,France,harissa,Harissa,sale,recul,En recul,Harissa (France) : baisse sûre des recherches à 3 mois (-14 %).,0.948,3 mois,0.142,,,,,33,0.0003,0.0001
+FR,France,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (France) : rien de tranché ce mois-ci.,,,,,,,,1396,0.0117,0.003
+FR,France,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (France) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.481,à +6 mois,594,0.005,0.0012
+FR,France,black_garlic,Ail noir,sale,neutre,Rien à signaler,Ail noir (France) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.339,à +6 mois,61,0.0005,0.0001
+FR,France,rose,Rose,boissons,recul,En recul,Rose (France) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.164,,,,,385,0.0032,0.0008
+FR,France,mojito,Mojito,boissons,neutre,Rien à signaler,Mojito (France) : rien de tranché ce mois-ci.,,,,,,,,62,0.0005,0.0001
+FR,France,curry,Curry,sale,prudence,Prudence : buzz probable,"Curry (France) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 16 %).",0.629,6 mois après l'alerte,0.842,2026-02,buzz,0.158,à +6 mois,448,0.0037,0.0012
+FR,France,chamomile,Camomille,boissons,recul,En recul,Camomille (France) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.19,,,,,21,0.0002,0.0001
+FR,France,chili,Piment,sale,recul,En recul,Piment (France) : baisse sûre des recherches à 3 mois (-20 %).,0.948,3 mois,0.197,,,,,644,0.0054,0.0015
+FR,France,melon,Melon,boissons,neutre,Rien à signaler,Melon (France) : rien de tranché ce mois-ci.,,,,,,,,69,0.0006,0.0001
+FR,France,praline,Praliné,sucre,neutre,Rien à signaler,Praliné (France) : rien de tranché ce mois-ci.,,,,,,,,292,0.0024,0.0006
+FR,France,jalapeno,Jalapeño,sale,recul,En recul,"Jalapeño (France) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-28 %).",0.983,3 mois,0.279,2025-12,buzz,0.155,à +6 mois,34,0.0003,0.0001
+FR,France,almond,Amande,laitier,recul,En recul,Amande (France) : baisse très sûre des recherches à 3 mois (-47 %).,0.983,3 mois,0.469,,,,,470,0.0039,0.0011
+GB,Royaume-Uni,acai,Açaï,nutrition,surveiller,Surveiller,Açaï (Royaume-Uni) : hausse sûre à 3 mois (+25 %) ; pas encore de verdict de durée.,0.948,3 mois,0.253,,,,,3,0.0001,0.0002
+GB,Royaume-Uni,cinnamon,Cannelle,sucre,agir,Agir maintenant,"Cannelle (Royaume-Uni) : hausse en cours depuis 2026-10, jugée durable (probabilité 84 %).",0.869,6 mois après l'alerte,0.842,2026-10,durable,0.842,à l'alerte,106,0.0034,0.003
+GB,Royaume-Uni,guava,Goyave,boissons,surveiller,Surveiller,"Goyave (Royaume-Uni) : hausse sûre à 3 mois (+16 %) ; hausse jugée buzz probable, à confirmer.",0.948,3 mois,0.164,2026-02,buzz,0.202,à +6 mois,17,0.0005,0.0003
+GB,Royaume-Uni,kiwi,Kiwi,boissons,neutre,Rien à signaler,Kiwi (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,20,0.0006,0.0009
+GB,Royaume-Uni,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Royaume-Uni) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.439,à l'alerte,107,0.0034,0.0023
+GB,Royaume-Uni,saffron,Safran,sale,neutre,Rien à signaler,Safran (Royaume-Uni) : rien de tranché ce mois-ci.,,,,2026-04,incertain,0.505,à +6 mois,17,0.0005,0.0002
+GB,Royaume-Uni,watermelon,Pastèque,boissons,neutre,Rien à signaler,Pastèque (Royaume-Uni) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.429,à l'alerte,61,0.0019,0.0018
+GB,Royaume-Uni,salt_vinegar,Sel et vinaigre,sale,surveiller,Surveiller,Sel et vinaigre (Royaume-Uni) : hausse sûre à 3 mois (+14 %) ; pas encore de verdict de durée.,0.948,3 mois,0.137,,,,,18,0.0006,0.0007
+GB,Royaume-Uni,fig,Figue,sucre,surveiller,Surveiller,Figue (Royaume-Uni) : hausse sûre à 3 mois (+12 %) ; pas encore de verdict de durée.,0.948,3 mois,0.122,,,,,13,0.0004,0.0003
+GB,Royaume-Uni,jalapeno,Jalapeño,sale,surveiller,Surveiller,Jalapeño (Royaume-Uni) : hausse sûre à 3 mois (+12 %) ; pas encore de verdict de durée.,0.948,3 mois,0.115,,,,,52,0.0017,0.0017
+GB,Royaume-Uni,banana,Banane,boissons,agir,Agir maintenant,"Banane (Royaume-Uni) : hausse en cours depuis 2026-03, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.756,2026-03,durable,0.756,à +6 mois,117,0.0037,0.0034
+GB,Royaume-Uni,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,27,0.0009,0.0004
+GB,Royaume-Uni,nori,Nori,sale,neutre,Rien à signaler,Nori (Royaume-Uni) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.418,à l'alerte,22,0.0007,0.0009
+GB,Royaume-Uni,basil,Basilic,sale,agir,Agir maintenant,"Basilic (Royaume-Uni) : hausse en cours depuis 2026-03, jugée durable (probabilité 62 %).",0.901,6 mois après l'alerte,0.623,2026-03,durable,0.623,à +6 mois,92,0.0029,0.0022
+GB,Royaume-Uni,maple,Érable,boissons,neutre,Rien à signaler,Érable (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,100,0.0032,0.0026
+GB,Royaume-Uni,hot_honey,Miel piquant,sucre,agir,Agir maintenant,"Miel piquant (Royaume-Uni) : hausse en cours depuis 2026-01, jugée durable (probabilité 75 %).",0.901,6 mois après l'alerte,0.747,2026-01,durable,0.747,à +6 mois,105,0.0034,0.0028
+GB,Royaume-Uni,praline,Praliné,sucre,neutre,Rien à signaler,Praliné (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,16,0.0005,0.0005
+GB,Royaume-Uni,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (Royaume-Uni) : hausse en cours depuis 2026-01, jugée durable (probabilité 86 %).",0.901,6 mois après l'alerte,0.856,2026-01,durable,0.856,à +6 mois,80,0.0026,0.002
+GB,Royaume-Uni,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,261,0.0083,0.0085
+GB,Royaume-Uni,pumpkin_spice,Pumpkin spice,sucre,neutre,Rien à signaler,Pumpkin spice (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,4,0.0001,0.0002
+GB,Royaume-Uni,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,126,0.004,0.0038
+GB,Royaume-Uni,calamansi,Calamansi,boissons,neutre,Rien à signaler,Calamansi (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,1,0.0,0.0
+GB,Royaume-Uni,vanilla,Vanille,sucre,agir,Agir maintenant,"Vanille (Royaume-Uni) : hausse en cours depuis 2025-12, jugée durable (probabilité 54 %).",0.901,6 mois après l'alerte,0.541,2025-12,durable,0.541,à +6 mois,249,0.008,0.0076
+GB,Royaume-Uni,salted_caramel,Caramel beurre salé,sucre,surveiller,Surveiller,Caramel beurre salé (Royaume-Uni) : hausse sûre à 3 mois (+7 %) ; pas encore de verdict de durée.,0.948,3 mois,0.071,,,,,174,0.0056,0.0056
+GB,Royaume-Uni,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (Royaume-Uni) : hausse en cours depuis 2026-04, jugée durable (probabilité 87 %).",0.901,6 mois après l'alerte,0.874,2026-04,durable,0.874,à +6 mois,301,0.0096,0.0081
+GB,Royaume-Uni,curry,Curry,sale,prudence,Prudence : buzz probable,"Curry (Royaume-Uni) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 22 %).",0.629,6 mois après l'alerte,0.784,2026-02,buzz,0.216,à +6 mois,262,0.0084,0.0088
+GB,Royaume-Uni,coffee,Café,boissons,neutre,Rien à signaler,Café (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,150,0.0048,0.0046
+GB,Royaume-Uni,pear,Poire,boissons,neutre,Rien à signaler,Poire (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,28,0.0009,0.0009
+GB,Royaume-Uni,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,66,0.0021,0.0018
+GB,Royaume-Uni,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,212,0.0068,0.0055
+GB,Royaume-Uni,coriander,Coriandre,sale,agir,Agir maintenant,"Coriandre (Royaume-Uni) : hausse en cours depuis 2026-02, jugée durable (probabilité 67 %).",0.901,6 mois après l'alerte,0.669,2026-02,durable,0.669,à +6 mois,42,0.0013,0.0013
+GB,Royaume-Uni,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,103,0.0033,0.0042
+GB,Royaume-Uni,blueberry,Myrtille,laitier,neutre,Rien à signaler,Myrtille (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,82,0.0026,0.0029
+GB,Royaume-Uni,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,1520,0.0485,0.0472
+GB,Royaume-Uni,jasmine,Jasmin,boissons,agir,Agir maintenant,"Jasmin (Royaume-Uni) : hausse en cours depuis 2026-02, jugée durable (probabilité 60 %).",0.901,6 mois après l'alerte,0.603,2026-02,durable,0.603,à +6 mois,31,0.001,0.001
+GB,Royaume-Uni,honey,Miel,sucre,agir,Agir maintenant,"Miel (Royaume-Uni) : hausse en cours depuis 2026-02, jugée durable (probabilité 68 %).",0.901,6 mois après l'alerte,0.683,2026-02,durable,0.683,à +6 mois,401,0.0128,0.011
+GB,Royaume-Uni,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Royaume-Uni) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.39,à l'alerte,0,0.0,0.0001
+GB,Royaume-Uni,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,15,0.0005,0.0004
+GB,Royaume-Uni,harissa,Harissa,sale,neutre,Rien à signaler,Harissa (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,33,0.001,0.001
+GB,Royaume-Uni,tonka,Fève tonka,laitier,agir,Agir maintenant,"Fève tonka (Royaume-Uni) : hausse en cours depuis 2025-11, jugée durable (probabilité 69 %).",0.901,6 mois après l'alerte,0.687,2025-11,durable,0.687,à +6 mois,0,0.0,0.0
+GB,Royaume-Uni,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,296,0.0095,0.0093
+GB,Royaume-Uni,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,126,0.004,0.0041
+GB,Royaume-Uni,hibiscus,Hibiscus,boissons,neutre,Rien à signaler,Hibiscus (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,3,0.0001,0.0001
+GB,Royaume-Uni,almond,Amande,laitier,neutre,Rien à signaler,Amande (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,95,0.003,0.0032
+GB,Royaume-Uni,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,44,0.0014,0.0014
+GB,Royaume-Uni,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0001
+GB,Royaume-Uni,strawberry,Fraise,laitier,neutre,Rien à signaler,Fraise (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,326,0.0104,0.0111
+GB,Royaume-Uni,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,15,0.0005,0.0006
+GB,Royaume-Uni,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Royaume-Uni) : rien de tranché ce mois-ci.,,,,2026-07,incertain,0.41,à +3 mois,357,0.0114,0.0111
+GB,Royaume-Uni,speculoos,Spéculoos,sucre,prudence,Prudence : buzz probable,"Spéculoos (Royaume-Uni) : hausse en cours depuis 2026-05, probablement passagère (probabilité d'être durable 14 %).",0.663,6 mois après l'alerte,0.858,2026-05,buzz,0.142,à +3 mois,40,0.0013,0.0013
+GB,Royaume-Uni,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,4,0.0001,0.0
+GB,Royaume-Uni,black_sesame,Sésame noir,sale,agir,Agir maintenant,"Sésame noir (Royaume-Uni) : hausse en cours depuis 2026-01, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.553,2026-01,durable,0.553,à +6 mois,8,0.0003,0.0002
+GB,Royaume-Uni,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,1,0.0,0.0
+GB,Royaume-Uni,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,18,0.0006,0.0006
+GB,Royaume-Uni,thyme,Thym,sale,neutre,Rien à signaler,Thym (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,20,0.0006,0.0006
+GB,Royaume-Uni,miso,Miso,sale,prudence,Prudence : buzz probable,"Miso (Royaume-Uni) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 23 %).",0.629,6 mois après l'alerte,0.771,2026-02,buzz,0.229,à +6 mois,50,0.0016,0.0014
+GB,Royaume-Uni,melon,Melon,boissons,neutre,Rien à signaler,Melon (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,24,0.0008,0.0007
+GB,Royaume-Uni,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,5,0.0002,0.0
+GB,Royaume-Uni,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,122,0.0039,0.003
+GB,Royaume-Uni,chai,Chaï,boissons,neutre,Rien à signaler,Chaï (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,21,0.0007,0.0004
+GB,Royaume-Uni,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,6,0.0002,0.0004
+GB,Royaume-Uni,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,100,0.0032,0.0038
+GB,Royaume-Uni,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,63,0.002,0.0029
+GB,Royaume-Uni,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Royaume-Uni) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.51,à +6 mois,27,0.0009,0.001
+GB,Royaume-Uni,apricot,Abricot,boissons,neutre,Rien à signaler,Abricot (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,19,0.0006,0.001
+GB,Royaume-Uni,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,33,0.001,0.0015
+GB,Royaume-Uni,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,41,0.0013,0.0016
+GB,Royaume-Uni,matcha,Matcha,boissons,agir,Agir maintenant,"Matcha (Royaume-Uni) : hausse en cours depuis 2026-03, jugée durable (probabilité 56 %).",0.901,6 mois après l'alerte,0.56,2026-03,durable,0.56,à +6 mois,66,0.0021,0.0011
+GB,Royaume-Uni,rose,Rose,boissons,neutre,Rien à signaler,Rose (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,33,0.001,0.0008
+GB,Royaume-Uni,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Royaume-Uni) : rien de tranché ce mois-ci.,,,,,,,,290,0.0093,0.01
+GB,Royaume-Uni,kimchi,Kimchi,sale,prudence,Prudence : buzz probable,"Kimchi (Royaume-Uni) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 14 %).",0.629,6 mois après l'alerte,0.863,2026-02,buzz,0.137,à +6 mois,36,0.0011,0.0012
+GB,Royaume-Uni,dulce_de_leche,Confiture de lait,sucre,prudence,Prudence : buzz probable,"Confiture de lait (Royaume-Uni) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 9 %).",0.629,6 mois après l'alerte,0.911,2026-02,buzz,0.089,à +6 mois,1,0.0,0.0001
+GB,Royaume-Uni,pistachio,Pistache,sucre,recul,En recul,Pistache (Royaume-Uni) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.156,,,,,157,0.005,0.0037
+GB,Royaume-Uni,chili,Piment,sale,recul,En recul,Piment (Royaume-Uni) : baisse sûre des recherches à 3 mois (-18 %).,0.948,3 mois,0.185,,,,,548,0.0175,0.0187
+DE,Allemagne,acai,Açaï,nutrition,agir,Agir maintenant,"Açaï (Allemagne) : hausse en cours depuis 2026-04, jugée durable (probabilité 86 %).",0.901,6 mois après l'alerte,0.856,2026-04,durable,0.856,à +6 mois,8,0.0001,0.0002
+DE,Allemagne,coconut,Noix de coco,sucre,agir,Agir maintenant,"Noix de coco (Allemagne) : hausse en cours depuis 2026-03, jugée durable (probabilité 82 %).",0.901,6 mois après l'alerte,0.815,2026-03,durable,0.815,à +6 mois,152,0.0024,0.0021
+DE,Allemagne,ube,Ube,boissons,agir,Agir maintenant,"Ube (Allemagne) : hausse en cours depuis 2026-03, jugée durable (probabilité 86 %).",0.901,6 mois après l'alerte,0.863,2026-03,durable,0.863,à +6 mois,11,0.0002,0.0
+DE,Allemagne,blueberry,Myrtille,laitier,neutre,Rien à signaler,Myrtille (Allemagne) : rien de tranché ce mois-ci.,,,,2026-07,incertain,0.522,à +3 mois,67,0.001,0.0008
+DE,Allemagne,dragon_fruit,Pitaya,boissons,surveiller,Surveiller,Pitaya (Allemagne) : hausse sûre à 3 mois (+24 %) ; pas encore de verdict de durée.,0.948,3 mois,0.236,,,,,2,0.0,0.0
+DE,Allemagne,thyme,Thym,sale,agir,Agir maintenant,"Thym (Allemagne) : hausse en cours depuis 2025-12, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.764,2025-12,durable,0.764,à +6 mois,8,0.0001,0.0001
+DE,Allemagne,pear,Poire,boissons,neutre,Rien à signaler,Poire (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,20,0.0003,0.0001
+DE,Allemagne,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,102,0.0016,0.0012
+DE,Allemagne,fig,Figue,sucre,agir,Agir maintenant,"Figue (Allemagne) : hausse en cours depuis 2026-04, jugée durable (probabilité 60 %).",0.901,6 mois après l'alerte,0.595,2026-04,durable,0.595,à +6 mois,9,0.0001,0.0
+DE,Allemagne,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,18,0.0003,0.0003
+DE,Allemagne,coffee,Café,boissons,neutre,Rien à signaler,Café (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,225,0.0035,0.0028
+DE,Allemagne,salted_caramel,Caramel beurre salé,sucre,prudence,Prudence : buzz probable,"Caramel beurre salé (Allemagne) : hausse en cours depuis 2026-05, probablement passagère (probabilité d'être durable 22 %).",0.663,6 mois après l'alerte,0.784,2026-05,buzz,0.216,à +3 mois,69,0.0011,0.001
+DE,Allemagne,cucumber,Concombre,sale,surveiller,Surveiller,Concombre (Allemagne) : hausse sûre à 3 mois (+8 %) ; pas encore de verdict de durée.,0.948,3 mois,0.078,,,,,3,0.0001,0.0001
+DE,Allemagne,lychee,Litchi,boissons,agir,Agir maintenant,"Litchi (Allemagne) : hausse en cours depuis 2026-01, jugée durable (probabilité 87 %).",0.901,6 mois après l'alerte,0.87,2026-01,durable,0.87,à +6 mois,18,0.0003,0.0002
+DE,Allemagne,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (Allemagne) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.468,à +6 mois,6,0.0001,0.0001
+DE,Allemagne,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,258,0.004,0.0039
+DE,Allemagne,pandan,Pandan,sucre,neutre,Rien à signaler,Pandan (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+DE,Allemagne,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,537,0.0083,0.0071
+DE,Allemagne,maple,Érable,boissons,neutre,Rien à signaler,Érable (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,23,0.0004,0.0003
+DE,Allemagne,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,8,0.0001,0.0001
+DE,Allemagne,speculoos,Spéculoos,sucre,neutre,Rien à signaler,Spéculoos (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,40,0.0006,0.0003
+DE,Allemagne,vanilla,Vanille,sucre,agir,Agir maintenant,"Vanille (Allemagne) : hausse en cours depuis 2025-12, jugée durable (probabilité 84 %).",0.901,6 mois après l'alerte,0.837,2025-12,durable,0.837,à +6 mois,473,0.0073,0.0073
+DE,Allemagne,cherry,Cerise,boissons,agir,Agir maintenant,"Cerise (Allemagne) : hausse en cours depuis 2026-01, jugée durable (probabilité 59 %).",0.901,6 mois après l'alerte,0.587,2026-01,durable,0.587,à +6 mois,124,0.0019,0.0017
+DE,Allemagne,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Allemagne) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.369,à +6 mois,63,0.001,0.0007
+DE,Allemagne,watermelon,Pastèque,boissons,agir,Agir maintenant,"Pastèque (Allemagne) : hausse en cours depuis 2026-07, jugée durable (probabilité 94 %).",0.895,6 mois après l'alerte,0.945,2026-07,durable,0.945,à +3 mois,29,0.0004,0.0004
+DE,Allemagne,passion_fruit,Fruit de la passion,boissons,neutre,Rien à signaler,Fruit de la passion (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,123,0.0019,0.0017
+DE,Allemagne,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,54,0.0008,0.0008
+DE,Allemagne,guava,Goyave,boissons,prudence,Prudence : buzz probable,"Goyave (Allemagne) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 14 %).",0.629,6 mois après l'alerte,0.861,2026-02,buzz,0.139,à +6 mois,2,0.0,0.0001
+DE,Allemagne,saffron,Safran,sale,neutre,Rien à signaler,Safran (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,17,0.0003,0.0004
+DE,Allemagne,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,33,0.0005,0.0004
+DE,Allemagne,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,106,0.0016,0.0017
+DE,Allemagne,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,26,0.0004,0.0003
+DE,Allemagne,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,9,0.0001,0.0001
+DE,Allemagne,tiramisu,Tiramisu,laitier,neutre,Rien à signaler,Tiramisu (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,34,0.0005,0.0007
+DE,Allemagne,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Allemagne) : rien de tranché ce mois-ci.,,,,2026-05,incertain,0.421,à +3 mois,67,0.001,0.0006
+DE,Allemagne,almond,Amande,laitier,neutre,Rien à signaler,Amande (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,65,0.001,0.0008
+DE,Allemagne,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,2,0.0,0.0
+DE,Allemagne,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,13,0.0002,0.0001
+DE,Allemagne,nori,Nori,sale,agir,Agir maintenant,"Nori (Allemagne) : hausse en cours depuis 2026-01, jugée durable (probabilité 79 %).",0.901,6 mois après l'alerte,0.792,2026-01,durable,0.792,à +6 mois,30,0.0005,0.0005
+DE,Allemagne,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,49,0.0008,0.0008
+DE,Allemagne,chai,Chaï,boissons,neutre,Rien à signaler,Chaï (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,45,0.0007,0.0008
+DE,Allemagne,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,38,0.0006,0.0005
+DE,Allemagne,honey,Miel,sucre,neutre,Rien à signaler,Miel (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,101,0.0016,0.0014
+DE,Allemagne,pomegranate,Grenade,boissons,neutre,Rien à signaler,Grenade (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,14,0.0002,0.0002
+DE,Allemagne,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,16,0.0003,0.0002
+DE,Allemagne,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,90,0.0014,0.0012
+DE,Allemagne,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+DE,Allemagne,calamansi,Calamansi,boissons,neutre,Rien à signaler,Calamansi (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,3,0.0001,0.0
+DE,Allemagne,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,10,0.0002,0.0001
+DE,Allemagne,gochujang,Gochujang,sale,neutre,Rien à signaler,Gochujang (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,6,0.0001,0.0001
+DE,Allemagne,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,181,0.0028,0.0026
+DE,Allemagne,curry,Curry,sale,prudence,Prudence : buzz probable,"Curry (Allemagne) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 26 %).",0.629,6 mois après l'alerte,0.737,2026-02,buzz,0.263,à +6 mois,326,0.0051,0.0054
+DE,Allemagne,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (Allemagne) : hausse en cours depuis 2026-02, jugée durable (probabilité 63 %).",0.901,6 mois après l'alerte,0.633,2026-02,durable,0.633,à +6 mois,442,0.0069,0.0059
+DE,Allemagne,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,90,0.0014,0.0013
+DE,Allemagne,lemongrass,Citronnelle,sale,recul,En recul,Citronnelle (Allemagne) : baisse sûre des recherches à 3 mois (-10 %).,0.948,3 mois,0.095,,,,,12,0.0002,0.0001
+DE,Allemagne,cheesecake,Cheesecake,sucre,recul,En recul,Cheesecake (Allemagne) : baisse sûre des recherches à 3 mois (-10 %).,0.948,3 mois,0.098,2026-02,incertain,0.351,à +6 mois,54,0.0008,0.0009
+DE,Allemagne,miso,Miso,sale,neutre,Rien à signaler,Miso (Allemagne) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.44,à +6 mois,26,0.0004,0.0003
+DE,Allemagne,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,136,0.0021,0.0023
+DE,Allemagne,bergamot,Bergamote,boissons,agir,Agir maintenant,"Bergamote (Allemagne) : hausse en cours depuis 2026-01, jugée durable (probabilité 80 %).",0.901,6 mois après l'alerte,0.796,2026-01,durable,0.796,à +6 mois,2,0.0,0.0
+DE,Allemagne,harissa,Harissa,sale,recul,En recul,Harissa (Allemagne) : baisse sûre des recherches à 3 mois (-12 %).,0.948,3 mois,0.119,,,,,16,0.0003,0.0002
+DE,Allemagne,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,7,0.0001,0.0
+DE,Allemagne,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,12,0.0002,0.0001
+DE,Allemagne,sumac,Sumac,sale,recul,En recul,Sumac (Allemagne) : baisse sûre des recherches à 3 mois (-13 %).,0.948,3 mois,0.128,,,,,3,0.0001,0.0
+DE,Allemagne,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,96,0.0015,0.0011
+DE,Allemagne,matcha,Matcha,boissons,prudence,Prudence : buzz probable,"Matcha (Allemagne) : hausse en cours depuis 2026-04, probablement passagère (probabilité d'être durable 12 %).",0.629,6 mois après l'alerte,0.876,2026-04,buzz,0.124,à +6 mois,185,0.0029,0.001
+DE,Allemagne,melon,Melon,boissons,neutre,Rien à signaler,Melon (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,23,0.0004,0.0002
+DE,Allemagne,banana,Banane,boissons,recul,En recul,"Banane (Allemagne) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-16 %).",0.948,3 mois,0.158,2026-02,buzz,0.274,à +6 mois,220,0.0034,0.003
+DE,Allemagne,pistachio,Pistache,sucre,recul,En recul,Pistache (Allemagne) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.161,,,,,83,0.0013,0.0012
+DE,Allemagne,rosemary,Romarin,sale,recul,En recul,Romarin (Allemagne) : baisse sûre des recherches à 3 mois (-17 %).,0.948,3 mois,0.174,,,,,14,0.0002,0.0001
+DE,Allemagne,sea_buckthorn,Argousier,nutrition,recul,En recul,Argousier (Allemagne) : baisse sûre des recherches à 3 mois (-18 %).,0.948,3 mois,0.185,,,,,3,0.0001,0.0
+DE,Allemagne,hibiscus,Hibiscus,boissons,recul,En recul,Hibiscus (Allemagne) : baisse sûre des recherches à 3 mois (-20 %).,0.948,3 mois,0.201,,,,,9,0.0001,0.0
+DE,Allemagne,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,141,0.0022,0.0017
+DE,Allemagne,rose,Rose,boissons,recul,En recul,Rose (Allemagne) : baisse sûre des recherches à 3 mois (-21 %).,0.948,3 mois,0.21,,,,,127,0.002,0.0021
+DE,Allemagne,jasmine,Jasmin,boissons,recul,En recul,Jasmin (Allemagne) : baisse sûre des recherches à 3 mois (-22 %).,0.948,3 mois,0.215,2026-01,incertain,0.345,à +6 mois,33,0.0005,0.0006
+DE,Allemagne,chili,Piment,sale,recul,En recul,Piment (Allemagne) : baisse sûre des recherches à 3 mois (-22 %).,0.948,3 mois,0.223,,,,,526,0.0082,0.0077
+DE,Allemagne,bubble_tea,Bubble tea,boissons,prudence,Prudence : buzz probable,"Bubble tea (Allemagne) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 32 %).",0.629,6 mois après l'alerte,0.685,2026-02,buzz,0.315,à +6 mois,9,0.0001,0.0003
+DE,Allemagne,cranberry,Canneberge,boissons,recul,En recul,Canneberge (Allemagne) : baisse sûre des recherches à 3 mois (-26 %).,0.948,3 mois,0.26,,,,,59,0.0009,0.0008
+DE,Allemagne,strawberry,Fraise,laitier,recul,En recul,"Fraise (Allemagne) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-28 %).",0.948,3 mois,0.281,2026-04,buzz,0.26,à +6 mois,187,0.0029,0.0019
+DE,Allemagne,cardamom,Cardamome,sale,neutre,Rien à signaler,Cardamome (Allemagne) : rien de tranché ce mois-ci.,,,,,,,,6,0.0001,0.0001
+ES,Espagne,elderflower,Fleur de sureau,boissons,agir,Agir maintenant,"Fleur de sureau (Espagne) : hausse en cours depuis 2026-03, jugée durable (probabilité 82 %).",0.901,6 mois après l'alerte,0.82,2026-03,durable,0.82,à +6 mois,2,0.0001,0.0
+ES,Espagne,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Espagne) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.217,à l'alerte,2,0.0001,0.0001
+ES,Espagne,saffron,Safran,sale,surveiller,Surveiller,Safran (Espagne) : hausse sûre à 3 mois (+31 %) ; pas encore de verdict de durée.,0.948,3 mois,0.308,2026-05,incertain,0.478,à +3 mois,1,0.0001,0.0
+ES,Espagne,coconut,Noix de coco,sucre,surveiller,Surveiller,Noix de coco (Espagne) : hausse sûre à 3 mois (+26 %) ; pas encore de verdict de durée.,0.948,3 mois,0.261,,,,,112,0.0064,0.0065
+ES,Espagne,guava,Goyave,boissons,neutre,Rien à signaler,Goyave (Espagne) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.441,à l'alerte,0,0.0,0.0002
+ES,Espagne,kiwi,Kiwi,boissons,neutre,Rien à signaler,Kiwi (Espagne) : rien de tranché ce mois-ci.,,,,,,,,13,0.0007,0.0004
+ES,Espagne,passion_fruit,Fruit de la passion,boissons,surveiller,Surveiller,Fruit de la passion (Espagne) : hausse sûre à 3 mois (+13 %) ; pas encore de verdict de durée.,0.948,3 mois,0.132,,,,,5,0.0003,0.0004
+ES,Espagne,jasmine,Jasmin,boissons,neutre,Rien à signaler,Jasmin (Espagne) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0002
+ES,Espagne,lime,Citron vert,boissons,agir,Agir maintenant,"Citron vert (Espagne) : hausse en cours depuis 2026-04, jugée durable (probabilité 59 %).",0.901,6 mois après l'alerte,0.587,2026-04,durable,0.587,à +6 mois,9,0.0005,0.0005
+ES,Espagne,blueberry,Myrtille,laitier,agir,Agir maintenant,"Myrtille (Espagne) : hausse en cours depuis 2026-01, jugée durable (probabilité 69 %).",0.901,6 mois après l'alerte,0.694,2026-01,durable,0.694,à +6 mois,5,0.0003,0.0004
+ES,Espagne,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Espagne) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+ES,Espagne,cherry,Cerise,boissons,agir,Agir maintenant,"Cerise (Espagne) : hausse en cours depuis 2026-02, jugée durable (probabilité 68 %).",0.901,6 mois après l'alerte,0.682,2026-02,durable,0.682,à +6 mois,19,0.0011,0.0012
+ES,Espagne,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Espagne) : rien de tranché ce mois-ci.,,,,2026-10,incertain,0.546,à l'alerte,,,
+ES,Espagne,peach,Pêche,boissons,agir,Agir maintenant,"Pêche (Espagne) : hausse en cours depuis 2026-04, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.637,2026-04,durable,0.637,à +6 mois,10,0.0006,0.0005
+ES,Espagne,mojito,Mojito,boissons,neutre,Rien à signaler,Mojito (Espagne) : rien de tranché ce mois-ci.,,,,,,,,6,0.0003,0.0003
+ES,Espagne,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (Espagne) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+ES,Espagne,hibiscus,Hibiscus,boissons,agir,Agir maintenant,"Hibiscus (Espagne) : hausse en cours depuis 2026-03, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.638,2026-03,durable,0.638,à +6 mois,2,0.0001,0.0
+ES,Espagne,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Espagne) : rien de tranché ce mois-ci.,,,,,,,,17,0.001,0.0005
+ES,Espagne,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Espagne) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0003
+ES,Espagne,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (Espagne) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0005
+ES,Espagne,watermelon,Pastèque,boissons,agir,Agir maintenant,"Pastèque (Espagne) : hausse en cours depuis 2026-04, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.637,2026-04,durable,0.637,à +6 mois,6,0.0003,0.0006
+ES,Espagne,dulce_de_leche,Confiture de lait,sucre,neutre,Rien à signaler,Confiture de lait (Espagne) : rien de tranché ce mois-ci.,,,,,,,,29,0.0017,0.0013
+ES,Espagne,speculoos,Spéculoos,sucre,neutre,Rien à signaler,Spéculoos (Espagne) : rien de tranché ce mois-ci.,,,,,,,,17,0.001,0.0005
+ES,Espagne,miso,Miso,sale,neutre,Rien à signaler,Miso (Espagne) : rien de tranché ce mois-ci.,,,,2026-10,incertain,0.513,à l'alerte,3,0.0002,0.0
+ES,Espagne,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Espagne) : rien de tranché ce mois-ci.,,,,,,,,4,0.0002,0.0003
+ES,Espagne,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Espagne) : rien de tranché ce mois-ci.,,,,,,,,25,0.0014,0.0016
+ES,Espagne,honey,Miel,sucre,neutre,Rien à signaler,Miel (Espagne) : rien de tranché ce mois-ci.,,,,,,,,58,0.0033,0.0049
+ES,Espagne,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Espagne) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+ES,Espagne,coffee,Café,boissons,agir,Agir maintenant,"Café (Espagne) : hausse en cours depuis 2026-02, jugée durable (probabilité 60 %).",0.901,6 mois après l'alerte,0.599,2026-02,durable,0.599,à +6 mois,90,0.0051,0.0085
+ES,Espagne,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (Espagne) : rien de tranché ce mois-ci.,,,,,,,,5,0.0003,0.0001
+ES,Espagne,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (Espagne) : rien de tranché ce mois-ci.,,,,,,,,16,0.0009,0.0009
+ES,Espagne,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Espagne) : rien de tranché ce mois-ci.,,,,,,,,4,0.0002,0.0009
+ES,Espagne,pomegranate,Grenade,boissons,neutre,Rien à signaler,Grenade (Espagne) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0001
+ES,Espagne,basil,Basilic,sale,agir,Agir maintenant,"Basilic (Espagne) : hausse en cours depuis 2026-04, jugée durable (probabilité 66 %).",0.901,6 mois après l'alerte,0.66,2026-04,durable,0.66,à +6 mois,2,0.0001,0.0003
+ES,Espagne,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Espagne) : rien de tranché ce mois-ci.,,,,,,,,44,0.0025,0.002
+ES,Espagne,peanut_butter,Beurre de cacahuète,sucre,prudence,Prudence : buzz probable,"Beurre de cacahuète (Espagne) : hausse en cours depuis 2026-04, probablement passagère (probabilité d'être durable 32 %).",0.629,6 mois après l'alerte,0.68,2026-04,buzz,0.32,à +6 mois,9,0.0005,0.0004
+ES,Espagne,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Espagne) : rien de tranché ce mois-ci.,,,,,,,,441,0.0252,0.0283
+ES,Espagne,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Espagne) : rien de tranché ce mois-ci.,,,,,,,,15,0.0009,0.0009
+ES,Espagne,melon,Melon,boissons,neutre,Rien à signaler,Melon (Espagne) : rien de tranché ce mois-ci.,,,,2026-04,incertain,0.343,à +6 mois,9,0.0005,0.0007
+ES,Espagne,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Espagne) : rien de tranché ce mois-ci.,,,,,,,,10,0.0006,0.0008
+ES,Espagne,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Espagne) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+ES,Espagne,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Espagne) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0001
+ES,Espagne,black_sesame,Sésame noir,sale,agir,Agir maintenant,"Sésame noir (Espagne) : hausse en cours depuis 2025-11, jugée durable (probabilité 61 %).",0.901,6 mois après l'alerte,0.606,2025-11,durable,0.606,à +6 mois,0,0.0,0.0
+ES,Espagne,fig,Figue,sucre,agir,Agir maintenant,"Figue (Espagne) : hausse en cours depuis 2026-05, jugée durable (probabilité 62 %).",0.895,6 mois après l'alerte,0.624,2026-05,durable,0.624,à +3 mois,0,0.0,0.0
+ES,Espagne,chai,Chaï,boissons,surveiller,Surveiller,"Chaï (Espagne) : a décollé en BR (2026-07), un pays souvent en avance d'environ 2 mois.",0.161,12 mois,2.927,,,,,2,0.0001,0.0001
+ES,Espagne,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (Espagne) : rien de tranché ce mois-ci.,,,,,,,,24,0.0014,0.0015
+ES,Espagne,pistachio,Pistache,sucre,prudence,Prudence : buzz probable,"Pistache (Espagne) : hausse en cours depuis 2025-12, probablement passagère (probabilité d'être durable 24 %).",0.629,6 mois après l'alerte,0.759,2025-12,buzz,0.241,à +6 mois,17,0.001,0.0003
+ES,Espagne,mango,Mangue,boissons,neutre,Rien à signaler,Mangue (Espagne) : rien de tranché ce mois-ci.,,,,,,,,71,0.0041,0.006
+ES,Espagne,black_garlic,Ail noir,sale,neutre,Rien à signaler,Ail noir (Espagne) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+ES,Espagne,lavender,Lavande,sucre,agir,Agir maintenant,"Lavande (Espagne) : hausse en cours depuis 2026-03, jugée durable (probabilité 74 %).",0.901,6 mois après l'alerte,0.741,2026-03,durable,0.741,à +6 mois,0,0.0,0.0
+ES,Espagne,apricot,Abricot,boissons,neutre,Rien à signaler,Abricot (Espagne) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.363,à +6 mois,4,0.0002,0.0
+ES,Espagne,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Espagne) : rien de tranché ce mois-ci.,,,,,,,,8,0.0005,0.0009
+ES,Espagne,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Espagne) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0002
+ES,Espagne,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (Espagne) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0001
+ES,Espagne,sichuan_pepper,Poivre du Sichuan,sale,agir,Agir maintenant,"Poivre du Sichuan (Espagne) : hausse en cours depuis 2025-12, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.554,2025-12,durable,0.554,à +6 mois,,,
+ES,Espagne,sumac,Sumac,sale,prudence,Prudence : buzz probable,"Sumac (Espagne) : hausse en cours depuis 2026-03, probablement passagère (probabilité d'être durable 30 %).",0.629,6 mois après l'alerte,0.695,2026-03,buzz,0.305,à +6 mois,0,0.0,0.0
+ES,Espagne,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (Espagne) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.478,à l'alerte,8,0.0005,0.0002
+ES,Espagne,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Espagne) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+ES,Espagne,banana,Banane,boissons,neutre,Rien à signaler,Banane (Espagne) : rien de tranché ce mois-ci.,,,,,,,,19,0.0011,0.0011
+ES,Espagne,vanilla,Vanille,sucre,recul,En recul,Vanille (Espagne) : baisse sûre des recherches à 3 mois (-13 %).,0.948,3 mois,0.134,2025-12,incertain,0.333,à +6 mois,18,0.001,0.0015
+ES,Espagne,curry,Curry,sale,recul,En recul,Curry (Espagne) : baisse sûre des recherches à 3 mois (-15 %).,0.948,3 mois,0.152,2026-09,incertain,0.518,à l'alerte,40,0.0023,0.0019
+ES,Espagne,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (Espagne) : rien de tranché ce mois-ci.,,,,,,,,4,0.0002,0.0005
+ES,Espagne,almond,Amande,laitier,recul,En recul,Amande (Espagne) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.159,,,,,7,0.0004,0.0005
+ES,Espagne,salted_caramel,Caramel beurre salé,sucre,recul,En recul,Caramel beurre salé (Espagne) : baisse sûre des recherches à 3 mois (-18 %).,0.948,3 mois,0.179,,,,,8,0.0005,0.0006
+ES,Espagne,sea_buckthorn,Argousier,nutrition,recul,En recul,Argousier (Espagne) : baisse sûre des recherches à 3 mois (-18 %).,0.948,3 mois,0.184,,,,,,,
+ES,Espagne,marshmallow,Guimauve,sucre,recul,En recul,Guimauve (Espagne) : baisse sûre des recherches à 3 mois (-18 %).,0.948,3 mois,0.185,,,,,0,0.0,0.0002
+ES,Espagne,chili,Piment,sale,recul,En recul,Piment (Espagne) : baisse sûre des recherches à 3 mois (-21 %).,0.948,3 mois,0.208,,,,,31,0.0018,0.0015
+ES,Espagne,grapefruit,Pamplemousse,boissons,recul,En recul,Pamplemousse (Espagne) : baisse sûre des recherches à 3 mois (-23 %).,0.948,3 mois,0.228,,,,,11,0.0006,0.0008
+ES,Espagne,gochujang,Gochujang,sale,recul,En recul,"Gochujang (Espagne) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-24 %).",0.948,3 mois,0.243,2026-01,buzz,0.292,à +6 mois,1,0.0001,0.0
+ES,Espagne,bubble_tea,Bubble tea,boissons,recul,En recul,Bubble tea (Espagne) : baisse sûre des recherches à 3 mois (-26 %).,0.948,3 mois,0.256,,,,,1,0.0001,0.0002
+ES,Espagne,strawberry,Fraise,laitier,recul,En recul,"Fraise (Espagne) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-50 %).",0.983,3 mois,0.495,2025-12,buzz,0.233,à +6 mois,31,0.0018,0.0016
+IT,Italie,blueberry,Myrtille,laitier,agir,Agir maintenant,"Myrtille (Italie) : hausse en cours depuis 2026-02, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.76,2026-02,durable,0.76,à +6 mois,3,0.0002,0.0003
+IT,Italie,coconut,Noix de coco,sucre,agir,Agir maintenant,"Noix de coco (Italie) : hausse en cours depuis 2026-03, jugée durable (probabilité 83 %).",0.901,6 mois après l'alerte,0.83,2026-03,durable,0.83,à +6 mois,21,0.0014,0.0019
+IT,Italie,ube,Ube,boissons,agir,Agir maintenant,"Ube (Italie) : hausse en cours depuis 2025-12, jugée durable (probabilité 79 %).",0.901,6 mois après l'alerte,0.793,2025-12,durable,0.793,à +6 mois,0,0.0,0.0
+IT,Italie,kiwi,Kiwi,boissons,surveiller,Surveiller,Kiwi (Italie) : hausse sûre à 3 mois (+43 %) ; pas encore de verdict de durée.,0.948,3 mois,0.428,,,,,7,0.0004,0.0005
+IT,Italie,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (Italie) : rien de tranché ce mois-ci.,,,,2026-07,incertain,0.564,à +3 mois,6,0.0004,0.0003
+IT,Italie,rosemary,Romarin,sale,agir,Agir maintenant,"Romarin (Italie) : hausse en cours depuis 2026-04, jugée durable (probabilité 75 %).",0.901,6 mois après l'alerte,0.751,2026-04,durable,0.751,à +6 mois,0,0.0,0.0
+IT,Italie,basil,Basilic,sale,agir,Agir maintenant,"Basilic (Italie) : hausse en cours depuis 2026-04, jugée durable (probabilité 77 %).",0.901,6 mois après l'alerte,0.774,2026-04,durable,0.774,à +6 mois,2,0.0001,0.0006
+IT,Italie,watermelon,Pastèque,boissons,agir,Agir maintenant,"Pastèque (Italie) : hausse en cours depuis 2026-06, jugée durable (probabilité 90 %).",0.895,6 mois après l'alerte,0.905,2026-06,durable,0.905,à +3 mois,2,0.0001,0.0003
+IT,Italie,pomegranate,Grenade,boissons,surveiller,Surveiller,Grenade (Italie) : hausse sûre à 3 mois (+21 %) ; pas encore de verdict de durée.,0.948,3 mois,0.207,,,,,1,0.0001,0.0002
+IT,Italie,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Italie) : rien de tranché ce mois-ci.,,,,,,,,4,0.0003,0.0002
+IT,Italie,lemon,Citron,boissons,surveiller,Surveiller,Citron (Italie) : hausse sûre à 3 mois (+16 %) ; pas encore de verdict de durée.,0.948,3 mois,0.155,,,,,21,0.0014,0.0027
+IT,Italie,banana,Banane,boissons,agir,Agir maintenant,"Banane (Italie) : hausse en cours depuis 2025-11, jugée durable (probabilité 59 %).",0.901,6 mois après l'alerte,0.592,2025-11,durable,0.592,à +6 mois,29,0.0019,0.0026
+IT,Italie,cucumber,Concombre,sale,agir,Agir maintenant,"Concombre (Italie) : hausse en cours depuis 2026-04, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.757,2026-04,durable,0.757,à +6 mois,3,0.0002,0.0
+IT,Italie,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+IT,Italie,peach,Pêche,boissons,agir,Agir maintenant,"Pêche (Italie) : hausse en cours depuis 2026-07, jugée durable (probabilité 82 %).",0.895,6 mois après l'alerte,0.824,2026-07,durable,0.824,à +3 mois,7,0.0004,0.0011
+IT,Italie,mango,Mangue,boissons,neutre,Rien à signaler,Mangue (Italie) : rien de tranché ce mois-ci.,,,,2026-04,incertain,0.348,à +6 mois,44,0.0029,0.0026
+IT,Italie,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Italie) : rien de tranché ce mois-ci.,,,,,,,,14,0.0009,0.0018
+IT,Italie,coffee,Café,boissons,neutre,Rien à signaler,Café (Italie) : rien de tranché ce mois-ci.,,,,,,,,5,0.0003,0.0019
+IT,Italie,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+IT,Italie,cherry,Cerise,boissons,agir,Agir maintenant,"Cerise (Italie) : hausse en cours depuis 2026-05, jugée durable (probabilité 75 %).",0.895,6 mois après l'alerte,0.753,2026-05,durable,0.753,à +3 mois,4,0.0003,0.0011
+IT,Italie,jasmine,Jasmin,boissons,agir,Agir maintenant,"Jasmin (Italie) : hausse en cours depuis 2026-03, jugée durable (probabilité 77 %).",0.901,6 mois après l'alerte,0.769,2026-03,durable,0.769,à +6 mois,2,0.0001,0.0004
+IT,Italie,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Italie) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0001
+IT,Italie,speculoos,Spéculoos,sucre,neutre,Rien à signaler,Spéculoos (Italie) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0
+IT,Italie,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Italie) : rien de tranché ce mois-ci.,,,,,,,,11,0.0007,0.0015
+IT,Italie,honey,Miel,sucre,neutre,Rien à signaler,Miel (Italie) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0006
+IT,Italie,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Italie) : rien de tranché ce mois-ci.,,,,,,,,12,0.0008,0.0008
+IT,Italie,apricot,Abricot,boissons,agir,Agir maintenant,"Abricot (Italie) : hausse en cours depuis 2026-06, jugée durable (probabilité 93 %).",0.895,6 mois après l'alerte,0.934,2026-06,durable,0.934,à +3 mois,0,0.0,0.0001
+IT,Italie,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+IT,Italie,tiramisu,Tiramisu,laitier,neutre,Rien à signaler,Tiramisu (Italie) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0011
+IT,Italie,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Italie) : rien de tranché ce mois-ci.,,,,,,,,8,0.0005,0.0002
+IT,Italie,acai,Açaï,nutrition,neutre,Rien à signaler,Açaï (Italie) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0001
+IT,Italie,saffron,Safran,sale,neutre,Rien à signaler,Safran (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+IT,Italie,guava,Goyave,boissons,prudence,Prudence : buzz probable,"Goyave (Italie) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 20 %).",0.629,6 mois après l'alerte,0.8,2026-02,buzz,0.2,à +6 mois,6,0.0004,0.0002
+IT,Italie,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+IT,Italie,dragon_fruit,Pitaya,boissons,agir,Agir maintenant,"Pitaya (Italie) : hausse en cours depuis 2026-02, jugée durable (probabilité 65 %).",0.901,6 mois après l'alerte,0.654,2026-02,durable,0.654,à +6 mois,0,0.0,0.0
+IT,Italie,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Italie) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.001
+IT,Italie,fig,Figue,sucre,agir,Agir maintenant,"Figue (Italie) : hausse en cours depuis 2026-06, jugée durable (probabilité 66 %).",0.895,6 mois après l'alerte,0.655,2026-06,durable,0.655,à +3 mois,1,0.0001,0.0002
+IT,Italie,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Italie) : rien de tranché ce mois-ci.,,,,,,,,71,0.0046,0.0101
+IT,Italie,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Italie) : rien de tranché ce mois-ci.,,,,,,,,12,0.0008,0.0007
+IT,Italie,salted_caramel,Caramel beurre salé,sucre,neutre,Rien à signaler,Caramel beurre salé (Italie) : rien de tranché ce mois-ci.,,,,,,,,3,0.0002,0.0003
+IT,Italie,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (Italie) : hausse en cours depuis 2026-02, jugée durable (probabilité 70 %).",0.901,6 mois après l'alerte,0.705,2026-02,durable,0.705,à +6 mois,14,0.0009,0.0005
+IT,Italie,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Italie) : rien de tranché ce mois-ci.,,,,,,,,,,
+IT,Italie,pistachio,Pistache,sucre,neutre,Rien à signaler,Pistache (Italie) : rien de tranché ce mois-ci.,,,,,,,,6,0.0004,0.0011
+IT,Italie,lavender,Lavande,sucre,agir,Agir maintenant,"Lavande (Italie) : hausse en cours depuis 2026-03, jugée durable (probabilité 63 %).",0.901,6 mois après l'alerte,0.63,2026-03,durable,0.63,à +6 mois,0,0.0,0.0
+IT,Italie,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Italie) : rien de tranché ce mois-ci.,,,,,,,,5,0.0003,0.0021
+IT,Italie,rose,Rose,boissons,neutre,Rien à signaler,Rose (Italie) : rien de tranché ce mois-ci.,,,,,,,,9,0.0006,0.0003
+IT,Italie,blackcurrant,Cassis,boissons,agir,Agir maintenant,"Cassis (Italie) : hausse en cours depuis 2026-04, jugée durable (probabilité 56 %).",0.901,6 mois après l'alerte,0.56,2026-04,durable,0.56,à +6 mois,1,0.0001,0.0006
+IT,Italie,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (Italie) : rien de tranché ce mois-ci.,,,,,,,,19,0.0012,0.0017
+IT,Italie,chili,Piment,sale,neutre,Rien à signaler,Piment (Italie) : rien de tranché ce mois-ci.,,,,,,,,26,0.0017,0.0019
+IT,Italie,sea_buckthorn,Argousier,nutrition,neutre,Rien à signaler,Argousier (Italie) : rien de tranché ce mois-ci.,,,,,,,,,,
+IT,Italie,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+IT,Italie,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Italie) : rien de tranché ce mois-ci.,,,,,,,,13,0.0008,0.0016
+IT,Italie,grapefruit,Pamplemousse,boissons,recul,En recul,Pamplemousse (Italie) : baisse sûre des recherches à 3 mois (-11 %).,0.948,3 mois,0.113,,,,,1,0.0001,0.0002
+IT,Italie,cranberry,Canneberge,boissons,recul,En recul,Canneberge (Italie) : baisse sûre des recherches à 3 mois (-12 %).,0.948,3 mois,0.117,,,,,0,0.0,0.0002
+IT,Italie,thyme,Thym,sale,neutre,Rien à signaler,Thym (Italie) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.334,à +6 mois,3,0.0002,0.0
+IT,Italie,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0002
+IT,Italie,curry,Curry,sale,prudence,Prudence : buzz probable,"Curry (Italie) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 12 %).",0.629,6 mois après l'alerte,0.881,2026-02,buzz,0.119,à +6 mois,15,0.001,0.0013
+IT,Italie,melon,Melon,boissons,recul,En recul,Melon (Italie) : baisse sûre des recherches à 3 mois (-21 %).,0.948,3 mois,0.213,,,,,4,0.0003,0.0
+IT,Italie,pickle,Cornichon,sale,recul,En recul,Cornichon (Italie) : baisse sûre des recherches à 3 mois (-23 %).,0.948,3 mois,0.228,2026-06,incertain,0.413,à +3 mois,7,0.0004,0.0001
+IT,Italie,almond,Amande,laitier,neutre,Rien à signaler,Amande (Italie) : rien de tranché ce mois-ci.,,,,,,,,6,0.0004,0.0004
+IT,Italie,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Italie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+IT,Italie,marshmallow,Guimauve,sucre,recul,En recul,"Guimauve (Italie) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-26 %).",0.948,3 mois,0.264,2025-11,buzz,0.283,à +6 mois,5,0.0003,0.0
+CH,Suisse,acai,Açaï,nutrition,agir,Agir maintenant,"Açaï (Suisse) : hausse en cours depuis 2026-03, jugée durable (probabilité 89 %).",0.901,6 mois après l'alerte,0.887,2026-03,durable,0.887,à +6 mois,2,0.0003,0.0
+CH,Suisse,ube,Ube,boissons,agir,Agir maintenant,"Ube (Suisse) : hausse en cours depuis 2026-03, jugée durable (probabilité 60 %).",0.901,6 mois après l'alerte,0.598,2026-03,durable,0.598,à +6 mois,1,0.0001,0.0002
+CH,Suisse,coconut,Noix de coco,sucre,surveiller,Surveiller,Noix de coco (Suisse) : hausse très sûre à 3 mois (+53 %) ; pas encore de verdict de durée.,0.983,3 mois,0.53,2026-10,incertain,0.239,à l'alerte,22,0.0031,0.0057
+CH,Suisse,blueberry,Myrtille,laitier,agir,Agir maintenant,"Myrtille (Suisse) : hausse en cours depuis 2026-02, jugée durable (probabilité 84 %).",0.901,6 mois après l'alerte,0.84,2026-02,durable,0.84,à +6 mois,5,0.0007,0.0017
+CH,Suisse,cinnamon,Cannelle,sucre,surveiller,Surveiller,Cannelle (Suisse) : hausse sûre à 3 mois (+21 %) ; pas encore de verdict de durée.,0.948,3 mois,0.207,,,,,19,0.0027,0.0017
+CH,Suisse,pear,Poire,boissons,neutre,Rien à signaler,Poire (Suisse) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.472,à l'alerte,3,0.0004,0.0005
+CH,Suisse,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (Suisse) : hausse en cours depuis 2026-01, jugée durable (probabilité 84 %).",0.901,6 mois après l'alerte,0.839,2026-01,durable,0.839,à +6 mois,10,0.0014,0.001
+CH,Suisse,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+CH,Suisse,pumpkin_spice,Pumpkin spice,sucre,agir,Agir maintenant,"Pumpkin spice (Suisse) : hausse en cours depuis 2025-12, jugée durable (probabilité 81 %).",0.901,6 mois après l'alerte,0.812,2025-12,durable,0.812,à +6 mois,2,0.0003,0.0002
+CH,Suisse,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Suisse) : rien de tranché ce mois-ci.,,,,,,,,4,0.0006,0.0003
+CH,Suisse,cucumber,Concombre,sale,surveiller,Surveiller,Concombre (Suisse) : hausse sûre à 3 mois (+14 %) ; pas encore de verdict de durée.,0.948,3 mois,0.138,,,,,0,0.0,0.0
+CH,Suisse,cherry,Cerise,boissons,agir,Agir maintenant,"Cerise (Suisse) : hausse en cours depuis 2026-06, jugée durable (probabilité 80 %).",0.895,6 mois après l'alerte,0.795,2026-06,durable,0.795,à +3 mois,10,0.0014,0.0027
+CH,Suisse,shiso,Shiso,laitier,agir,Agir maintenant,"Shiso (Suisse) : hausse en cours depuis 2026-07, jugée durable (probabilité 68 %).",0.895,6 mois après l'alerte,0.685,2026-07,durable,0.685,à +3 mois,,,
+CH,Suisse,jasmine,Jasmin,boissons,agir,Agir maintenant,"Jasmin (Suisse) : hausse en cours depuis 2026-04, jugée durable (probabilité 82 %).",0.901,6 mois après l'alerte,0.825,2026-04,durable,0.825,à +6 mois,5,0.0007,0.0002
+CH,Suisse,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Suisse) : rien de tranché ce mois-ci.,,,,,,,,20,0.0028,0.0022
+CH,Suisse,thyme,Thym,sale,neutre,Rien à signaler,Thym (Suisse) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.511,à +6 mois,1,0.0001,0.0007
+CH,Suisse,fig,Figue,sucre,neutre,Rien à signaler,Figue (Suisse) : rien de tranché ce mois-ci.,,,,2026-05,incertain,0.536,à +3 mois,1,0.0001,0.0
+CH,Suisse,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Suisse) : rien de tranché ce mois-ci.,,,,,,,,106,0.0148,0.0144
+CH,Suisse,calamansi,Calamansi,boissons,neutre,Rien à signaler,Calamansi (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+CH,Suisse,lemongrass,Citronnelle,sale,neutre,Rien à signaler,Citronnelle (Suisse) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.0003
+CH,Suisse,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (Suisse) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.454,à +6 mois,0,0.0,0.0002
+CH,Suisse,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0002
+CH,Suisse,sichuan_pepper,Poivre du Sichuan,sale,neutre,Rien à signaler,Poivre du Sichuan (Suisse) : rien de tranché ce mois-ci.,,,,,,,,,,
+CH,Suisse,maple,Érable,boissons,neutre,Rien à signaler,Érable (Suisse) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.0005
+CH,Suisse,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0002
+CH,Suisse,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Suisse) : rien de tranché ce mois-ci.,,,,,,,,10,0.0014,0.0005
+CH,Suisse,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Suisse) : rien de tranché ce mois-ci.,,,,,,,,21,0.0029,0.004
+CH,Suisse,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+CH,Suisse,honey,Miel,sucre,neutre,Rien à signaler,Miel (Suisse) : rien de tranché ce mois-ci.,,,,,,,,18,0.0025,0.0019
+CH,Suisse,gochujang,Gochujang,sale,agir,Agir maintenant,"Gochujang (Suisse) : hausse en cours depuis 2026-01, jugée durable (probabilité 70 %).",0.901,6 mois après l'alerte,0.705,2026-01,durable,0.705,à +6 mois,0,0.0,0.0
+CH,Suisse,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0002
+CH,Suisse,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+CH,Suisse,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Suisse) : rien de tranché ce mois-ci.,,,,,,,,3,0.0004,0.001
+CH,Suisse,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Suisse) : rien de tranché ce mois-ci.,,,,,,,,3,0.0004,0.0
+CH,Suisse,vanilla,Vanille,sucre,agir,Agir maintenant,"Vanille (Suisse) : hausse en cours depuis 2025-12, jugée durable (probabilité 62 %).",0.901,6 mois après l'alerte,0.619,2025-12,durable,0.619,à +6 mois,60,0.0084,0.0096
+CH,Suisse,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0002
+CH,Suisse,saffron,Safran,sale,neutre,Rien à signaler,Safran (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0002
+CH,Suisse,tiramisu,Tiramisu,laitier,neutre,Rien à signaler,Tiramisu (Suisse) : rien de tranché ce mois-ci.,,,,,,,,6,0.0008,0.0003
+CH,Suisse,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Suisse) : rien de tranché ce mois-ci.,,,,,,,,6,0.0008,0.0007
+CH,Suisse,curry,Curry,sale,neutre,Rien à signaler,Curry (Suisse) : rien de tranché ce mois-ci.,,,,,,,,34,0.0047,0.005
+CH,Suisse,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Suisse) : rien de tranché ce mois-ci.,,,,,,,,9,0.0013,0.0024
+CH,Suisse,coffee,Café,boissons,prudence,Prudence : buzz probable,"Café (Suisse) : hausse en cours depuis 2026-01, probablement passagère (probabilité d'être durable 31 %).",0.629,6 mois après l'alerte,0.689,2026-01,buzz,0.311,à +6 mois,31,0.0043,0.0039
+CH,Suisse,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Suisse) : rien de tranché ce mois-ci.,,,,,,,,12,0.0017,0.0022
+CH,Suisse,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Suisse) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.0
+CH,Suisse,chai,Chaï,boissons,surveiller,Surveiller,"Chaï (Suisse) : a décollé en BR (2026-07), un pays souvent en avance d'environ 1 mois.",0.161,12 mois,2.439,,,,,3,0.0004,0.0002
+CH,Suisse,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (Suisse) : rien de tranché ce mois-ci.,,,,,,,,23,0.0032,0.0012
+CH,Suisse,pomegranate,Grenade,boissons,neutre,Rien à signaler,Grenade (Suisse) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.0005
+CH,Suisse,guava,Goyave,boissons,prudence,Prudence : buzz probable,"Goyave (Suisse) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 17 %).",0.629,6 mois après l'alerte,0.834,2026-02,buzz,0.166,à +6 mois,0,0.0,0.0003
+CH,Suisse,pistachio,Pistache,sucre,neutre,Rien à signaler,Pistache (Suisse) : rien de tranché ce mois-ci.,,,,,,,,8,0.0011,0.003
+CH,Suisse,sea_buckthorn,Argousier,nutrition,neutre,Rien à signaler,Argousier (Suisse) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.404,à +6 mois,0,0.0,0.0
+CH,Suisse,hibiscus,Hibiscus,boissons,neutre,Rien à signaler,Hibiscus (Suisse) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.0002
+CH,Suisse,speculoos,Spéculoos,sucre,surveiller,Surveiller,"Spéculoos (Suisse) : a décollé en GB (2026-05), un pays souvent en avance d'environ 1 mois.",0.103,12 mois,1.561,,,,,2,0.0003,0.0008
+CH,Suisse,apricot,Abricot,boissons,neutre,Rien à signaler,Abricot (Suisse) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.001
+CH,Suisse,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Suisse) : rien de tranché ce mois-ci.,,,,,,,,6,0.0008,0.0005
+CH,Suisse,melon,Melon,boissons,neutre,Rien à signaler,Melon (Suisse) : rien de tranché ce mois-ci.,,,,,,,,3,0.0004,0.0005
+CH,Suisse,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Suisse) : rien de tranché ce mois-ci.,,,,,,,,19,0.0027,0.004
+CH,Suisse,miso,Miso,sale,neutre,Rien à signaler,Miso (Suisse) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.456,à +6 mois,4,0.0006,0.0003
+CH,Suisse,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0003
+CH,Suisse,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Suisse) : rien de tranché ce mois-ci.,,,,,,,,17,0.0024,0.0035
+CH,Suisse,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Suisse) : rien de tranché ce mois-ci.,,,,,,,,12,0.0017,0.0013
+CH,Suisse,mango,Mangue,boissons,neutre,Rien à signaler,Mangue (Suisse) : rien de tranché ce mois-ci.,,,,,,,,48,0.0067,0.0042
+CH,Suisse,salted_caramel,Caramel beurre salé,sucre,neutre,Rien à signaler,Caramel beurre salé (Suisse) : rien de tranché ce mois-ci.,,,,,,,,8,0.0011,0.0008
+CH,Suisse,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0005
+CH,Suisse,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (Suisse) : rien de tranché ce mois-ci.,,,,,,,,3,0.0004,0.0003
+CH,Suisse,harissa,Harissa,sale,neutre,Rien à signaler,Harissa (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0002
+CH,Suisse,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+CH,Suisse,almond,Amande,laitier,neutre,Rien à signaler,Amande (Suisse) : rien de tranché ce mois-ci.,,,,,,,,11,0.0015,0.002
+CH,Suisse,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0003
+CH,Suisse,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (Suisse) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+CH,Suisse,sumac,Sumac,sale,agir,Agir maintenant,"Sumac (Suisse) : hausse en cours depuis 2026-02, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.645,2026-02,durable,0.645,à +6 mois,0,0.0,0.0002
+CH,Suisse,truffle,Truffe,sucre,recul,En recul,Truffe (Suisse) : baisse sûre des recherches à 3 mois (-12 %).,0.948,3 mois,0.124,,,,,3,0.0004,0.0003
+CH,Suisse,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Suisse) : rien de tranché ce mois-ci.,,,,,,,,26,0.0036,0.0022
+CH,Suisse,kimchi,Kimchi,sale,recul,En recul,Kimchi (Suisse) : baisse sûre des recherches à 3 mois (-13 %).,0.948,3 mois,0.13,,,,,3,0.0004,0.0002
+CH,Suisse,tamarind,Tamarin,sale,recul,En recul,Tamarin (Suisse) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.162,,,,,1,0.0001,0.0
+CH,Suisse,banana,Banane,boissons,recul,En recul,"Banane (Suisse) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-19 %).",0.948,3 mois,0.193,2026-03,buzz,0.236,à +6 mois,20,0.0028,0.003
+CH,Suisse,chili,Piment,sale,recul,En recul,Piment (Suisse) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.194,,,,,23,0.0032,0.0035
+CH,Suisse,cranberry,Canneberge,boissons,recul,En recul,Canneberge (Suisse) : baisse sûre des recherches à 3 mois (-24 %).,0.948,3 mois,0.239,,,,,7,0.001,0.001
+CH,Suisse,bubble_tea,Bubble tea,boissons,recul,En recul,"Bubble tea (Suisse) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-26 %).",0.948,3 mois,0.262,2026-03,buzz,0.309,à +6 mois,0,0.0,0.0
+CH,Suisse,strawberry,Fraise,laitier,recul,En recul,Fraise (Suisse) : baisse sûre des recherches à 3 mois (-29 %).,0.948,3 mois,0.294,2026-02,incertain,0.325,à +6 mois,33,0.0046,0.0044
+CH,Suisse,cardamom,Cardamome,sale,neutre,Rien à signaler,Cardamome (Suisse) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+US,États-Unis,pickle,Cornichon,sale,surveiller,Surveiller,Cornichon (États-Unis) : hausse très sûre à 3 mois (+50 %) ; pas encore de verdict de durée.,0.983,3 mois,0.504,2026-06,incertain,0.593,à +3 mois,341,0.0019,0.0018
+US,États-Unis,ube,Ube,boissons,prudence,Prudence : buzz probable,"Ube (États-Unis) : hausse en cours depuis 2026-03, probablement passagère (probabilité d'être durable 31 %).",0.629,6 mois après l'alerte,0.691,2026-03,buzz,0.309,à +6 mois,80,0.0004,0.0003
+US,États-Unis,cheesecake,Cheesecake,sucre,agir,Agir maintenant,"Cheesecake (États-Unis) : hausse en cours depuis 2026-02, jugée durable (probabilité 82 %).",0.901,6 mois après l'alerte,0.815,2026-02,durable,0.815,à +6 mois,364,0.0021,0.0024
+US,États-Unis,kiwi,Kiwi,boissons,surveiller,Surveiller,Kiwi (États-Unis) : hausse sûre à 3 mois (+18 %) ; pas encore de verdict de durée.,0.948,3 mois,0.179,,,,,195,0.0011,0.0008
+US,États-Unis,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,82,0.0005,0.0004
+US,États-Unis,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,1142,0.0065,0.0069
+US,États-Unis,dill,Aneth,sale,surveiller,Surveiller,Aneth (États-Unis) : hausse sûre à 3 mois (+14 %) ; pas encore de verdict de durée.,0.948,3 mois,0.14,,,,,417,0.0024,0.0019
+US,États-Unis,jasmine,Jasmin,boissons,agir,Agir maintenant,"Jasmin (États-Unis) : hausse en cours depuis 2026-02, jugée durable (probabilité 65 %).",0.901,6 mois après l'alerte,0.651,2026-02,durable,0.651,à +6 mois,209,0.0012,0.001
+US,États-Unis,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,135,0.0008,0.001
+US,États-Unis,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,170,0.001,0.0012
+US,États-Unis,lime,Citron vert,boissons,agir,Agir maintenant,"Citron vert (États-Unis) : hausse en cours depuis 2026-04, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.547,2026-04,durable,0.547,à +6 mois,951,0.0054,0.0062
+US,États-Unis,basil,Basilic,sale,surveiller,Surveiller,Basilic (États-Unis) : hausse sûre à 3 mois (+12 %) ; pas encore de verdict de durée.,0.948,3 mois,0.116,,,,,418,0.0024,0.0026
+US,États-Unis,barbecue,Barbecue,sale,surveiller,Surveiller,Barbecue (États-Unis) : hausse sûre à 3 mois (+11 %) ; pas encore de verdict de durée.,0.948,3 mois,0.111,,,,,1423,0.0081,0.0106
+US,États-Unis,maple,Érable,boissons,neutre,Rien à signaler,Érable (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,818,0.0046,0.0043
+US,États-Unis,lemon,Citron,boissons,surveiller,Surveiller,Citron (États-Unis) : hausse sûre à 3 mois (+10 %) ; pas encore de verdict de durée.,0.948,3 mois,0.096,,,,,1657,0.0094,0.0091
+US,États-Unis,jalapeno,Jalapeño,sale,surveiller,Surveiller,Jalapeño (États-Unis) : hausse sûre à 3 mois (+10 %) ; pas encore de verdict de durée.,0.948,3 mois,0.095,2026-08,incertain,0.382,à l'alerte,719,0.0041,0.0053
+US,États-Unis,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,431,0.0024,0.0029
+US,États-Unis,chai,Chaï,boissons,neutre,Rien à signaler,Chaï (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,141,0.0008,0.0016
+US,États-Unis,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,103,0.0006,0.0004
+US,États-Unis,mango,Mangue,boissons,surveiller,Surveiller,Mangue (États-Unis) : hausse sûre à 3 mois (+8 %) ; pas encore de verdict de durée.,0.948,3 mois,0.083,,,,,1520,0.0086,0.0078
+US,États-Unis,hot_honey,Miel piquant,sucre,agir,Agir maintenant,"Miel piquant (États-Unis) : hausse en cours depuis 2026-01, jugée durable (probabilité 82 %).",0.901,6 mois après l'alerte,0.82,2026-01,durable,0.82,à +6 mois,304,0.0017,0.0012
+US,États-Unis,salted_caramel,Caramel beurre salé,sucre,surveiller,Surveiller,"Caramel beurre salé (États-Unis) : hausse sûre à 3 mois (+8 %) ; hausse jugée buzz probable, à confirmer.",0.948,3 mois,0.076,2026-05,buzz,0.285,à +3 mois,395,0.0022,0.0023
+US,États-Unis,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,1554,0.0088,0.009
+US,États-Unis,pumpkin_spice,Pumpkin spice,sucre,neutre,Rien à signaler,Pumpkin spice (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,208,0.0012,0.0013
+US,États-Unis,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (États-Unis) : rien de tranché ce mois-ci.,,,,2026-05,incertain,0.495,à +3 mois,3,0.0,0.0001
+US,États-Unis,salt_vinegar,Sel et vinaigre,sale,neutre,Rien à signaler,Sel et vinaigre (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,27,0.0001,0.0001
+US,États-Unis,nori,Nori,sale,neutre,Rien à signaler,Nori (États-Unis) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.446,à l'alerte,300,0.0017,0.0012
+US,États-Unis,hibiscus,Hibiscus,boissons,agir,Agir maintenant,"Hibiscus (États-Unis) : hausse en cours depuis 2026-03, jugée durable (probabilité 65 %).",0.901,6 mois après l'alerte,0.652,2026-03,durable,0.652,à +6 mois,71,0.0004,0.0004
+US,États-Unis,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,212,0.0012,0.0012
+US,États-Unis,coffee,Café,boissons,neutre,Rien à signaler,Café (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,1436,0.0082,0.0101
+US,États-Unis,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,147,0.0008,0.0009
+US,États-Unis,blueberry,Myrtille,laitier,surveiller,Surveiller,"Myrtille (États-Unis) : a décollé en IT (2026-07), un pays souvent en avance d'environ 6 mois.",0.053,12 mois,2.304,,,,,887,0.005,0.0059
+US,États-Unis,vanilla,Vanille,sucre,agir,Agir maintenant,"Vanille (États-Unis) : hausse en cours depuis 2026-01, jugée durable (probabilité 63 %).",0.901,6 mois après l'alerte,0.634,2026-01,durable,0.634,à +6 mois,2059,0.0117,0.0131
+US,États-Unis,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,814,0.0046,0.0046
+US,États-Unis,almond,Amande,laitier,neutre,Rien à signaler,Amande (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,799,0.0045,0.0046
+US,États-Unis,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,956,0.0054,0.0067
+US,États-Unis,thyme,Thym,sale,neutre,Rien à signaler,Thym (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,40,0.0002,0.0002
+US,États-Unis,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,101,0.0006,0.0006
+US,États-Unis,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (États-Unis) : hausse en cours depuis 2026-02, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.764,2026-02,durable,0.764,à +6 mois,345,0.002,0.0013
+US,États-Unis,banana,Banane,boissons,neutre,Rien à signaler,Banane (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,895,0.0051,0.0065
+US,États-Unis,matcha,Matcha,boissons,agir,Agir maintenant,"Matcha (États-Unis) : hausse en cours depuis 2026-03, jugée durable (probabilité 83 %).",0.901,6 mois après l'alerte,0.83,2026-03,durable,0.83,à +6 mois,458,0.0026,0.0014
+US,États-Unis,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,959,0.0054,0.0074
+US,États-Unis,black_sesame,Sésame noir,sale,agir,Agir maintenant,"Sésame noir (États-Unis) : hausse en cours depuis 2026-02, jugée durable (probabilité 73 %).",0.901,6 mois après l'alerte,0.728,2026-02,durable,0.728,à +6 mois,74,0.0004,0.0003
+US,États-Unis,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,217,0.0012,0.0013
+US,États-Unis,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,370,0.0021,0.0021
+US,États-Unis,saffron,Safran,sale,neutre,Rien à signaler,Safran (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,17,0.0001,0.0001
+US,États-Unis,pear,Poire,boissons,neutre,Rien à signaler,Poire (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,148,0.0008,0.0009
+US,États-Unis,fig,Figue,sucre,neutre,Rien à signaler,Figue (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,108,0.0006,0.0006
+US,États-Unis,dulce_de_leche,Confiture de lait,sucre,neutre,Rien à signaler,Confiture de lait (États-Unis) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.371,à +6 mois,61,0.0003,0.0004
+US,États-Unis,miso,Miso,sale,neutre,Rien à signaler,Miso (États-Unis) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.392,à +6 mois,142,0.0008,0.0007
+US,États-Unis,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,7485,0.0425,0.0448
+US,États-Unis,guava,Goyave,boissons,agir,Agir maintenant,"Goyave (États-Unis) : hausse en cours depuis 2026-01, jugée durable (probabilité 71 %).",0.901,6 mois après l'alerte,0.708,2026-01,durable,0.708,à +6 mois,180,0.001,0.0008
+US,États-Unis,pistachio,Pistache,sucre,agir,Agir maintenant,"Pistache (États-Unis) : hausse en cours depuis 2026-01, jugée durable (probabilité 58 %).",0.901,6 mois après l'alerte,0.582,2026-01,durable,0.582,à +6 mois,499,0.0028,0.0016
+US,États-Unis,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,36,0.0002,0.0001
+US,États-Unis,kimchi,Kimchi,sale,agir,Agir maintenant,"Kimchi (États-Unis) : hausse en cours depuis 2026-01, jugée durable (probabilité 82 %).",0.901,6 mois après l'alerte,0.819,2026-01,durable,0.819,à +6 mois,239,0.0014,0.0009
+US,États-Unis,harissa,Harissa,sale,neutre,Rien à signaler,Harissa (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,56,0.0003,0.0002
+US,États-Unis,strawberry,Fraise,laitier,neutre,Rien à signaler,Fraise (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,2473,0.0141,0.0158
+US,États-Unis,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,307,0.0018,0.0016
+US,États-Unis,praline,Praliné,sucre,neutre,Rien à signaler,Praliné (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,61,0.0003,0.0003
+US,États-Unis,honey,Miel,sucre,neutre,Rien à signaler,Miel (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,2371,0.0135,0.0127
+US,États-Unis,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,73,0.0004,0.0004
+US,États-Unis,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,777,0.0044,0.0056
+US,États-Unis,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,15,0.0001,0.0001
+US,États-Unis,melon,Melon,boissons,neutre,Rien à signaler,Melon (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,101,0.0006,0.0004
+US,États-Unis,watermelon,Pastèque,boissons,neutre,Rien à signaler,Pastèque (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,472,0.0027,0.0025
+US,États-Unis,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,57,0.0003,0.0002
+US,États-Unis,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,1588,0.009,0.0101
+US,États-Unis,bubble_tea,Bubble tea,boissons,neutre,Rien à signaler,Bubble tea (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,54,0.0003,0.0004
+US,États-Unis,black_pepper,Poivre noir,sale,recul,En recul,Poivre noir (États-Unis) : baisse sûre des recherches à 3 mois (-13 %).,0.948,3 mois,0.129,,,,,180,0.001,0.0009
+US,États-Unis,curry,Curry,sale,neutre,Rien à signaler,Curry (États-Unis) : rien de tranché ce mois-ci.,,,,2026-01,incertain,0.324,à +6 mois,375,0.0021,0.0018
+US,États-Unis,apricot,Abricot,boissons,recul,En recul,Abricot (États-Unis) : baisse sûre des recherches à 3 mois (-18 %).,0.948,3 mois,0.181,2026-01,incertain,0.333,à +6 mois,113,0.0006,0.0004
+US,États-Unis,chili,Piment,sale,recul,En recul,Piment (États-Unis) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.188,,,,,1271,0.0072,0.0098
+US,États-Unis,rose,Rose,boissons,recul,En recul,Rose (États-Unis) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.188,,,,,170,0.001,0.0007
+US,États-Unis,acai,Açaï,nutrition,neutre,Rien à signaler,Açaï (États-Unis) : rien de tranché ce mois-ci.,,,,,,,,117,0.0007,0.0007
+CA,Canada,ube,Ube,boissons,surveiller,Surveiller,Ube (Canada) : hausse sûre à 3 mois (+48 %) ; pas encore de verdict de durée.,0.948,3 mois,0.483,2026-03,incertain,0.337,à +6 mois,14,0.0007,0.0003
+CA,Canada,maple,Érable,boissons,surveiller,Surveiller,Érable (Canada) : hausse sûre à 3 mois (+26 %) ; pas encore de verdict de durée.,0.948,3 mois,0.26,2026-10,incertain,0.541,à l'alerte,201,0.0103,0.0103
+CA,Canada,hojicha,Hojicha,boissons,surveiller,Surveiller,Hojicha (Canada) : hausse sûre à 3 mois (+21 %) ; pas encore de verdict de durée.,0.948,3 mois,0.209,,,,,1,0.0001,0.0001
+CA,Canada,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (Canada) : rien de tranché ce mois-ci.,,,,,,,,35,0.0018,0.0018
+CA,Canada,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Canada) : rien de tranché ce mois-ci.,,,,,,,,102,0.0053,0.0063
+CA,Canada,salt_vinegar,Sel et vinaigre,sale,agir,Agir maintenant,"Sel et vinaigre (Canada) : hausse en cours depuis 2026-04, jugée durable (probabilité 88 %).",0.901,6 mois après l'alerte,0.876,2026-04,durable,0.876,à +6 mois,10,0.0005,0.0008
+CA,Canada,lime,Citron vert,boissons,agir,Agir maintenant,"Citron vert (Canada) : hausse en cours depuis 2026-03, jugée durable (probabilité 77 %).",0.901,6 mois après l'alerte,0.767,2026-03,durable,0.767,à +6 mois,74,0.0038,0.0045
+CA,Canada,hot_honey,Miel piquant,sucre,agir,Agir maintenant,"Miel piquant (Canada) : hausse en cours depuis 2026-01, jugée durable (probabilité 57 %).",0.901,6 mois après l'alerte,0.568,2026-01,durable,0.568,à +6 mois,29,0.0015,0.0012
+CA,Canada,nori,Nori,sale,neutre,Rien à signaler,Nori (Canada) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.477,à l'alerte,36,0.0019,0.0017
+CA,Canada,coconut,Noix de coco,sucre,neutre,Rien à signaler,Noix de coco (Canada) : rien de tranché ce mois-ci.,,,,,,,,191,0.0098,0.0084
+CA,Canada,raspberry,Framboise,boissons,surveiller,Surveiller,Framboise (Canada) : hausse sûre à 3 mois (+13 %) ; pas encore de verdict de durée.,0.948,3 mois,0.131,,,,,118,0.0061,0.0057
+CA,Canada,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (Canada) : rien de tranché ce mois-ci.,,,,,,,,8,0.0004,0.0005
+CA,Canada,calamansi,Calamansi,boissons,agir,Agir maintenant,"Calamansi (Canada) : hausse en cours depuis 2026-03, jugée durable (probabilité 77 %).",0.901,6 mois après l'alerte,0.768,2026-03,durable,0.768,à +6 mois,0,0.0,0.0002
+CA,Canada,salted_caramel,Caramel beurre salé,sucre,agir,Agir maintenant,"Caramel beurre salé (Canada) : hausse en cours depuis 2026-09, jugée durable (probabilité 66 %).",0.869,6 mois après l'alerte,0.662,2026-09,durable,0.662,à l'alerte,62,0.0032,0.0038
+CA,Canada,coffee,Café,boissons,surveiller,Surveiller,Café (Canada) : hausse sûre à 3 mois (+11 %) ; pas encore de verdict de durée.,0.948,3 mois,0.107,,,,,147,0.0076,0.0089
+CA,Canada,hibiscus,Hibiscus,boissons,agir,Agir maintenant,"Hibiscus (Canada) : hausse en cours depuis 2026-05, jugée durable (probabilité 63 %).",0.895,6 mois après l'alerte,0.626,2026-05,durable,0.626,à +3 mois,9,0.0005,0.0008
+CA,Canada,jasmine,Jasmin,boissons,agir,Agir maintenant,"Jasmin (Canada) : hausse en cours depuis 2026-02, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.762,2026-02,durable,0.762,à +6 mois,24,0.0012,0.0009
+CA,Canada,saffron,Safran,sale,neutre,Rien à signaler,Safran (Canada) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0002
+CA,Canada,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (Canada) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+CA,Canada,kiwi,Kiwi,boissons,neutre,Rien à signaler,Kiwi (Canada) : rien de tranché ce mois-ci.,,,,,,,,10,0.0005,0.0005
+CA,Canada,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (Canada) : rien de tranché ce mois-ci.,,,,,,,,101,0.0052,0.0051
+CA,Canada,blueberry,Myrtille,laitier,neutre,Rien à signaler,Myrtille (Canada) : rien de tranché ce mois-ci.,,,,,,,,120,0.0062,0.006
+CA,Canada,jalapeno,Jalapeño,sale,surveiller,Surveiller,Jalapeño (Canada) : hausse sûre à 3 mois (+7 %) ; pas encore de verdict de durée.,0.948,3 mois,0.066,,,,,84,0.0043,0.0035
+CA,Canada,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Canada) : rien de tranché ce mois-ci.,,,,,,,,48,0.0025,0.0024
+CA,Canada,black_garlic,Ail noir,sale,agir,Agir maintenant,"Ail noir (Canada) : hausse en cours depuis 2026-08, jugée durable (probabilité 74 %).",0.869,6 mois après l'alerte,0.741,2026-08,durable,0.741,à l'alerte,4,0.0002,0.0005
+CA,Canada,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (Canada) : rien de tranché ce mois-ci.,,,,,,,,10,0.0005,0.0005
+CA,Canada,dill,Aneth,sale,surveiller,Surveiller,Aneth (Canada) : hausse sûre à 3 mois (+6 %) ; pas encore de verdict de durée.,0.948,3 mois,0.064,,,,,94,0.0048,0.0047
+CA,Canada,honey,Miel,sucre,neutre,Rien à signaler,Miel (Canada) : rien de tranché ce mois-ci.,,,,,,,,218,0.0112,0.0117
+CA,Canada,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (Canada) : hausse en cours depuis 2026-01, jugée durable (probabilité 79 %).",0.901,6 mois après l'alerte,0.794,2026-01,durable,0.794,à +6 mois,21,0.0011,0.0015
+CA,Canada,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Canada) : rien de tranché ce mois-ci.,,,,,,,,6,0.0003,0.0008
+CA,Canada,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Canada) : rien de tranché ce mois-ci.,,,,,,,,40,0.0021,0.0027
+CA,Canada,acai,Açaï,nutrition,agir,Agir maintenant,"Açaï (Canada) : hausse en cours depuis 2026-02, jugée durable (probabilité 83 %).",0.901,6 mois après l'alerte,0.826,2026-02,durable,0.826,à +6 mois,9,0.0005,0.0003
+CA,Canada,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Canada) : rien de tranché ce mois-ci.,,,,,,,,68,0.0035,0.0023
+CA,Canada,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Canada) : rien de tranché ce mois-ci.,,,,,,,,176,0.0091,0.0093
+CA,Canada,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Canada) : rien de tranché ce mois-ci.,,,,,,,,13,0.0007,0.0007
+CA,Canada,lemongrass,Citronnelle,sale,neutre,Rien à signaler,Citronnelle (Canada) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0002
+CA,Canada,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (Canada) : rien de tranché ce mois-ci.,,,,,,,,70,0.0036,0.0034
+CA,Canada,chai,Chaï,boissons,agir,Agir maintenant,"Chaï (Canada) : hausse en cours depuis 2025-12, jugée durable (probabilité 84 %).",0.901,6 mois après l'alerte,0.84,2025-12,durable,0.84,à +6 mois,11,0.0006,0.0005
+CA,Canada,thyme,Thym,sale,neutre,Rien à signaler,Thym (Canada) : rien de tranché ce mois-ci.,,,,,,,,8,0.0004,0.0004
+CA,Canada,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Canada) : rien de tranché ce mois-ci.,,,,,,,,10,0.0005,0.0003
+CA,Canada,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Canada) : rien de tranché ce mois-ci.,,,,,,,,1097,0.0564,0.0544
+CA,Canada,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Canada) : rien de tranché ce mois-ci.,,,,,,,,144,0.0074,0.0098
+CA,Canada,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (Canada) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.425,à +6 mois,195,0.01,0.0123
+CA,Canada,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (Canada) : rien de tranché ce mois-ci.,,,,,,,,21,0.0011,0.0009
+CA,Canada,fig,Figue,sucre,neutre,Rien à signaler,Figue (Canada) : rien de tranché ce mois-ci.,,,,,,,,10,0.0005,0.0008
+CA,Canada,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (Canada) : rien de tranché ce mois-ci.,,,,,,,,17,0.0009,0.0006
+CA,Canada,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Canada) : rien de tranché ce mois-ci.,,,,,,,,16,0.0008,0.0007
+CA,Canada,banana,Banane,boissons,agir,Agir maintenant,"Banane (Canada) : hausse en cours depuis 2026-03, jugée durable (probabilité 72 %).",0.901,6 mois après l'alerte,0.725,2026-03,durable,0.725,à +6 mois,97,0.005,0.0048
+CA,Canada,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Canada) : rien de tranché ce mois-ci.,,,,,,,,5,0.0003,0.0002
+CA,Canada,pear,Poire,boissons,neutre,Rien à signaler,Poire (Canada) : rien de tranché ce mois-ci.,,,,,,,,19,0.001,0.0012
+CA,Canada,almond,Amande,laitier,neutre,Rien à signaler,Amande (Canada) : rien de tranché ce mois-ci.,,,,,,,,88,0.0045,0.0061
+CA,Canada,dulce_de_leche,Confiture de lait,sucre,neutre,Rien à signaler,Confiture de lait (Canada) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.48,à +6 mois,6,0.0003,0.0002
+CA,Canada,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Canada) : rien de tranché ce mois-ci.,,,,,,,,162,0.0083,0.0079
+CA,Canada,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Canada) : rien de tranché ce mois-ci.,,,,,,,,75,0.0039,0.0044
+CA,Canada,mango,Mangue,boissons,neutre,Rien à signaler,Mangue (Canada) : rien de tranché ce mois-ci.,,,,,,,,180,0.0093,0.007
+CA,Canada,miso,Miso,sale,agir,Agir maintenant,"Miso (Canada) : hausse en cours depuis 2026-02, jugée durable (probabilité 61 %).",0.901,6 mois après l'alerte,0.61,2026-02,durable,0.61,à +6 mois,21,0.0011,0.0011
+CA,Canada,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Canada) : rien de tranché ce mois-ci.,,,,,,,,211,0.0109,0.0112
+CA,Canada,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (Canada) : rien de tranché ce mois-ci.,,,,,,,,18,0.0009,0.0007
+CA,Canada,strawberry,Fraise,laitier,neutre,Rien à signaler,Fraise (Canada) : rien de tranché ce mois-ci.,,,,,,,,223,0.0115,0.0113
+CA,Canada,pumpkin_spice,Pumpkin spice,sucre,neutre,Rien à signaler,Pumpkin spice (Canada) : rien de tranché ce mois-ci.,,,,,,,,19,0.001,0.0011
+CA,Canada,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Canada) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0002
+CA,Canada,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Canada) : rien de tranché ce mois-ci.,,,,,,,,22,0.0011,0.0012
+CA,Canada,watermelon,Pastèque,boissons,neutre,Rien à signaler,Pastèque (Canada) : rien de tranché ce mois-ci.,,,,,,,,28,0.0014,0.0016
+CA,Canada,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (Canada) : rien de tranché ce mois-ci.,,,,,,,,75,0.0039,0.0043
+CA,Canada,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Canada) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.446,à +6 mois,130,0.0067,0.0054
+CA,Canada,truffle,Truffe,sucre,surveiller,Surveiller,"Truffe (Canada) : signaux contradictoires, hausse jugée durable mais baisse sûre annoncée à 3 mois (-6 %).",,,0.75,2026-01,durable,0.75,à +6 mois,55,0.0028,0.0026
+CA,Canada,black_sesame,Sésame noir,sale,agir,Agir maintenant,"Sésame noir (Canada) : hausse en cours depuis 2026-01, jugée durable (probabilité 72 %).",0.901,6 mois après l'alerte,0.717,2026-01,durable,0.717,à +6 mois,10,0.0005,0.0003
+CA,Canada,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (Canada) : rien de tranché ce mois-ci.,,,,,,,,25,0.0013,0.001
+CA,Canada,melon,Melon,boissons,neutre,Rien à signaler,Melon (Canada) : rien de tranché ce mois-ci.,,,,,,,,15,0.0008,0.0006
+CA,Canada,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Canada) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+CA,Canada,speculoos,Spéculoos,sucre,agir,Agir maintenant,"Spéculoos (Canada) : hausse en cours depuis 2025-11, jugée durable (probabilité 84 %).",0.901,6 mois après l'alerte,0.845,2025-11,durable,0.845,à +6 mois,7,0.0004,0.0001
+CA,Canada,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Canada) : rien de tranché ce mois-ci.,,,,,,,,25,0.0013,0.0008
+CA,Canada,rose,Rose,boissons,neutre,Rien à signaler,Rose (Canada) : rien de tranché ce mois-ci.,,,,,,,,23,0.0012,0.0008
+CA,Canada,curry,Curry,sale,prudence,Prudence : buzz probable,"Curry (Canada) : hausse en cours depuis 2026-01, probablement passagère (probabilité d'être durable 29 %).",0.629,6 mois après l'alerte,0.707,2026-01,buzz,0.293,à +6 mois,75,0.0039,0.0029
+CA,Canada,guava,Goyave,boissons,agir,Agir maintenant,"Goyave (Canada) : hausse en cours depuis 2026-01, jugée durable (probabilité 72 %).",0.901,6 mois après l'alerte,0.721,2026-01,durable,0.721,à +6 mois,21,0.0011,0.0005
+CA,Canada,praline,Praliné,sucre,neutre,Rien à signaler,Praliné (Canada) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0005
+CA,Canada,pistachio,Pistache,sucre,recul,En recul,"Pistache (Canada) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-16 %).",0.948,3 mois,0.158,2026-01,buzz,0.182,à +6 mois,56,0.0029,0.0022
+CA,Canada,chili,Piment,sale,recul,En recul,Piment (Canada) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.159,,,,,107,0.0055,0.0071
+CA,Canada,apricot,Abricot,boissons,recul,En recul,Abricot (Canada) : baisse sûre des recherches à 3 mois (-17 %).,0.948,3 mois,0.167,,,,,15,0.0008,0.0005
+CA,Canada,sumac,Sumac,sale,recul,En recul,"Sumac (Canada) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-33 %).",0.983,3 mois,0.334,2026-02,buzz,0.199,à +6 mois,3,0.0001,0.0001
+BR,Brésil,curry,Curry,sale,agir,Agir maintenant,"Curry (Brésil) : hausse en cours depuis 2025-12, jugée durable (probabilité 73 %).",0.901,6 mois après l'alerte,0.728,2025-12,durable,0.728,à +6 mois,5,0.0006,0.0004
+BR,Brésil,miso,Miso,sale,agir,Agir maintenant,"Miso (Brésil) : hausse en cours depuis 2026-02, jugée durable (probabilité 72 %).",0.901,6 mois après l'alerte,0.725,2026-02,durable,0.725,à +6 mois,0,0.0,0.0001
+BR,Brésil,sriracha,Sriracha,sale,prudence,Prudence : buzz probable,"Sriracha (Brésil) : hausse en cours depuis 2026-07, probablement passagère (probabilité d'être durable 25 %).",0.663,6 mois après l'alerte,0.752,2026-07,buzz,0.248,à +3 mois,3,0.0003,0.0
+BR,Brésil,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Brésil) : rien de tranché ce mois-ci.,,,,,,,,,,
+BR,Brésil,kiwi,Kiwi,boissons,surveiller,Surveiller,Kiwi (Brésil) : hausse sûre à 3 mois (+10 %) ; pas encore de verdict de durée.,0.948,3 mois,0.104,,,,,4,0.0005,0.0005
+BR,Brésil,nori,Nori,sale,agir,Agir maintenant,"Nori (Brésil) : hausse en cours depuis 2026-03, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.642,2026-03,durable,0.642,à +6 mois,3,0.0003,0.0
+BR,Brésil,barbecue,Barbecue,sale,prudence,Prudence : buzz probable,"Barbecue (Brésil) : hausse en cours depuis 2026-07, probablement passagère (probabilité d'être durable 29 %).",0.663,6 mois après l'alerte,0.707,2026-07,buzz,0.293,à +3 mois,11,0.0013,0.0009
+BR,Brésil,vanilla,Vanille,sucre,agir,Agir maintenant,"Vanille (Brésil) : hausse en cours depuis 2025-12, jugée durable (probabilité 88 %).",0.901,6 mois après l'alerte,0.88,2025-12,durable,0.88,à +6 mois,8,0.0009,0.002
+BR,Brésil,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (Brésil) : rien de tranché ce mois-ci.,,,,,,,,4,0.0005,0.0003
+BR,Brésil,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Brésil) : rien de tranché ce mois-ci.,,,,,,,,3,0.0003,0.0001
+BR,Brésil,bergamot,Bergamote,boissons,agir,Agir maintenant,"Bergamote (Brésil) : hausse en cours depuis 2026-04, jugée durable (probabilité 57 %).",0.901,6 mois après l'alerte,0.575,2026-04,durable,0.575,à +6 mois,,,
+BR,Brésil,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (Brésil) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.454,à l'alerte,1,0.0001,0.0
+BR,Brésil,mango,Mangue,boissons,neutre,Rien à signaler,Mangue (Brésil) : rien de tranché ce mois-ci.,,,,,,,,42,0.0049,0.0015
+BR,Brésil,honey,Miel,sucre,neutre,Rien à signaler,Miel (Brésil) : rien de tranché ce mois-ci.,,,,,,,,28,0.0033,0.0014
+BR,Brésil,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Brésil) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0001
+BR,Brésil,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Brésil) : rien de tranché ce mois-ci.,,,,2026-07,incertain,0.381,à +3 mois,4,0.0005,0.0
+BR,Brésil,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (Brésil) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.457,à l'alerte,,,
+BR,Brésil,jasmine,Jasmin,boissons,neutre,Rien à signaler,Jasmin (Brésil) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+BR,Brésil,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Brésil) : rien de tranché ce mois-ci.,,,,,,,,,,
+BR,Brésil,coffee,Café,boissons,neutre,Rien à signaler,Café (Brésil) : rien de tranché ce mois-ci.,,,,,,,,57,0.0066,0.0107
+BR,Brésil,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Brésil) : rien de tranché ce mois-ci.,,,,,,,,452,0.0526,0.0454
+BR,Brésil,banana,Banane,boissons,neutre,Rien à signaler,Banane (Brésil) : rien de tranché ce mois-ci.,,,,,,,,44,0.0051,0.0071
+BR,Brésil,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (Brésil) : rien de tranché ce mois-ci.,,,,,,,,2,0.0002,0.0004
+BR,Brésil,guava,Goyave,boissons,neutre,Rien à signaler,Goyave (Brésil) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+BR,Brésil,acai,Açaï,nutrition,neutre,Rien à signaler,Açaï (Brésil) : rien de tranché ce mois-ci.,,,,,,,,33,0.0038,0.0073
+BR,Brésil,fig,Figue,sucre,agir,Agir maintenant,"Figue (Brésil) : hausse en cours depuis 2026-03, jugée durable (probabilité 69 %).",0.901,6 mois après l'alerte,0.694,2026-03,durable,0.694,à +6 mois,,,
+BR,Brésil,cranberry,Canneberge,boissons,recul,En recul,Canneberge (Brésil) : baisse sûre des recherches à 3 mois (-6 %).,0.948,3 mois,0.063,,,,,11,0.0013,0.0009
+BR,Brésil,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Brésil) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0001
+BR,Brésil,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Brésil) : rien de tranché ce mois-ci.,,,,,,,,,,
+BR,Brésil,chai,Chaï,boissons,agir,Agir maintenant,"Chaï (Brésil) : hausse en cours depuis 2026-01, jugée durable (probabilité 76 %).",0.901,6 mois après l'alerte,0.759,2026-01,durable,0.759,à +6 mois,6,0.0007,0.0001
+BR,Brésil,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Brésil) : rien de tranché ce mois-ci.,,,,,,,,5,0.0006,0.0
+BR,Brésil,cucumber,Concombre,sale,recul,En recul,Concombre (Brésil) : baisse sûre des recherches à 3 mois (-8 %).,0.948,3 mois,0.077,,,,,,,
+BR,Brésil,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Brésil) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+BR,Brésil,almond,Amande,laitier,recul,En recul,Amande (Brésil) : baisse sûre des recherches à 3 mois (-9 %).,0.948,3 mois,0.086,,,,,3,0.0003,0.0004
+BR,Brésil,pear,Poire,boissons,neutre,Rien à signaler,Poire (Brésil) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0001
+BR,Brésil,tamarind,Tamarin,sale,neutre,Rien à signaler,Tamarin (Brésil) : rien de tranché ce mois-ci.,,,,,,,,,,
+BR,Brésil,cherry,Cerise,boissons,agir,Agir maintenant,"Cerise (Brésil) : hausse en cours depuis 2026-02, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.641,2026-02,durable,0.641,à +6 mois,3,0.0003,0.0005
+BR,Brésil,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Brésil) : rien de tranché ce mois-ci.,,,,,,,,2,0.0002,0.0001
+BR,Brésil,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Brésil) : rien de tranché ce mois-ci.,,,,,,,,6,0.0007,0.0003
+BR,Brésil,pomegranate,Grenade,boissons,agir,Agir maintenant,"Grenade (Brésil) : hausse en cours depuis 2025-11, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.548,2025-11,durable,0.548,à +6 mois,0,0.0,0.0003
+BR,Brésil,peach,Pêche,boissons,surveiller,Surveiller,"Pêche (Brésil) : signaux contradictoires, hausse jugée durable mais baisse sûre annoncée à 3 mois (-13 %).",,,0.889,2025-12,durable,0.889,à +6 mois,2,0.0002,0.0
+BR,Brésil,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Brésil) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0004
+BR,Brésil,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (Brésil) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0004
+BR,Brésil,cheesecake,Cheesecake,sucre,agir,Agir maintenant,"Cheesecake (Brésil) : hausse en cours depuis 2025-12, jugée durable (probabilité 89 %).",0.901,6 mois après l'alerte,0.893,2025-12,durable,0.893,à +6 mois,5,0.0006,0.0005
+BR,Brésil,dulce_de_leche,Confiture de lait,sucre,recul,En recul,Confiture de lait (Brésil) : baisse sûre des recherches à 3 mois (-17 %).,0.948,3 mois,0.168,,,,,20,0.0023,0.0014
+BR,Brésil,watermelon,Pastèque,boissons,recul,En recul,Pastèque (Brésil) : baisse sûre des recherches à 3 mois (-17 %).,0.948,3 mois,0.169,,,,,2,0.0002,0.0001
+BR,Brésil,rosemary,Romarin,sale,recul,En recul,Romarin (Brésil) : baisse sûre des recherches à 3 mois (-17 %).,0.948,3 mois,0.171,,,,,0,0.0,0.0001
+BR,Brésil,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Brésil) : rien de tranché ce mois-ci.,,,,,,,,11,0.0013,0.0009
+BR,Brésil,melon,Melon,boissons,neutre,Rien à signaler,Melon (Brésil) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0001
+BR,Brésil,apricot,Abricot,boissons,neutre,Rien à signaler,Abricot (Brésil) : rien de tranché ce mois-ci.,,,,,,,,,,
+BR,Brésil,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Brésil) : rien de tranché ce mois-ci.,,,,,,,,,,
+BR,Brésil,thyme,Thym,sale,neutre,Rien à signaler,Thym (Brésil) : rien de tranché ce mois-ci.,,,,,,,,,,
+BR,Brésil,hibiscus,Hibiscus,boissons,recul,En recul,"Hibiscus (Brésil) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-22 %).",0.948,3 mois,0.217,2026-03,buzz,0.197,à +6 mois,0,0.0,0.0
+BR,Brésil,lemongrass,Citronnelle,sale,recul,En recul,Citronnelle (Brésil) : baisse sûre des recherches à 3 mois (-22 %).,0.948,3 mois,0.223,,,,,0,0.0,0.0
+BR,Brésil,passion_fruit,Fruit de la passion,boissons,neutre,Rien à signaler,Fruit de la passion (Brésil) : rien de tranché ce mois-ci.,,,,,,,,19,0.0022,0.0032
+BR,Brésil,salted_caramel,Caramel beurre salé,sucre,recul,En recul,"Caramel beurre salé (Brésil) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-33 %).",0.983,3 mois,0.327,2025-12,buzz,0.316,à +6 mois,1,0.0001,0.0007
+BR,Brésil,orange_blossom,Fleur d'oranger,sucre,recul,En recul,Fleur d'oranger (Brésil) : baisse très sûre des recherches à 3 mois (-35 %).,0.983,3 mois,0.351,,,,,,,
+BR,Brésil,saffron,Safran,sale,recul,En recul,Safran (Brésil) : baisse très sûre des recherches à 3 mois (-53 %).,0.983,3 mois,0.528,,,,,0,0.0,0.0
+BR,Brésil,chili,Piment,sale,recul,En recul,"Piment (Brésil) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-64 %).",0.983,3 mois,0.641,2025-12,buzz,0.098,à +6 mois,8,0.0009,0.0011
+MX,Mexique,pumpkin_spice,Pumpkin spice,sucre,agir,Agir maintenant,"Pumpkin spice (Mexique) : hausse en cours depuis 2026-08, jugée durable (probabilité 93 %).",0.869,6 mois après l'alerte,0.931,2026-08,durable,0.931,à l'alerte,2,0.0006,0.0
+MX,Mexique,coconut,Noix de coco,sucre,agir,Agir maintenant,"Noix de coco (Mexique) : hausse en cours depuis 2026-04, jugée durable (probabilité 77 %).",0.901,6 mois après l'alerte,0.768,2026-04,durable,0.768,à +6 mois,31,0.0091,0.0081
+MX,Mexique,guava,Goyave,boissons,neutre,Rien à signaler,Goyave (Mexique) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.499,à +6 mois,0,0.0,0.0
+MX,Mexique,peanut_butter,Beurre de cacahuète,sucre,agir,Agir maintenant,"Beurre de cacahuète (Mexique) : hausse en cours depuis 2026-03, jugée durable (probabilité 72 %).",0.901,6 mois après l'alerte,0.716,2026-03,durable,0.716,à +6 mois,7,0.0021,0.0036
+MX,Mexique,tamarind,Tamarin,sale,surveiller,Surveiller,Tamarin (Mexique) : hausse sûre à 3 mois (+14 %) ; pas encore de verdict de durée.,0.948,3 mois,0.135,,,,,1,0.0003,0.0
+MX,Mexique,sriracha,Sriracha,sale,surveiller,Surveiller,Sriracha (Mexique) : hausse sûre à 3 mois (+13 %) ; pas encore de verdict de durée.,0.948,3 mois,0.132,,,,,0,0.0,0.0003
+MX,Mexique,jasmine,Jasmin,boissons,surveiller,Surveiller,Jasmin (Mexique) : hausse sûre à 3 mois (+13 %) ; pas encore de verdict de durée.,0.948,3 mois,0.126,,,,,0,0.0,0.0
+MX,Mexique,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+MX,Mexique,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (Mexique) : rien de tranché ce mois-ci.,,,,,,,,3,0.0009,0.0
+MX,Mexique,cucumber,Concombre,sale,surveiller,Surveiller,Concombre (Mexique) : hausse sûre à 3 mois (+12 %) ; pas encore de verdict de durée.,0.948,3 mois,0.12,,,,,,,
+MX,Mexique,coffee,Café,boissons,neutre,Rien à signaler,Café (Mexique) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.475,à +6 mois,36,0.0106,0.0042
+MX,Mexique,chai,Chaï,boissons,neutre,Rien à signaler,Chaï (Mexique) : rien de tranché ce mois-ci.,,,,,,,,2,0.0006,0.0003
+MX,Mexique,saffron,Safran,sale,agir,Agir maintenant,"Safran (Mexique) : hausse en cours depuis 2025-11, jugée durable (probabilité 69 %).",0.901,6 mois après l'alerte,0.686,2025-11,durable,0.686,à +6 mois,,,
+MX,Mexique,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (Mexique) : rien de tranché ce mois-ci.,,,,,,,,20,0.0059,0.0042
+MX,Mexique,nori,Nori,sale,neutre,Rien à signaler,Nori (Mexique) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.543,à l'alerte,1,0.0003,0.0003
+MX,Mexique,salted_caramel,Caramel beurre salé,sucre,agir,Agir maintenant,"Caramel beurre salé (Mexique) : hausse en cours depuis 2025-12, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.641,2025-12,durable,0.641,à +6 mois,2,0.0006,0.0006
+MX,Mexique,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (Mexique) : rien de tranché ce mois-ci.,,,,2026-04,incertain,0.458,à +6 mois,,,
+MX,Mexique,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Mexique) : rien de tranché ce mois-ci.,,,,,,,,15,0.0044,0.0036
+MX,Mexique,dulce_de_leche,Confiture de lait,sucre,neutre,Rien à signaler,Confiture de lait (Mexique) : rien de tranché ce mois-ci.,,,,,,,,1,0.0003,0.0003
+MX,Mexique,banana,Banane,boissons,agir,Agir maintenant,"Banane (Mexique) : hausse en cours depuis 2025-11, jugée durable (probabilité 66 %).",0.901,6 mois après l'alerte,0.665,2025-11,durable,0.665,à +6 mois,2,0.0006,0.0012
+MX,Mexique,kiwi,Kiwi,boissons,surveiller,Surveiller,Kiwi (Mexique) : hausse sûre à 3 mois (+2 %) ; pas encore de verdict de durée.,0.948,3 mois,0.018,,,,,2,0.0006,0.0009
+MX,Mexique,honey,Miel,sucre,agir,Agir maintenant,"Miel (Mexique) : hausse en cours depuis 2025-12, jugée durable (probabilité 56 %).",0.901,6 mois après l'alerte,0.557,2025-12,durable,0.557,à +6 mois,22,0.0065,0.0063
+MX,Mexique,lychee,Litchi,boissons,agir,Agir maintenant,"Litchi (Mexique) : hausse en cours depuis 2026-05, jugée durable (probabilité 70 %).",0.895,6 mois après l'alerte,0.703,2026-05,durable,0.703,à +3 mois,0,0.0,0.0
+MX,Mexique,sea_buckthorn,Argousier,nutrition,agir,Agir maintenant,"Argousier (Mexique) : hausse en cours depuis 2026-01, jugée durable (probabilité 62 %).",0.901,6 mois après l'alerte,0.619,2026-01,durable,0.619,à +6 mois,,,
+MX,Mexique,watermelon,Pastèque,boissons,neutre,Rien à signaler,Pastèque (Mexique) : rien de tranché ce mois-ci.,,,,,,,,1,0.0003,0.0
+MX,Mexique,blueberry,Myrtille,laitier,neutre,Rien à signaler,Myrtille (Mexique) : rien de tranché ce mois-ci.,,,,,,,,5,0.0015,0.0015
+MX,Mexique,passion_fruit,Fruit de la passion,boissons,neutre,Rien à signaler,Fruit de la passion (Mexique) : rien de tranché ce mois-ci.,,,,,,,,,,
+MX,Mexique,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+MX,Mexique,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (Mexique) : rien de tranché ce mois-ci.,,,,,,,,4,0.0012,0.0009
+MX,Mexique,gochujang,Gochujang,sale,neutre,Rien à signaler,Gochujang (Mexique) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.457,à +6 mois,,,
+MX,Mexique,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (Mexique) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.377,à +6 mois,7,0.0021,0.0036
+MX,Mexique,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Mexique) : rien de tranché ce mois-ci.,,,,,,,,4,0.0012,0.0021
+MX,Mexique,cheesecake,Cheesecake,sucre,agir,Agir maintenant,"Cheesecake (Mexique) : hausse en cours depuis 2026-02, jugée durable (probabilité 57 %).",0.901,6 mois après l'alerte,0.575,2026-02,durable,0.575,à +6 mois,5,0.0015,0.0003
+MX,Mexique,hibiscus,Hibiscus,boissons,neutre,Rien à signaler,Hibiscus (Mexique) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.534,à +6 mois,,,
+MX,Mexique,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Mexique) : rien de tranché ce mois-ci.,,,,,,,,2,0.0006,0.0021
+MX,Mexique,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Mexique) : rien de tranché ce mois-ci.,,,,,,,,3,0.0009,0.0009
+MX,Mexique,rose,Rose,boissons,neutre,Rien à signaler,Rose (Mexique) : rien de tranché ce mois-ci.,,,,,,,,,,
+MX,Mexique,black_pepper,Poivre noir,sale,prudence,Prudence : buzz probable,"Poivre noir (Mexique) : hausse en cours depuis 2026-03, probablement passagère (probabilité d'être durable 19 %).",0.629,6 mois après l'alerte,0.811,2026-03,buzz,0.189,à +6 mois,0,0.0,0.0003
+MX,Mexique,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Mexique) : rien de tranché ce mois-ci.,,,,,,,,1,0.0003,0.0006
+MX,Mexique,lemongrass,Citronnelle,sale,neutre,Rien à signaler,Citronnelle (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+MX,Mexique,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Mexique) : rien de tranché ce mois-ci.,,,,,,,,105,0.0309,0.0323
+MX,Mexique,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+MX,Mexique,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Mexique) : rien de tranché ce mois-ci.,,,,,,,,1,0.0003,0.0009
+MX,Mexique,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0003
+MX,Mexique,chamomile,Camomille,boissons,prudence,Prudence : buzz probable,"Camomille (Mexique) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 22 %).",0.629,6 mois après l'alerte,0.776,2026-02,buzz,0.224,à +6 mois,,,
+MX,Mexique,fig,Figue,sucre,neutre,Rien à signaler,Figue (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0003
+MX,Mexique,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (Mexique) : hausse en cours depuis 2026-02, jugée durable (probabilité 61 %).",0.901,6 mois après l'alerte,0.607,2026-02,durable,0.607,à +6 mois,37,0.0109,0.0075
+MX,Mexique,pistachio,Pistache,sucre,neutre,Rien à signaler,Pistache (Mexique) : rien de tranché ce mois-ci.,,,,,,,,4,0.0012,0.0006
+MX,Mexique,pomegranate,Grenade,boissons,neutre,Rien à signaler,Grenade (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0006
+MX,Mexique,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+MX,Mexique,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (Mexique) : rien de tranché ce mois-ci.,,,,,,,,2,0.0006,0.0009
+MX,Mexique,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Mexique) : rien de tranché ce mois-ci.,,,,,,,,2,0.0006,0.0009
+MX,Mexique,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Mexique) : rien de tranché ce mois-ci.,,,,2026-03,incertain,0.445,à +6 mois,2,0.0006,0.0
+MX,Mexique,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Mexique) : rien de tranché ce mois-ci.,,,,,,,,2,0.0006,0.0009
+MX,Mexique,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Mexique) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+MX,Mexique,hazelnut,Noisette,sucre,recul,En recul,Noisette (Mexique) : baisse sûre des recherches à 3 mois (-11 %).,0.948,3 mois,0.108,,,,,1,0.0003,0.0009
+MX,Mexique,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Mexique) : rien de tranché ce mois-ci.,,,,,,,,,,
+MX,Mexique,chili,Piment,sale,recul,En recul,Piment (Mexique) : baisse sûre des recherches à 3 mois (-13 %).,0.948,3 mois,0.132,,,,,5,0.0015,0.0012
+MX,Mexique,miso,Miso,sale,neutre,Rien à signaler,Miso (Mexique) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.473,à l'alerte,0,0.0,0.0
+MX,Mexique,melon,Melon,boissons,recul,En recul,Melon (Mexique) : baisse sûre des recherches à 3 mois (-14 %).,0.948,3 mois,0.14,,,,,0,0.0,0.0003
+MX,Mexique,black_garlic,Ail noir,sale,recul,En recul,Ail noir (Mexique) : baisse sûre des recherches à 3 mois (-14 %).,0.948,3 mois,0.145,,,,,0,0.0,0.0
+MX,Mexique,mojito,Mojito,boissons,recul,En recul,Mojito (Mexique) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.156,,,,,,,
+MX,Mexique,sumac,Sumac,sale,neutre,Rien à signaler,Sumac (Mexique) : rien de tranché ce mois-ci.,,,,,,,,,,
+MX,Mexique,speculoos,Spéculoos,sucre,surveiller,Surveiller,"Spéculoos (Mexique) : a décollé en GB (2026-05), un pays souvent en avance d'environ 1 mois.",0.103,12 mois,1.776,,,,,,,
+MX,Mexique,pear,Poire,boissons,agir,Agir maintenant,"Poire (Mexique) : hausse en cours depuis 2025-12, jugée durable (probabilité 58 %).",0.901,6 mois après l'alerte,0.582,2025-12,durable,0.582,à +6 mois,,,
+MX,Mexique,blackcurrant,Cassis,boissons,recul,En recul,Cassis (Mexique) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.194,,,,,0,0.0,0.0
+MX,Mexique,bubble_tea,Bubble tea,boissons,recul,En recul,Bubble tea (Mexique) : baisse sûre des recherches à 3 mois (-25 %).,0.948,3 mois,0.249,,,,,0,0.0,0.0
+MX,Mexique,sichuan_pepper,Poivre du Sichuan,sale,agir,Agir maintenant,"Poivre du Sichuan (Mexique) : hausse en cours depuis 2025-11, jugée durable (probabilité 57 %).",0.901,6 mois après l'alerte,0.572,2025-11,durable,0.572,à +6 mois,,,
+MX,Mexique,truffle,Truffe,sucre,recul,En recul,Truffe (Mexique) : baisse très sûre des recherches à 3 mois (-35 %).,0.983,3 mois,0.348,,,,,1,0.0003,0.0006
+MX,Mexique,almond,Amande,laitier,recul,En recul,Amande (Mexique) : baisse très sûre des recherches à 3 mois (-49 %).,0.983,3 mois,0.493,,,,,4,0.0012,0.0015
+MX,Mexique,strawberry,Fraise,laitier,recul,En recul,Fraise (Mexique) : baisse très sûre des recherches à 3 mois (-51 %).,0.983,3 mois,0.513,,,,,5,0.0015,0.0021
+JP,Japon,ube,Ube,boissons,surveiller,Surveiller,Ube (Japon) : hausse sûre à 3 mois (+85 %) ; pas encore de verdict de durée.,0.948,3 mois,0.853,2026-05,incertain,0.426,à +3 mois,0,0.0,0.0
+JP,Japon,kiwi,Kiwi,boissons,agir,Agir maintenant,"Kiwi (Japon) : hausse en cours depuis 2026-05, jugée durable (probabilité 80 %).",0.895,6 mois après l'alerte,0.805,2026-05,durable,0.805,à +3 mois,9,0.0006,0.0003
+JP,Japon,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (Japon) : hausse en cours depuis 2026-03, jugée durable (probabilité 60 %).",0.901,6 mois après l'alerte,0.602,2026-03,durable,0.602,à +6 mois,0,0.0,0.0002
+JP,Japon,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Japon) : rien de tranché ce mois-ci.,,,,,,,,3,0.0002,0.0003
+JP,Japon,jalapeno,Jalapeño,sale,agir,Agir maintenant,"Jalapeño (Japon) : hausse en cours depuis 2026-08, jugée durable (probabilité 66 %).",0.869,6 mois après l'alerte,0.664,2026-08,durable,0.664,à l'alerte,0,0.0,0.0001
+JP,Japon,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (Japon) : hausse en cours depuis 2025-11, jugée durable (probabilité 86 %).",0.901,6 mois après l'alerte,0.858,2025-11,durable,0.858,à +6 mois,22,0.0014,0.0018
+JP,Japon,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (Japon) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0002
+JP,Japon,cinnamon,Cannelle,sucre,surveiller,Surveiller,Cannelle (Japon) : hausse sûre à 3 mois (+12 %) ; pas encore de verdict de durée.,0.948,3 mois,0.116,,,,,5,0.0003,0.0002
+JP,Japon,watermelon,Pastèque,boissons,neutre,Rien à signaler,Pastèque (Japon) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0001
+JP,Japon,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Japon) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0003
+JP,Japon,blueberry,Myrtille,laitier,neutre,Rien à signaler,Myrtille (Japon) : rien de tranché ce mois-ci.,,,,,,,,9,0.0006,0.0006
+JP,Japon,coffee,Café,boissons,neutre,Rien à signaler,Café (Japon) : rien de tranché ce mois-ci.,,,,,,,,36,0.0023,0.0029
+JP,Japon,hojicha,Hojicha,boissons,neutre,Rien à signaler,Hojicha (Japon) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0001
+JP,Japon,curry,Curry,sale,neutre,Rien à signaler,Curry (Japon) : rien de tranché ce mois-ci.,,,,,,,,34,0.0022,0.002
+JP,Japon,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Japon) : rien de tranché ce mois-ci.,,,,,,,,4,0.0003,0.0005
+JP,Japon,strawberry,Fraise,laitier,neutre,Rien à signaler,Fraise (Japon) : rien de tranché ce mois-ci.,,,,,,,,25,0.0016,0.0015
+JP,Japon,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Japon) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+JP,Japon,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Japon) : rien de tranché ce mois-ci.,,,,,,,,3,0.0002,0.0002
+JP,Japon,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (Japon) : rien de tranché ce mois-ci.,,,,,,,,8,0.0005,0.0006
+JP,Japon,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Japon) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0001
+JP,Japon,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Japon) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+JP,Japon,fig,Figue,sucre,neutre,Rien à signaler,Figue (Japon) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0001
+JP,Japon,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Japon) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+JP,Japon,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Japon) : rien de tranché ce mois-ci.,,,,,,,,19,0.0012,0.0013
+JP,Japon,black_garlic,Ail noir,sale,neutre,Rien à signaler,Ail noir (Japon) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+JP,Japon,nori,Nori,sale,neutre,Rien à signaler,Nori (Japon) : rien de tranché ce mois-ci.,,,,,,,,13,0.0008,0.0003
+JP,Japon,gochujang,Gochujang,sale,neutre,Rien à signaler,Gochujang (Japon) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0
+JP,Japon,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (Japon) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0003
+JP,Japon,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Japon) : rien de tranché ce mois-ci.,,,,,,,,154,0.0098,0.0092
+JP,Japon,almond,Amande,laitier,neutre,Rien à signaler,Amande (Japon) : rien de tranché ce mois-ci.,,,,,,,,19,0.0012,0.002
+JP,Japon,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Japon) : rien de tranché ce mois-ci.,,,,,,,,8,0.0005,0.0006
+JP,Japon,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (Japon) : rien de tranché ce mois-ci.,,,,,,,,5,0.0003,0.0001
+JP,Japon,banana,Banane,boissons,neutre,Rien à signaler,Banane (Japon) : rien de tranché ce mois-ci.,,,,,,,,14,0.0009,0.0008
+JP,Japon,rosemary,Romarin,sale,agir,Agir maintenant,"Romarin (Japon) : hausse en cours depuis 2026-05, jugée durable (probabilité 67 %).",0.895,6 mois après l'alerte,0.67,2026-05,durable,0.67,à +3 mois,0,0.0,0.0002
+JP,Japon,chili,Piment,sale,neutre,Rien à signaler,Piment (Japon) : rien de tranché ce mois-ci.,,,,,,,,11,0.0007,0.0012
+JP,Japon,miso,Miso,sale,neutre,Rien à signaler,Miso (Japon) : rien de tranché ce mois-ci.,,,,,,,,16,0.001,0.0008
+JP,Japon,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Japon) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0007
+JP,Japon,melon,Melon,boissons,neutre,Rien à signaler,Melon (Japon) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0004
+JP,Japon,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Japon) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0001
+JP,Japon,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Japon) : rien de tranché ce mois-ci.,,,,,,,,32,0.0021,0.0006
+JP,Japon,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (Japon) : rien de tranché ce mois-ci.,,,,,,,,21,0.0013,0.0011
+JP,Japon,maple,Érable,boissons,neutre,Rien à signaler,Érable (Japon) : rien de tranché ce mois-ci.,,,,,,,,9,0.0006,0.0005
+JP,Japon,honey,Miel,sucre,neutre,Rien à signaler,Miel (Japon) : rien de tranché ce mois-ci.,,,,,,,,23,0.0015,0.0014
+JP,Japon,cherry,Cerise,boissons,agir,Agir maintenant,"Cerise (Japon) : hausse en cours depuis 2026-02, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.549,2026-02,durable,0.549,à +6 mois,1,0.0001,0.0003
+JP,Japon,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (Japon) : rien de tranché ce mois-ci.,,,,2026-01,incertain,0.354,à +6 mois,0,0.0,0.0001
+JP,Japon,hibiscus,Hibiscus,boissons,neutre,Rien à signaler,Hibiscus (Japon) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+JP,Japon,elderflower,Fleur de sureau,boissons,agir,Agir maintenant,"Fleur de sureau (Japon) : hausse en cours depuis 2026-02, jugée durable (probabilité 56 %).",0.901,6 mois après l'alerte,0.565,2026-02,durable,0.565,à +6 mois,0,0.0,0.0
+JP,Japon,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Japon) : rien de tranché ce mois-ci.,,,,,,,,20,0.0013,0.0008
+JP,Japon,lavender,Lavande,sucre,recul,En recul,Lavande (Japon) : baisse sûre des recherches à 3 mois (-12 %).,0.948,3 mois,0.123,,,,,,,
+JP,Japon,pistachio,Pistache,sucre,prudence,Prudence : buzz probable,"Pistache (Japon) : hausse en cours depuis 2026-03, probablement passagère (probabilité d'être durable 31 %).",0.629,6 mois après l'alerte,0.691,2026-03,buzz,0.309,à +6 mois,3,0.0002,0.0003
+JP,Japon,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Japon) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0003
+JP,Japon,mojito,Mojito,boissons,neutre,Rien à signaler,Mojito (Japon) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0
+JP,Japon,chamomile,Camomille,boissons,agir,Agir maintenant,"Camomille (Japon) : hausse en cours depuis 2025-11, jugée durable (probabilité 57 %).",0.901,6 mois après l'alerte,0.572,2025-11,durable,0.572,à +6 mois,0,0.0,0.0
+JP,Japon,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (Japon) : rien de tranché ce mois-ci.,,,,,,,,21,0.0013,0.0015
+JP,Japon,peanut_butter,Beurre de cacahuète,sucre,surveiller,Surveiller,"Beurre de cacahuète (Japon) : signaux contradictoires, hausse jugée durable mais baisse sûre annoncée à 3 mois (-17 %).",,,0.583,2025-12,durable,0.583,à +6 mois,8,0.0005,0.0009
+JP,Japon,cranberry,Canneberge,boissons,surveiller,Surveiller,"Canneberge (Japon) : signaux contradictoires, hausse jugée durable mais baisse sûre annoncée à 3 mois (-19 %).",,,0.576,2025-12,durable,0.576,à +6 mois,1,0.0001,0.0001
+JP,Japon,rose,Rose,boissons,recul,En recul,Rose (Japon) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.191,,,,,1,0.0001,0.0001
+JP,Japon,apricot,Abricot,boissons,agir,Agir maintenant,"Abricot (Japon) : hausse en cours depuis 2025-12, jugée durable (probabilité 54 %).",0.901,6 mois après l'alerte,0.542,2025-12,durable,0.542,à +6 mois,1,0.0001,0.0002
+JP,Japon,marshmallow,Guimauve,sucre,recul,En recul,Guimauve (Japon) : baisse très sûre des recherches à 3 mois (-24 %).,0.983,3 mois,0.24,,,,,1,0.0001,0.0001
+JP,Japon,pickle,Cornichon,sale,prudence,Prudence : buzz probable,"Cornichon (Japon) : hausse en cours depuis 2026-04, probablement passagère (probabilité d'être durable 25 %).",0.629,6 mois après l'alerte,0.75,2026-04,buzz,0.25,à +6 mois,1,0.0001,0.0001
+JP,Japon,dulce_de_leche,Confiture de lait,sucre,neutre,Rien à signaler,Confiture de lait (Japon) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+JP,Japon,coconut,Noix de coco,sucre,recul,En recul,Noix de coco (Japon) : baisse très sûre des recherches à 3 mois (-34 %).,0.983,3 mois,0.335,2026-01,incertain,0.351,à +6 mois,15,0.001,0.0014
+JP,Japon,acai,Açaï,nutrition,neutre,Rien à signaler,Açaï (Japon) : rien de tranché ce mois-ci.,,,,,,,,4,0.0003,0.0003
+JP,Japon,thyme,Thym,sale,surveiller,Surveiller,"Thym (Japon) : signaux contradictoires, hausse jugée durable mais baisse très sûre annoncée à 3 mois (-48 %).",,,0.664,2025-12,durable,0.664,à +6 mois,0,0.0,0.0001
+JP,Japon,sea_buckthorn,Argousier,nutrition,recul,En recul,Argousier (Japon) : baisse très sûre des recherches à 3 mois (-48 %).,0.983,3 mois,0.478,,,,,,,
+KR,Corée du Sud,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (Corée du Sud) : hausse en cours depuis 2026-03, jugée durable (probabilité 70 %).",0.901,6 mois après l'alerte,0.702,2026-03,durable,0.702,à +6 mois,,,
+KR,Corée du Sud,nori,Nori,sale,neutre,Rien à signaler,Nori (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Corée du Sud) : rien de tranché ce mois-ci.,,,,2026-10,incertain,0.461,à l'alerte,,,
+KR,Corée du Sud,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (Corée du Sud) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.498,à +6 mois,,,
+KR,Corée du Sud,curry,Curry,sale,neutre,Rien à signaler,Curry (Corée du Sud) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.427,à +6 mois,,,
+KR,Corée du Sud,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,jasmine,Jasmin,boissons,agir,Agir maintenant,"Jasmin (Corée du Sud) : hausse en cours depuis 2025-11, jugée durable (probabilité 81 %).",0.901,6 mois après l'alerte,0.809,2025-11,durable,0.809,à +6 mois,,,
+KR,Corée du Sud,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,gochujang,Gochujang,sale,neutre,Rien à signaler,Gochujang (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,miso,Miso,sale,neutre,Rien à signaler,Miso (Corée du Sud) : rien de tranché ce mois-ci.,,,,2026-01,incertain,0.42,à +6 mois,,,
+KR,Corée du Sud,apricot,Abricot,boissons,agir,Agir maintenant,"Abricot (Corée du Sud) : hausse en cours depuis 2026-08, jugée durable (probabilité 65 %).",0.869,6 mois après l'alerte,0.65,2026-08,durable,0.65,à l'alerte,,,
+KR,Corée du Sud,peach,Pêche,boissons,agir,Agir maintenant,"Pêche (Corée du Sud) : hausse en cours depuis 2026-04, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.545,2026-04,durable,0.545,à +6 mois,,,
+KR,Corée du Sud,kiwi,Kiwi,boissons,neutre,Rien à signaler,Kiwi (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Corée du Sud) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.338,à +6 mois,,,
+KR,Corée du Sud,lime,Citron vert,boissons,prudence,Prudence : buzz probable,"Citron vert (Corée du Sud) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 23 %).",0.629,6 mois après l'alerte,0.77,2026-02,buzz,0.23,à +6 mois,,,
+KR,Corée du Sud,melon,Melon,boissons,prudence,Prudence : buzz probable,"Melon (Corée du Sud) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 26 %).",0.629,6 mois après l'alerte,0.735,2026-02,buzz,0.265,à +6 mois,,,
+KR,Corée du Sud,pomegranate,Grenade,boissons,agir,Agir maintenant,"Grenade (Corée du Sud) : hausse en cours depuis 2025-11, jugée durable (probabilité 81 %).",0.901,6 mois après l'alerte,0.806,2025-11,durable,0.806,à +6 mois,,,
+KR,Corée du Sud,black_pepper,Poivre noir,sale,agir,Agir maintenant,"Poivre noir (Corée du Sud) : hausse en cours depuis 2025-12, jugée durable (probabilité 70 %).",0.901,6 mois après l'alerte,0.698,2025-12,durable,0.698,à +6 mois,,,
+KR,Corée du Sud,black_sesame,Sésame noir,sale,agir,Agir maintenant,"Sésame noir (Corée du Sud) : hausse en cours depuis 2026-01, jugée durable (probabilité 68 %).",0.901,6 mois après l'alerte,0.679,2026-01,durable,0.679,à +6 mois,,,
+KR,Corée du Sud,chili,Piment,sale,neutre,Rien à signaler,Piment (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,lavender,Lavande,sucre,recul,En recul,Lavande (Corée du Sud) : baisse sûre des recherches à 3 mois (-10 %).,0.948,3 mois,0.105,2026-01,incertain,0.501,à +6 mois,,,
+KR,Corée du Sud,honey,Miel,sucre,neutre,Rien à signaler,Miel (Corée du Sud) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.372,à +6 mois,,,
+KR,Corée du Sud,fig,Figue,sucre,prudence,Prudence : buzz probable,"Figue (Corée du Sud) : hausse en cours depuis 2026-04, probablement passagère (probabilité d'être durable 22 %).",0.629,6 mois après l'alerte,0.779,2026-04,buzz,0.221,à +6 mois,,,
+KR,Corée du Sud,barbecue,Barbecue,sale,agir,Agir maintenant,"Barbecue (Corée du Sud) : hausse en cours depuis 2026-01, jugée durable (probabilité 72 %).",0.901,6 mois après l'alerte,0.716,2026-01,durable,0.716,à +6 mois,,,
+KR,Corée du Sud,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Corée du Sud) : rien de tranché ce mois-ci.,,,,2026-01,incertain,0.355,à +6 mois,,,
+KR,Corée du Sud,pickle,Cornichon,sale,neutre,Rien à signaler,Cornichon (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,coffee,Café,boissons,agir,Agir maintenant,"Café (Corée du Sud) : hausse en cours depuis 2025-12, jugée durable (probabilité 73 %).",0.901,6 mois après l'alerte,0.726,2025-12,durable,0.726,à +6 mois,,,
+KR,Corée du Sud,grapefruit,Pamplemousse,boissons,recul,En recul,Pamplemousse (Corée du Sud) : baisse sûre des recherches à 3 mois (-14 %).,0.948,3 mois,0.136,,,,,,,
+KR,Corée du Sud,vanilla,Vanille,sucre,recul,En recul,Vanille (Corée du Sud) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.159,2025-12,incertain,0.329,à +6 mois,,,
+KR,Corée du Sud,cherry,Cerise,boissons,recul,En recul,Cerise (Corée du Sud) : baisse sûre des recherches à 3 mois (-17 %).,0.948,3 mois,0.166,2026-01,incertain,0.399,à +6 mois,,,
+KR,Corée du Sud,pear,Poire,boissons,surveiller,Surveiller,"Poire (Corée du Sud) : signaux contradictoires, hausse jugée durable mais baisse sûre annoncée à 3 mois (-17 %).",,,0.706,2025-12,durable,0.706,à +6 mois,,,
+KR,Corée du Sud,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (Corée du Sud) : rien de tranché ce mois-ci.,,,,2025-11,incertain,0.379,à +6 mois,,,
+KR,Corée du Sud,acai,Açaï,nutrition,neutre,Rien à signaler,Açaï (Corée du Sud) : rien de tranché ce mois-ci.,,,,,,,,,,
+KR,Corée du Sud,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Corée du Sud) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.466,à +6 mois,,,
+KR,Corée du Sud,passion_fruit,Fruit de la passion,boissons,recul,En recul,Fruit de la passion (Corée du Sud) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.193,2026-02,incertain,0.365,à +6 mois,,,
+KR,Corée du Sud,chai,Chaï,boissons,neutre,Rien à signaler,Chaï (Corée du Sud) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.401,à +6 mois,,,
+KR,Corée du Sud,peanut_butter,Beurre de cacahuète,sucre,recul,En recul,Beurre de cacahuète (Corée du Sud) : baisse sûre des recherches à 3 mois (-24 %).,0.948,3 mois,0.239,2026-01,incertain,0.392,à +6 mois,,,
+KR,Corée du Sud,strawberry,Fraise,laitier,recul,En recul,Fraise (Corée du Sud) : baisse sûre des recherches à 3 mois (-24 %).,0.948,3 mois,0.24,2025-12,incertain,0.426,à +6 mois,,,
+KR,Corée du Sud,cotton_candy,Barbe à papa,sucre,recul,En recul,Barbe à papa (Corée du Sud) : baisse sûre des recherches à 3 mois (-26 %).,0.948,3 mois,0.255,,,,,,,
+KR,Corée du Sud,cranberry,Canneberge,boissons,recul,En recul,Canneberge (Corée du Sud) : baisse sûre des recherches à 3 mois (-26 %).,0.948,3 mois,0.255,2025-12,incertain,0.532,à +6 mois,,,
+KR,Corée du Sud,chocolate,Chocolat,sucre,recul,En recul,Chocolat (Corée du Sud) : baisse sûre des recherches à 3 mois (-28 %).,0.948,3 mois,0.277,2025-12,incertain,0.359,à +6 mois,,,
+KR,Corée du Sud,bubble_tea,Bubble tea,boissons,surveiller,Surveiller,"Bubble tea (Corée du Sud) : signaux contradictoires, hausse jugée durable mais baisse sûre annoncée à 3 mois (-28 %).",,,0.624,2025-12,durable,0.624,à +6 mois,,,
+KR,Corée du Sud,raspberry,Framboise,boissons,recul,En recul,Framboise (Corée du Sud) : baisse sûre des recherches à 3 mois (-30 %).,0.948,3 mois,0.295,,,,,,,
+KR,Corée du Sud,dill,Aneth,sale,recul,En recul,Aneth (Corée du Sud) : baisse très sûre des recherches à 3 mois (-31 %).,0.983,3 mois,0.31,,,,,,,
+KR,Corée du Sud,mojito,Mojito,boissons,recul,En recul,Mojito (Corée du Sud) : baisse sûre des recherches à 3 mois (-35 %).,0.948,3 mois,0.348,,,,,,,
+KR,Corée du Sud,saffron,Safran,sale,surveiller,Surveiller,"Safran (Corée du Sud) : signaux contradictoires, hausse jugée durable mais baisse très sûre annoncée à 3 mois (-36 %).",,,0.685,2025-12,durable,0.685,à +6 mois,,,
+KR,Corée du Sud,marshmallow,Guimauve,sucre,recul,En recul,"Guimauve (Corée du Sud) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-40 %).",0.983,3 mois,0.396,2026-01,buzz,0.175,à +6 mois,,,
+KR,Corée du Sud,rosemary,Romarin,sale,recul,En recul,Romarin (Corée du Sud) : baisse très sûre des recherches à 3 mois (-42 %).,0.983,3 mois,0.416,2025-12,incertain,0.506,à +6 mois,,,
+KR,Corée du Sud,banana,Banane,boissons,recul,En recul,Banane (Corée du Sud) : baisse très sûre des recherches à 3 mois (-43 %).,0.983,3 mois,0.428,,,,,,,
+KR,Corée du Sud,pistachio,Pistache,sucre,recul,En recul,"Pistache (Corée du Sud) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-62 %).",0.983,3 mois,0.62,2025-12,buzz,0.172,à +6 mois,,,
+KR,Corée du Sud,hot_honey,Miel piquant,sucre,recul,En recul,"Miel piquant (Corée du Sud) : hausse récente probablement passagère, baisse très sûre annoncée à 3 mois (-79 %).",0.983,3 mois,0.794,2026-02,buzz,0.225,à +6 mois,,,
+IN,Inde,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Inde) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.0
+IN,Inde,cucumber,Concombre,sale,surveiller,Surveiller,Concombre (Inde) : hausse sûre à 3 mois (+20 %) ; pas encore de verdict de durée.,0.948,3 mois,0.201,2026-05,incertain,0.528,à +3 mois,3,0.0004,0.0004
+IN,Inde,curry,Curry,sale,neutre,Rien à signaler,Curry (Inde) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.491,à +6 mois,21,0.0027,0.001
+IN,Inde,lychee,Litchi,boissons,agir,Agir maintenant,"Litchi (Inde) : hausse en cours depuis 2026-05, jugée durable (probabilité 83 %).",0.895,6 mois après l'alerte,0.834,2026-05,durable,0.834,à +3 mois,10,0.0013,0.0014
+IN,Inde,pomegranate,Grenade,boissons,agir,Agir maintenant,"Grenade (Inde) : hausse en cours depuis 2026-08, jugée durable (probabilité 63 %).",0.869,6 mois après l'alerte,0.629,2026-08,durable,0.629,à l'alerte,5,0.0006,0.0005
+IN,Inde,coriander,Coriandre,sale,surveiller,Surveiller,Coriandre (Inde) : hausse sûre à 3 mois (+16 %) ; pas encore de verdict de durée.,0.948,3 mois,0.159,2026-10,incertain,0.307,à l'alerte,13,0.0017,0.0016
+IN,Inde,vanilla,Vanille,sucre,agir,Agir maintenant,"Vanille (Inde) : hausse en cours depuis 2026-01, jugée durable (probabilité 67 %).",0.901,6 mois après l'alerte,0.669,2026-01,durable,0.669,à +6 mois,79,0.0103,0.0072
+IN,Inde,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Inde) : rien de tranché ce mois-ci.,,,,,,,,56,0.0073,0.0083
+IN,Inde,kiwi,Kiwi,boissons,neutre,Rien à signaler,Kiwi (Inde) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.563,à l'alerte,2,0.0003,0.0005
+IN,Inde,watermelon,Pastèque,boissons,agir,Agir maintenant,"Pastèque (Inde) : hausse en cours depuis 2026-05, jugée durable (probabilité 84 %).",0.895,6 mois après l'alerte,0.839,2026-05,durable,0.839,à +3 mois,9,0.0012,0.0005
+IN,Inde,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Inde) : rien de tranché ce mois-ci.,,,,,,,,45,0.0058,0.0051
+IN,Inde,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Inde) : rien de tranché ce mois-ci.,,,,,,,,34,0.0044,0.0026
+IN,Inde,guava,Goyave,boissons,agir,Agir maintenant,"Goyave (Inde) : hausse en cours depuis 2026-08, jugée durable (probabilité 59 %).",0.869,6 mois après l'alerte,0.59,2026-08,durable,0.59,à l'alerte,6,0.0008,0.0012
+IN,Inde,jasmine,Jasmin,boissons,neutre,Rien à signaler,Jasmin (Inde) : rien de tranché ce mois-ci.,,,,,,,,5,0.0006,0.0009
+IN,Inde,almond,Amande,laitier,neutre,Rien à signaler,Amande (Inde) : rien de tranché ce mois-ci.,,,,,,,,47,0.0061,0.0069
+IN,Inde,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (Inde) : hausse en cours depuis 2026-05, jugée durable (probabilité 88 %).",0.895,6 mois après l'alerte,0.877,2026-05,durable,0.877,à +3 mois,114,0.0148,0.0111
+IN,Inde,chili,Piment,sale,neutre,Rien à signaler,Piment (Inde) : rien de tranché ce mois-ci.,,,,,,,,114,0.0148,0.013
+IN,Inde,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Inde) : rien de tranché ce mois-ci.,,,,2026-01,incertain,0.517,à +6 mois,4,0.0005,0.0004
+IN,Inde,honey,Miel,sucre,agir,Agir maintenant,"Miel (Inde) : hausse en cours depuis 2026-02, jugée durable (probabilité 62 %).",0.901,6 mois après l'alerte,0.625,2026-02,durable,0.625,à +6 mois,63,0.0082,0.0056
+IN,Inde,tamarind,Tamarin,sale,neutre,Rien à signaler,Tamarin (Inde) : rien de tranché ce mois-ci.,,,,2026-04,incertain,0.367,à +6 mois,7,0.0009,0.0018
+IN,Inde,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Inde) : rien de tranché ce mois-ci.,,,,2025-12,incertain,0.517,à +6 mois,12,0.0016,0.0012
+IN,Inde,miso,Miso,sale,agir,Agir maintenant,"Miso (Inde) : hausse en cours depuis 2025-12, jugée durable (probabilité 71 %).",0.901,6 mois après l'alerte,0.708,2025-12,durable,0.708,à +6 mois,0,0.0,0.0001
+IN,Inde,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Inde) : rien de tranché ce mois-ci.,,,,,,,,24,0.0031,0.003
+IN,Inde,coffee,Café,boissons,agir,Agir maintenant,"Café (Inde) : hausse en cours depuis 2026-01, jugée durable (probabilité 66 %).",0.901,6 mois après l'alerte,0.66,2026-01,durable,0.66,à +6 mois,99,0.0128,0.0086
+IN,Inde,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Inde) : rien de tranché ce mois-ci.,,,,,,,,4,0.0005,0.0009
+IN,Inde,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Inde) : rien de tranché ce mois-ci.,,,,,,,,20,0.0026,0.0034
+IN,Inde,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (Inde) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.326,à +6 mois,4,0.0005,0.0
+IN,Inde,pistachio,Pistache,sucre,neutre,Rien à signaler,Pistache (Inde) : rien de tranché ce mois-ci.,,,,,,,,8,0.001,0.0009
+IN,Inde,rose,Rose,boissons,agir,Agir maintenant,"Rose (Inde) : hausse en cours depuis 2025-12, jugée durable (probabilité 68 %).",0.901,6 mois après l'alerte,0.677,2025-12,durable,0.677,à +6 mois,15,0.0019,0.0018
+IN,Inde,kimchi,Kimchi,sale,agir,Agir maintenant,"Kimchi (Inde) : hausse en cours depuis 2026-01, jugée durable (probabilité 66 %).",0.901,6 mois après l'alerte,0.656,2026-01,durable,0.656,à +6 mois,5,0.0006,0.0
+IN,Inde,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Inde) : rien de tranché ce mois-ci.,,,,,,,,218,0.0283,0.028
+IN,Inde,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Inde) : rien de tranché ce mois-ci.,,,,,,,,3,0.0004,0.0001
+IN,Inde,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Inde) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0001
+IN,Inde,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Inde) : rien de tranché ce mois-ci.,,,,,,,,6,0.0008,0.0008
+IN,Inde,saffron,Safran,sale,neutre,Rien à signaler,Safran (Inde) : rien de tranché ce mois-ci.,,,,,,,,3,0.0004,0.0004
+IN,Inde,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Inde) : rien de tranché ce mois-ci.,,,,,,,,18,0.0023,0.0026
+IN,Inde,jalapeno,Jalapeño,sale,neutre,Rien à signaler,Jalapeño (Inde) : rien de tranché ce mois-ci.,,,,,,,,7,0.0009,0.0013
+IN,Inde,fig,Figue,sucre,neutre,Rien à signaler,Figue (Inde) : rien de tranché ce mois-ci.,,,,,,,,2,0.0003,0.0003
+IN,Inde,pear,Poire,boissons,neutre,Rien à signaler,Poire (Inde) : rien de tranché ce mois-ci.,,,,,,,,,,
+IN,Inde,melon,Melon,boissons,neutre,Rien à signaler,Melon (Inde) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+IN,Inde,banana,Banane,boissons,neutre,Rien à signaler,Banane (Inde) : rien de tranché ce mois-ci.,,,,,,,,34,0.0044,0.0033
+IN,Inde,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Inde) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0003
+IN,Inde,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Inde) : rien de tranché ce mois-ci.,,,,,,,,6,0.0008,0.0005
+IN,Inde,apricot,Abricot,boissons,recul,En recul,Abricot (Inde) : baisse sûre des recherches à 3 mois (-8 %).,0.948,3 mois,0.081,,,,,1,0.0001,0.0004
+IN,Inde,lavender,Lavande,sucre,prudence,Prudence : buzz probable,"Lavande (Inde) : hausse en cours depuis 2026-02, probablement passagère (probabilité d'être durable 20 %).",0.629,6 mois après l'alerte,0.8,2026-02,buzz,0.2,à +6 mois,1,0.0001,0.0001
+IN,Inde,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Inde) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.451,à +6 mois,,,
+IN,Inde,truffle,Truffe,sucre,agir,Agir maintenant,"Truffe (Inde) : hausse en cours depuis 2026-01, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.549,2026-01,durable,0.549,à +6 mois,9,0.0012,0.0006
+IN,Inde,hot_honey,Miel piquant,sucre,neutre,Rien à signaler,Miel piquant (Inde) : rien de tranché ce mois-ci.,,,,,,,,,,
+IN,Inde,strawberry,Fraise,laitier,surveiller,Surveiller,"Fraise (Inde) : signaux contradictoires, hausse jugée durable mais baisse sûre annoncée à 3 mois (-12 %).",,,0.692,2025-12,durable,0.692,à +6 mois,67,0.0087,0.0066
+IN,Inde,hibiscus,Hibiscus,boissons,neutre,Rien à signaler,Hibiscus (Inde) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+IN,Inde,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Inde) : rien de tranché ce mois-ci.,,,,,,,,,,
+IN,Inde,salted_caramel,Caramel beurre salé,sucre,agir,Agir maintenant,"Caramel beurre salé (Inde) : hausse en cours depuis 2025-12, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.643,2025-12,durable,0.643,à +6 mois,2,0.0003,0.0006
+IN,Inde,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Inde) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.447,à l'alerte,5,0.0006,0.0004
+IN,Inde,pumpkin_spice,Pumpkin spice,sucre,neutre,Rien à signaler,Pumpkin spice (Inde) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.498,à l'alerte,,,
+IN,Inde,thyme,Thym,sale,recul,En recul,Thym (Inde) : baisse sûre des recherches à 3 mois (-16 %).,0.948,3 mois,0.159,,,,,2,0.0003,0.0001
+IN,Inde,blueberry,Myrtille,laitier,recul,En recul,Myrtille (Inde) : baisse sûre des recherches à 3 mois (-19 %).,0.948,3 mois,0.188,,,,,16,0.0021,0.0021
+TH,Thaïlande,watermelon,Pastèque,boissons,surveiller,Surveiller,Pastèque (Thaïlande) : hausse sûre à 3 mois (+48 %) ; pas encore de verdict de durée.,0.948,3 mois,0.475,2026-09,incertain,0.403,à l'alerte,,,
+TH,Thaïlande,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (Thaïlande) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.379,à l'alerte,,,
+TH,Thaïlande,passion_fruit,Fruit de la passion,boissons,surveiller,Surveiller,Fruit de la passion (Thaïlande) : hausse sûre à 3 mois (+23 %) ; pas encore de verdict de durée.,0.948,3 mois,0.228,2026-09,incertain,0.494,à l'alerte,,,
+TH,Thaïlande,honey,Miel,sucre,surveiller,Surveiller,Miel (Thaïlande) : hausse sûre à 3 mois (+18 %) ; pas encore de verdict de durée.,0.948,3 mois,0.178,2026-09,incertain,0.439,à l'alerte,,,
+TH,Thaïlande,cinnamon,Cannelle,sucre,neutre,Rien à signaler,Cannelle (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,lemongrass,Citronnelle,sale,neutre,Rien à signaler,Citronnelle (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,guava,Goyave,boissons,neutre,Rien à signaler,Goyave (Thaïlande) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.285,à l'alerte,,,
+TH,Thaïlande,almond,Amande,laitier,surveiller,Surveiller,Amande (Thaïlande) : hausse sûre à 3 mois (+9 %) ; pas encore de verdict de durée.,0.948,3 mois,0.09,,,,,,,
+TH,Thaïlande,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,peanut_butter,Beurre de cacahuète,sucre,neutre,Rien à signaler,Beurre de cacahuète (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,chili,Piment,sale,neutre,Rien à signaler,Piment (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Thaïlande) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.239,à l'alerte,,,
+TH,Thaïlande,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,kiwi,Kiwi,boissons,neutre,Rien à signaler,Kiwi (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,banana,Banane,boissons,neutre,Rien à signaler,Banane (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,coffee,Café,boissons,neutre,Rien à signaler,Café (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (Thaïlande) : rien de tranché ce mois-ci.,,,,2026-02,incertain,0.482,à +6 mois,,,
+TH,Thaïlande,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,jasmine,Jasmin,boissons,neutre,Rien à signaler,Jasmin (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,barbecue,Barbecue,sale,neutre,Rien à signaler,Barbecue (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,coriander,Coriandre,sale,neutre,Rien à signaler,Coriandre (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,miso,Miso,sale,agir,Agir maintenant,"Miso (Thaïlande) : hausse en cours depuis 2026-02, jugée durable (probabilité 71 %).",0.901,6 mois après l'alerte,0.706,2026-02,durable,0.706,à +6 mois,,,
+TH,Thaïlande,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,pomegranate,Grenade,boissons,neutre,Rien à signaler,Grenade (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,apricot,Abricot,boissons,neutre,Rien à signaler,Abricot (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,curry,Curry,sale,agir,Agir maintenant,"Curry (Thaïlande) : hausse en cours depuis 2026-02, jugée durable (probabilité 55 %).",0.901,6 mois après l'alerte,0.548,2026-02,durable,0.548,à +6 mois,,,
+TH,Thaïlande,pandan,Pandan,sucre,neutre,Rien à signaler,Pandan (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Thaïlande) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.555,à l'alerte,,,
+TH,Thaïlande,fig,Figue,sucre,neutre,Rien à signaler,Figue (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,gochujang,Gochujang,sale,neutre,Rien à signaler,Gochujang (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,black_sesame,Sésame noir,sale,neutre,Rien à signaler,Sésame noir (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,mango,Mangue,boissons,neutre,Rien à signaler,Mangue (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,bubble_tea,Bubble tea,boissons,neutre,Rien à signaler,Bubble tea (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,raspberry,Framboise,boissons,neutre,Rien à signaler,Framboise (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,matcha,Matcha,boissons,neutre,Rien à signaler,Matcha (Thaïlande) : rien de tranché ce mois-ci.,,,,2026-01,incertain,0.374,à +6 mois,,,
+TH,Thaïlande,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,tamarind,Tamarin,sale,recul,En recul,"Tamarin (Thaïlande) : hausse récente probablement passagère, baisse sûre annoncée à 3 mois (-16 %).",0.948,3 mois,0.155,2026-01,buzz,0.204,à +6 mois,,,
+TH,Thaïlande,sichuan_pepper,Poivre du Sichuan,sale,surveiller,Surveiller,"Poivre du Sichuan (Thaïlande) : a décollé en JP (2026-05), un pays souvent en avance d'environ 1 mois.",0.056,12 mois,1.098,,,,,,,
+TH,Thaïlande,melon,Melon,boissons,neutre,Rien à signaler,Melon (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+TH,Thaïlande,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Thaïlande) : rien de tranché ce mois-ci.,,,,,,,,,,
+AU,Australie,saffron,Safran,sale,agir,Agir maintenant,"Safran (Australie) : hausse en cours depuis 2026-04, jugée durable (probabilité 86 %).",0.901,6 mois après l'alerte,0.858,2026-04,durable,0.858,à +6 mois,3,0.0002,0.0003
+AU,Australie,kiwi,Kiwi,boissons,agir,Agir maintenant,"Kiwi (Australie) : hausse en cours depuis 2026-05, jugée durable (probabilité 79 %).",0.895,6 mois après l'alerte,0.793,2026-05,durable,0.793,à +3 mois,21,0.0011,0.0016
+AU,Australie,ube,Ube,boissons,agir,Agir maintenant,"Ube (Australie) : hausse en cours depuis 2026-06, jugée durable (probabilité 74 %).",0.895,6 mois après l'alerte,0.744,2026-06,durable,0.744,à +3 mois,5,0.0003,0.0001
+AU,Australie,barbecue,Barbecue,sale,surveiller,Surveiller,Barbecue (Australie) : hausse sûre à 3 mois (+27 %) ; pas encore de verdict de durée.,0.948,3 mois,0.272,,,,,213,0.0114,0.0152
+AU,Australie,pickle,Cornichon,sale,surveiller,Surveiller,Cornichon (Australie) : hausse sûre à 3 mois (+25 %) ; pas encore de verdict de durée.,0.948,3 mois,0.249,,,,,22,0.0012,0.0009
+AU,Australie,hot_honey,Miel piquant,sucre,neutre,Rien à signaler,Miel piquant (Australie) : rien de tranché ce mois-ci.,,,,,,,,27,0.0014,0.0009
+AU,Australie,raspberry,Framboise,boissons,surveiller,Surveiller,Framboise (Australie) : hausse sûre à 3 mois (+18 %) ; pas encore de verdict de durée.,0.948,3 mois,0.175,,,,,147,0.0078,0.008
+AU,Australie,peanut_butter,Beurre de cacahuète,sucre,surveiller,Surveiller,Beurre de cacahuète (Australie) : hausse sûre à 3 mois (+17 %) ; pas encore de verdict de durée.,0.948,3 mois,0.17,,,,,88,0.0047,0.0056
+AU,Australie,maple,Érable,boissons,surveiller,Surveiller,Érable (Australie) : hausse sûre à 3 mois (+17 %) ; pas encore de verdict de durée.,0.948,3 mois,0.167,,,,,40,0.0021,0.0023
+AU,Australie,calamansi,Calamansi,boissons,neutre,Rien à signaler,Calamansi (Australie) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0001
+AU,Australie,gochujang,Gochujang,sale,agir,Agir maintenant,"Gochujang (Australie) : hausse en cours depuis 2026-03, jugée durable (probabilité 75 %).",0.901,6 mois après l'alerte,0.747,2026-03,durable,0.747,à +6 mois,3,0.0002,0.0003
+AU,Australie,cucumber,Concombre,sale,neutre,Rien à signaler,Concombre (Australie) : rien de tranché ce mois-ci.,,,,,,,,15,0.0008,0.0007
+AU,Australie,salt_vinegar,Sel et vinaigre,sale,surveiller,Surveiller,Sel et vinaigre (Australie) : hausse sûre à 3 mois (+15 %) ; pas encore de verdict de durée.,0.948,3 mois,0.151,,,,,5,0.0003,0.0008
+AU,Australie,guava,Goyave,boissons,agir,Agir maintenant,"Goyave (Australie) : hausse en cours depuis 2026-02, jugée durable (probabilité 56 %).",0.901,6 mois après l'alerte,0.557,2026-02,durable,0.557,à +6 mois,15,0.0008,0.0004
+AU,Australie,passion_fruit,Fruit de la passion,boissons,agir,Agir maintenant,"Fruit de la passion (Australie) : hausse en cours depuis 2025-11, jugée durable (probabilité 89 %).",0.901,6 mois après l'alerte,0.89,2025-11,durable,0.89,à +6 mois,54,0.0029,0.0037
+AU,Australie,mango,Mangue,boissons,agir,Agir maintenant,"Mangue (Australie) : hausse en cours depuis 2026-02, jugée durable (probabilité 88 %).",0.901,6 mois après l'alerte,0.875,2026-02,durable,0.875,à +6 mois,217,0.0116,0.0133
+AU,Australie,sriracha,Sriracha,sale,neutre,Rien à signaler,Sriracha (Australie) : rien de tranché ce mois-ci.,,,,2026-04,incertain,0.479,à +6 mois,11,0.0006,0.0012
+AU,Australie,nori,Nori,sale,surveiller,Surveiller,"Nori (Australie) : a décollé en BR (2026-07), un pays souvent en avance d'environ 7 mois.",0.065,12 mois,3.421,,,,,31,0.0016,0.0018
+AU,Australie,melon,Melon,boissons,neutre,Rien à signaler,Melon (Australie) : rien de tranché ce mois-ci.,,,,,,,,14,0.0008,0.0006
+AU,Australie,cinnamon,Cannelle,sucre,agir,Agir maintenant,"Cannelle (Australie) : hausse en cours depuis 2026-05, jugée durable (probabilité 67 %).",0.895,6 mois après l'alerte,0.667,2026-05,durable,0.667,à +3 mois,75,0.004,0.0039
+AU,Australie,basil,Basilic,sale,neutre,Rien à signaler,Basilic (Australie) : rien de tranché ce mois-ci.,,,,,,,,67,0.0036,0.003
+AU,Australie,banana,Banane,boissons,neutre,Rien à signaler,Banane (Australie) : rien de tranché ce mois-ci.,,,,,,,,101,0.0054,0.0061
+AU,Australie,curry,Curry,sale,neutre,Rien à signaler,Curry (Australie) : rien de tranché ce mois-ci.,,,,,,,,144,0.0077,0.01
+AU,Australie,lime,Citron vert,boissons,neutre,Rien à signaler,Citron vert (Australie) : rien de tranché ce mois-ci.,,,,,,,,129,0.0069,0.0076
+AU,Australie,coriander,Coriandre,sale,surveiller,Surveiller,Coriandre (Australie) : hausse sûre à 3 mois (+8 %) ; pas encore de verdict de durée.,0.948,3 mois,0.08,,,,,12,0.0006,0.0007
+AU,Australie,blueberry,Myrtille,laitier,neutre,Rien à signaler,Myrtille (Australie) : rien de tranché ce mois-ci.,,,,2026-08,incertain,0.499,à l'alerte,36,0.0019,0.0031
+AU,Australie,dragon_fruit,Pitaya,boissons,neutre,Rien à signaler,Pitaya (Australie) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0001
+AU,Australie,black_garlic,Ail noir,sale,neutre,Rien à signaler,Ail noir (Australie) : rien de tranché ce mois-ci.,,,,2026-06,incertain,0.528,à +3 mois,5,0.0003,0.0003
+AU,Australie,jalapeno,Jalapeño,sale,surveiller,Surveiller,Jalapeño (Australie) : hausse sûre à 3 mois (+8 %) ; pas encore de verdict de durée.,0.948,3 mois,0.076,,,,,20,0.0011,0.0023
+AU,Australie,vanilla,Vanille,sucre,neutre,Rien à signaler,Vanille (Australie) : rien de tranché ce mois-ci.,,,,,,,,249,0.0133,0.0149
+AU,Australie,cherry,Cerise,boissons,neutre,Rien à signaler,Cerise (Australie) : rien de tranché ce mois-ci.,,,,,,,,52,0.0028,0.0018
+AU,Australie,hibiscus,Hibiscus,boissons,neutre,Rien à signaler,Hibiscus (Australie) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0001
+AU,Australie,fig,Figue,sucre,neutre,Rien à signaler,Figue (Australie) : rien de tranché ce mois-ci.,,,,,,,,14,0.0008,0.001
+AU,Australie,black_sesame,Sésame noir,sale,agir,Agir maintenant,"Sésame noir (Australie) : hausse en cours depuis 2026-03, jugée durable (probabilité 67 %).",0.901,6 mois après l'alerte,0.668,2026-03,durable,0.668,à +6 mois,12,0.0006,0.0007
+AU,Australie,kimchi,Kimchi,sale,neutre,Rien à signaler,Kimchi (Australie) : rien de tranché ce mois-ci.,,,,,,,,33,0.0018,0.0024
+AU,Australie,shiso,Shiso,laitier,neutre,Rien à signaler,Shiso (Australie) : rien de tranché ce mois-ci.,,,,,,,,1,0.0001,0.0
+AU,Australie,pear,Poire,boissons,neutre,Rien à signaler,Poire (Australie) : rien de tranché ce mois-ci.,,,,,,,,17,0.0009,0.0012
+AU,Australie,peach,Pêche,boissons,neutre,Rien à signaler,Pêche (Australie) : rien de tranché ce mois-ci.,,,,2026-09,incertain,0.437,à l'alerte,45,0.0024,0.0032
+AU,Australie,hazelnut,Noisette,sucre,neutre,Rien à signaler,Noisette (Australie) : rien de tranché ce mois-ci.,,,,,,,,77,0.0041,0.0043
+AU,Australie,lychee,Litchi,boissons,neutre,Rien à signaler,Litchi (Australie) : rien de tranché ce mois-ci.,,,,,,,,28,0.0015,0.0009
+AU,Australie,apricot,Abricot,boissons,agir,Agir maintenant,"Abricot (Australie) : hausse en cours depuis 2026-01, jugée durable (probabilité 67 %).",0.901,6 mois après l'alerte,0.667,2026-01,durable,0.667,à +6 mois,20,0.0011,0.0015
+AU,Australie,blackcurrant,Cassis,boissons,neutre,Rien à signaler,Cassis (Australie) : rien de tranché ce mois-ci.,,,,,,,,10,0.0005,0.0013
+AU,Australie,dill,Aneth,sale,neutre,Rien à signaler,Aneth (Australie) : rien de tranché ce mois-ci.,,,,,,,,17,0.0009,0.0011
+AU,Australie,watermelon,Pastèque,boissons,neutre,Rien à signaler,Pastèque (Australie) : rien de tranché ce mois-ci.,,,,,,,,61,0.0033,0.0031
+AU,Australie,honey,Miel,sucre,neutre,Rien à signaler,Miel (Australie) : rien de tranché ce mois-ci.,,,,,,,,303,0.0162,0.0181
+AU,Australie,pumpkin_spice,Pumpkin spice,sucre,neutre,Rien à signaler,Pumpkin spice (Australie) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0001
+AU,Australie,coffee,Café,boissons,neutre,Rien à signaler,Café (Australie) : rien de tranché ce mois-ci.,,,,,,,,125,0.0067,0.0057
+AU,Australie,pineapple,Ananas,boissons,neutre,Rien à signaler,Ananas (Australie) : rien de tranché ce mois-ci.,,,,,,,,71,0.0038,0.0042
+AU,Australie,blood_orange,Orange sanguine,boissons,neutre,Rien à signaler,Orange sanguine (Australie) : rien de tranché ce mois-ci.,,,,,,,,18,0.001,0.0001
+AU,Australie,salted_caramel,Caramel beurre salé,sucre,neutre,Rien à signaler,Caramel beurre salé (Australie) : rien de tranché ce mois-ci.,,,,,,,,83,0.0044,0.0081
+AU,Australie,jasmine,Jasmin,boissons,neutre,Rien à signaler,Jasmin (Australie) : rien de tranché ce mois-ci.,,,,,,,,26,0.0014,0.0015
+AU,Australie,marshmallow,Guimauve,sucre,neutre,Rien à signaler,Guimauve (Australie) : rien de tranché ce mois-ci.,,,,,,,,20,0.0011,0.0006
+AU,Australie,almond,Amande,laitier,neutre,Rien à signaler,Amande (Australie) : rien de tranché ce mois-ci.,,,,,,,,100,0.0053,0.0082
+AU,Australie,rose,Rose,boissons,neutre,Rien à signaler,Rose (Australie) : rien de tranché ce mois-ci.,,,,,,,,215,0.0115,0.0008
+AU,Australie,cheesecake,Cheesecake,sucre,neutre,Rien à signaler,Cheesecake (Australie) : rien de tranché ce mois-ci.,,,,,,,,45,0.0024,0.0028
+AU,Australie,tonka,Fève tonka,laitier,neutre,Rien à signaler,Fève tonka (Australie) : rien de tranché ce mois-ci.,,,,2026-01,incertain,0.416,à +6 mois,1,0.0001,0.0
+AU,Australie,green_apple,Pomme verte,boissons,neutre,Rien à signaler,Pomme verte (Australie) : rien de tranché ce mois-ci.,,,,,,,,155,0.0083,0.0098
+AU,Australie,lemon,Citron,boissons,neutre,Rien à signaler,Citron (Australie) : rien de tranché ce mois-ci.,,,,,,,,226,0.0121,0.0126
+AU,Australie,miso,Miso,sale,neutre,Rien à signaler,Miso (Australie) : rien de tranché ce mois-ci.,,,,,,,,19,0.001,0.0017
+AU,Australie,chocolate,Chocolat,sucre,neutre,Rien à signaler,Chocolat (Australie) : rien de tranché ce mois-ci.,,,,,,,,708,0.0378,0.0413
+AU,Australie,dulce_de_leche,Confiture de lait,sucre,neutre,Rien à signaler,Confiture de lait (Australie) : rien de tranché ce mois-ci.,,,,,,,,0,0.0,0.0004
+AU,Australie,cranberry,Canneberge,boissons,neutre,Rien à signaler,Canneberge (Australie) : rien de tranché ce mois-ci.,,,,,,,,30,0.0016,0.0018
+AU,Australie,strawberry,Fraise,laitier,neutre,Rien à signaler,Fraise (Australie) : rien de tranché ce mois-ci.,,,,,,,,191,0.0102,0.0109
+AU,Australie,harissa,Harissa,sale,neutre,Rien à signaler,Harissa (Australie) : rien de tranché ce mois-ci.,,,,,,,,9,0.0005,0.0005
+AU,Australie,hojicha,Hojicha,boissons,neutre,Rien à signaler,Hojicha (Australie) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0001
+AU,Australie,lavender,Lavande,sucre,neutre,Rien à signaler,Lavande (Australie) : rien de tranché ce mois-ci.,,,,,,,,4,0.0002,0.0
+AU,Australie,black_pepper,Poivre noir,sale,neutre,Rien à signaler,Poivre noir (Australie) : rien de tranché ce mois-ci.,,,,,,,,8,0.0004,0.0013
+AU,Australie,chai,Chaï,boissons,surveiller,Surveiller,"Chaï (Australie) : a décollé en BR (2026-07), un pays souvent en avance d'environ 7 mois.",0.065,12 mois,3.421,,,,,25,0.0013,0.0012
+AU,Australie,grapefruit,Pamplemousse,boissons,neutre,Rien à signaler,Pamplemousse (Australie) : rien de tranché ce mois-ci.,,,,,,,,8,0.0004,0.0003
+AU,Australie,chamomile,Camomille,boissons,neutre,Rien à signaler,Camomille (Australie) : rien de tranché ce mois-ci.,,,,,,,,5,0.0003,0.0
+AU,Australie,bergamot,Bergamote,boissons,neutre,Rien à signaler,Bergamote (Australie) : rien de tranché ce mois-ci.,,,,,,,,2,0.0001,0.0
+AU,Australie,rosemary,Romarin,sale,neutre,Rien à signaler,Romarin (Australie) : rien de tranché ce mois-ci.,,,,,,,,45,0.0024,0.0032
+AU,Australie,thyme,Thym,sale,neutre,Rien à signaler,Thym (Australie) : rien de tranché ce mois-ci.,,,,,,,,8,0.0004,0.0005
+AU,Australie,truffle,Truffe,sucre,neutre,Rien à signaler,Truffe (Australie) : rien de tranché ce mois-ci.,,,,,,,,47,0.0025,0.0023
+AU,Australie,pistachio,Pistache,sucre,neutre,Rien à signaler,Pistache (Australie) : rien de tranché ce mois-ci.,,,,,,,,80,0.0043,0.0034
+AU,Australie,cotton_candy,Barbe à papa,sucre,neutre,Rien à signaler,Barbe à papa (Australie) : rien de tranché ce mois-ci.,,,,,,,,3,0.0002,0.0001
+AU,Australie,chili,Piment,sale,recul,En recul,Piment (Australie) : baisse sûre des recherches à 3 mois (-14 %).,0.948,3 mois,0.136,,,,,256,0.0137,0.0175
+AU,Australie,acai,Açaï,nutrition,neutre,Rien à signaler,Açaï (Australie) : rien de tranché ce mois-ci.,,,,,,,,7,0.0004,0.0003
+AU,Australie,speculoos,Spéculoos,sucre,agir,Agir maintenant,"Spéculoos (Australie) : hausse en cours depuis 2025-11, jugée durable (probabilité 64 %).",0.901,6 mois après l'alerte,0.643,2025-11,durable,0.643,à +6 mois,29,0.0015,0.0009
+AU,Australie,matcha,Matcha,boissons,recul,En recul,Matcha (Australie) : baisse très sûre des recherches à 3 mois (-28 %).,0.983,3 mois,0.281,,,,,62,0.0033,0.0024

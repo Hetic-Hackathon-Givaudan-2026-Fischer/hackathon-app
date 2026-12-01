@@ -1,0 +1,55 @@
+# Contexte de build en liste blanche : tout est exclu, puis on réautorise
+# uniquement ce qu'une image peut avoir besoin de copier.
+# → contexte minimal (build rapide, cache stable) et aucun secret embarqué.
+#
+# Note : le Dockerfile et ce fichier sont toujours lus par Docker,
+# même exclus ; ils ne sont simplement jamais copiables via COPY/ADD.
+
+# 1. Tout exclure par défaut
+*
+
+# 2. Manifestes et lockfiles : couches de dépendances cacheables
+#    npm (workspace du front)
+!package.json
+!package-lock.json
+!web/package.json
+#    uv (API Python)
+!api/pyproject.toml
+!api/uv.lock
+!api/.python-version
+
+# 3. Sources et configuration de build
+!api/app/
+!web/src/
+!web/public/
+!web/index.html
+!web/vite.config.ts
+!web/tsconfig.json
+
+# 4. Ré-exclusions dans les dossiers réautorisés
+#    Dépendances et artefacts : réinstallés / reconstruits dans l'image
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/.vite
+**/coverage
+#    Environnement et caches Python : recréés dans l'image (uv sync)
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+#    Secrets : jamais dans une image
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+#    Tests et bruit d'éditeur / OS
+**/*.test.ts
+**/*.spec.ts
+**/__tests__
+**/tests
+**/test_*.py
+**/*.log
+**/.DS_Store
+**/*.swp

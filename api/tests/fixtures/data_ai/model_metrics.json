@@ -1,0 +1,44 @@
+{
+  "model_version": "V2",
+  "model_description": "Régression logistique sur la forme de la courbe Google Trends (pic, volatilité, accélération, croissance sur 13 semaines)",
+  "validation": "leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu)",
+  "label_rule": "cas = arôme en vraie hausse à T0 (≥ +20 % sur 13 semaines ET ≥ +20 % vs l'an dernier) ; pérenne si, un an après (semaines +39 à +52), il conserve au moins 50 % de son gain, sinon buzz",
+  "interpretation": "Le but métier est de repérer les buzz pour ne pas y investir : regarder balanced_accuracy et buzz_detectes. Toujours répondre « pérenne » a une bonne accuracy mais détecte 0 buzz.",
+  "n_cases": 172,
+  "n_flavors": 39,
+  "n_durable": 130,
+  "n_buzz": 42,
+  "accuracy": 0.785,
+  "balanced_accuracy": 0.737,
+  "buzz_recall": 0.643,
+  "buzz_precision": 0.551,
+  "durable_f1": 0.854,
+  "roc_auc": 0.807,
+  "confusion_matrix": {
+    "durable_predicted_durable": 108,
+    "durable_predicted_buzz": 22,
+    "buzz_predicted_durable": 15,
+    "buzz_predicted_buzz": 27
+  },
+  "baselines": {
+    "v1_spike_rule": {
+      "description": "Règle simple : buzz si le pic récent ≥ 1.5 × la moyenne sur 26 semaines",
+      "accuracy": 0.622,
+      "balanced_accuracy": 0.677,
+      "buzz_recall": 0.786
+    },
+    "always_durable": {
+      "description": null,
+      "accuracy": 0.756,
+      "balanced_accuracy": 0.5,
+      "buzz_recall": 0.0
+    }
+  },
+  "features": ["pic_ratio", "volatilite_26s", "acceleration", "croissance_13s"],
+  "coefficients": {
+    "pic_ratio": -1.363,
+    "volatilite_26s": 0.158,
+    "acceleration": 0.424,
+    "croissance_13s": 0.788
+  }
+}
