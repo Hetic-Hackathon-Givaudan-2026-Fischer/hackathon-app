@@ -12,7 +12,7 @@ import { ModelSection } from './ModelSection';
 import { SignalsSection } from './SignalsSection';
 
 interface TrendDrawerProps {
-  trendId: string;
+  trendId: number;
   /** Dashboard visible : sinon (3D ouverte), Échap ne ferme pas la fiche. */
   active: boolean;
   onClose: () => void;

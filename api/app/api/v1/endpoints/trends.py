@@ -1,14 +1,13 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Path, Query, status
+from fastapi import APIRouter, Query, status
 
 from app.api.deps import TrendServiceDep
+from app.api.params import TrendId
 from app.api.responses import error_responses
 from app.schemas.trend import TrendDetailRead, TrendListQuery, TrendListRead
 
 router = APIRouter(prefix="/trends", tags=["tendances"])
-
-TrendId = Annotated[str, Path(max_length=100, description="Identifiant de l'arôme")]
 
 
 @router.get("", summary="Arômes filtrés, triés et paginés")

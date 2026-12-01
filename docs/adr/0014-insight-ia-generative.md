@@ -1,6 +1,6 @@
 # 0014. Relayer l'explication rédigée par l'IA Data/IA (insight)
 
-- Statut : acceptée
+- Statut : acceptée (complétée par [0016](0016-previsions-cache-ia-data.md) et [0017](0017-refacto-api-data-ia-v2.md))
 - Date : 2026-11-12
 - Décideurs : Arnaud Fischer
 
@@ -16,15 +16,16 @@ Le Swagger Data/IA 1.2.0 ajoute `GET /api/v1/trends/{trend_id}/insight` : une ex
 
 ## Décision
 
-À décider. Option 2 recommandée, avec ces règles :
+Option 2, avec ces règles :
 
-- Le format n'est connu que de [`clients/data_trends.py`](../../api/app/clients/data_trends.py) ; un port `InsightSource` dans `services/ports.py`.
-- Délai propre à cette route (60 s), jamais le `DATA_AI_TIMEOUT_SECONDS` des tendances.
+- Port `AiAssistant` dans `services/ports.py` (insight, puis `/ask` et `/ai/health` avec l'[ADR 0016](0016-previsions-cache-ia-data.md)) ; client [`clients/data_forecasts.py`](../../api/app/clients/data_forecasts.py), format dans [`schemas/ai.py`](../../api/app/schemas/ai.py) (contrat v2, [0017](0017-refacto-api-data-ia-v2.md)).
+- Notre route garde son chemin `GET /api/v1/trends/{id}/insight`, avec l'`id` entier ; elle appelle `GET /api/v2/flavors/{id}/insight` chez Data/IA (sans `refresh` depuis la v2).
+- Délai propre à l'IA (`DATA_AI_LLM_TIMEOUT_SECONDS`, 180 s), jamais le `DATA_AI_TIMEOUT_SECONDS` des tendances.
 - En repli CSV ou Data/IA coupée : `503`, aucun texte généré chez nous.
 - Le front affiche toujours `generated_by` (« rédigé par une IA » / « texte modèle ») et `data_limitations`.
 
 ## Conséquences
 
 - Positives : fiche plus lisible pour les équipes métier ; aucun LLM à installer chez nous.
-- Négatives, à accepter : texte non déterministe ; première réponse lente ; dépend du tunnel ngrok.
+- Négatives, à accepter : texte non déterministe ; première réponse lente ; dépend du service `data` de Compose ([0015](0015-api-data-image-ghcr.md)) et de son Ollama ([0016](0016-previsions-cache-ia-data.md)).
 - À revoir si : Data/IA retire Ollama ou change le format de `Insight`.

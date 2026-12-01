@@ -27,7 +27,7 @@ export const fetchProductTypes = (signal: Signal) =>
 export const fetchTrends = (query: TrendListQuery, signal: Signal) =>
   unwrap(api.GET('/api/v1/trends', { params: { query }, signal }));
 
-export const fetchTrend = (trendId: string, signal: Signal) =>
+export const fetchTrend = (trendId: number, signal: Signal) =>
   unwrap(
     api.GET('/api/v1/trends/{trend_id}', {
       params: { path: { trend_id: trendId } },
@@ -38,7 +38,7 @@ export const fetchTrend = (trendId: string, signal: Signal) =>
 export const fetchDatasetReport = (signal: Signal) =>
   unwrap(api.GET('/api/v1/report', { signal }));
 
-export const fetchTrendReport = (trendId: string, signal: Signal) =>
+export const fetchTrendReport = (trendId: number, signal: Signal) =>
   unwrap(
     api.GET('/api/v1/report/trends/{trend_id}', {
       params: { path: { trend_id: trendId } },

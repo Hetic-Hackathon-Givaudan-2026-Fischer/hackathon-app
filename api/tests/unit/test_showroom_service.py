@@ -113,7 +113,7 @@ async def test_view_is_limited_to_link_families(links: ShowroomLinkService) -> N
 
     view = await ShowroomViewService(links, source).view(created.token)
 
-    assert [t.id for t in view.trends.value] == ["cumin"]
+    assert [t.slug for t in view.trends.value] == ["cumin"]
     assert view.trends.status.origin == "csv_fallback"
 
 

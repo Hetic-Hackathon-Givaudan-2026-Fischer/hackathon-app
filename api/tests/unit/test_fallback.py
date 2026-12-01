@@ -2,9 +2,14 @@ import logging
 
 import pytest
 
-from app.clients.fallback import FallbackTrendSource, UnavailableModelMetrics
+from app.clients.fallback import (
+    FallbackForecastSource,
+    FallbackTrendSource,
+    UnavailableModelMetrics,
+)
+from app.clients.forecast_cache import CacheForecastSource
 from app.core.errors import DataSourceUnavailableError, NotFoundError
-from tests.fakes import FakeTrendSource, make_trend
+from tests.fakes import FailingSource, FakeTrendSource, make_trend
 
 TRENDS = [make_trend("acai")]
 
@@ -19,7 +24,7 @@ async def test_uses_primary_when_it_answers() -> None:
     source, csv = fallback(primary_fails=False)
 
     assert (await source.list_trends()).status.origin == "data_ai"
-    assert (await source.get_trend("acai")).status.origin == "data_ai"
+    assert (await source.get_trend(TRENDS[0].id)).status.origin == "data_ai"
     assert csv.calls == 0
 
 
@@ -38,17 +43,24 @@ async def test_every_method_falls_back() -> None:
     source, _ = fallback(primary_fails=True)
 
     assert (await source.data_status()).origin == "csv_fallback"
-    assert (await source.get_trend("acai")).status.origin == "csv_fallback"
+    assert (await source.get_trend(TRENDS[0].id)).status.origin == "csv_fallback"
 
 
 async def test_not_found_from_primary_is_not_a_failure() -> None:
     source, csv = fallback(primary_fails=False)
 
     with pytest.raises(NotFoundError):
-        await source.get_trend("inconnu")
+        await source.get_trend(999)
     assert csv.calls == 0
 
 
 async def test_unavailable_model_metrics_raises() -> None:
     with pytest.raises(DataSourceUnavailableError):
         await UnavailableModelMetrics().model_metrics()
+
+
+async def test_forecasts_fall_back_on_cache() -> None:
+    source = FallbackForecastSource(FailingSource(), CacheForecastSource())
+
+    assert (await source.forecast(13, "WORLD")).status.origin == "cache"  # ube
+    assert (await source.reliability()).status.origin == "cache"

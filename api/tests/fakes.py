@@ -1,7 +1,10 @@
 """Faux partagés par les tests : implémentent les Protocols sans base ni réseau."""
 
+from collections.abc import Awaitable, Callable
 from dataclasses import asdict, replace
 from datetime import UTC, date, datetime
+from itertools import count
+from typing import Any
 
 from app.core.errors import (
     DatabaseUnavailableError,
@@ -42,19 +45,23 @@ DATA_DATE = date(2026, 11, 10)
 FETCHED_AT = datetime(2026, 11, 12, 9, 0, tzinfo=UTC)
 
 
+_TREND_IDS = count(1)
+
+
 def make_trend(
-    trend_id: str,
+    slug: str,
     family: str = "epice",
     status: str | None = None,
     score: float | None = None,
     name: str | None = None,
     **indicators: float | None,
 ) -> TrendRecord:
-    """Un arôme de test ; indicateurs non précisés : absents (None)."""
+    """Un arôme de test, d'identifiant unique ; indicateurs non précisés : None."""
     values = dict.fromkeys(INDICATOR_KEYS) | indicators
     return TrendRecord(
-        id=trend_id,
-        name=name or trend_id.capitalize(),
+        id=next(_TREND_IDS),
+        slug=slug,
+        name=name or slug.capitalize(),
         family=family,
         indicators=values,
         status=status,
@@ -65,8 +72,8 @@ def make_trend(
 def with_product_types(trend: TrendRecord, main: str, *others: str) -> TrendRecord:
     """L'arôme présent dans `main` (type principal) et `others`."""
     shares = tuple(
-        ProductShare(type_id, type_id.capitalize(), 10, 0.5, "produits")
-        for type_id in (main, *others)
+        ProductShare(code, code.capitalize(), 10, 0.5, "products")
+        for code in (main, *others)
     )
     return replace(trend, main_product_type=main, product_types=shares)
 
@@ -106,7 +113,7 @@ class FakeTrendSource:
         self._check()
         return Sourced(list(self.trends), self._status)
 
-    async def get_trend(self, trend_id: str) -> Sourced[TrendRecord]:
+    async def get_trend(self, trend_id: int) -> Sourced[TrendRecord]:
         self._check()
         for trend in self.trends:
             if trend.id == trend_id:
@@ -209,3 +216,13 @@ class FakeTokenGenerator:
     def new_token(self) -> str:
         self.count += 1
         return f"token-{self.count}"
+
+
+class FailingSource:
+    """ForecastSource ou AiAssistant dont chaque appel échoue (Data/IA coupée)."""
+
+    def __getattr__(self, name: str) -> Callable[..., Awaitable[Any]]:
+        async def fail(*_: Any) -> Any:
+            raise DataSourceUnavailableError("injoignable (ConnectError)")
+
+        return fail

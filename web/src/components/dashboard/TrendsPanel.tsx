@@ -17,7 +17,7 @@ interface TrendsPanelProps {
   families: FamilyRead[];
   productTypes: ProductTypeRead[];
   summary: DashboardSummaryRead | undefined;
-  onSelect: (trendId: string) => void;
+  onSelect: (trendId: number) => void;
 }
 
 /** Liste filtrable, triable et paginée côté API (GET /trends). */

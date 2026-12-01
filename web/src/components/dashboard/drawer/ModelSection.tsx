@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { TrendDetailRead } from '../../../api/types';
-import { MISSING } from '../../../lib/format';
+import { CONFIDENCE_LABELS, MISSING } from '../../../lib/format';
 import { ScoreGauge } from '../ScoreGauge';
 import { EYEBROW } from '../ui';
 
@@ -20,9 +20,10 @@ export function ModelSection({ trend }: { trend: TrendDetailRead }) {
   const facts: Array<[string, ReactNode]> = [
     ['Score V2 (pérennité)', <ScoreGauge key="score" score={trend.score} />],
     ['Verdict règle V1', trend.v1_verdict ?? MISSING],
-    ['Confiance', trend.confidence ?? MISSING],
-    // Rayon selon Data/IA : le magasin 3D, lui, regroupe par familles
-    ['Rayon (Data/IA)', trend.aisle ?? MISSING],
+    [
+      'Confiance',
+      trend.confidence ? CONFIDENCE_LABELS[trend.confidence] : MISSING,
+    ],
   ];
   return (
     <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">

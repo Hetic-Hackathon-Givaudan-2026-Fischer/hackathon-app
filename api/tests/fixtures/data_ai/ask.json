@@ -1,0 +1,47 @@
+{
+  "question": "Quels arômes lancer en boisson en France ?",
+  "interpretation": {
+    "flavors": [],
+    "geos": ["FR"],
+    "region": null,
+    "segment": "boissons",
+    "intent": "opportunity"
+  },
+  "answer": "D'après les résultats calculés : Niveau « Agir maintenant » : Fruit de la passion (France) : hausse en cours depuis 2026-02, jugée durable (probabilité 67 %) ; signal juste dans 90 % des cas sur 2019-2025 [F1]. Niveau « Agir maintenant » : Myrtille (France) : hausse en cours depuis 2026-01, jugée durable (probabilité 67 %) ; signal juste dans 90 % des cas sur 2019-2025 [F2]. Niveau « Surveiller » : Cannelle (France) : hausse sûre à 3 mois (+35 %) ; pas encore de verdict de durée ; signal juste dans 95 % des cas sur 2019-2025 [F3]. France (marché : Boissons), données jusqu'à 2026-10 : 2 arômes « Agir maintenant », 1 arômes « Surveiller », 0 arômes « Prudence : buzz probable », 3 arômes « En recul » [F4].",
+  "sources": [1, 2, 3, 4],
+  "facts": [
+    {
+      "id": 1,
+      "text": "Niveau « Agir maintenant » : Fruit de la passion (France) : hausse en cours depuis 2026-02, jugée durable (probabilité 67 %) ; signal juste dans 90 % des cas sur 2019-2025",
+      "flavor_id": 7,
+      "flavor_slug": "passion_fruit",
+      "geo": "FR"
+    },
+    {
+      "id": 2,
+      "text": "Niveau « Agir maintenant » : Myrtille (France) : hausse en cours depuis 2026-01, jugée durable (probabilité 67 %) ; signal juste dans 90 % des cas sur 2019-2025",
+      "flavor_id": 41,
+      "flavor_slug": "blueberry",
+      "geo": "FR"
+    },
+    {
+      "id": 3,
+      "text": "Niveau « Surveiller » : Cannelle (France) : hausse sûre à 3 mois (+35 %) ; pas encore de verdict de durée ; signal juste dans 95 % des cas sur 2019-2025",
+      "flavor_id": 29,
+      "flavor_slug": "cinnamon",
+      "geo": "FR"
+    },
+    {
+      "id": 4,
+      "text": "France (marché : Boissons), données jusqu'à 2026-10 : 2 arômes « Agir maintenant », 1 arômes « Surveiller », 0 arômes « Prudence : buzz probable », 3 arômes « En recul »",
+      "flavor_id": null,
+      "flavor_slug": null,
+      "geo": "FR"
+    }
+  ],
+  "generated_by": "computed",
+  "model": null,
+  "attempts": 0,
+  "problem": null,
+  "seconds": 0.0
+}

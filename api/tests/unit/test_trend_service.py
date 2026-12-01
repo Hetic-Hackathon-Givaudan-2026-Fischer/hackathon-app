@@ -29,7 +29,7 @@ TRENDS = [ACAI, MANGO, CUMIN]
 
 
 def ids(trends: list) -> list[str]:
-    return [trend.id for trend in trends]
+    return [trend.slug for trend in trends]
 
 
 def test_fold_ignores_case_and_accents() -> None:
@@ -90,7 +90,7 @@ def test_summary_kpis() -> None:
 
 
 def test_totals_skip_indicators_the_source_lacks() -> None:
-    bare = TrendRecord("x", "X", "epice", {"produits_total": 2.0})
+    bare = TrendRecord(1, "x", "X", "epice", {"produits_total": 2.0})
 
     assert summarize([bare]).totals == {"produits_total": 2.0}
 
@@ -140,7 +140,7 @@ def test_sort_by_analysis_scores_puts_missing_last() -> None:
 def test_product_type_stats_count_main_and_any() -> None:
     stats = product_type_stats(iter(TYPED))
 
-    assert [(s.id, s.main_count, s.any_count) for s in stats] == [
+    assert [(s.code, s.main_count, s.any_count) for s in stats] == [
         ("glaces", 1, 2),
         ("boissons", 1, 1),
     ]
@@ -156,4 +156,4 @@ async def test_service_product_types_keep_origin() -> None:
     result = await service.product_types()
 
     assert result.status.origin == "data_ai"
-    assert [stat.id for stat in result.value] == ["glaces", "boissons"]
+    assert [stat.code for stat in result.value] == ["glaces", "boissons"]

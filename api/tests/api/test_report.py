@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 
 from app.schemas.report import ISSUE_MESSAGE_MAX_LENGTH
 from app.services.ports import ConfusionMatrix, ModelMetrics, ModelScore
-from tests.api.conftest import TRENDS
+from tests.api.conftest import ACAI, CUMIN, TRENDS
 from tests.fakes import FakeDataIssueRepository, FakeModelMetrics, FakeTrendSource
 
 URL = "/api/v1/report"
@@ -44,12 +44,13 @@ def test_dataset_report_in_fallback(client: TestClient) -> None:
 
 
 def test_trend_report(client: TestClient) -> None:
-    body = client.get(f"{URL}/trends/cumin").json()
+    body = client.get(f"{URL}/trends/{CUMIN.id}").json()
 
-    assert body["trend"]["id"] == "cumin"
+    assert (body["trend"]["id"], body["trend"]["slug"]) == (CUMIN.id, "cumin")
     values = {i["key"]: i["value"] for i in body["indicators"]}
     assert values["produits_total"] == 3.0
-    assert client.get(f"{URL}/trends/inconnu").status_code == 404
+    assert client.get(f"{URL}/trends/999").status_code == 404
+    assert client.get(f"{URL}/trends/cumin").status_code == 422  # slug ≠ identifiant
 
 
 def test_model_report_unavailable_is_200(client: TestClient) -> None:
@@ -76,7 +77,7 @@ def test_issue_records_request_id_and_origin(
 ) -> None:
     response = client.post(
         f"{URL}/issues",
-        json={"trend_id": "acai", "message": "  Bizarre  ", "contact": "a@b.fr"},
+        json={"trend_id": ACAI.id, "message": "  Bizarre  ", "contact": "a@b.fr"},
         headers={"X-Request-ID": "front-7"},
     )
 
@@ -101,6 +102,6 @@ def test_issue_rejects_invalid_body(client: TestClient, payload: dict) -> None:
 
 
 def test_issue_on_unknown_trend_is_404(client: TestClient) -> None:
-    response = client.post(f"{URL}/issues", json={"trend_id": "x", "message": "?"})
+    response = client.post(f"{URL}/issues", json={"trend_id": 999, "message": "?"})
 
     assert response.status_code == 404

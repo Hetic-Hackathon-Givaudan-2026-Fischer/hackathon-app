@@ -117,7 +117,7 @@ function scan(
   }
   const category = categoryOf(hit.object);
   const trendId = trendIdOf(hit.object);
-  if (!category || !trendId) return;
+  if (!category || trendId === null) return;
   focus.begin();
   show({ category, trendId });
   gear.fire(aim.surfacePoint(market.group));

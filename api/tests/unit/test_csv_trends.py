@@ -47,14 +47,15 @@ def test_real_csv_has_102_trends_with_every_indicator() -> None:
 def test_empty_cells_become_none(tmp_path: Path) -> None:
     path = tmp_path / "mini.csv"
     path.write_text(
-        "mS#arome_id,mS#arome,D#famille,C#wiki_vues_30j,C#likes_30j\n"
-        "acai,Açaï,fruits_exotiques,,12\n",
+        "mI#id,mS#slug,mS#arome,D#famille,C#wiki_vues_30j,C#likes_30j\n"
+        "53,acai,Açaï,fruits_exotiques,,12\n",
         encoding="utf-8",
     )
 
     [trend] = load_trends(path)
 
-    assert (trend.id, trend.name, trend.family) == ("acai", "Açaï", "fruits_exotiques")
+    assert (trend.id, trend.slug, trend.name) == (53, "acai", "Açaï")
+    assert trend.family == "fruits_exotiques"
     assert trend.indicators["wiki_vues_30j"] is None
     assert trend.indicators["likes_30j"] == 12.0
     # Colonne absente du fichier : indicateur non fourni (clé absente), pas vide
@@ -64,7 +65,7 @@ def test_empty_cells_become_none(tmp_path: Path) -> None:
 async def test_source_reports_csv_origin_and_finds_trends() -> None:
     source = CsvTrendSource(data_date=date(2026, 11, 1))
 
-    result = await source.get_trend("acai")
+    result = await source.get_trend(53)  # même identifiant que Data/IA
 
     assert result.value.name == "Açaï"
     assert result.status.origin == "csv_fallback"
@@ -74,4 +75,4 @@ async def test_source_reports_csv_origin_and_finds_trends() -> None:
 
 async def test_unknown_trend_is_not_found() -> None:
     with pytest.raises(NotFoundError):
-        await CsvTrendSource().get_trend("inconnu")
+        await CsvTrendSource().get_trend(999)

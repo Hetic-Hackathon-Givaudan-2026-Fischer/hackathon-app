@@ -1,13 +1,14 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from tests.api.conftest import ACAI, MANGO
 from tests.fakes import FakeTrendSource
 
 URL = "/api/v1/trends"
 
 
 def ids(body: dict) -> list[str]:
-    return [item["id"] for item in body["items"]]
+    return [item["slug"] for item in body["items"]]
 
 
 def test_list_is_sorted_by_growth_and_carries_origin(client: TestClient) -> None:
@@ -46,27 +47,29 @@ def test_list_rejects_invalid_params(client: TestClient, params: dict) -> None:
 
 
 def test_detail(client: TestClient) -> None:
-    body = client.get(f"{URL}/acai").json()
+    body = client.get(f"{URL}/{ACAI.id}").json()
 
-    assert (body["id"], body["status"], body["score"]) == ("acai", "buzz", 0.4)
+    assert (body["id"], body["slug"]) == (ACAI.id, "acai")
+    assert (body["status"], body["score"]) == ("buzz", 0.4)
     assert (body["origin"], body["series"]) == ("data_ai", [])
     assert body["main_product_type"] == "boissons"
-    assert [share["id"] for share in body["product_types"]] == ["boissons", "glaces"]
+    assert [share["code"] for share in body["product_types"]] == ["boissons", "glaces"]
     assert body["analysis"] is None
 
 
 def test_detail_carries_analysis(client: TestClient) -> None:
-    analysis = client.get(f"{URL}/mango").json()["analysis"]
+    analysis = client.get(f"{URL}/{MANGO.id}").json()["analysis"]
 
     assert (analysis["status"], analysis["buzz_score"]) == ("growing", 80)
     assert analysis["confidence"] == "high"
 
 
 def test_unknown_trend_is_404(client: TestClient) -> None:
-    response = client.get(f"{URL}/inconnu")
+    response = client.get(f"{URL}/999")
 
     assert response.status_code == 404
-    assert response.json() == {"detail": "Arôme inconnu : inconnu"}
+    assert response.json() == {"detail": "Arôme inconnu : 999"}
+    assert client.get(f"{URL}/acai").status_code == 422  # un slug n'est pas un id
 
 
 @pytest.mark.parametrize("trend_source", [FakeTrendSource(origin="csv_fallback")])

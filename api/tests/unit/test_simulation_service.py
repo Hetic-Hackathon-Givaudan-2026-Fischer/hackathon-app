@@ -2,7 +2,7 @@ from app.services.ports import SimulationInput, SimulationResult
 from app.services.simulation import SimulationService
 from tests.fakes import FakeSimulator
 
-INPUTS = SimulationInput(0.45, 0.3, 0.25, 1.4, 1.1, 0.2, 3.0)
+INPUTS = SimulationInput(0.45, 0.25, 1.4, 1.1)
 RESULT = SimulationResult(0.63, "durable", "Estimation V2")
 
 

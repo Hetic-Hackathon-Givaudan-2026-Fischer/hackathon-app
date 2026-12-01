@@ -9,7 +9,7 @@ def test_summary(client: TestClient) -> None:
     assert counts == (3, 2, 2)
     assert body["status_counts"] == {"buzz": 1, "emergent": 1}
     assert body["totals"]["produits_total"] == 3.0
-    assert [t["id"] for t in body["top_growing"]] == ["mango", "acai", "cumin"]
+    assert [t["slug"] for t in body["top_growing"]] == ["mango", "acai", "cumin"]
 
 
 def test_families(client: TestClient) -> None:
@@ -27,6 +27,6 @@ def test_product_types(client: TestClient) -> None:
 
     assert body["origin"] == "data_ai"
     assert body["items"] == [
-        {"id": "boissons", "label": "Boissons", "main_count": 1, "any_count": 1},
-        {"id": "glaces", "label": "Glaces", "main_count": 0, "any_count": 1},
+        {"code": "boissons", "label": "Boissons", "main_count": 1, "any_count": 1},
+        {"code": "glaces", "label": "Glaces", "main_count": 0, "any_count": 1},
     ]

@@ -11,7 +11,7 @@ const EMPTY: ShelfStock = {};
 export function shelfStock(trends: readonly ScanTrend[]): ShelfStock {
   if (trends.length === 0) return EMPTY;
   const ranked = [...trends].sort(compareTrends);
-  const stock: Record<string, { id: string; name: string }[]> = {};
+  const stock: Record<string, { id: number; name: string }[]> = {};
   for (const [categoryId, families] of Object.entries(AISLE_FAMILIES)) {
     stock[categoryId] = ranked
       .filter((trend) => families.includes(trend.family))

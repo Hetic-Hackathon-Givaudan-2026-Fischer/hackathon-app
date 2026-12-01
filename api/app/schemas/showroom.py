@@ -81,10 +81,9 @@ class ShowroomTrendRead(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: str
+    id: int
     name: str
     family: str
-    aisle: str | None = Field(description="Rayon du magasin 3D")
     status: str | None
     score: float | None
 
