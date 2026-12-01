@@ -1,4 +1,4 @@
-# Image app uniquement : Data/IA est tirée directement de GHCR (publique)
+# Images app, ollama (modèle inclus) et matcha-data (copiée de GHCR, ADR 0021)
 resource "google_artifact_registry_repository" "hackathon" {
   repository_id = "hackathon"
   location      = var.region

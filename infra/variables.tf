@@ -21,10 +21,10 @@ variable "app_min_instances" {
   default     = 0
 }
 
-variable "data_image" {
-  description = "Image Data/IA, publique sur GHCR : même tag que le service data de compose.yml"
+variable "data_image_tag" {
+  description = "Tag de l'image Data/IA copiée de GHCR dans Artifact Registry : même tag que le service data de compose.yml"
   type        = string
-  default     = "ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.1.0"
+  default     = "2.1.0"
 }
 
 variable "db_tier" {

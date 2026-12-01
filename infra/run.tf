@@ -1,4 +1,10 @@
-# API Data/IA, sans Ollama : textes calculés (ADR 0019)
+locals {
+  # Construite depuis infra/ollama/Dockerfile (README §7) ; changer le tag à chaque nouvelle image
+  ollama_image = "${local.registry}/ollama:0.5.7-qwen2.5-1.5b"
+}
+
+# API Data/IA + Ollama en sidecar (ADR 0021) : Data/IA le joint sur 127.0.0.1:11434,
+# sa valeur par défaut. Ollama n'est pas exposé, aucun réseau ni IAM à ajouter.
 resource "google_cloud_run_v2_service" "data" {
   name                = "data"
   location            = var.region
@@ -12,7 +18,10 @@ resource "google_cloud_run_v2_service" "data" {
     }
 
     containers {
-      image = var.data_image
+      name = "data"
+      # Copie de GHCR : Cloud Run refuse de mélanger ghcr.io et Artifact Registry dans un service (ADR 0021)
+      image      = "${local.registry}/matcha-data:${var.data_image_tag}"
+      depends_on = ["ollama"]
 
       ports {
         container_port = 8000
@@ -33,6 +42,28 @@ resource "google_cloud_run_v2_service" "data" {
             version = "latest"
           }
         }
+      }
+    }
+
+    # LLM sur processeur : 4 vCPU pour ~10-25 s par réponse ; modèle (~1 Go) chargé en mémoire
+    containers {
+      name  = "ollama"
+      image = local.ollama_image
+
+      resources {
+        limits = {
+          cpu    = "4"
+          memory = "4Gi"
+        }
+      }
+
+      # data ne démarre qu'une fois Ollama à l'écoute
+      startup_probe {
+        tcp_socket {
+          port = 11434
+        }
+        period_seconds    = 2
+        failure_threshold = 30
       }
     }
   }
@@ -95,9 +126,9 @@ resource "google_cloud_run_v2_service" "app" {
     }
   }
 
-  # L'image est déployée par le trigger Cloud Build (push sur main) : tofu ne la remet pas en arrière
+  # Image, labels et client posés par le trigger Cloud Build (push sur main) : tofu ne les remet pas en arrière
   lifecycle {
-    ignore_changes = [template[0].containers[0].image]
+    ignore_changes = [template[0].containers[0].image, template[0].labels, client, client_version]
   }
 
   depends_on = [

@@ -342,18 +342,19 @@ Si l'équipe Data/IA protège son API, mets sa clé dans `DATA_AI_KEY` (envoyée
 
 ## 7. Déploiement sur Google Cloud Run
 
-Deux services Cloud Run et une base Cloud SQL, décrits en OpenTofu dans [`infra/`](infra/) ([ADR 0019](docs/adr/0019-deploiement-cloud-run.md), [ADR 0020](docs/adr/0020-cloud-sql-opentofu.md)) :
+Deux services Cloud Run et une base Cloud SQL, décrits en OpenTofu dans [`infra/`](infra/) ([ADR 0019](docs/adr/0019-deploiement-cloud-run.md), [ADR 0020](docs/adr/0020-cloud-sql-opentofu.md), [ADR 0021](docs/adr/0021-ollama-sidecar-cloud-run.md)) :
 
 ```
 navigateur ──► Cloud Run « app » (:3000) ──► Cloud SQL PostgreSQL 17 (socket /cloudsql)
                 ├── /      front (web/dist, app.frontend)
-                └── /api   FastAPI ──X-API-Key──► Cloud Run « data » (:8000, image GHCR)
+                └── /api   FastAPI ──X-API-Key──► Cloud Run « data » (:8000, image copiée de GHCR)
+                                                     └── sidecar « ollama » (127.0.0.1:11434, modèle dans l'image)
 ```
 
 | Service | Image                                                   | Contenu                                                     |
 | ------- | ------------------------------------------------------- | ----------------------------------------------------------- |
 | `app`   | cible `prod` d'`api/Dockerfile`, dans Artifact Registry | Le front (build Vite) sur `/`, l'API sur `/api/*`, une URL. |
-| `data`  | `ghcr.io/…/matcha-data`, tirée de GHCR (publique)       | L'API Data/IA, sans Ollama : textes calculés.               |
+| `data`  | `matcha-data` (copiée de GHCR) + `ollama`, registry     | L'API Data/IA, avec Ollama en sidecar : textes du LLM.      |
 
 Le front appelle l'API sur le même domaine (`/api/v1/...`) : pas de CORS. Le proxy de `vite.config.ts` ne sert qu'en dev. Les secrets (`DATABASE_URL`, clé Data/IA) sont générés par OpenTofu et rangés dans Secret Manager : personne ne les saisit.
 
@@ -410,6 +411,12 @@ REGISTRY=$(tofu -chdir=infra output -raw registry)
 TAG=$(git rev-parse --short HEAD)
 docker build --platform linux/amd64 -f api/Dockerfile --target prod -t $REGISTRY/app:$TAG .
 docker push $REGISTRY/app:$TAG
+docker build --platform linux/amd64 -t $REGISTRY/ollama:0.5.7-qwen2.5-1.5b infra/ollama   # modèle inclus (~1 Go)
+docker push $REGISTRY/ollama:0.5.7-qwen2.5-1.5b
+# Cloud Run refuse de mélanger ghcr.io et Artifact Registry dans un service : copie de l'image Data/IA
+docker pull --platform linux/amd64 ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.1.0
+docker tag ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.1.0 $REGISTRY/matcha-data:2.1.0
+docker push $REGISTRY/matcha-data:2.1.0
 tofu -chdir=infra apply -var app_image_tag=$TAG
 ```
 
@@ -431,13 +438,14 @@ L'URL `app_url` ouvre le dashboard ; les réponses portent `origin: data_ai`.
 
 ### Autres opérations
 
-| Besoin                       | Commande                                                                                  |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| Jour de démo (pas d'attente) | `tofu -chdir=infra apply -var app_min_instances=1`, puis le même avec `=0`                |
-| Nouvelle version de Data/IA  | Changer `data_image` dans `infra/variables.tf` (même tag que `compose.yml`), puis `apply` |
-| Ajouter un membre en lecture | Son e-mail dans `viewers` de `infra/terraform.tfvars`, puis `apply`                       |
-| Nouveau fichier `db/init/`   | Le jouer à la main dans Cloud SQL Studio (étape 5)                                        |
-| Journaux                     | Console GCP → Cloud Run → `app` ou `data` → Journaux                                      |
+| Besoin                       | Commande                                                                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jour de démo (pas d'attente) | `tofu -chdir=infra apply -var app_min_instances=1`, puis le même avec `=0`                                                                                      |
+| Nouvelle version de Data/IA  | Copier l'image dans le registry (`pull`, `tag`, `push`, étape 4), changer `data_image_tag` dans `infra/variables.tf` (même tag que `compose.yml`), puis `apply` |
+| Changer de modèle / d'Ollama | `infra/ollama/Dockerfile`, nouveau tag dans `ollama_image` (`infra/run.tf`), build + push, puis `apply`                                                         |
+| Ajouter un membre en lecture | Son e-mail dans `viewers` de `infra/terraform.tfvars`, puis `apply`                                                                                             |
+| Nouveau fichier `db/init/`   | Le jouer à la main dans Cloud SQL Studio (étape 5)                                                                                                              |
+| Journaux                     | Console GCP → Cloud Run → `app` ou `data` → Journaux                                                                                                            |
 
 `app` est limitée à **une instance** : la base `db-f1-micro` accepte 25 connexions, chaque instance en ouvre jusqu'à 15. Pour plus, passer `db_tier` à `db-g1-small` (50) avant de toucher à `max_instance_count`.
 
