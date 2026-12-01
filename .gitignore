@@ -13,3 +13,10 @@ htmlcov/
 
 # Vercel : lien local du projet (vercel link), jamais commité
 .vercel/
+
+# OpenTofu (infra/) : providers téléchargés, état (il contient les mots de passe :
+# il vit dans le bucket GCS) et variables locales (e-mails de l'équipe)
+.terraform/
+*.tfstate
+*.tfstate.*
+infra/terraform.tfvars

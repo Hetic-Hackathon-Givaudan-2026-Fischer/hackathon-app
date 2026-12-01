@@ -3,7 +3,7 @@
 Application du hackathon Givaudan : les **tendances d'arômes** de l'équipe Data/IA, présentées dans un dashboard interne et un magasin 3D (le showroom).
 
 - **En dev** : tout tourne dans Docker (front, API, base). Rien d'autre à installer que Docker et Git.
-- **En démo** : front et API sont déployés sur Vercel, derrière un seul domaine.
+- **En démo** : front, API et Data/IA sont déployés sur Google Cloud Run, base sur Cloud SQL, derrière un seul domaine.
 
 ## Démarrage rapide
 
@@ -33,7 +33,7 @@ L'API Data/IA (service `data`, image GHCR du dépôt [Matcha-Data](https://githu
 4. [Coder dans le dev container](#4-coder-dans-le-dev-container)
 5. [Architecture](#5-architecture)
 6. [Données Data/IA et CSV de repli](#6-données-dataia-et-csv-de-repli)
-7. [Déploiement sur Vercel](#7-déploiement-sur-vercel)
+7. [Déploiement sur Google Cloud Run](#7-déploiement-sur-google-cloud-run)
 8. [Tâches courantes](#8-tâches-courantes)
 9. [Qualité du code et CI](#9-qualité-du-code-et-ci)
 10. [Dépannage](#10-dépannage)
@@ -129,7 +129,7 @@ Le projet a **deux terminaux**, qui ne servent pas à la même chose :
 
 | Terminal                                       | Sert à                  | Commandes                                                  |
 | ---------------------------------------------- | ----------------------- | ---------------------------------------------------------- |
-| **Ta machine** (l'hôte)                        | Piloter Docker          | `./setup.sh`, `docker compose …`, `vercel …`               |
+| **Ta machine** (l'hôte)                        | Piloter Docker          | `./setup.sh`, `docker compose …`, `tofu …`, `gcloud …`     |
 | **Dev container** (invite `node@…:/workspace`) | Coder, tester, commiter | `npm run …`, `uv run …` (dans `api/`), `git`, `gh`, `psql` |
 
 Le dev container n'a **pas** accès à Docker, volontairement : ce serait un accès root à ta machine. Pour savoir où tu es :
@@ -222,18 +222,19 @@ docker compose exec dev bash
 
 ### Le dépôt
 
-| Dossier / fichier         | Contenu                                                                           |
-| ------------------------- | --------------------------------------------------------------------------------- |
-| `web/`                    | Front React + TypeScript + Tailwind (Vite), scène 3D three.js.                    |
-| `api/`                    | API FastAPI + Python 3.13 (uv).                                                   |
-| `db/init/`                | Schéma de la base, joué **au premier démarrage seulement**.                       |
-| `openapi.yaml`            | Contrat de notre API, généré depuis FastAPI ; les types du front en sont générés. |
-| `docs/data/swagger-data/` | Contrat de l'API Data/IA (`openapi.json`, v2.1.0).                                |
-| `docs/adr/`               | Les décisions d'architecture (ADR) : **à lire avant de changer un composant**.    |
-| `vercel.json`             | Déploiement Vercel ([section 7](#7-déploiement-sur-vercel)).                      |
-| `.devcontainer/`          | Le conteneur `dev`.                                                               |
-| `.github/workflows/`      | La CI ([section 9](#9-qualité-du-code-et-ci)).                                    |
-| `AGENTS.md`, `.agents/`   | Consignes et skills des agents IA.                                                |
+| Dossier / fichier         | Contenu                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| `web/`                    | Front React + TypeScript + Tailwind (Vite), scène 3D three.js.                     |
+| `api/`                    | API FastAPI + Python 3.13 (uv).                                                    |
+| `db/init/`                | Schéma de la base, joué **au premier démarrage seulement**.                        |
+| `openapi.yaml`            | Contrat de notre API, généré depuis FastAPI ; les types du front en sont générés.  |
+| `docs/data/swagger-data/` | Contrat de l'API Data/IA (`openapi.json`, v2.1.0).                                 |
+| `docs/adr/`               | Les décisions d'architecture (ADR) : **à lire avant de changer un composant**.     |
+| `infra/`                  | Infrastructure GCP en OpenTofu ([section 7](#7-déploiement-sur-google-cloud-run)). |
+| `vercel.json`             | Ancien déploiement Vercel (ADR 0013, remplacé) : à supprimer.                      |
+| `.devcontainer/`          | Le conteneur `dev`.                                                                |
+| `.github/workflows/`      | La CI ([section 9](#9-qualité-du-code-et-ci)).                                     |
+| `AGENTS.md`, `.agents/`   | Consignes et skills des agents IA.                                                 |
 
 ### L'API (`api/app/`)
 
@@ -339,44 +340,103 @@ Si l'équipe Data/IA protège son API, mets sa clé dans `DATA_AI_KEY` (envoyée
 
 ---
 
-## 7. Déploiement sur Vercel
+## 7. Déploiement sur Google Cloud Run
 
-Front et API sont **un seul projet Vercel**, en deux services, derrière **un seul domaine** ([ADR 0013](docs/adr/0013-deploiement-vercel.md)) :
+Deux services Cloud Run et une base Cloud SQL, décrits en OpenTofu dans [`infra/`](infra/) ([ADR 0019](docs/adr/0019-deploiement-cloud-run.md), [ADR 0020](docs/adr/0020-cloud-sql-opentofu.md)) :
 
-| Service | Dossier | Répond sur | Contenu                                                               |
-| ------- | ------- | ---------- | --------------------------------------------------------------------- |
-| `api`   | `api/`  | `/api/*`   | FastAPI. Vercel ne retire pas le préfixe : les routes gardent `/api`. |
-| `web`   | `web/`  | `/*`       | Build Vite statique ; toute autre URL sert `index.html`.              |
-
-Le front appelle l'API sur le même domaine (`/api/v1/...`) : pas de CORS. Le proxy de `vite.config.ts` ne sert qu'en dev.
-
-> ⚠️ Sur Vercel, le dashboard interne et le Swagger sont **publics**. N'y mets pas de données sensibles tant qu'aucune protection (Vercel Authentication, auth applicative) n'est en place.
-
-### Déployer (depuis ta machine, avec la CLI Vercel)
-
-**1. Préparer une base PostgreSQL hébergée.** Vercel n'en fournit pas. Une fois la base créée, joue le schéma à la main :
-
-```bash
-for f in db/init/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
+```
+navigateur ──► Cloud Run « app » (:3000) ──► Cloud SQL PostgreSQL 17 (socket /cloudsql)
+                ├── /      front (web/dist, app.frontend)
+                └── /api   FastAPI ──X-API-Key──► Cloud Run « data » (:8000, image GHCR)
 ```
 
-**2. Définir les variables dans Vercel** (Settings → Environment Variables, ou `vercel env add`). Jamais dans le dépôt, ni dans `vercel.json` :
+| Service | Image                                                   | Contenu                                                     |
+| ------- | ------------------------------------------------------- | ----------------------------------------------------------- |
+| `app`   | cible `prod` d'`api/Dockerfile`, dans Artifact Registry | Le front (build Vite) sur `/`, l'API sur `/api/*`, une URL. |
+| `data`  | `ghcr.io/…/matcha-data`, tirée de GHCR (publique)       | L'API Data/IA, sans Ollama : textes calculés.               |
 
-| Variable       | Valeur                           |
-| -------------- | -------------------------------- |
-| `DATABASE_URL` | L'URL de la base hébergée.       |
-| `DATA_AI_URL`  | L'API Data/IA (vide : CSV seul). |
-| `DATA_AI_KEY`  | Sa clé, si besoin.               |
+Le front appelle l'API sur le même domaine (`/api/v1/...`) : pas de CORS. Le proxy de `vite.config.ts` ne sert qu'en dev. Les secrets (`DATABASE_URL`, clé Data/IA) sont générés par OpenTofu et rangés dans Secret Manager : personne ne les saisit.
 
-**3. Déployer**
+> ⚠️ Le dashboard interne et le Swagger sont **publics**. N'y mets pas de données sensibles tant qu'aucune protection (IAP, auth applicative) n'est en place.
+
+Tout se lance depuis **ta machine** (pas le dev container) : il faut [`gcloud`](https://cloud.google.com/sdk/docs/install), [OpenTofu](https://opentofu.org/docs/intro/install/) (`tofu`) et Docker.
+
+### Mise en place (une seule fois)
+
+**1. Projet GCP et identifiants**
 
 ```bash
-vercel link            # une seule fois : relie le dossier au projet (crée .vercel/, ignoré par git)
-vercel deploy          # déploiement de preview
-vercel deploy --prod   # déploiement de production
+gcloud auth login
+gcloud auth application-default login     # identifiants lus par OpenTofu
+gcloud projects create <PROJET>           # ou un projet existant
+gcloud config set project <PROJET>
 ```
 
-`.vercelignore` exclut de l'envoi `db/data`, les `.env`, `node_modules` et les venv.
+Puis, dans la console GCP → Facturation : lier un compte de facturation au projet (l'essai gratuit suffit).
+
+**2. Bucket de l'état OpenTofu**, seule ressource créée à la main. L'état contient les mots de passe : les lecteurs du projet n'y ont pas accès.
+
+```bash
+gcloud storage buckets create gs://<PROJET>-tfstate --location=europe-west1 \
+  --uniform-bucket-level-access --public-access-prevention
+gcloud storage buckets update gs://<PROJET>-tfstate --versioning
+for role in legacyBucketReader legacyObjectReader; do
+  gcloud storage buckets remove-iam-policy-binding gs://<PROJET>-tfstate \
+    --member=projectViewer:<PROJET> --role=roles/storage.$role
+done
+gcloud storage buckets get-iam-policy gs://<PROJET>-tfstate   # plus aucun projectViewer
+```
+
+**3. Variables**
+
+```bash
+cd infra
+cp terraform.tfvars.example terraform.tfvars   # project_id, e-mails de l'équipe (ignoré par git)
+tofu init -backend-config="bucket=<PROJET>-tfstate"
+```
+
+**4. Premier déploiement, en deux temps** : Cloud Run refuse de créer `app` tant que son image n'existe pas.
+
+```bash
+tofu apply -target=google_artifact_registry_repository.hackathon
+gcloud auth configure-docker europe-west1-docker.pkg.dev
+```
+
+Puis le [déploiement courant](#déployer-une-nouvelle-version) ci-dessous (Cloud SQL : 5 à 10 min la première fois).
+
+**5. Schéma de la base.** Console GCP → SQL → `hackathon-db` → **Cloud SQL Studio**, base `app`, utilisateur `app`. Mot de passe : `gcloud secrets versions access latest --secret=database-url` (entre `app:` et `@`). Y coller et lancer chaque fichier de `db/init/*.sql`. En ligne de commande, avec `psql` : `gcloud sql connect hackathon-db --user=app --database=app`, puis `\i db/init/<fichier>.sql`.
+
+### Déployer une nouvelle version
+
+Depuis la racine du dépôt, sur `main` à jour :
+
+```bash
+REGISTRY=$(tofu -chdir=infra output -raw registry)
+TAG=$(git rev-parse --short HEAD)
+docker build --platform linux/amd64 -f api/Dockerfile --target prod -t $REGISTRY/app:$TAG .
+docker push $REGISTRY/app:$TAG
+tofu -chdir=infra apply -var app_image_tag=$TAG
+```
+
+Vérifier :
+
+```bash
+curl "$(tofu -chdir=infra output -raw app_url)/api/v1/health"    # base et Data/IA joignables
+```
+
+L'URL `app_url` ouvre le dashboard ; les réponses portent `origin: data_ai`.
+
+### Autres opérations
+
+| Besoin                       | Commande                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| Jour de démo (pas d'attente) | `tofu -chdir=infra apply -var app_image_tag=$TAG -var app_min_instances=1`, puis le même avec `=0` |
+| Nouvelle version de Data/IA  | Changer `data_image` dans `infra/variables.tf` (même tag que `compose.yml`), puis `apply`          |
+| Ajouter un membre en lecture | Son e-mail dans `viewers` de `infra/terraform.tfvars`, puis `apply`                                |
+| Nouveau fichier `db/init/`   | Le jouer à la main dans Cloud SQL Studio (étape 5)                                                 |
+| Journaux                     | Console GCP → Cloud Run → `app` ou `data` → Journaux                                               |
+
+`app` est limitée à **une instance** : la base `db-f1-micro` accepte 25 connexions, chaque instance en ouvre jusqu'à 15. Pour plus, passer `db_tier` à `db-g1-small` (50) avant de toucher à `max_instance_count`.
 
 ---
 
@@ -496,18 +556,22 @@ Une règle ESLint qui ne convient pas à l'équipe se désactive dans `eslint.co
 | Logs : `bascule sur le CSV : format inattendu`           | Data/IA a changé son format : adapter `api/app/clients/data_trends.py` et ses fixtures. |
 | `POST /simulate` → `503`                                 | Repli CSV : la simulation a besoin du modèle Data/IA.                                   |
 
-### Vercel
+### Cloud Run
 
-| Symptôme                             | Cause et solution                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `404` sur une route de l'API         | Vercel ne retire pas le préfixe : toute route doit rester sous `/api`.                    |
-| Erreur de base au démarrage de l'API | `DATABASE_URL` absente, ou schéma non joué : voir [section 7](#7-déploiement-sur-vercel). |
+| Symptôme                                              | Cause et solution                                                                                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `tofu apply` : image `app:<tag>` introuvable          | L'image n'a pas été poussée : `docker push` avant `apply` ([section 7](#déployer-une-nouvelle-version)).               |
+| `tofu apply` : `db-f1-micro` refusé                   | Édition Enterprise Plus : `edition = "ENTERPRISE"` doit rester dans `infra/database.tf`.                               |
+| Erreur `relation "data_issues" does not exist`        | Schéma non joué sur Cloud SQL : étape 5 de la [section 7](#7-déploiement-sur-google-cloud-run).                        |
+| `origin: "csv_fallback"` en production                | `data` injoignable ou clé refusée : journaux de `data` et de `app` dans la console.                                    |
+| `too many connections` / `remaining connection slots` | Plus d'instances `app` que la base n'en supporte : voir la fin de la [section 7](#7-déploiement-sur-google-cloud-run). |
+| Page blanche sur `/`, l'API répond                    | Image construite sans le front : toujours `--target prod` depuis la racine du dépôt.                                   |
 
 ---
 
 ## 11. Sécurité
 
 - **Jamais de `.env` dans git** (voir `.gitignore`). Seul `api/.env.example` est commité, sans vraie valeur.
-- **Sur Vercel**, les secrets vont dans les variables du projet, jamais dans `vercel.json` ni `.vercelignore`. `.vercel/` n'est pas commité.
+- **Sur Cloud Run**, les secrets sont générés par OpenTofu et lus dans Secret Manager ; chaque service a son compte de service, avec le strict nécessaire ([ADR 0020](docs/adr/0020-cloud-sql-opentofu.md)). L'état OpenTofu (mots de passe compris) vit dans un bucket privé, jamais dans git.
 - **Identifiants PostgreSQL `app` / `app`** (`compose.yml`) : dev uniquement, ports publiés sur `127.0.0.1`. Ne les réutilise pas ailleurs.
 - **Dev container sans Docker**, volontairement : monter le socket Docker donnerait un accès root à ta machine.

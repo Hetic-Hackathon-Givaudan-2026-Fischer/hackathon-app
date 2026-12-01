@@ -24,6 +24,7 @@
 !web/public/
 !web/index.html
 !web/vite.config.ts
+!web/tsconfig.json
 
 # 4. Ré-exclusions dans les dossiers réautorisés
 #    Dépendances et artefacts : réinstallés / reconstruits dans l'image

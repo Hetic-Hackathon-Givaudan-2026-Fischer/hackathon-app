@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Consignes pour les agents IA (Claude Code, Codex…) qui travaillent sur ce dépôt. Le guide humain (installation, éditeurs, Vercel) est dans le [README](README.md) ; ce fichier dit **comment modifier le code sans rien casser ni laisser la doc en retard**.
+Consignes pour les agents IA (Claude Code, Codex…) qui travaillent sur ce dépôt. Le guide humain (installation, éditeurs, déploiement Cloud Run) est dans le [README](README.md) ; ce fichier dit **comment modifier le code sans rien casser ni laisser la doc en retard**.
 
 ## Le projet
 
@@ -20,7 +20,7 @@ La documentation, les ADR et les commentaires sont en **français** : garde cett
 | Terminal                                        | Tu peux                                                    | Tu ne peux pas                                |
 | ----------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------- |
 | Dev container (`whoami` = `node`, `/workspace`) | `npm run …`, `uv run …` (dans `api/`), `git`, `gh`, `psql` | `docker`, `./setup.sh` (pas de socket Docker) |
-| Machine hôte                                    | `./setup.sh`, `docker compose …`, `vercel …`               | —                                             |
+| Machine hôte                                    | `./setup.sh`, `docker compose …`, `tofu …`, `gcloud …`     | —                                             |
 
 Dans le dev container, ne tente pas de lancer Docker : demande à l'utilisateur la commande hôte (`docker compose restart api`, etc.).
 
@@ -42,7 +42,7 @@ Le cadre des agents (priorités, quel ADR lire, écarts avec les skills) est dan
 | Prévisions (cache) et IA générative (relais, sans cache) | [0014](docs/adr/0014-insight-ia-generative.md), [0016](docs/adr/0016-previsions-cache-ia-data.md) |
 | Contrat Data/IA v2 (ID entiers, anglais, erreurs)        | [0017](docs/adr/0017-refacto-api-data-ia-v2.md)                                                   |
 | Image Data/IA tirée de GHCR, tag figé                    | [0015](docs/adr/0015-api-data-image-ghcr.md)                                                      |
-| Déploiement Vercel (routes sous `/api`)                  | [0013](docs/adr/0013-deploiement-vercel.md)                                                       |
+| Déploiement Cloud Run, Cloud SQL, OpenTofu, IAM          | [0019](docs/adr/0019-deploiement-cloud-run.md), [0020](docs/adr/0020-cloud-sql-opentofu.md)       |
 | CI et sécurité                                           | [0005](docs/adr/0005-ci-securite.md)                                                              |
 | Retraits : questions IA, liens showroom                  | [0011](docs/adr/0011-retrait-questions-ia.md), [0018](docs/adr/0018-retrait-liens-showroom.md)    |
 
@@ -152,7 +152,7 @@ Un changement n'est pas fini tant que sa doc ne l'est pas. Dans le même commit 
 | Tu changes…                                       | Mets à jour                                                                                     |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | Un schéma Pydantic, une route                     | `openapi.yaml`, `web/src/api/schema.d.ts` (générés) ; tableau des routes ci-dessus et README §1 |
-| Une variable d'environnement                      | `api/.env.example`, README §6 (et §7 si Vercel), ce fichier                                     |
+| Une variable d'environnement                      | `api/.env.example`, README §6, `infra/run.tf` si la production en a besoin, ce fichier          |
 | Un service Compose, un port, un tag d'image       | `compose.yml`, README §2 / §5 / §6, ADR concerné (0015 pour `data`)                             |
 | Un dossier ou une couche                          | Tableaux de ce fichier et README §5                                                             |
 | Un composant, une bibliothèque, une règle d'archi | Nouvel ADR (`proposée`), puis arrête-toi                                                        |
@@ -178,7 +178,8 @@ L'API Data/IA n'est jamais appelée en test : réponses réelles enregistrées d
 ## Pièges connus
 
 - `db/init/*.sql` n'est joué qu'au **premier** démarrage : un nouveau fichier ne s'applique pas à une base existante.
-- Vercel ne retire pas le préfixe : toute route reste sous `/api`. Le proxy de `vite.config.ts` ne sert qu'en dev.
+- En production, l'API sert aussi le front (`app.frontend`, [ADR 0020](docs/adr/0020-cloud-sql-opentofu.md)) : toute route reste sous `/api`, sinon le front la masque. Le proxy de `vite.config.ts` ne sert qu'en dev.
+- `infra/` : uniquement des liaisons IAM additives (`google_*_iam_member`), jamais `google_project_iam_policy` ni `_binding` (ils remplacent toute la politique du projet). `tofu apply` se lance depuis l'hôte, jamais en CI sans nouvel ADR.
 - `insight` et `ask` passent par un LLM sur processeur (30 à 80 s) : ne les appelle pas en boucle, ne réduis pas `DATA_AI_LLM_TIMEOUT_SECONDS`.
 - Un champ ajouté par Data/IA mais absent de nos schémas disparaît sans erreur : compare les contrats à chaque montée de version.
 - Prettier vérifie aussi le Markdown et le JSON (`docs/`, ADR, fixtures) : lance `npm run format` après avoir édité la doc.
