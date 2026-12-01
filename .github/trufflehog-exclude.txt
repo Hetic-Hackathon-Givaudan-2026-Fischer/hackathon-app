@@ -1,3 +1,5 @@
 ^api/tests/
 ^api/\.env\.example$
 ^\.github/workflows/tests\.yml$
+^infra/secrets\.tf$
+^docs/adr/0020-cloud-sql-opentofu\.md$
