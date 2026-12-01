@@ -52,13 +52,15 @@ Deux vues, une seule app React :
 
 Toutes les données passent par notre API (`/api/v1/...`), documentée dans le Swagger : http://localhost:3000/api/docs.
 
-| Domaine    | Routes                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------ |
-| Santé      | `GET /health`                                                                              |
-| Dashboard  | `GET /dashboard/summary`, `GET /families`, `GET /product-types`                            |
-| Tendances  | `GET /trends`, `GET /trends/{trend_id}`                                                    |
-| Rapport    | `GET /report`, `GET /report/trends/{trend_id}`, `GET /report/model`, `POST /report/issues` |
-| Simulation | `POST /simulate`                                                                           |
+| Domaine    | Routes                                                                                                                                                                                                         |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Santé      | `GET /health`                                                                                                                                                                                                  |
+| Dashboard  | `GET /dashboard/summary`, `GET /families`, `GET /product-types`                                                                                                                                                |
+| Tendances  | `GET /trends`, `GET /trends/{trend_id}`                                                                                                                                                                        |
+| Rapport    | `GET /report`, `GET /report/trends/{trend_id}`, `GET /report/model`, `POST /report/issues`                                                                                                                     |
+| Simulation | `POST /simulate`                                                                                                                                                                                               |
+| Prévisions | `GET /trends/{trend_id}/forecast`, `/trends/{trend_id}/scenarios`, `/trends/{trend_id}/countries`, `/forecasts`, `/priorities`, `/regions/{region}/priorities`, `/signals`, `/diffusion/radar`, `/reliability` |
+| IA         | `GET /ai/health`, `GET /trends/{trend_id}/insight`, `POST /ask`                                                                                                                                                |
 
 ---
 
@@ -226,7 +228,7 @@ docker compose exec dev bash
 | `api/`                    | API FastAPI + Python 3.13 (uv).                                                   |
 | `db/init/`                | Schéma de la base, joué **au premier démarrage seulement**.                       |
 | `openapi.yaml`            | Contrat de notre API, généré depuis FastAPI ; les types du front en sont générés. |
-| `docs/data/swagger-data/` | Contrat de l'API Data/IA (`openapi.json`, v2.0.0).                                |
+| `docs/data/swagger-data/` | Contrat de l'API Data/IA (`openapi.json`, v2.1.0).                                |
 | `docs/adr/`               | Les décisions d'architecture (ADR) : **à lire avant de changer un composant**.    |
 | `vercel.json`             | Déploiement Vercel ([section 7](#7-déploiement-sur-vercel)).                      |
 | `.devcontainer/`          | Le conteneur `dev`.                                                               |
@@ -312,7 +314,7 @@ L'API lit les tendances d'arômes chez l'équipe Data/IA. Quand elle ne répond 
 
 ### Le service `data` (image GHCR)
 
-Par défaut, `DATA_AI_URL=http://data:8000` : l'API Data/IA tourne dans Compose ([ADR 0015](docs/adr/0015-api-data-image-ghcr.md)). Son image est publiée par le dépôt Matcha-Data ; `compose.yml` fige le tag `2.0.0` (contrat v2, [ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md)) : un push sur leur `main` ne change rien chez nous. Changer de version = changer ce tag.
+Par défaut, `DATA_AI_URL=http://data:8000` : l'API Data/IA tourne dans Compose ([ADR 0015](docs/adr/0015-api-data-image-ghcr.md)). Son image est publiée par le dépôt Matcha-Data ; `compose.yml` fige le tag `2.1.0` (contrat v2, [ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md) ; 2.1.0 est rétrocompatible avec 2.0.0) : un push sur leur `main` ne change rien chez nous. Changer de version = changer ce tag.
 
 | Besoin                                   | Commande / réglage                                                         |
 | ---------------------------------------- | -------------------------------------------------------------------------- |

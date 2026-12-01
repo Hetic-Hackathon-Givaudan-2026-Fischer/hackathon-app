@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Consignes pour les agents IA (Claude Code, Codex…) qui travaillent sur ce dépôt. Le contexte complet est dans le [README](README.md).
+Consignes pour les agents IA (Claude Code, Codex…) qui travaillent sur ce dépôt. Le guide humain (installation, éditeurs, Vercel) est dans le [README](README.md) ; ce fichier dit **comment modifier le code sans rien casser ni laisser la doc en retard**.
 
 ## Le projet
 
-Socle de hackathon : un front React + TypeScript + Tailwind sur Vite (`web/`), une API FastAPI + Python 3.13 (`api/`), PostgreSQL 17 (`db/`) et l'API de l'équipe Data/IA (tendances d'arômes, CSV en repli), le tout lancé avec Docker Compose.
+Application du hackathon Givaudan : les tendances d'arômes de l'équipe Data/IA, dans un dashboard interne (React) et un magasin 3D (three.js). Un front React + TypeScript + Tailwind sur Vite (`web/`), une API FastAPI + Python 3.13 (`api/`), PostgreSQL 17 (`db/`) et l'API de l'équipe Data/IA (image GHCR, dépôt Matcha-Data), le tout lancé avec Docker Compose.
 
 ```
 navigateur ──► web (Vite, :5173) ──/api──► api (FastAPI, :3000) ──► db (PostgreSQL, :5433)
@@ -13,7 +13,16 @@ navigateur ──► web (Vite, :5173) ──/api──► api (FastAPI, :3000) 
                                                 └──► CSV de repli et cache (api/app/data/)   (DATA_AI_URL vide, ou Data/IA coupée)
 ```
 
-La documentation, les ADR et les commentaires sont en **français** : garde cette langue.
+La documentation, les ADR et les commentaires sont en **français** : garde cette langue. Le code (noms, clés JSON du contrat v2) est en anglais, sauf les clés d'indicateurs de `core/indicators.py` (en français, [ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md)) : ne les traduis pas sans nouvel ADR.
+
+## Où tu tournes
+
+| Terminal                                        | Tu peux                                                    | Tu ne peux pas                                |
+| ----------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------- |
+| Dev container (`whoami` = `node`, `/workspace`) | `npm run …`, `uv run …` (dans `api/`), `git`, `gh`, `psql` | `docker`, `./setup.sh` (pas de socket Docker) |
+| Machine hôte                                    | `./setup.sh`, `docker compose …`, `vercel …`               | —                                             |
+
+Dans le dev container, ne tente pas de lancer Docker : demande à l'utilisateur la commande hôte (`docker compose restart api`, etc.).
 
 ## Décisions
 
@@ -22,6 +31,20 @@ Le cadre des agents (priorités, quel ADR lire, écarts avec les skills) est dan
 - Priorité : ADR « acceptée » > ce fichier > skill > tes habitudes.
 - Lis l'ADR concerné avant d'ajouter une dépendance ou de changer de composant.
 - Ne contredis pas un ADR « acceptée ». Pour en changer : nouvel ADR « proposée » depuis [`0000-modele.md`](docs/adr/0000-modele.md), puis arrête-toi.
+
+| Sujet                                                    | ADR                                                                                               |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Couches de l'API, SQLAlchemy async, pas d'Alembic        | [0004](docs/adr/0004-backend-fastapi.md)                                                          |
+| Tests (3 niveaux, faux, fixtures)                        | [0003](docs/adr/0003-tests.md)                                                                    |
+| Front React + three.js impératif                         | [0007](docs/adr/0007-front-react.md)                                                              |
+| Types du front générés depuis `openapi.yaml`             | [0012](docs/adr/0012-types-front-openapi.md)                                                      |
+| Tendances : Data/IA, CSV de repli, `origin`              | [0008](docs/adr/0008-source-tendances-repli.md)                                                   |
+| Prévisions (cache) et IA générative (relais, sans cache) | [0014](docs/adr/0014-insight-ia-generative.md), [0016](docs/adr/0016-previsions-cache-ia-data.md) |
+| Contrat Data/IA v2 (ID entiers, anglais, erreurs)        | [0017](docs/adr/0017-refacto-api-data-ia-v2.md)                                                   |
+| Image Data/IA tirée de GHCR, tag figé                    | [0015](docs/adr/0015-api-data-image-ghcr.md)                                                      |
+| Déploiement Vercel (routes sous `/api`)                  | [0013](docs/adr/0013-deploiement-vercel.md)                                                       |
+| CI et sécurité                                           | [0005](docs/adr/0005-ci-securite.md)                                                              |
+| Retraits : questions IA, liens showroom                  | [0011](docs/adr/0011-retrait-questions-ia.md), [0018](docs/adr/0018-retrait-liens-showroom.md)    |
 
 ## Règles de dev
 
@@ -34,71 +57,152 @@ Le cadre des agents (priorités, quel ADR lire, écarts avec les skills) est dan
 
 Architecture en couches ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 
-| Couche                  | Rôle                                                                                          |
-| ----------------------- | --------------------------------------------------------------------------------------------- |
-| `api/v1/endpoints/`     | Routes minces : schéma en entrée → service → schéma en sortie.                                |
-| `api/v1/router.py`      | Regroupe les endpoints de la v1.                                                              |
-| `api/deps.py`           | Injection (`Depends`) : **seul** endroit qui choisit les implémentations.                     |
-| `services/`             | Logique métier ; ne dépend que des `Protocol` de `services/ports.py`.                         |
-| `repositories/`         | Requêtes SQL (SQLAlchemy async + asyncpg).                                                    |
-| `clients/` (Data/IA)    | Data/IA, CSV de repli / cache et bascule (`TrendSource` ADR 0008, `ForecastSource` ADR 0016). |
-| `models/` / `schemas/`  | Tables SQLAlchemy / entrées-sorties Pydantic.                                                 |
-| `core/config.py`, `db/` | Configuration (`pydantic-settings`, lit `api/.env`), connexion.                               |
+| Couche                                       | Rôle                                                                                          |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `api/v1/endpoints/`                          | Routes minces : schéma en entrée → service → schéma en sortie.                                |
+| `api/v1/router.py`                           | Regroupe les endpoints de la v1.                                                              |
+| `api/deps.py`                                | Injection (`Depends`) : **seul** endroit qui choisit les implémentations.                     |
+| `api/params.py`, `responses.py`, `errors.py` | Paramètres partagés, réponses d'erreur documentées, gestion des erreurs.                      |
+| `services/`                                  | Logique métier ; ne dépend que des `Protocol` de `services/ports.py`.                         |
+| `repositories/`                              | Requêtes SQL (SQLAlchemy async + asyncpg).                                                    |
+| `clients/` (Data/IA)                         | Data/IA, CSV de repli / cache et bascule (`TrendSource` ADR 0008, `ForecastSource` ADR 0016). |
+| `models/` / `schemas/`                       | Tables SQLAlchemy / entrées-sorties Pydantic.                                                 |
+| `core/config.py`, `db/`                      | Configuration (`pydantic-settings`, lit `api/.env`), connexion.                               |
 
 - Jamais de SQL ni de logique métier dans un endpoint.
 - Le format des réponses Data/IA n'est connu que de `clients/data_trends.py` (tendances) et des schémas `schemas/forecast.py` / `ai.py` (prévisions et IA, contrat Data/IA v2, [ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md)) ; chaque réponse de données porte `origin` ([ADR 0008](docs/adr/0008-source-tendances-repli.md), [0016](docs/adr/0016-previsions-cache-ia-data.md)).
+- Un arôme a un `id` **entier** (celui de Data/IA, aussi dans nos CSV) ; le `slug` n'est qu'un champ, jamais un paramètre de chemin.
 - `openapi.yaml` se régénère avec `uv run python -m app.scripts.export_openapi` (contrôlé en CI).
 - Une nouvelle version d'API se crée à côté (`api/v2/`), sans casser la v1.
 - Le schéma de la base est dans `db/init/*.sql` (joué au premier démarrage seulement) ; pas d'Alembic.
 - Dépendances avec `uv add` (dans `api/`) : commite `pyproject.toml` **et** `uv.lock`.
 - Pour les conventions FastAPI (`Annotated`, types de retour, routers…), suis le skill `.agents/skills/fastapi`.
 
+### Routes et sources de données
+
+Toutes sous `/api/v1`. La colonne « Sans Data/IA » dit ce que la route fait quand `DATA_AI_URL` est vide ou que Data/IA ne répond pas.
+
+| Domaine    | Routes                                                                                                                                                                                                         | Port (`ports.py`)                                          | `origin`                  | Sans Data/IA                                 |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------- | -------------------------------------------- |
+| Santé      | `GET /health`                                                                                                                                                                                                  | `DatabaseProbe`, `DataStatusSource`                        | —                         | Data/IA `down` ou `non_configuree`           |
+| Tendances  | `GET /trends`, `/trends/{trend_id}`, `/families`, `/product-types`, `/dashboard/summary`                                                                                                                       | `TrendSource`                                              | `data_ai`, `csv_fallback` | CSV : `status`, `score`, `analysis` à `null` |
+| Rapport    | `GET /report`, `/report/trends/{trend_id}`, `/report/model` ; `POST /report/issues`                                                                                                                            | `TrendSource`, `ModelMetricsSource`, `DataIssueRepository` | idem                      | `/report/model` : `available: false`         |
+| Simulation | `POST /simulate`                                                                                                                                                                                               | `PerennitySimulator`                                       | —                         | `503`                                        |
+| Prévisions | `GET /trends/{trend_id}/forecast`, `/trends/{trend_id}/scenarios`, `/trends/{trend_id}/countries`, `/forecasts`, `/priorities`, `/regions/{region}/priorities`, `/signals`, `/diffusion/radar`, `/reliability` | `ForecastSource`                                           | `data_ai`, `cache`        | Cache CSV (`api/app/data/cache/`)            |
+| IA         | `GET /ai/health`, `/trends/{trend_id}/insight` ; `POST /ask`                                                                                                                                                   | `AiAssistant`                                              | —                         | `503`, jamais de texte généré chez nous      |
+
+La seule table métier est `data_issues` (`db/init/003-report-issues.sql`) ; tout le reste vient de Data/IA ou des CSV.
+
+### Variables (`api/.env`, lues par `core/config.py`)
+
+`DATABASE_URL`, `DATA_AI_URL` (défaut `http://data:8000`, vide = CSV seul), `DATA_AI_KEY` (en-tête `X-API-Key`), `DATA_AI_TIMEOUT_SECONDS` (5), `DATA_AI_LLM_TIMEOUT_SECONDS` (180, insight et ask uniquement). Une nouvelle variable : `core/config.py` + `api/.env.example` (sans vraie valeur) + tableau du README (section 6).
+
 ## Le front (`web/src/`)
 
 React + Tailwind pour l'interface, three.js impératif pour la scène ([ADR 0007](docs/adr/0007-front-react.md)) :
 
-| Dossier         | Rôle                                                                                                          |
-| --------------- | ------------------------------------------------------------------------------------------------------------- |
-| `components/`   | Composants React, classes Tailwind ; jamais d'import de `three`.                                              |
-| `hooks/`        | `useExperience` (monte / libère le moteur) ; appels à l'API (`useTrendsApi`), filtres, raccourcis clavier.    |
-| `engine/`       | Moteur three.js ; entrée unique `createExperience`, libéré par `dispose`.                                     |
-| `engine/scene/` | Un dossier par élément de la scène, `index.ts` comme seule surface.                                           |
-| `api/`          | Seul accès réseau : client `openapi-fetch`, types générés ([ADR 0012](docs/adr/0012-types-front-openapi.md)). |
-| `immersive/`    | Lien rayon 3D → familles d'arômes, fiche affichée au scan.                                                    |
-| `lib/`          | Mise en forme partagée (nombres, dates, familles, origine des données).                                       |
+| Dossier                 | Rôle                                                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `components/`           | Composants React, classes Tailwind ; jamais d'import de `three`.                                                                                                   |
+| `components/dashboard/` | `forecasts/` (page Prévisions), `drawer/` (fiche d'un arôme), `assistant/` (panneau `/ask`), `ui.ts` (classes partagées), `states.tsx` (chargement, erreur, vide). |
+| `hooks/`                | `useExperience` (monte / libère le moteur) ; appels à l'API (`useApiResource`, `useTrendsApi`, `useAssistant`), filtres, raccourcis clavier.                       |
+| `engine/`               | Moteur three.js ; entrée unique `createExperience`, libéré par `dispose`.                                                                                          |
+| `engine/scene/`         | Un dossier par élément de la scène, `index.ts` comme seule surface.                                                                                                |
+| `api/`                  | Seul accès réseau : client `openapi-fetch`, types générés ([ADR 0012](docs/adr/0012-types-front-openapi.md)).                                                      |
+| `immersive/`            | Lien rayon 3D → familles d'arômes, fiche affichée au scan.                                                                                                         |
+| `lib/`                  | Mise en forme partagée (nombres, dates, familles, pays, segments, origine des données).                                                                            |
 
 - Types partagés du moteur : `engine/types.ts` ; outils canvas : `engine/scene/shared/canvas.ts`.
-- Types de l'API : jamais écrits à la main. Après un changement de schéma Pydantic : `export_openapi`, puis `npm run gen:api` (contrôlé en CI).
+- Types de l'API : jamais écrits à la main. Après un changement de schéma Pydantic : `export_openapi`, puis `npm run gen:api` (contrôlé en CI). Les alias lisibles vont dans `api/types.ts`, les appels dans `api/endpoints.ts`.
 - L'app s'ouvre sur le dashboard (page Prévisions) ; le magasin 3D s'ouvre depuis la barre latérale ou avec **Tab**, qui bascule entre les deux vues (`App.tsx`). Le dashboard reste monté (filtres conservés) ; le moteur 3D n'existe que pendant la visite. Plus de liens showroom clients ([ADR 0018](docs/adr/0018-retrait-liens-showroom.md)).
-- Jetons de la charte : `@theme` dans `index.css`, alignés sur `brand.ts`.
+- Jetons de la charte : `@theme` dans `index.css`, alignés sur `brand.ts` ; classes du dashboard dans `components/dashboard/ui.ts` (teinte `#008075`). Réutilise-les plutôt que d'écrire de nouvelles couleurs.
+- Un texte IA s'affiche toujours avec sa provenance (`AiByline` : `generated_by`) et ses limites (`data_limitations`) ([ADR 0014](docs/adr/0014-insight-ia-generative.md)).
+
+## Recettes
+
+**Ajouter une route qui relaie Data/IA**
+
+1. Schéma de la réponse dans `schemas/` (format Data/IA v2 conservé, champs absents du cache facultatifs).
+2. Méthode sur le port concerné (`ForecastSource` ou `AiAssistant`) dans `services/ports.py`.
+3. Implémentations : client Data/IA (`clients/data_forecasts.py`), cache (`clients/forecast_cache.py`) si la donnée existe en CSV, bascule (`clients/fallback.py`).
+4. Endpoint dans `api/v1/endpoints/`, branché par `deps.py`, déclaré dans `router.py` si nouveau fichier.
+5. Fixture enregistrée dans `tests/fixtures/data_ai/` (+ sa ligne dans son `README.md`), tests `unit/` du client et `api/` de la route.
+6. `export_openapi`, `npm run gen:api`, puis la doc (voir plus bas).
+
+**Ajouter une logique métier ou une table**
+
+Service dans `services/` (dépend d'un `Protocol`), repository dans `repositories/`, modèle dans `models/`, SQL dans un nouveau `db/init/NNN-<nom>.sql` (numéro suivant le plus haut). Faux dans `tests/fakes.py`, test `unit/` du service, test `integration/` du repository. Rappelle à l'utilisateur que le SQL n'est joué qu'au premier démarrage de la base (README, « Réinitialiser la base »).
+
+**Monter la version de l'API Data/IA**
+
+1. Vérifie que le tag `vX.Y.Z` existe chez Matcha-Data (`git ls-remote --tags`).
+2. Change le tag de l'image `data` dans `compose.yml`.
+3. Remplace `docs/data/swagger-data/openapi.json` par leur `api/openapi.json`, puis `npx prettier --write` dessus.
+4. Compare les deux contrats : un champ ajouté ou renommé se reporte dans `schemas/forecast.py` / `ai.py` (sinon Pydantic l'ignore en silence) ; réenregistre les fixtures touchées.
+5. Mets à jour la version citée dans le README (sections 5 et 6) et l'ADR 0015 ; nouvel ADR si le contrat casse.
+
+**Afficher une nouvelle donnée dans le front**
+
+Appel dans `api/endpoints.ts` (typé par `schema.d.ts`), chargement par `useApiResource` (ou un hook dédié dans `hooks/`), composant dans le dossier de sa vue, états via `states.tsx`, libellés via `lib/format.ts`.
+
+## Documentation à tenir à jour
+
+Un changement n'est pas fini tant que sa doc ne l'est pas. Dans le même commit :
+
+| Tu changes…                                       | Mets à jour                                                                                     |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Un schéma Pydantic, une route                     | `openapi.yaml`, `web/src/api/schema.d.ts` (générés) ; tableau des routes ci-dessus et README §1 |
+| Une variable d'environnement                      | `api/.env.example`, README §6 (et §7 si Vercel), ce fichier                                     |
+| Un service Compose, un port, un tag d'image       | `compose.yml`, README §2 / §5 / §6, ADR concerné (0015 pour `data`)                             |
+| Un dossier ou une couche                          | Tableaux de ce fichier et README §5                                                             |
+| Un composant, une bibliothèque, une règle d'archi | Nouvel ADR (`proposée`), puis arrête-toi                                                        |
+| Le format Data/IA                                 | `docs/data/swagger-data/openapi.json`, fixtures et leur `README.md`                             |
+
+Règles des ADR :
+
+- Numéro suivant le plus haut de `docs/adr/`, à partir de `0000-modele.md`, date `AAAA-MM-JJ`.
+- Un ADR accepté ne se réécrit pas : un nouvel ADR le remplace (statut de l'ancien : `remplacée par [NNNN](…)`) ou le complète (`acceptée (complétée par [NNNN](…))`).
+- Seules corrections permises dans un ancien ADR : un fait devenu faux (chemin, version, variable retirée), avec un renvoi vers l'ADR qui l'explique.
+- Un `PLAN.md` de travail se supprime une fois le travail livré ; ce qui doit durer va dans un ADR ou le README.
 
 ## Tests
 
-pytest, sur trois niveaux, dans `api/tests/` :
+pytest, sur trois niveaux, dans `api/tests/` ([ADR 0003](docs/adr/0003-tests.md)) :
 
-- `unit/` : services et clients, avec des faux (`tests/fakes.py`) ;
-- `api/` : les routes, dépendances remplacées par `app.dependency_overrides` ;
+- `unit/` : services et clients, avec des faux (`tests/fakes.py`) ; un fichier `test_<module>.py` par module ;
+- `api/` : les routes, dépendances remplacées par `app.dependency_overrides` (`tests/api/conftest.py`) ;
 - `integration/` : les repositories sur un vrai PostgreSQL, sautés si `TEST_DATABASE_URL` n'est pas défini.
 
-L'API Data/IA est toujours simulée (fixtures enregistrées). Toute nouvelle logique de service s'accompagne de ses tests.
+L'API Data/IA n'est jamais appelée en test : réponses réelles enregistrées dans `tests/fixtures/data_ai/` (identifiants : curry = 72, ube = 13). Toute nouvelle logique de service s'accompagne de ses tests. Le front n'a pas de tests automatisés : `npm run build -w web` (typecheck + build) sert de garde-fou.
+
+## Pièges connus
+
+- `db/init/*.sql` n'est joué qu'au **premier** démarrage : un nouveau fichier ne s'applique pas à une base existante.
+- Vercel ne retire pas le préfixe : toute route reste sous `/api`. Le proxy de `vite.config.ts` ne sert qu'en dev.
+- `insight` et `ask` passent par un LLM sur processeur (30 à 80 s) : ne les appelle pas en boucle, ne réduis pas `DATA_AI_LLM_TIMEOUT_SECONDS`.
+- Un champ ajouté par Data/IA mais absent de nos schémas disparaît sans erreur : compare les contrats à chaque montée de version.
+- Prettier vérifie aussi le Markdown et le JSON (`docs/`, ADR, fixtures) : lance `npm run format` après avoir édité la doc.
+- Une règle ESLint qui gêne se désactive dans `eslint.config.mjs`, avec un commentaire qui la justifie.
 
 ## Commandes
-
-Deux terminaux à distinguer :
-
-| Où                                  | Commandes                                                   |
-| ----------------------------------- | ----------------------------------------------------------- |
-| Machine hôte                        | `./setup.sh`, `docker compose …`                            |
-| Dev container (`node@…:/workspace`) | `npm run lint`, `npm run format`, `uv run …`, `git`, `psql` |
 
 Dans `api/` :
 
 ```bash
-uv run ruff check      # lint (--fix pour corriger)
-uv run ruff format     # formatage
-uv run pytest          # tests
+uv run ruff check                               # lint (--fix pour corriger)
+uv run ruff format                              # formatage
+uv run pytest                                   # tests
+uv run python -m app.scripts.export_openapi     # régénère openapi.yaml (--check : vérifie seulement)
 ```
 
-À la racine : `npm run lint` (ESLint), `npm run format:check` (Prettier), `npm run gen:api` (types du front depuis `openapi.yaml`). Le hook pre-commit (husky + lint-staged) lance ESLint, Prettier et ruff sur les fichiers indexés.
+À la racine : `npm run lint` (ESLint), `npm run format:check` (Prettier, `npm run format` pour corriger), `npm run gen:api` (types du front depuis `openapi.yaml`), `npm run build` (typecheck + build du front). Le hook pre-commit (husky + lint-staged) lance ESLint, Prettier et ruff sur les fichiers indexés.
 
-Avant de rendre la main : `ruff check`, `ruff format` et `pytest` passent dans `api/`, `npm run lint` et `npm run format:check` à la racine.
+## Avant de rendre la main
+
+La CI (`ci.yml`, `tests.yml`, `security.yml`) refait ces contrôles ; vérifie-les avant :
+
+- [ ] `uv run ruff check`, `uv run ruff format --check`, `uv run pytest` passent dans `api/` ;
+- [ ] `export_openapi --check` passe, et `npm run gen:api` ne modifie pas `schema.d.ts` ;
+- [ ] `npm run lint`, `npm run format:check` et `npm run build` passent à la racine ;
+- [ ] la doc du tableau « Documentation à tenir à jour » suit le changement ;
+- [ ] aucun secret, aucun `.env` dans le diff.

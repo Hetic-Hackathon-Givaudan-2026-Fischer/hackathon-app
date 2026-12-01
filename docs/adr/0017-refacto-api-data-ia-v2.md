@@ -6,7 +6,7 @@
 
 ## Contexte
 
-L'audit de l'API Data/IA 1.5.0 (dépôt Matcha-Data), consigné dans la section « Refacto Data/IA » de `PLAN.md`, relève une quarantaine d'incohérences qui atteindraient la production à travers notre API. Les plus graves :
+L'audit de l'API Data/IA 1.5.0 (dépôt Matcha-Data), consigné dans la section « Refacto Data/IA » de `PLAN.md` (retiré depuis ; voir le commit `34c24e3`), relève une quarantaine d'incohérences qui atteindraient la production à travers notre API. Les plus graves :
 
 - L'« identifiant » d'un arôme est un slug anglais (`blueberry`, `dragon_fruit`). Le même concept porte cinq noms (`trend_id`, `flavor_id`, `arome_id`, `id`, et `pitaya`, qui est en fait un _name_).
 - Un arôme inexistant (`/trends/15/forecast`) répond « Pas de prévision… volume de recherche trop faible ». Toute `KeyError` interne devient ce même faux 404.
@@ -82,7 +82,7 @@ Le contrat HTTP de l'API Data/IA, son Swagger et ses appelants (notre backend, `
 
 **Livraison.**
 
-- Matcha-Data publie l'image `2.0.0` (tag git `v2.0.0`).
+- Matcha-Data publie l'image `2.0.0` (tag git `v2.0.0`). Depuis : `2.1.0`, rétrocompatible (`interpretation.horizon` facultatif dans `POST /ask`), voir `docs/API.md` de Matcha-Data.
 - Notre `compose.yml` fige ce tag au lieu de `:latest` : un push sur leur `main` ne change plus notre prod.
 - Notre backend et `observatoire/app.js` passent en v2 dans la même livraison.
 - Contrat de référence : `docs/data/swagger-data/openapi.json`, régénéré depuis la v2.
