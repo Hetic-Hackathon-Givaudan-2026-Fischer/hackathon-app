@@ -13,6 +13,7 @@ Faits :
 - Cloud Run n'a pas de volume persistant : un modèle téléchargé au démarrage (~1 Go pour `qwen2.5:1.5b`) le serait à chaque démarrage à froid.
 - Un service Cloud Run peut porter plusieurs conteneurs (sidecars) qui partagent `localhost`.
 - L'image `matcha-data` n'envoie aucun jeton d'identité à Ollama : un service Ollama privé (IAM) demanderait de changer son code.
+- Cloud Run refuse de mélanger une image `ghcr.io` avec une image d'une autre source dans un même service (erreur 400 au premier `apply`) : l'image `matcha-data` ne peut plus être tirée de GHCR à côté d'un sidecar.
 - L'API d'Ollama n'a pas d'authentification (`/api/pull`, `/api/delete` ouverts) : un service public serait utilisable par n'importe qui.
 
 ## Options
@@ -24,10 +25,10 @@ Faits :
 
 ## Décision
 
-Nous choisissons l'option 1 parce qu'elle ne change ni le code ni le réseau et n'expose pas Ollama. L'image est construite depuis [`infra/ollama/Dockerfile`](../../infra/ollama/Dockerfile) (`ollama/ollama:0.5.7`, même version que `compose.yml`, modèle téléchargé pendant le build) et poussée dans Artifact Registry. `data` démarre après Ollama (`depends_on` + sonde TCP sur 11434).
+Nous choisissons l'option 1 parce qu'elle ne change ni le code ni le réseau et n'expose pas Ollama. L'image est construite depuis [`infra/ollama/Dockerfile`](../../infra/ollama/Dockerfile) (`ollama/ollama:0.5.7`, même version que `compose.yml`, modèle téléchargé pendant le build) et poussée dans Artifact Registry. `data` démarre après Ollama (`depends_on` + sonde TCP sur 11434). L'image `matcha-data` est copiée de GHCR dans Artifact Registry (`docker pull`, `tag`, `push`), comme le prévoyait l'ADR 0019 ; son tag est `data_image_tag` (`infra/variables.tf`).
 
 ## Conséquences
 
 - Positives : textes rédigés par le LLM en production ; rien à changer côté Data/IA ni côté `app` ; toujours gratuit au repos (`min_instance_count = 0`).
-- Négatives, à accepter : première question après un démarrage à froid lente (chargement du modèle, ~30-60 s), puis 10 à 25 s par réponse ; jusqu'à 2 × 5 vCPU facturés pendant les requêtes ; image Ollama à reconstruire à la main pour changer de modèle ou de version.
+- Négatives, à accepter : première question après un démarrage à froid lente (chargement du modèle, ~30-60 s), puis 10 à 25 s par réponse ; jusqu'à 2 × 5 vCPU facturés pendant les requêtes ; image Ollama à reconstruire à la main pour changer de modèle ou de version ; image Data/IA à recopier à la main à chaque montée de version.
 - À revoir si : réponses trop lentes (GPU L4) ; `data` doit monter au-delà de 2 instances (service Ollama séparé et privé, option 3).

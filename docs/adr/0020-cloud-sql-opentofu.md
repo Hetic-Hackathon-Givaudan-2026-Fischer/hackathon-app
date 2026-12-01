@@ -12,7 +12,7 @@ L'[ADR 0019](0019-deploiement-cloud-run.md) déploie sur Cloud Run, avec une bas
 - Cloud Run se connecte à Cloud SQL sans réseau à configurer : l'instance est montée en socket Unix sous `/cloudsql/<connexion>`. SQLAlchemy + asyncpg l'acceptent sous la forme `postgres://user:mdp@/base?host=/cloudsql/<connexion>` ; `to_async_url` (`core/config.py`) ne touche que le schéma.
 - En PostgreSQL 16 et plus, Cloud SQL crée par défaut une instance Enterprise Plus, sans machines partagées (`db-f1-micro`, `db-g1-small`) : l'édition `ENTERPRISE` doit être demandée.
 - Une `db-f1-micro` accepte 25 connexions ; chaque instance de l'API en ouvre jusqu'à 15 (pool SQLAlchemy par défaut).
-- Cloud Run tire directement les images **publiques** de GHCR ; `matcha-data` l'est (vérifié le 2026-12-01).
+- Cloud Run tire directement les images **publiques** de GHCR ; `matcha-data` l'est (vérifié le 2026-12-01). ~~Tirée directement~~ Copiée dans Artifact Registry depuis l'[ADR 0021](0021-ollama-sidecar-cloud-run.md) : Cloud Run refuse de mélanger `ghcr.io` et une autre source dans un même service.
 - Une configuration faite à la main ne se rejoue pas : rien ne garantit qu'un nouveau projet GCP soit identique.
 - FastAPI (0.162, déjà dans `uv.lock`) sert un build de front avec `app.frontend()`, qui remplace le `StaticFiles` prévu par l'ADR 0019.
 - IAM : sans compte de service précisé, Cloud Run utilise celui de Compute Engine, qui a le rôle Éditeur sur tout le projet. Un compte partagé par `app` et `data` donnerait à Data/IA l'accès à notre base. Un bucket créé dans le projet est lisible par ses lecteurs (`projectViewer`) par défaut ; l'état OpenTofu contient les mots de passe.
@@ -33,7 +33,7 @@ Nous choisissons l'option 4 parce qu'elle rassemble tout chez un seul fournisseu
 | Base          | Supabase, schéma joué à la main | Cloud SQL PostgreSQL 17, édition `ENTERPRISE`, `db-f1-micro`, base et utilisateur `app` ; schéma joué à la main.                      |
 | Configuration | commandes `gcloud`              | Fichiers OpenTofu dans `infra/` ; état dans un bucket GCS versionné, seule ressource créée à la main.                                 |
 | Déploiement   | `gcloud run deploy`             | Premier : `tofu apply -var app_image_tag=<sha>`. Ensuite : trigger Cloud Build sur `main` ; `tofu` ignore l'image (`ignore_changes`). |
-| Image Data/IA | copiée dans Artifact Registry   | Tirée directement de GHCR (publique).                                                                                                 |
+| Image Data/IA | copiée dans Artifact Registry   | ~~Tirée directement de GHCR (publique).~~ Copiée dans Artifact Registry ([ADR 0021](0021-ollama-sidecar-cloud-run.md)).               |
 | Instances     | `app` : 3 au plus               | `app` : 1 au plus (15 connexions sur 25) ; plus : passer en `db-g1-small` (50).                                                       |
 | Front         | `StaticFiles(html=True)`        | `app.frontend("/", directory=…)`, ajouté seulement si le build est présent (absent en dev et en test).                                |
 | Identité      | compte de service par défaut    | Un compte de service par service, avec le strict nécessaire (règles IAM ci-dessous).                                                  |

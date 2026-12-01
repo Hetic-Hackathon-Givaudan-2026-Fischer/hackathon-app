@@ -136,7 +136,7 @@ Service dans `services/` (dépend d'un `Protocol`), repository dans `repositorie
 **Monter la version de l'API Data/IA**
 
 1. Vérifie que le tag `vX.Y.Z` existe chez Matcha-Data (`git ls-remote --tags`).
-2. Change le tag de l'image `data` dans `compose.yml`.
+2. Change le tag de l'image `data` dans `compose.yml`, et `data_image_tag` dans `infra/variables.tf` (l'image est copiée dans Artifact Registry : README §7, « Autres opérations »).
 3. Remplace `docs/data/swagger-data/openapi.json` par leur `api/openapi.json`, puis `npx prettier --write` dessus.
 4. Compare les deux contrats : un champ ajouté ou renommé se reporte dans `schemas/forecast.py` / `ai.py` (sinon Pydantic l'ignore en silence) ; réenregistre les fixtures touchées.
 5. Mets à jour la version citée dans le README (sections 5 et 6) et l'ADR 0015 ; nouvel ADR si le contrat casse.

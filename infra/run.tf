@@ -18,8 +18,9 @@ resource "google_cloud_run_v2_service" "data" {
     }
 
     containers {
-      name       = "data"
-      image      = var.data_image
+      name = "data"
+      # Copie de GHCR : Cloud Run refuse de mélanger ghcr.io et Artifact Registry dans un service (ADR 0021)
+      image      = "${local.registry}/matcha-data:${var.data_image_tag}"
       depends_on = ["ollama"]
 
       ports {
