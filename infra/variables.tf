@@ -10,8 +10,9 @@ variable "region" {
 }
 
 variable "app_image_tag" {
-  description = "Tag de l'image app dans Artifact Registry (sha court du commit)"
+  description = "Tag de l'image app du premier déploiement ; ensuite ignoré (trigger Cloud Build)"
   type        = string
+  default     = "init"
 }
 
 variable "app_min_instances" {

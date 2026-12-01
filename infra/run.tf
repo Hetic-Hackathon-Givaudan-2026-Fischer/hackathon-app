@@ -95,6 +95,11 @@ resource "google_cloud_run_v2_service" "app" {
     }
   }
 
+  # L'image est déployée par le trigger Cloud Build (push sur main) : tofu ne la remet pas en arrière
+  lifecycle {
+    ignore_changes = [template[0].containers[0].image]
+  }
+
   depends_on = [
     google_project_iam_member.app_cloudsql,
     google_secret_manager_secret_iam_member.readers,

@@ -398,17 +398,12 @@ tofu init -backend-config="bucket=<PROJET>-tfstate"
 **4. Premier déploiement, en deux temps** : Cloud Run refuse de créer `app` tant que son image n'existe pas.
 
 ```bash
-tofu apply -target=google_artifact_registry_repository.hackathon
+# app_image_tag : obligatoire, mais inutilisé tant que app n'existe pas
+tofu apply -target=google_artifact_registry_repository.hackathon -var app_image_tag=init
 gcloud auth configure-docker europe-west1-docker.pkg.dev
 ```
 
-Puis le [déploiement courant](#déployer-une-nouvelle-version) ci-dessous (Cloud SQL : 5 à 10 min la première fois).
-
-**5. Schéma de la base.** Console GCP → SQL → `hackathon-db` → **Cloud SQL Studio**, base `app`, utilisateur `app`. Mot de passe : `gcloud secrets versions access latest --secret=database-url` (entre `app:` et `@`). Y coller et lancer chaque fichier de `db/init/*.sql`. En ligne de commande, avec `psql` : `gcloud sql connect hackathon-db --user=app --database=app`, puis `\i db/init/<fichier>.sql`.
-
-### Déployer une nouvelle version
-
-Depuis la racine du dépôt, sur `main` à jour :
+Puis la première image, construite depuis ta machine sur `main` à jour (Cloud SQL : 5 à 10 min la première fois) :
 
 ```bash
 REGISTRY=$(tofu -chdir=infra output -raw registry)
@@ -417,6 +412,14 @@ docker build --platform linux/amd64 -f api/Dockerfile --target prod -t $REGISTRY
 docker push $REGISTRY/app:$TAG
 tofu -chdir=infra apply -var app_image_tag=$TAG
 ```
+
+**5. Schéma de la base.** Console GCP → SQL → `hackathon-db` → **Cloud SQL Studio**, base `app`, utilisateur `app`. Mot de passe : `gcloud secrets versions access latest --secret=database-url` (entre `app:` et `@`). Y coller et lancer chaque fichier de `db/init/*.sql`. En ligne de commande, avec `psql` : `gcloud sql connect hackathon-db --user=app --database=app`, puis `\i db/init/<fichier>.sql`.
+
+**6. Déploiement continu.** Console GCP → Cloud Run → `app` → **Configurer le déploiement continu** : GitHub, ce dépôt, branche `^main$`, type de build Dockerfile, emplacement `/api/Dockerfile`. Le trigger Cloud Build est créé par la console, hors OpenTofu.
+
+### Déployer une nouvelle version
+
+Merger dans `main` et pousser : le trigger construit l'image (dernière étape du Dockerfile, `prod`) et déploie une nouvelle révision de `app`. Suivi : Console GCP → Cloud Build → Historique. `tofu apply` ne touche plus à l'image de `app` (`ignore_changes` dans `infra/run.tf`).
 
 Vérifier :
 
@@ -428,13 +431,13 @@ L'URL `app_url` ouvre le dashboard ; les réponses portent `origin: data_ai`.
 
 ### Autres opérations
 
-| Besoin                       | Commande                                                                                           |
-| ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| Jour de démo (pas d'attente) | `tofu -chdir=infra apply -var app_image_tag=$TAG -var app_min_instances=1`, puis le même avec `=0` |
-| Nouvelle version de Data/IA  | Changer `data_image` dans `infra/variables.tf` (même tag que `compose.yml`), puis `apply`          |
-| Ajouter un membre en lecture | Son e-mail dans `viewers` de `infra/terraform.tfvars`, puis `apply`                                |
-| Nouveau fichier `db/init/`   | Le jouer à la main dans Cloud SQL Studio (étape 5)                                                 |
-| Journaux                     | Console GCP → Cloud Run → `app` ou `data` → Journaux                                               |
+| Besoin                       | Commande                                                                                  |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| Jour de démo (pas d'attente) | `tofu -chdir=infra apply -var app_min_instances=1`, puis le même avec `=0`                |
+| Nouvelle version de Data/IA  | Changer `data_image` dans `infra/variables.tf` (même tag que `compose.yml`), puis `apply` |
+| Ajouter un membre en lecture | Son e-mail dans `viewers` de `infra/terraform.tfvars`, puis `apply`                       |
+| Nouveau fichier `db/init/`   | Le jouer à la main dans Cloud SQL Studio (étape 5)                                        |
+| Journaux                     | Console GCP → Cloud Run → `app` ou `data` → Journaux                                      |
 
 `app` est limitée à **une instance** : la base `db-f1-micro` accepte 25 connexions, chaque instance en ouvre jusqu'à 15. Pour plus, passer `db_tier` à `db-g1-small` (50) avant de toucher à `max_instance_count`.
 
@@ -558,14 +561,14 @@ Une règle ESLint qui ne convient pas à l'équipe se désactive dans `eslint.co
 
 ### Cloud Run
 
-| Symptôme                                              | Cause et solution                                                                                                      |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `tofu apply` : image `app:<tag>` introuvable          | L'image n'a pas été poussée : `docker push` avant `apply` ([section 7](#déployer-une-nouvelle-version)).               |
-| `tofu apply` : `db-f1-micro` refusé                   | Édition Enterprise Plus : `edition = "ENTERPRISE"` doit rester dans `infra/database.tf`.                               |
-| Erreur `relation "data_issues" does not exist`        | Schéma non joué sur Cloud SQL : étape 5 de la [section 7](#7-déploiement-sur-google-cloud-run).                        |
-| `origin: "csv_fallback"` en production                | `data` injoignable ou clé refusée : journaux de `data` et de `app` dans la console.                                    |
-| `too many connections` / `remaining connection slots` | Plus d'instances `app` que la base n'en supporte : voir la fin de la [section 7](#7-déploiement-sur-google-cloud-run). |
-| Page blanche sur `/`, l'API répond                    | Image construite sans le front : toujours `--target prod` depuis la racine du dépôt.                                   |
+| Symptôme                                              | Cause et solution                                                                                                                          |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tofu apply` : image `app:<tag>` introuvable          | L'image n'a pas été poussée : `docker push` avant `apply` (premier déploiement, [section 7](#7-déploiement-sur-google-cloud-run) étape 4). |
+| `tofu apply` : `db-f1-micro` refusé                   | Édition Enterprise Plus : `edition = "ENTERPRISE"` doit rester dans `infra/database.tf`.                                                   |
+| Erreur `relation "data_issues" does not exist`        | Schéma non joué sur Cloud SQL : étape 5 de la [section 7](#7-déploiement-sur-google-cloud-run).                                            |
+| `origin: "csv_fallback"` en production                | `data` injoignable ou clé refusée : journaux de `data` et de `app` dans la console.                                                        |
+| `too many connections` / `remaining connection slots` | Plus d'instances `app` que la base n'en supporte : voir la fin de la [section 7](#7-déploiement-sur-google-cloud-run).                     |
+| Page blanche sur `/`, l'API répond                    | Image construite sans le front : toujours `--target prod` depuis la racine du dépôt.                                                       |
 
 ---
 

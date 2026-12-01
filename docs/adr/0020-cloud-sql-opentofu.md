@@ -28,15 +28,15 @@ L'[ADR 0019](0019-deploiement-cloud-run.md) déploie sur Cloud Run, avec une bas
 
 Nous choisissons l'option 4 parce qu'elle rassemble tout chez un seul fournisseur, déjà payé par le crédit, et qu'une commande (`tofu apply`) recrée l'ensemble. Elle complète l'ADR 0019 sur ces points :
 
-| Sujet         | ADR 0019                        | Désormais                                                                                                        |
-| ------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Base          | Supabase, schéma joué à la main | Cloud SQL PostgreSQL 17, édition `ENTERPRISE`, `db-f1-micro`, base et utilisateur `app` ; schéma joué à la main. |
-| Configuration | commandes `gcloud`              | Fichiers OpenTofu dans `infra/` ; état dans un bucket GCS versionné, seule ressource créée à la main.            |
-| Déploiement   | `gcloud run deploy`             | `tofu apply -var app_image_tag=<sha>` ; plus aucun `gcloud run deploy` (sinon l'état et la réalité divergent).   |
-| Image Data/IA | copiée dans Artifact Registry   | Tirée directement de GHCR (publique).                                                                            |
-| Instances     | `app` : 3 au plus               | `app` : 1 au plus (15 connexions sur 25) ; plus : passer en `db-g1-small` (50).                                  |
-| Front         | `StaticFiles(html=True)`        | `app.frontend("/", directory=…)`, ajouté seulement si le build est présent (absent en dev et en test).           |
-| Identité      | compte de service par défaut    | Un compte de service par service, avec le strict nécessaire (règles IAM ci-dessous).                             |
+| Sujet         | ADR 0019                        | Désormais                                                                                                                             |
+| ------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Base          | Supabase, schéma joué à la main | Cloud SQL PostgreSQL 17, édition `ENTERPRISE`, `db-f1-micro`, base et utilisateur `app` ; schéma joué à la main.                      |
+| Configuration | commandes `gcloud`              | Fichiers OpenTofu dans `infra/` ; état dans un bucket GCS versionné, seule ressource créée à la main.                                 |
+| Déploiement   | `gcloud run deploy`             | Premier : `tofu apply -var app_image_tag=<sha>`. Ensuite : trigger Cloud Build sur `main` ; `tofu` ignore l'image (`ignore_changes`). |
+| Image Data/IA | copiée dans Artifact Registry   | Tirée directement de GHCR (publique).                                                                                                 |
+| Instances     | `app` : 3 au plus               | `app` : 1 au plus (15 connexions sur 25) ; plus : passer en `db-g1-small` (50).                                                       |
+| Front         | `StaticFiles(html=True)`        | `app.frontend("/", directory=…)`, ajouté seulement si le build est présent (absent en dev et en test).                                |
+| Identité      | compte de service par défaut    | Un compte de service par service, avec le strict nécessaire (règles IAM ci-dessous).                                                  |
 
 Règles :
 
@@ -65,4 +65,4 @@ Règles IAM (moindre privilège), toutes dans `infra/iam.tf` :
 
 - Positives : un seul fournisseur ; infrastructure rejouable et relue en pull request ; plus de copie d'image ; secrets jamais saisis à la main.
 - Négatives, à accepter : ~10 €/mois après l'essai ; une seule instance `app` ; OpenTofu à installer ; mots de passe présents dans l'état.
-- À revoir si : fin de l'essai sans budget (revenir à l'option 1) ; trafic au-delà d'une instance (`db-g1-small`, ou pool réduit) ; déploiements fréquents (workflow GitHub Actions + Workload Identity Federation, sans clé JSON, avec un compte de service déployeur à rôles limités) ; `data` à fermer au public (`run.invoker` pour `run-app` seulement : `app` doit alors envoyer un jeton d'identité, changement de code) ; plus de mot de passe de base (authentification IAM de Cloud SQL : connecteur Python à ajouter).
+- À revoir si : fin de l'essai sans budget (revenir à l'option 1) ; trafic au-delà d'une instance (`db-g1-small`, ou pool réduit) ; trigger Cloud Build à décrire dans `infra/` (aujourd'hui créé dans la console) ; `data` à fermer au public (`run.invoker` pour `run-app` seulement : `app` doit alors envoyer un jeton d'identité, changement de code) ; plus de mot de passe de base (authentification IAM de Cloud SQL : connecteur Python à ajouter).

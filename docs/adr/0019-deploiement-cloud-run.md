@@ -36,7 +36,7 @@ Nous choisissons l'option 1 parce qu'elle garde tout dans Cloud Run, avec un seu
 Règles :
 
 - Code : `api/Dockerfile` construit le front (`npm ci && npm run build -w web`) et copie `web/dist` dans la cible `prod` ; `app/main.py` monte `web/dist` sur `/` avec `StaticFiles(html=True)`, **après** le routeur `/api` (pas de routage côté client, donc pas de repli SPA).
-- Images : poussées dans un dépôt Artifact Registry `hackathon` ; l'image Data/IA y est recopiée depuis GHCR (`docker pull`, `tag`, `push`) à chaque montée de version.
+- Images : poussées dans un dépôt Artifact Registry `hackathon` ; `app` est reconstruite et redéployée à chaque push sur `main` par un trigger Cloud Build (déploiement continu, configuré dans la console Cloud Run) ; l'image Data/IA y est recopiée depuis GHCR (`docker pull`, `tag`, `push`) à chaque montée de version.
 - Ports : 3000 et 8000 conservés, déclarés avec `gcloud run deploy --port` ; aucun code ne lit `$PORT`.
 - Base : ~~PostgreSQL externe (Supabase, déjà utilisé par Data/IA, offre gratuite) plutôt que Cloud SQL (payant dès le premier jour). Pooler de **session** (port 5432), jamais celui de transaction (6543).~~ Modifié par l'[ADR 0020](0020-cloud-sql-opentofu.md) : Cloud SQL PostgreSQL 17, payé par le crédit de l'essai GCP. `db/init/*.sql` joué à la main une fois.
 - Secrets dans Secret Manager, injectés avec `--set-secrets` : `DATABASE_URL` et `DATA_AI_KEY` côté `app`, la même clé en `API_KEY` côté `data`. Le compte de service de Cloud Run reçoit `roles/secretmanager.secretAccessor`. Jamais de secret dans le dépôt, une image ou une ligne de commande.
@@ -46,6 +46,6 @@ Règles :
 
 ## Conséquences
 
-- Positives : une URL, même origine, pas de CORS ; code de l'API et du front inchangé (hors montage du build) ; tout en conteneurs, comme en dev ; gratuit au repos (`--min-instances=0`).
+- Positives : une URL, même origine, pas de CORS ; code de l'API et du front inchangé (hors montage du build) ; déploiement automatique à chaque push sur `main` ; tout en conteneurs, comme en dev ; gratuit au repos (`--min-instances=0`).
 - Négatives, à accepter : démarrage à froid de quelques secondes (`--min-instances=1` sur `app` le jour d'une démo, puis 0) ; copie manuelle de l'image Data/IA ; pas de textes rédigés par le LLM en production ; textes IA mis en cache par `data` perdus à l'arrêt d'une instance (disque en mémoire) ; dashboard et Swagger publics (comme sur Vercel) ; ~~base hors GCP~~ base payante après l'essai GCP (~10 €/mois, [ADR 0020](0020-cloud-sql-opentofu.md)).
-- À revoir si : textes LLM exigés en production (service `ollama` avec modèle dans l'image, ou GPU L4) ; déploiements fréquents (workflow GitHub Actions + Workload Identity Federation, sans clé JSON) ; dashboard à protéger (`--no-allow-unauthenticated` + IAP) ; `data` à rendre privé (`--ingress=internal` + egress VPC de `app`).
+- À revoir si : textes LLM exigés en production (service `ollama` avec modèle dans l'image, ou GPU L4) ; dashboard à protéger (`--no-allow-unauthenticated` + IAP) ; `data` à rendre privé (`--ingress=internal` + egress VPC de `app`).
