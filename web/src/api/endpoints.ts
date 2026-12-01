@@ -2,9 +2,11 @@
 import { api, unwrap } from './client';
 import {
   GROWTH_INDICATOR,
+  type AskCreate,
+  type GeoCode,
+  type SegmentCode,
   PAGE_SIZE_MAX,
   type DataIssueCreate,
-  type ShowroomLinkCreate,
   type SimulationCreate,
   type TrendListQuery,
   type TrendListRead,
@@ -71,14 +73,59 @@ export async function fetchAllTrends(signal: Signal): Promise<TrendListRead> {
   return { ...first, items: [first, ...rest].flatMap((page) => page.items) };
 }
 
-export const fetchShowroom = (token: string, signal: Signal) =>
+// Prévisions Data/IA (ADR 0016) : `data` + `origin` (`cache` en repli)
+
+export const fetchForecast = (trendId: number, geo: GeoCode, signal: Signal) =>
   unwrap(
-    api.GET('/api/v1/showroom/{token}', {
-      params: { path: { token } },
+    api.GET('/api/v1/trends/{trend_id}/forecast', {
+      params: { path: { trend_id: trendId }, query: { geo } },
       signal,
     }),
   );
 
-/** Le jeton et l'URL ne sont renvoyés qu'à la création (ADR 0010). */
-export const createShowroomLink = (body: ShowroomLinkCreate) =>
-  unwrap(api.POST('/api/v1/showroom/links', { body }));
+export const fetchScenarios = (trendId: number, geo: GeoCode, signal: Signal) =>
+  unwrap(
+    api.GET('/api/v1/trends/{trend_id}/scenarios', {
+      params: { path: { trend_id: trendId }, query: { geo } },
+      signal,
+    }),
+  );
+
+export const fetchPriorities = (
+  geo: GeoCode,
+  segment: SegmentCode | undefined,
+  signal: Signal,
+) =>
+  unwrap(
+    api.GET('/api/v1/priorities', {
+      params: { query: { geo, segment } },
+      signal,
+    }),
+  );
+
+export const fetchSignals = (geo: GeoCode, signal: Signal) =>
+  unwrap(api.GET('/api/v1/signals', { params: { query: { geo } }, signal }));
+
+/** `geo` : pays suiveur ; absent : tous les décollages. */
+export const fetchRadar = (geo: GeoCode | undefined, signal: Signal) =>
+  unwrap(
+    api.GET('/api/v1/diffusion/radar', { params: { query: { geo } }, signal }),
+  );
+
+// IA générative : 503 sans Data/IA, jamais de cache
+
+export const fetchAiHealth = (signal: Signal) =>
+  unwrap(api.GET('/api/v1/ai/health', { signal }));
+
+/** 20 à 60 s la première fois (LLM sur processeur). */
+export const fetchInsight = (trendId: number, signal?: Signal) =>
+  unwrap(
+    api.GET('/api/v1/trends/{trend_id}/insight', {
+      params: { path: { trend_id: trendId } },
+      signal,
+    }),
+  );
+
+/** 10 à 60 s avec le LLM ; `use_llm: false` : réponse calculée immédiate. */
+export const ask = (body: AskCreate, signal: Signal) =>
+  unwrap(api.POST('/api/v1/ask', { body, signal }));

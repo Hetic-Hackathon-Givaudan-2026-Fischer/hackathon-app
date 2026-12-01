@@ -1,6 +1,7 @@
 // États de chargement, d'erreur et vide, communs aux blocs du dashboard.
 import type { ReactNode } from 'react';
 import type { ApiError } from '../../api/client';
+import type { Resource } from '../../hooks/useApiResource';
 import { BUTTON_SECONDARY } from './ui';
 
 export function LoadingState({ label = 'Chargement…' }: { label?: string }) {
@@ -44,5 +45,27 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
     <p className="p-8 text-center text-[13px] text-[#71717A]">{children}</p>
+  );
+}
+
+interface ResourceViewProps<T> {
+  resource: Resource<T>;
+  loadingLabel: string;
+  children: (data: T) => ReactNode;
+}
+
+/** Erreur, chargement ou données ; pendant un rechargement, les anciennes restent visibles. */
+export function ResourceView<T>(props: ResourceViewProps<T>) {
+  const { resource, loadingLabel, children } = props;
+  if (resource.error)
+    return <ErrorState error={resource.error} onRetry={resource.reload} />;
+  if (resource.data === undefined) return <LoadingState label={loadingLabel} />;
+  return (
+    <div
+      aria-busy={resource.loading}
+      className={resource.loading ? 'opacity-60 transition-opacity' : ''}
+    >
+      {children(resource.data)}
+    </div>
   );
 }

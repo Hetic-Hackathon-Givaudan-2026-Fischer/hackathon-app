@@ -1,5 +1,11 @@
 // Mise en forme des valeurs de l'API pour l'affichage (fr-FR), partagée par les vues.
-import type { AnalysisConfidence, AnalysisStatus, Origin } from '../api/types';
+import type {
+  AnalysisConfidence,
+  AnalysisStatus,
+  GeoCode,
+  Origin,
+  SegmentCode,
+} from '../api/types';
 
 const LOCALE = 'fr-FR';
 const compact = new Intl.NumberFormat(LOCALE, {
@@ -15,7 +21,16 @@ const percent = new Intl.NumberFormat(LOCALE, {
   style: 'percent',
   maximumFractionDigits: 1,
 });
+const signedPercent = new Intl.NumberFormat(LOCALE, {
+  style: 'percent',
+  maximumFractionDigits: 0,
+  signDisplay: 'exceptZero',
+});
 const longDate = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium' });
+const monthYear = new Intl.DateTimeFormat(LOCALE, {
+  month: 'short',
+  year: 'numeric',
+});
 
 /** Origine des données servies (ADR 0008) : un seul libellé partout. */
 export const ORIGIN_LABELS: Readonly<Record<Origin, string>> = {
@@ -100,3 +115,49 @@ export function formatDate(iso: string | null | undefined): string {
   const date = parseDate(iso);
   return Number.isNaN(date.getTime()) ? iso : longDate.format(date);
 }
+
+/** Mois `2026-10` → « oct. 2026 ». */
+export function formatMonth(month: string): string {
+  const [year, index] = month.split('-').map(Number);
+  if (!year || !index) return month;
+  return monthYear.format(new Date(year, index - 1));
+}
+
+/** Évolution en ratio (0.12) → « +12 % ». */
+export function formatChange(ratio: number | null | undefined): string {
+  return ratio === null || ratio === undefined
+    ? MISSING
+    : signedPercent.format(ratio);
+}
+
+/** Pays suivis par les prévisions Data/IA, dans l'ordre du sélecteur. */
+export const GEO_LABELS: Readonly<Record<GeoCode, string>> = {
+  WORLD: 'Monde',
+  FR: 'France',
+  GB: 'Royaume-Uni',
+  DE: 'Allemagne',
+  ES: 'Espagne',
+  IT: 'Italie',
+  CH: 'Suisse',
+  US: 'États-Unis',
+  CA: 'Canada',
+  BR: 'Brésil',
+  MX: 'Mexique',
+  JP: 'Japon',
+  KR: 'Corée du Sud',
+  IN: 'Inde',
+  TH: 'Thaïlande',
+  AU: 'Australie',
+};
+
+/** Pays d'un code libre (`leader_geo` du radar) : le code s'il est inconnu. */
+export const geoLabel = (geo: string): string =>
+  GEO_LABELS[geo as GeoCode] ?? geo;
+
+export const SEGMENT_LABELS: Readonly<Record<SegmentCode, string>> = {
+  boissons: 'Boissons',
+  laitier: 'Laitier et glaces',
+  sucre: 'Sucré',
+  sale: 'Salé',
+  nutrition: 'Nutrition',
+};

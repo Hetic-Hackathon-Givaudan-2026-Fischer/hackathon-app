@@ -35,9 +35,6 @@ class Settings(BaseSettings):
     # Textes du LLM de Data/IA (insight, ask). Au-delà de son LLM_TIMEOUT (150 s) :
     # Data/IA répond toujours, au pire avec un texte calculé, jamais un 503 chez nous
     data_ai_llm_timeout_seconds: float = Field(default=180.0, gt=0)
-    # Liens showroom (ADR 0010) : URL du front et durée de vie par défaut
-    public_web_url: str = "http://localhost:5173"
-    showroom_link_ttl_hours: int = Field(default=72, ge=1, le=720)
 
     @field_validator("database_url")
     @classmethod

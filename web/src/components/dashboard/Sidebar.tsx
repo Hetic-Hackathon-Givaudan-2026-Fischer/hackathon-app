@@ -8,12 +8,17 @@ const DATA_AI_LABELS: Record<DataAiState, string> = {
   non_configuree: 'API Data/IA non configurée',
 };
 
+/** Pages du dashboard (le showroom 3D est une vue à part, dans `App`). */
+export type DashboardView = 'trends' | 'forecasts';
+
 interface SidebarProps {
+  view: DashboardView;
+  onView: (view: DashboardView) => void;
   origin: Origin | undefined;
   onEnter3D: () => void;
 }
 
-export function Sidebar({ origin, onEnter3D }: SidebarProps) {
+export function Sidebar({ view, onView, origin, onEnter3D }: SidebarProps) {
   return (
     <aside
       aria-label="Navigation principale"
@@ -22,10 +27,22 @@ export function Sidebar({ origin, onEnter3D }: SidebarProps) {
       <div>
         <Brand />
         <nav className="flex flex-col gap-1 px-3 pt-6">
-          <NavItem active label="Tendances & signaux" icon={HOME_ICON} />
+          <NavItem
+            active={view === 'forecasts'}
+            label="Prévisions"
+            icon={FORECAST_ICON}
+            onClick={() => onView('forecasts')}
+          />
+          <NavItem
+            active={view === 'trends'}
+            label="Tendances & signaux"
+            icon={HOME_ICON}
+            onClick={() => onView('trends')}
+          />
           <NavItem
             label="Showroom digital"
             icon={STORE_ICON}
+            shortcut="Tab"
             onClick={onEnter3D}
           />
         </nav>
@@ -57,10 +74,13 @@ interface NavItemProps {
   label: string;
   icon: string;
   active?: boolean;
+  /** Touche clavier affichée à droite du libellé. */
+  shortcut?: string;
   onClick?: () => void;
 }
 
-function NavItem({ label, icon, active = false, onClick }: NavItemProps) {
+function NavItem(props: NavItemProps) {
+  const { label, icon, active = false, shortcut, onClick } = props;
   const tone = active
     ? 'bg-[#008075] text-white'
     : 'text-[#A1A1AA] hover:bg-[#1F1F1F] hover:text-white';
@@ -69,7 +89,8 @@ function NavItem({ label, icon, active = false, onClick }: NavItemProps) {
       type="button"
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
-      title={label}
+      title={shortcut ? `${label} (${shortcut})` : label}
+      aria-keyshortcuts={shortcut}
       className={`flex h-10 w-full cursor-pointer items-center gap-3 rounded-[6px] px-3 text-[14px] font-medium transition ${tone}`}
     >
       <svg
@@ -82,6 +103,11 @@ function NavItem({ label, icon, active = false, onClick }: NavItemProps) {
         <path d={icon} />
       </svg>
       <span className="hidden truncate lg:inline">{label}</span>
+      {shortcut && (
+        <kbd className="ml-auto hidden rounded-[4px] border border-white/20 px-1.5 py-0.5 font-sans text-[11px] lg:inline">
+          {shortcut} ⇥
+        </kbd>
+      )}
     </button>
   );
 }
@@ -115,5 +141,6 @@ function SourceStatus({ origin }: { origin: Origin | undefined }) {
 
 const HOME_ICON =
   'M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z';
+const FORECAST_ICON = 'M3 3v18h18M7 14l4-4 3 3 6-7';
 const STORE_ICON =
   'M3 9l1.5-5h15L21 9M3 9c0 1.66 1.34 3 3 3s3-1.34 3-3c0 1.66 1.34 3 3 3s3-1.34 3-3c0 1.66 1.34 3 3 3s3-1.34 3-3M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8';

@@ -28,11 +28,9 @@ from app.clients.fallback import (
     UnavailableSimulator,
 )
 from app.clients.forecast_cache import CacheForecastSource
-from app.clients.tokens import SecretsTokenGenerator
 from app.core.config import Settings, get_settings
 from app.repositories.data_issues import SqlDataIssueRepository
 from app.repositories.database import SqlDatabaseProbe
-from app.repositories.showroom_links import SqlShowroomLinkRepository
 from app.services.health import HealthService
 from app.services.issues import IssueService
 from app.services.ports import (
@@ -43,14 +41,7 @@ from app.services.ports import (
     ForecastSource,
     ModelMetricsSource,
     PerennitySimulator,
-    ShowroomLinkRepository,
-    TokenGenerator,
     TrendSource,
-)
-from app.services.showroom import (
-    ShowroomLinkService,
-    ShowroomSettings,
-    ShowroomViewService,
 )
 from app.services.simulation import SimulationService
 from app.services.traceability import TraceabilityService
@@ -194,7 +185,7 @@ def get_simulation_service(
 SimulationServiceDep = Annotated[SimulationService, Depends(get_simulation_service)]
 
 
-# --- Signalements et showroom -----------------------------------------------------
+# --- Signalements -----------------------------------------------------------------
 
 
 def get_data_issue_repository(session: SessionDep) -> DataIssueRepository:
@@ -208,45 +199,9 @@ def get_issue_service(
     return IssueService(repository, source)
 
 
-def get_showroom_link_repository(session: SessionDep) -> ShowroomLinkRepository:
-    return SqlShowroomLinkRepository(session)
-
-
-def get_token_generator() -> TokenGenerator:
-    return SecretsTokenGenerator()
-
-
-def get_showroom_link_service(
-    repository: Annotated[
-        ShowroomLinkRepository, Depends(get_showroom_link_repository)
-    ],
-    tokens: Annotated[TokenGenerator, Depends(get_token_generator)],
-    settings: SettingsDep,
-) -> ShowroomLinkService:
-    config = ShowroomSettings(
-        public_web_url=settings.public_web_url,
-        default_ttl_hours=settings.showroom_link_ttl_hours,
-    )
-    return ShowroomLinkService(repository, tokens, config)
-
-
-ShowroomLinkServiceDep = Annotated[
-    ShowroomLinkService, Depends(get_showroom_link_service)
-]
-
-
-def get_showroom_view_service(
-    links: ShowroomLinkServiceDep, source: TrendSourceDep
-) -> ShowroomViewService:
-    return ShowroomViewService(links, source)
-
-
 HealthServiceDep = Annotated[HealthService, Depends(get_health_service)]
 TrendServiceDep = Annotated[TrendService, Depends(get_trend_service)]
 TraceabilityServiceDep = Annotated[
     TraceabilityService, Depends(get_traceability_service)
 ]
 IssueServiceDep = Annotated[IssueService, Depends(get_issue_service)]
-ShowroomViewServiceDep = Annotated[
-    ShowroomViewService, Depends(get_showroom_view_service)
-]

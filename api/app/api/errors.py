@@ -8,7 +8,6 @@ from fastapi.responses import JSONResponse
 from app.core.errors import (
     DatabaseUnavailableError,
     DataSourceUnavailableError,
-    GoneError,
     NotFoundError,
 )
 from app.schemas.error import ErrorRead
@@ -42,12 +41,7 @@ async def _not_found(_: Request, exc: Exception) -> JSONResponse:
     return _error(status.HTTP_404_NOT_FOUND, str(exc))
 
 
-async def _gone(_: Request, exc: Exception) -> JSONResponse:
-    return _error(status.HTTP_410_GONE, str(exc))
-
-
 def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(DatabaseUnavailableError, _database_unavailable)
     app.add_exception_handler(DataSourceUnavailableError, _data_source_unavailable)
     app.add_exception_handler(NotFoundError, _not_found)
-    app.add_exception_handler(GoneError, _gone)

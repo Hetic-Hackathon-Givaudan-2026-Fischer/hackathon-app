@@ -8,9 +8,7 @@ from app.api.deps import (
     get_data_issue_repository,
     get_database_probe,
     get_model_metrics_source,
-    get_showroom_link_repository,
     get_simulator,
-    get_token_generator,
     get_trend_source,
 )
 from app.core.config import Settings, get_settings
@@ -19,9 +17,7 @@ from tests.fakes import (
     FakeDatabaseProbe,
     FakeDataIssueRepository,
     FakeModelMetrics,
-    FakeShowroomLinkRepository,
     FakeSimulator,
-    FakeTokenGenerator,
     FakeTrendSource,
     make_trend,
     with_analysis,
@@ -32,7 +28,6 @@ from tests.fakes import (
 SETTINGS = Settings(
     _env_file=None,  # type: ignore[call-arg]
     database_url="postgres://test@localhost/test",
-    public_web_url="http://web.test",
 )
 
 ACAI = make_trend(
@@ -82,11 +77,6 @@ def issues() -> FakeDataIssueRepository:
 
 
 @pytest.fixture
-def links() -> FakeShowroomLinkRepository:
-    return FakeShowroomLinkRepository()
-
-
-@pytest.fixture
 def client(
     probe: FakeDatabaseProbe,
     trend_source: FakeTrendSource,
@@ -94,7 +84,6 @@ def client(
     model_metrics: FakeModelMetrics,
     simulator: FakeSimulator,
     issues: FakeDataIssueRepository,
-    links: FakeShowroomLinkRepository,
 ) -> Iterator[TestClient]:
     # On ne remplace que les adaptateurs (base, sources de données) : les services et
     # leur câblage dans deps.py sont les vrais. Sans `with`, le lifespan ne tourne pas
@@ -106,8 +95,6 @@ def client(
         get_model_metrics_source: lambda: model_metrics,
         get_simulator: lambda: simulator,
         get_data_issue_repository: lambda: issues,
-        get_showroom_link_repository: lambda: links,
-        get_token_generator: FakeTokenGenerator,
     }
     yield TestClient(app)
     app.dependency_overrides.clear()

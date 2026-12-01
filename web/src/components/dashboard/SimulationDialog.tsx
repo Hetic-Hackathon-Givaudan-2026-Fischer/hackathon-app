@@ -4,7 +4,14 @@ import type { SimulationCreate, SimulationRead } from '../../api/types';
 import { useSubmission, type Submission } from '../../hooks/useSubmission';
 import { formatShare } from '../../lib/format';
 import { Modal } from './Modal';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, CARD, EYEBROW, FIELD } from './ui';
+import {
+  BUTTON_PRIMARY,
+  BUTTON_SECONDARY,
+  CARD,
+  EYEBROW,
+  FIELD,
+  VERDICTS,
+} from './ui';
 
 type Variable = keyof SimulationCreate;
 type Values = Partial<Record<Variable, string>>;
@@ -16,16 +23,6 @@ const VARIABLES: ReadonlyArray<[Variable, label: string, hint: string]> = [
   ['spike_ratio', 'Ratio de pic', 'pic 13 sem. / moyenne 26 sem.'],
   ['acceleration', 'Accélération', 'moyenne 4 sem. / moyenne 13 sem.'],
 ];
-
-// Codes du contrat Data/IA v2 → libellé et couleur affichés
-const VERDICTS: Record<
-  SimulationRead['verdict'],
-  { label: string; tone: string }
-> = {
-  durable: { label: 'Durable', tone: 'bg-[#ECFDF5] text-[#047857]' },
-  uncertain: { label: 'Incertain', tone: 'bg-[#F4F4F5] text-[#3F3F46]' },
-  buzz: { label: 'Buzz probable', tone: 'bg-[#FFFBEB] text-[#B45309]' },
-};
 
 /** Champs remplis seulement : l'API complète les autres. */
 function toBody(values: Values): SimulationCreate {

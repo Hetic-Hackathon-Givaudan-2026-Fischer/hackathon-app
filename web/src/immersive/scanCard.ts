@@ -4,7 +4,6 @@ import {
   GROWTH_INDICATOR,
   type IndicatorSourceRead,
   type Origin,
-  type ShowroomRead,
   type TrendListRead,
 } from '../api/types';
 import type { ScanCard, ScanRow, ScannedProduct } from '../engine/experience';
@@ -15,16 +14,14 @@ import {
   formatIndicator,
 } from '../lib/format';
 
-/** Un arôme vu par la vue immersive, qu'il vienne de /trends ou du showroom. */
+/** Un arôme vu par la vue immersive (depuis /trends). */
 export interface ScanTrend {
   id: number;
   name: string;
   family: string;
   status: string | null;
   score: number | null;
-  /** Absente du contrat showroom : `undefined`. */
   growth?: number | null;
-  /** Absents du contrat showroom. */
   indicators?: Readonly<Record<string, number | null>>;
 }
 
@@ -50,10 +47,6 @@ export function fromTrendList(list: TrendListRead): ScanData {
     indicators: trend.indicators,
   }));
   return { origin: list.origin, dataDate: list.data_date, trends };
-}
-
-export function fromShowroom(view: ShowroomRead): ScanData {
-  return { origin: view.origin, dataDate: view.data_date, trends: view.trends };
 }
 
 /** Score V2 d'abord (absent : en dernier), puis croissance. */
@@ -127,7 +120,7 @@ function pending(title: string, subtitle: string): ScanCard {
 
 /**
  * Fiche de l'arôme porté par le produit scanné.
- * `catalog` (GET /report) donne les libellés d'indicateurs ; absent côté showroom.
+ * `catalog` (GET /report) donne les libellés d'indicateurs.
  */
 export function buildScanCard(
   product: ScannedProduct,

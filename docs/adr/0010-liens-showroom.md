@@ -1,6 +1,6 @@
 # 0010. Ouvrir le showroom aux clients par un lien temporaire
 
-- Statut : acceptée
+- Statut : remplacée par [0018](0018-retrait-liens-showroom.md)
 - Date : 2026-11-12
 - Décideurs : Arnaud Fischer
 

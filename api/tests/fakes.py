@@ -17,10 +17,8 @@ from app.services.ports import (
     DataStatus,
     ModelMetrics,
     NewDataIssue,
-    NewShowroomLink,
     Origin,
     ProductShare,
-    ShowroomLinkRecord,
     SimulationInput,
     SimulationResult,
     Sourced,
@@ -152,7 +150,7 @@ class FakeSimulator:
         return self._result
 
 
-# --- Signalements et showroom -----------------------------------------------------
+# --- Signalements -----------------------------------------------------------------
 
 
 class FakeDataIssueRepository:
@@ -168,54 +166,6 @@ class FakeDataIssueRepository:
         )
         self.rows.append(row)
         return row
-
-
-class FakeShowroomLinkRepository:
-    """Garde aussi le hash du jeton, pour vérifier qu'aucun jeton clair n'entre."""
-
-    def __init__(self) -> None:
-        self.rows: dict[int, ShowroomLinkRecord] = {}
-        self.hashes: dict[str, int] = {}
-
-    async def add(self, link: NewShowroomLink) -> ShowroomLinkRecord:
-        record = ShowroomLinkRecord(
-            id=len(self.rows) + 1,
-            client_label=link.client_label,
-            families=link.families,
-            expires_at=link.expires_at,
-            revoked_at=None,
-            created_at=datetime.now(UTC),
-        )
-        self.rows[record.id] = record
-        self.hashes[link.token_hash] = record.id
-        return record
-
-    async def list_all(self) -> list[ShowroomLinkRecord]:
-        return sorted(self.rows.values(), key=lambda row: row.id, reverse=True)
-
-    async def get(self, link_id: int) -> ShowroomLinkRecord | None:
-        return self.rows.get(link_id)
-
-    async def find_by_hash(self, token_hash: str) -> ShowroomLinkRecord | None:
-        link_id = self.hashes.get(token_hash)
-        return self.rows.get(link_id) if link_id else None
-
-    async def revoke(self, link_id: int, at: datetime) -> ShowroomLinkRecord | None:
-        if link_id not in self.rows:
-            return None
-        self.rows[link_id] = replace(self.rows[link_id], revoked_at=at)
-        return self.rows[link_id]
-
-
-class FakeTokenGenerator:
-    """Jetons prévisibles : token-1, token-2…"""
-
-    def __init__(self) -> None:
-        self.count = 0
-
-    def new_token(self) -> str:
-        self.count += 1
-        return f"token-{self.count}"
 
 
 class FailingSource:

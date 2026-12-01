@@ -1,6 +1,6 @@
 # hackathon-app
 
-Application du hackathon Givaudan : les **tendances d'arômes** de l'équipe Data/IA, présentées dans un magasin 3D, un dashboard interne et un showroom pour les clients.
+Application du hackathon Givaudan : les **tendances d'arômes** de l'équipe Data/IA, présentées dans un dashboard interne et un magasin 3D (le showroom).
 
 - **En dev** : tout tourne dans Docker (front, API, base). Rien d'autre à installer que Docker et Git.
 - **En démo** : front et API sont déployés sur Vercel, derrière un seul domaine.
@@ -43,13 +43,12 @@ L'API Data/IA (service `data`, image GHCR du dépôt [Matcha-Data](https://githu
 
 ## 1. Ce que fait l'application
 
-Trois vues, une seule app React :
+Deux vues, une seule app React :
 
-| Vue            | URL                 | Pour qui         | Ce qu'on y fait                                                                                                             |
-| -------------- | ------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Magasin 3D** | `/` (à l'arrivée)   | Équipes Givaudan | Parcourir les rayons, scanner un produit pour voir ses familles d'arômes. **Tab** ouvre le dashboard.                       |
-| **Dashboard**  | `/` (touche Tab)    | Équipes Givaudan | KPI, liste des arômes (filtres, tri), fiche d'un arôme (séries, signaux, analyse), simulation, signalement, liens showroom. |
-| **Showroom**   | `/showroom/{jeton}` | Clients          | Vue client seule, ouverte par un lien à durée limitée et révocable ([ADR 0010](docs/adr/0010-liens-showroom.md)).           |
+| Vue            | URL               | Pour qui         | Ce qu'on y fait                                                                                                          |
+| -------------- | ----------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Dashboard**  | `/` (à l'arrivée) | Équipes Givaudan | Prévisions, KPI, liste des arômes (filtres, tri), fiche d'un arôme (séries, signaux, analyse), simulation, assistant IA. |
+| **Magasin 3D** | `/` (touche Tab)  | Équipes Givaudan | Parcourir les rayons, scanner un produit pour voir ses familles d'arômes. **Tab** revient au dashboard.                  |
 
 Toutes les données passent par notre API (`/api/v1/...`), documentée dans le Swagger : http://localhost:3000/api/docs.
 
@@ -60,7 +59,6 @@ Toutes les données passent par notre API (`/api/v1/...`), documentée dans le S
 | Tendances  | `GET /trends`, `GET /trends/{trend_id}`                                                    |
 | Rapport    | `GET /report`, `GET /report/trends/{trend_id}`, `GET /report/model`, `POST /report/issues` |
 | Simulation | `POST /simulate`                                                                           |
-| Showroom   | `POST/GET /showroom/links`, `DELETE /showroom/links/{link_id}`, `GET /showroom/{token}`    |
 
 ---
 
@@ -251,7 +249,7 @@ api/app/
     ├── deps.py          # l'injection : le SEUL endroit qui choisit les implémentations
     └── v1/
         ├── router.py    # regroupe les endpoints de la v1
-        └── endpoints/   # health, dashboard, trends, report, showroom, simulation
+        └── endpoints/   # health, dashboard, trends, report, simulation, forecasts, ai
 ```
 
 Règles ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
@@ -265,7 +263,7 @@ Règles ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 
 | Dossier       | Contenu                                                                          |
 | ------------- | -------------------------------------------------------------------------------- |
-| `components/` | Composants React (dashboard, immersive, showroom) ; jamais d'import de `three`.  |
+| `components/` | Composants React (dashboard, immersive) ; jamais d'import de `three`.            |
 | `engine/`     | Moteur three.js du magasin 3D ; entrée unique `createExperience`.                |
 | `hooks/`      | Le pont React ↔ moteur (`useExperience`) et les appels à l'API.                  |
 | `api/`        | Seul accès réseau : client `openapi-fetch`, types générés depuis `openapi.yaml`. |
@@ -329,15 +327,13 @@ Si l'équipe Data/IA protège son API, mets sa clé dans `DATA_AI_KEY` (envoyée
 
 ### Toutes les variables de `api/.env`
 
-| Variable                      | Rôle                                                   | Défaut                  |
-| ----------------------------- | ------------------------------------------------------ | ----------------------- |
-| `DATABASE_URL`                | Connexion PostgreSQL (`postgres://…` suffit).          | La base de Compose      |
-| `DATA_AI_URL`                 | URL de l'API Data/IA ; vide = CSV seul.                | `http://data:8000`      |
-| `DATA_AI_KEY`                 | Clé de l'API Data/IA, si elle en demande une.          | Vide                    |
-| `DATA_AI_LLM_TIMEOUT_SECONDS` | Délai des textes IA (insight, ask).                    | `180`                   |
-| `DATA_AI_TIMEOUT_SECONDS`     | Délai au-delà duquel Data/IA est jugée injoignable.    | `5`                     |
-| `PUBLIC_WEB_URL`              | URL du front, utilisée dans les liens showroom.        | `http://localhost:5173` |
-| `SHOWROOM_LINK_TTL_HOURS`     | Durée de vie par défaut d'un lien showroom, en heures. | `72`                    |
+| Variable                      | Rôle                                                | Défaut             |
+| ----------------------------- | --------------------------------------------------- | ------------------ |
+| `DATABASE_URL`                | Connexion PostgreSQL (`postgres://…` suffit).       | La base de Compose |
+| `DATA_AI_URL`                 | URL de l'API Data/IA ; vide = CSV seul.             | `http://data:8000` |
+| `DATA_AI_KEY`                 | Clé de l'API Data/IA, si elle en demande une.       | Vide               |
+| `DATA_AI_LLM_TIMEOUT_SECONDS` | Délai des textes IA (insight, ask).                 | `180`              |
+| `DATA_AI_TIMEOUT_SECONDS`     | Délai au-delà duquel Data/IA est jugée injoignable. | `5`                |
 
 ---
 
@@ -345,10 +341,10 @@ Si l'équipe Data/IA protège son API, mets sa clé dans `DATA_AI_KEY` (envoyée
 
 Front et API sont **un seul projet Vercel**, en deux services, derrière **un seul domaine** ([ADR 0013](docs/adr/0013-deploiement-vercel.md)) :
 
-| Service | Dossier | Répond sur | Contenu                                                                  |
-| ------- | ------- | ---------- | ------------------------------------------------------------------------ |
-| `api`   | `api/`  | `/api/*`   | FastAPI. Vercel ne retire pas le préfixe : les routes gardent `/api`.    |
-| `web`   | `web/`  | `/*`       | Build Vite statique ; toute autre URL (`/showroom/…`) sert `index.html`. |
+| Service | Dossier | Répond sur | Contenu                                                               |
+| ------- | ------- | ---------- | --------------------------------------------------------------------- |
+| `api`   | `api/`  | `/api/*`   | FastAPI. Vercel ne retire pas le préfixe : les routes gardent `/api`. |
+| `web`   | `web/`  | `/*`       | Build Vite statique ; toute autre URL sert `index.html`.              |
 
 Le front appelle l'API sur le même domaine (`/api/v1/...`) : pas de CORS. Le proxy de `vite.config.ts` ne sert qu'en dev.
 
@@ -364,12 +360,11 @@ for f in db/init/*.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
 
 **2. Définir les variables dans Vercel** (Settings → Environment Variables, ou `vercel env add`). Jamais dans le dépôt, ni dans `vercel.json` :
 
-| Variable         | Valeur                                                                     |
-| ---------------- | -------------------------------------------------------------------------- |
-| `DATABASE_URL`   | L'URL de la base hébergée.                                                 |
-| `PUBLIC_WEB_URL` | Le domaine Vercel. Sans elle, les liens showroom pointent sur `localhost`. |
-| `DATA_AI_URL`    | L'API Data/IA (vide : CSV seul).                                           |
-| `DATA_AI_KEY`    | Sa clé, si besoin.                                                         |
+| Variable       | Valeur                           |
+| -------------- | -------------------------------- |
+| `DATABASE_URL` | L'URL de la base hébergée.       |
+| `DATA_AI_URL`  | L'API Data/IA (vide : CSV seul). |
+| `DATA_AI_KEY`  | Sa clé, si besoin.               |
 
 **3. Déployer**
 
@@ -432,7 +427,7 @@ Les données vivent dans le dossier `db/data/`, pas dans un volume : `docker com
 Pour jouer un seul nouveau fichier sans rien perdre :
 
 ```bash
-docker compose exec -T db psql -U app -d app -v ON_ERROR_STOP=1 < db/init/004-showroom.sql
+docker compose exec -T db psql -U app -d app -v ON_ERROR_STOP=1 < db/init/003-report-issues.sql
 ```
 
 ---
@@ -501,11 +496,10 @@ Une règle ESLint qui ne convient pas à l'équipe se désactive dans `eslint.co
 
 ### Vercel
 
-| Symptôme                                    | Cause et solution                                                                         |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `404` sur une route de l'API                | Vercel ne retire pas le préfixe : toute route doit rester sous `/api`.                    |
-| Les liens showroom pointent sur `localhost` | `PUBLIC_WEB_URL` n'est pas définie dans les variables Vercel.                             |
-| Erreur de base au démarrage de l'API        | `DATABASE_URL` absente, ou schéma non joué : voir [section 7](#7-déploiement-sur-vercel). |
+| Symptôme                             | Cause et solution                                                                         |
+| ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `404` sur une route de l'API         | Vercel ne retire pas le préfixe : toute route doit rester sous `/api`.                    |
+| Erreur de base au démarrage de l'API | `DATABASE_URL` absente, ou schéma non joué : voir [section 7](#7-déploiement-sur-vercel). |
 
 ---
 
@@ -514,5 +508,4 @@ Une règle ESLint qui ne convient pas à l'équipe se désactive dans `eslint.co
 - **Jamais de `.env` dans git** (voir `.gitignore`). Seul `api/.env.example` est commité, sans vraie valeur.
 - **Sur Vercel**, les secrets vont dans les variables du projet, jamais dans `vercel.json` ni `.vercelignore`. `.vercel/` n'est pas commité.
 - **Identifiants PostgreSQL `app` / `app`** (`compose.yml`) : dev uniquement, ports publiés sur `127.0.0.1`. Ne les réutilise pas ailleurs.
-- **Liens showroom** : le jeton est stocké haché et n'apparaît jamais dans les logs ([ADR 0010](docs/adr/0010-liens-showroom.md)).
 - **Dev container sans Docker**, volontairement : monter le socket Docker donnerait un accès root à ta machine.

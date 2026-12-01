@@ -47,7 +47,6 @@ Architecture en couches ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 
 - Jamais de SQL ni de logique métier dans un endpoint.
 - Le format des réponses Data/IA n'est connu que de `clients/data_trends.py` (tendances) et des schémas `schemas/forecast.py` / `ai.py` (prévisions et IA, contrat Data/IA v2, [ADR 0017](docs/adr/0017-refacto-api-data-ia-v2.md)) ; chaque réponse de données porte `origin` ([ADR 0008](docs/adr/0008-source-tendances-repli.md), [0016](docs/adr/0016-previsions-cache-ia-data.md)).
-- Liens showroom : jeton haché, jamais dans les logs ([ADR 0010](docs/adr/0010-liens-showroom.md)).
 - `openapi.yaml` se régénère avec `uv run python -m app.scripts.export_openapi` (contrôlé en CI).
 - Une nouvelle version d'API se crée à côté (`api/v2/`), sans casser la v1.
 - Le schéma de la base est dans `db/init/*.sql` (joué au premier démarrage seulement) ; pas d'Alembic.
@@ -70,8 +69,7 @@ React + Tailwind pour l'interface, three.js impératif pour la scène ([ADR 0007
 
 - Types partagés du moteur : `engine/types.ts` ; outils canvas : `engine/scene/shared/canvas.ts`.
 - Types de l'API : jamais écrits à la main. Après un changement de schéma Pydantic : `export_openapi`, puis `npm run gen:api` (contrôlé en CI).
-- L'app s'ouvre sur la vue immersive (magasin 3D) ; **Tab** bascule entre elle et le dashboard (`App.tsx`). Le dashboard reste monté (filtres conservés) ; le moteur 3D n'existe que pendant la visite.
-- Seule autre URL : `/showroom/{jeton}` (vue client seule, sans dashboard ni Tab), reconnue dans `main.tsx`.
+- L'app s'ouvre sur le dashboard (page Prévisions) ; le magasin 3D s'ouvre depuis la barre latérale ou avec **Tab**, qui bascule entre les deux vues (`App.tsx`). Le dashboard reste monté (filtres conservés) ; le moteur 3D n'existe que pendant la visite. Plus de liens showroom clients ([ADR 0018](docs/adr/0018-retrait-liens-showroom.md)).
 - Jetons de la charte : `@theme` dans `index.css`, alignés sur `brand.ts`.
 
 ## Tests

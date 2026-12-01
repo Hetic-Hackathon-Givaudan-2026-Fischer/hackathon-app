@@ -8,7 +8,6 @@ from app.schemas.error import ErrorRead
 
 _DESCRIPTIONS = {
     status.HTTP_404_NOT_FOUND: "Ressource inconnue",
-    status.HTTP_410_GONE: "Lien showroom expiré ou révoqué",
     status.HTTP_503_SERVICE_UNAVAILABLE: "Base ou source de données injoignable",
 }
 
