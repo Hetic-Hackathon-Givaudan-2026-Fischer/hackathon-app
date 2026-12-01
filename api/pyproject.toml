@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "API du hackathon : tendances d'arômes, rapport d'analyse, prévisions"
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi[standard]>=0.120",
+    "fastapi[standard]>=0.162",  # app.frontend() (ADR 0020)
     "sqlalchemy[asyncio]>=2.0.40",
     "asyncpg>=0.30",
     "pydantic-settings>=2.10",

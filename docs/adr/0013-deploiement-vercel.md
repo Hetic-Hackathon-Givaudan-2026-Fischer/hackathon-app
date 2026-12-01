@@ -1,6 +1,6 @@
 # 0013. Déployer front et API sur Vercel, en services
 
-- Statut : acceptée
+- Statut : remplacée par [0019](0019-deploiement-cloud-run.md)
 - Date : 2026-11-12
 - Décideurs : Arnaud Fischer
 

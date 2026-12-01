@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI
@@ -21,6 +22,10 @@ Interface interne Givaudan : tendances d'arômes, rapport d'analyse, prévisions
 
 Chaque réponse porte un en-tête `X-Request-ID`, à communiquer au support.
 """
+
+# Build du front copié par api/Dockerfile (cible prod, ADR 0019) ; absent en dev
+# (Vite le sert) et en test
+WEB_DIST = Path(__file__).resolve().parents[1] / "web"
 
 TAGS = [
     {"name": "santé", "description": "Healthcheck de l'API, de la base et de Data/IA."},
@@ -59,6 +64,9 @@ def create_app() -> FastAPI:
     app.include_router(api_router, prefix=API_V1_PREFIX)
     register_exception_handlers(app)
     app.add_middleware(RequestContextMiddleware)
+    # Sans FASTAPI_ENV=development, frontend() refuse un dossier absent : d'où le test
+    if WEB_DIST.is_dir():
+        app.frontend("/", directory=WEB_DIST)
     return app
 
 

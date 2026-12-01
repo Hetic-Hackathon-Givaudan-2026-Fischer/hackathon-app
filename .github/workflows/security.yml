@@ -30,7 +30,8 @@ jobs:
         with:
           version: 3.99.8
           # Fichiers aux identifiants de dev volontaires (app:app, base locale ou
-          # conteneur de CI) : à exclure, sinon faux positifs « Postgres unknown »
+          # conteneur de CI), URL assemblée par OpenTofu ou exemple de doc : à exclure,
+          # sinon faux positifs « Postgres unknown »
           extra_args: --results=verified,unknown --exclude-paths=.github/trufflehog-exclude.txt
 
   # Dépendances vulnérables (uv.lock, package-lock.json) et mauvaises

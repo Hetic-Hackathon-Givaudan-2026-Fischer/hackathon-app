@@ -1,0 +1,3 @@
+# Copier en terraform.tfvars (ignoré par git), puis remplir
+project_id = "mon-projet-gcp"
+viewers    = ["prenom.nom@example.com"]

@@ -75,12 +75,25 @@ RUN --mount=type=cache,target=/home/app/.cache/uv,uid=1000,gid=1000 \
     --mount=type=bind,source=api/.python-version,target=.python-version \
     uv sync --locked --no-install-project --no-dev
 
+# Build du front (Vite), servi par l'API en production (ADR 0019 et 0020).
+# Seul web/dist en sort : Node n'est pas dans l'image finale
+FROM node:24-trixie-slim AS web
+
+WORKDIR /src
+COPY package.json package-lock.json ./
+COPY web/package.json web/
+RUN npm ci --no-audit --no-fund
+COPY web/ web/
+RUN npm run build -w web
+
 # Production : uniquement Python, le venv et le code. Pas de binaire uv/uvx
 # (moins de surface d'attaque, et leurs dépendances Rust hors du scan Trivy)
 FROM runtime AS prod
 
 COPY --from=builder --chown=app:app /opt/venv /opt/venv
 COPY --chown=app:app api/app ./app
+# Lu par app/main.py (WEB_DIST) : front sur /, API sur /api
+COPY --from=web --chown=app:app /src/web/dist ./web
 
 USER app
 EXPOSE 3000
