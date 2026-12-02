@@ -6,11 +6,12 @@ import type {
 import type { Resource } from '../../../hooks/useApiResource';
 import { formatIndicator, formatShare } from '../../../lib/format';
 import { ErrorState, LoadingState } from '../states';
+import { DrawerDisclosure } from './Disclosure';
 
 const QUALITY_TONES: Record<QualityMetricRead['status'], string> = {
-  ok: 'text-[#047857]',
-  warning: 'text-[#B45309]',
-  error: 'text-[#B91C1C]',
+  ok: 'text-[#6CF5C8]',
+  warning: 'text-[#F5C86C]',
+  error: 'text-[#FF8F7A]',
 };
 
 function groupBySource(indicators: IndicatorSourceRead[]) {
@@ -30,19 +31,23 @@ export function IndicatorSources({
 }) {
   if (report.error)
     return <ErrorState error={report.error} onRetry={report.reload} />;
-  if (report.loading || !report.data)
-    return <LoadingState label="Chargement des sources…" />;
-  const { indicators, quality } = report.data;
+  const indicators = report.data?.indicators ?? [];
+  const quality = report.data?.quality ?? [];
   return (
-    <section>
-      <h3 className="mb-3 text-[15px] font-medium">Indicateurs par source</h3>
-      <div className="space-y-3">
-        {groupBySource(indicators).map(([source, items]) => (
-          <SourceGroup key={source} source={source} items={items} />
-        ))}
-      </div>
-      <QualityList quality={quality} />
-    </section>
+    <DrawerDisclosure title="Indicateurs par source">
+      {report.loading || !report.data ? (
+        <LoadingState label="Chargement des sources…" />
+      ) : (
+        <>
+          <div className="space-y-3">
+            {groupBySource(indicators).map(([source, items]) => (
+              <SourceGroup key={source} source={source} items={items} />
+            ))}
+          </div>
+          <QualityList quality={quality} />
+        </>
+      )}
+    </DrawerDisclosure>
   );
 }
 
@@ -54,21 +59,19 @@ function SourceGroup({
   items: IndicatorSourceRead[];
 }) {
   return (
-    <div className="rounded-[8px] border border-[#E5E7EB]">
-      <div className="border-b border-[#E5E7EB] bg-[#FAFAFA] px-3 py-2 text-[12px] font-semibold">
+    <div className="rounded-[8px] border border-white/10">
+      <div className="border-b border-white/10 bg-white/[0.03] px-3 py-2 text-[12px] font-semibold">
         {source}
       </div>
-      <dl className="divide-y divide-[#F4F4F5] text-[13px]">
+      <dl className="divide-y divide-white/10 text-[13px]">
         {items.map((item) => (
           <div
             key={item.key}
             className="flex justify-between gap-3 px-3 py-1.5"
           >
-            <dt className="text-[#3F3F46]">
+            <dt className="text-white/80">
               {item.label}{' '}
-              <span className="text-[11px] text-[#A1A1AA]">
-                · {item.period}
-              </span>
+              <span className="text-[11px] text-white/40">· {item.period}</span>
             </dt>
             <dd className="font-medium tabular-nums">
               {formatIndicator(item.key, item.value)}
@@ -86,7 +89,7 @@ function QualityList({ quality }: { quality: QualityMetricRead[] }) {
     <ul className="mt-3 space-y-1 text-[12px]">
       {quality.map((metric) => (
         <li key={metric.key} className="flex justify-between gap-3">
-          <span className="text-[#3F3F46]">{metric.label}</span>
+          <span className="text-white/80">{metric.label}</span>
           <span className={`font-medium ${QUALITY_TONES[metric.status]}`}>
             {formatShare(metric.value)} (seuil {formatShare(metric.threshold)})
           </span>

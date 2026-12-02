@@ -91,6 +91,23 @@ function sectionsOf(profile: PackProfile): Section[] {
   return sections;
 }
 
+/** Coordonnées de texture vues de face : u sur la largeur, v sur la hauteur. */
+function planarUvs(positions: readonly number[]): number[] {
+  let halfWidth = 0;
+  let top = 0;
+  for (let i = 0; i < positions.length; i += 3) {
+    halfWidth = Math.max(halfWidth, Math.abs(positions[i] ?? 0));
+    top = Math.max(top, positions[i + 1] ?? 0);
+  }
+  const uvs: number[] = [];
+  for (let i = 0; i < positions.length; i += 3) {
+    const x = positions[i] ?? 0;
+    const y = positions[i + 1] ?? 0;
+    uvs.push(x / (2 * halfWidth) + 0.5, y / top);
+  }
+  return uvs;
+}
+
 /** Extrude le profil et ferme les soudures. La dentelure suit la thermosoudure. */
 function loft(sections: readonly Section[]): THREE.BufferGeometry {
   const positions: number[] = [];
@@ -133,6 +150,10 @@ function loft(sections: readonly Section[]): THREE.BufferGeometry {
   geometry.setAttribute(
     'position',
     new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute(
+    'uv',
+    new THREE.Float32BufferAttribute(planarUvs(positions), 2),
   );
   geometry.setIndex(indices);
   geometry.computeVertexNormals();

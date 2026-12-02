@@ -1,12 +1,17 @@
-// Courbe SVG maison (pas de lib de graphiques sans ADR), comme `SeriesChart`.
+// Courbe SVG maison (pas de lib de graphiques sans ADR).
 import type { Curve } from '../../../api/types';
 import { formatMonth } from '../../../lib/format';
 
 const WIDTH = 600;
 const HEIGHT = 200;
-const PAD = { top: 16, right: 12, bottom: 24, left: 32 };
-const TEAL = '#008075';
-const MUTED = '#71717A';
+const PAD = { top: 16, right: 12, bottom: 24, left: 40 };
+
+/** Couleurs du tracé : DA sombre du showroom (`atelier/glass.ts`). */
+const PALETTE = {
+  line: '#6CF5C8',
+  text: 'rgba(255,255,255,0.55)',
+  grid: 'rgba(255,255,255,0.12)',
+};
 /** Indice de la courbe : 100 = moyenne des 12 derniers mois réels. */
 const BASE = 100;
 
@@ -15,6 +20,17 @@ function addMonths(month: string, count: number): string {
   const [year = 0, index = 1] = month.split('-').map(Number);
   const date = new Date(year, index - 1 + count);
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/** Garde les `months` derniers mois réels (tout l'historique si absent). */
+function recent(curve: Curve, months?: number): Curve {
+  const drop = months ? curve.history.length - months : 0;
+  if (drop <= 0) return curve;
+  return {
+    ...curve,
+    history: curve.history.slice(drop),
+    history_start_month: addMonths(curve.history_start_month, drop),
+  };
 }
 
 function scale(curve: Curve) {
@@ -27,15 +43,26 @@ function scale(curve: Curve) {
   const x = (i: number) => PAD.left + (i / Math.max(count - 1, 1)) * plotW;
   const y = (v: number) =>
     PAD.top + plotH - ((v - min) / Math.max(max - min, 1)) * plotH;
-  return { x, y, count };
+  return { x, y };
 }
 
 const path = (points: Array<[number, number]>) =>
   points.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' L ');
 
 /** Historique plein, prévision en pointillés, fourchette à 80 % en aplat. */
-export function ForecastChart({ curve }: { curve: Curve }) {
-  const { x, y, count } = scale(curve);
+export function ForecastChart({
+  curve: full,
+  historyMonths,
+  fontSize = 10,
+}: {
+  curve: Curve;
+  historyMonths?: number;
+  /** En unités du viewBox (600 de large) : à grossir si le tracé est étroit. */
+  fontSize?: number;
+}) {
+  const curve = recent(full, historyMonths);
+  const { line, text: muted } = PALETTE;
+  const { x, y } = scale(curve);
   const start = curve.history.length;
   const at = (values: number[], offset: number) =>
     values.map((v, i): [number, number] => [x(i + offset), y(v)]);
@@ -60,51 +87,49 @@ export function ForecastChart({ curve }: { curve: Curve }) {
         x2={WIDTH - PAD.right}
         y1={y(BASE)}
         y2={y(BASE)}
-        stroke="#E5E7EB"
+        stroke={PALETTE.grid}
       />
       <text
         x={PAD.left - 6}
         y={y(BASE) + 3}
         textAnchor="end"
-        fontSize="10"
-        fill={MUTED}
+        fontSize={fontSize}
+        fill={muted}
       >
         {BASE}
       </text>
-      <rect
-        x={x(start)}
-        y={PAD.top}
-        width={x(count - 1) - x(start)}
-        height={HEIGHT - PAD.top - PAD.bottom}
-        fill="#FAFAFA"
-      />
-      <path d={`M ${path(band)} Z`} fill={TEAL} fillOpacity="0.12" />
+      <path d={`M ${path(band)} Z`} fill={line} fillOpacity="0.12" />
       <path
         d={`M ${path(at(curve.history, 0))}`}
         fill="none"
-        stroke={TEAL}
+        stroke={line}
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
       <path
         d={`M ${path([lastReal, ...at(curve.forecast, start)])}`}
         fill="none"
-        stroke={TEAL}
+        stroke={line}
         strokeWidth="1.8"
         strokeDasharray="4 3"
       />
-      <text x={x(start) + 6} y={PAD.top + 10} fontSize="10" fill={MUTED}>
+      <text
+        x={x(start) + 6}
+        y={PAD.top + fontSize}
+        fontSize={fontSize}
+        fill={muted}
+      >
         Prévision
       </text>
-      <text x={PAD.left} y={HEIGHT - 6} fontSize="10" fill={MUTED}>
+      <text x={PAD.left} y={HEIGHT - 6} fontSize={fontSize} fill={muted}>
         {formatMonth(curve.history_start_month)}
       </text>
       <text
         x={x(start)}
         y={HEIGHT - 6}
         textAnchor="middle"
-        fontSize="10"
-        fill={MUTED}
+        fontSize={fontSize}
+        fill={muted}
       >
         {formatMonth(curve.forecast_start_month)}
       </text>
@@ -112,8 +137,8 @@ export function ForecastChart({ curve }: { curve: Curve }) {
         x={WIDTH - PAD.right}
         y={HEIGHT - 6}
         textAnchor="end"
-        fontSize="10"
-        fill={MUTED}
+        fontSize={fontSize}
+        fill={muted}
       >
         {formatMonth(lastMonth)}
       </text>

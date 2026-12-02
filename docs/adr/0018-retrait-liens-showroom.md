@@ -1,6 +1,6 @@
 # 0018. Retirer les liens showroom clients
 
-- Statut : acceptée
+- Statut : acceptée (complétée par [0022](0022-showroom-seule-vue.md))
 - Date : 2026-12-01
 - Décideurs : Arnaud Fischer
 

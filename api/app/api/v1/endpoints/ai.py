@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, status
 
-from app.api.deps import AiAssistantDep
+from app.api.deps import AiAssistantDep, AssistantServiceDep
 from app.api.params import TrendId
 from app.api.responses import error_responses
 from app.schemas.ai import AiHealth, AskCreate, AskRead, Insight, InsightFocus
@@ -40,6 +40,7 @@ async def read_insight(
     summary="Question en français, réponse appuyée sur des faits",
     responses=UNAVAILABLE,
 )
-async def ask(body: AskCreate, assistant: AiAssistantDep) -> AskRead:
-    """10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate."""
-    return await assistant.ask(body.question, body.use_llm)
+async def ask(body: AskCreate, service: AssistantServiceDep) -> AskRead:
+    """10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate.
+    `blocks` : la réponse découpée en sections, prête à afficher."""
+    return await service.ask(body.question, body.use_llm)

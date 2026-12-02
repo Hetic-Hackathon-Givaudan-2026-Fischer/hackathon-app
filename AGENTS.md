@@ -4,7 +4,7 @@ Consignes pour les agents IA (Claude Code, Codex…) qui travaillent sur ce dép
 
 ## Le projet
 
-Application du hackathon Givaudan : les tendances d'arômes de l'équipe Data/IA, dans un dashboard interne (React) et un magasin 3D (three.js). Un front React + TypeScript + Tailwind sur Vite (`web/`), une API FastAPI + Python 3.13 (`api/`), PostgreSQL 17 (`db/`) et l'API de l'équipe Data/IA (image GHCR, dépôt Matcha-Data), le tout lancé avec Docker Compose.
+Application du hackathon Givaudan : les tendances d'arômes de l'équipe Data/IA, dans un showroom 3D interne (React + three.js). Un front React + TypeScript + Tailwind sur Vite (`web/`), une API FastAPI + Python 3.13 (`api/`), PostgreSQL 17 (`db/`) et l'API de l'équipe Data/IA (image GHCR, dépôt Matcha-Data), le tout lancé avec Docker Compose.
 
 ```
 navigateur ──► web (Vite, :5173) ──/api──► api (FastAPI, :3000) ──► db (PostgreSQL, :5433)
@@ -37,6 +37,7 @@ Le cadre des agents (priorités, quel ADR lire, écarts avec les skills) est dan
 | Couches de l'API, SQLAlchemy async, pas d'Alembic        | [0004](docs/adr/0004-backend-fastapi.md)                                                                                                       |
 | Tests (3 niveaux, faux, fixtures)                        | [0003](docs/adr/0003-tests.md)                                                                                                                 |
 | Front React + three.js impératif                         | [0007](docs/adr/0007-front-react.md)                                                                                                           |
+| Rapport d'opportunité en PDF (fpdf2)                     | [0023](docs/adr/0023-rapport-opportunite-pdf.md)                                                                                               |
 | Types du front générés depuis `openapi.yaml`             | [0012](docs/adr/0012-types-front-openapi.md)                                                                                                   |
 | Tendances : Data/IA, CSV de repli, `origin`              | [0008](docs/adr/0008-source-tendances-repli.md)                                                                                                |
 | Prévisions (cache) et IA générative (relais, sans cache) | [0014](docs/adr/0014-insight-ia-generative.md), [0016](docs/adr/0016-previsions-cache-ia-data.md)                                              |
@@ -44,7 +45,7 @@ Le cadre des agents (priorités, quel ADR lire, écarts avec les skills) est dan
 | Image Data/IA tirée de GHCR, tag figé                    | [0015](docs/adr/0015-api-data-image-ghcr.md)                                                                                                   |
 | Déploiement Cloud Run, Cloud SQL, OpenTofu, IAM, Ollama  | [0019](docs/adr/0019-deploiement-cloud-run.md), [0020](docs/adr/0020-cloud-sql-opentofu.md), [0021](docs/adr/0021-ollama-sidecar-cloud-run.md) |
 | CI et sécurité                                           | [0005](docs/adr/0005-ci-securite.md)                                                                                                           |
-| Retraits : questions IA, liens showroom                  | [0011](docs/adr/0011-retrait-questions-ia.md), [0018](docs/adr/0018-retrait-liens-showroom.md)                                                 |
+| Retraits : questions IA, liens showroom, dashboard       | [0011](docs/adr/0011-retrait-questions-ia.md), [0018](docs/adr/0018-retrait-liens-showroom.md), [0022](docs/adr/0022-showroom-seule-vue.md)    |
 
 ## Règles de dev
 
@@ -66,6 +67,7 @@ Architecture en couches ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 | `services/`                                  | Logique métier ; ne dépend que des `Protocol` de `services/ports.py`.                         |
 | `repositories/`                              | Requêtes SQL (SQLAlchemy async + asyncpg).                                                    |
 | `clients/` (Data/IA)                         | Data/IA, CSV de repli / cache et bascule (`TrendSource` ADR 0008, `ForecastSource` ADR 0016). |
+| `renderers/`, `assets/fonts/`                | Mise en page sans logique métier (`ReportRenderer` : PDF fpdf2, ADR 0023), police embarquée.  |
 | `models/` / `schemas/`                       | Tables SQLAlchemy / entrées-sorties Pydantic.                                                 |
 | `core/config.py`, `db/`                      | Configuration (`pydantic-settings`, lit `api/.env`), connexion.                               |
 
@@ -82,14 +84,15 @@ Architecture en couches ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 
 Toutes sous `/api/v1`. La colonne « Sans Data/IA » dit ce que la route fait quand `DATA_AI_URL` est vide ou que Data/IA ne répond pas.
 
-| Domaine    | Routes                                                                                                                                                                                                         | Port (`ports.py`)                                          | `origin`                  | Sans Data/IA                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------- | -------------------------------------------- |
-| Santé      | `GET /health`                                                                                                                                                                                                  | `DatabaseProbe`, `DataStatusSource`                        | —                         | Data/IA `down` ou `non_configuree`           |
-| Tendances  | `GET /trends`, `/trends/{trend_id}`, `/families`, `/product-types`, `/dashboard/summary`                                                                                                                       | `TrendSource`                                              | `data_ai`, `csv_fallback` | CSV : `status`, `score`, `analysis` à `null` |
-| Rapport    | `GET /report`, `/report/trends/{trend_id}`, `/report/model` ; `POST /report/issues`                                                                                                                            | `TrendSource`, `ModelMetricsSource`, `DataIssueRepository` | idem                      | `/report/model` : `available: false`         |
-| Simulation | `POST /simulate`                                                                                                                                                                                               | `PerennitySimulator`                                       | —                         | `503`                                        |
-| Prévisions | `GET /trends/{trend_id}/forecast`, `/trends/{trend_id}/scenarios`, `/trends/{trend_id}/countries`, `/forecasts`, `/priorities`, `/regions/{region}/priorities`, `/signals`, `/diffusion/radar`, `/reliability` | `ForecastSource`                                           | `data_ai`, `cache`        | Cache CSV (`api/app/data/cache/`)            |
-| IA         | `GET /ai/health`, `/trends/{trend_id}/insight` ; `POST /ask`                                                                                                                                                   | `AiAssistant`                                              | —                         | `503`, jamais de texte généré chez nous      |
+| Domaine               | Routes                                                                                                                                                                                                         | Port (`ports.py`)                                                | `origin`                  | Sans Data/IA                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------- | -------------------------------------------- |
+| Santé                 | `GET /health`                                                                                                                                                                                                  | `DatabaseProbe`, `DataStatusSource`                              | —                         | Data/IA `down` ou `non_configuree`           |
+| Tendances             | `GET /trends`, `/trends/{trend_id}`, `/families`, `/product-types`, `/dashboard/summary`                                                                                                                       | `TrendSource`                                                    | `data_ai`, `csv_fallback` | CSV : `status`, `score`, `analysis` à `null` |
+| Rapport               | `GET /report`, `/report/trends/{trend_id}`, `/report/model` ; `POST /report/issues`                                                                                                                            | `TrendSource`, `ModelMetricsSource`, `DataIssueRepository`       | idem                      | `/report/model` : `available: false`         |
+| Simulation            | `POST /simulate`                                                                                                                                                                                               | `PerennitySimulator`                                             | —                         | `503`                                        |
+| Prévisions            | `GET /trends/{trend_id}/forecast`, `/trends/{trend_id}/scenarios`, `/trends/{trend_id}/countries`, `/forecasts`, `/priorities`, `/regions/{region}/priorities`, `/signals`, `/diffusion/radar`, `/reliability` | `ForecastSource`                                                 | `data_ai`, `cache`        | Cache CSV (`api/app/data/cache/`)            |
+| Rapport d'opportunité | `GET /trends/{trend_id}/opportunity-report` (PDF)                                                                                                                                                              | `TrendSource`, `ForecastSource`, `AiAssistant`, `ReportRenderer` | —                         | Prévision du cache, sans analyse IA          |
+| IA                    | `GET /ai/health`, `/trends/{trend_id}/insight` ; `POST /ask`                                                                                                                                                   | `AiAssistant`                                                    | —                         | `503`, jamais de texte généré chez nous      |
 
 La seule table métier est `data_issues` (`db/init/003-report-issues.sql`) ; tout le reste vient de Data/IA ou des CSV.
 
@@ -101,21 +104,22 @@ La seule table métier est `data_issues` (`db/init/003-report-issues.sql`) ; tou
 
 React + Tailwind pour l'interface, three.js impératif pour la scène ([ADR 0007](docs/adr/0007-front-react.md)) :
 
-| Dossier                 | Rôle                                                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `components/`           | Composants React, classes Tailwind ; jamais d'import de `three`.                                                                                                   |
-| `components/dashboard/` | `forecasts/` (page Prévisions), `drawer/` (fiche d'un arôme), `assistant/` (panneau `/ask`), `ui.ts` (classes partagées), `states.tsx` (chargement, erreur, vide). |
-| `hooks/`                | `useExperience` (monte / libère le moteur) ; appels à l'API (`useApiResource`, `useTrendsApi`, `useAssistant`), filtres, raccourcis clavier.                       |
-| `engine/`               | Moteur three.js ; entrée unique `createExperience`, libéré par `dispose`.                                                                                          |
-| `engine/scene/`         | Un dossier par élément de la scène, `index.ts` comme seule surface.                                                                                                |
-| `api/`                  | Seul accès réseau : client `openapi-fetch`, types générés ([ADR 0012](docs/adr/0012-types-front-openapi.md)).                                                      |
-| `immersive/`            | Lien rayon 3D → familles d'arômes, fiche affichée au scan.                                                                                                         |
-| `lib/`                  | Mise en forme partagée (nombres, dates, familles, pays, segments, origine des données).                                                                            |
+| Dossier                 | Rôle                                                                                                                                                                                                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/`           | Composants React, classes Tailwind ; jamais d'import de `three`.                                                                                                                                                                                          |
+| `components/dashboard/` | Pièces partagées avec le showroom (nom historique) : `drawer/` (fiche complète d'un arôme), `assistant/` (chatbot `/ask`), `ui.ts` (classes), `states.tsx` (chargement, erreur).                                                                          |
+| `atelier/`              | Le showroom : `AtelierApp` (état, clavier, fiche), `ShowroomStage` (canvas), `StageOverlays` (calques), `OpportunityPanel` (cartes), `ShowroomSidebar`, `lineup.ts` (ordre des arômes), `glass.ts` (DA sombre), `engine/` (gondole three.js, emballages). |
+| `hooks/`                | Appels à l'API (`useApiResource`, `useTrendsApi`, `useAssistant`, `useSubmission` pour les actions à la demande), raccourcis clavier (`useWindowKey`).                                                                                                    |
+| `engine/`               | Ancien moteur du magasin 3D : le showroom n'en réutilise que `loop.ts`, le type `CategoryId` (`experience.ts`), `scene/shared/` et des pièces d'emballage (`scene/products/models/`).                                                                     |
+| `engine/scene/`         | Un dossier par élément de la scène, `index.ts` comme seule surface.                                                                                                                                                                                       |
+| `api/`                  | Seul accès réseau : client `openapi-fetch`, types générés ([ADR 0012](docs/adr/0012-types-front-openapi.md)).                                                                                                                                             |
+| `immersive/`            | Lien rayon → familles d'arômes (choix de l'emballage d'un arôme sans type de produit).                                                                                                                                                                    |
+| `lib/`                  | Mise en forme partagée (nombres, dates, familles, pays, segments, origine des données).                                                                                                                                                                   |
 
 - Types partagés du moteur : `engine/types.ts` ; outils canvas : `engine/scene/shared/canvas.ts`.
 - Types de l'API : jamais écrits à la main. Après un changement de schéma Pydantic : `export_openapi`, puis `npm run gen:api` (contrôlé en CI). Les alias lisibles vont dans `api/types.ts`, les appels dans `api/endpoints.ts`.
-- L'app s'ouvre sur le dashboard (page Prévisions) ; le magasin 3D s'ouvre depuis la barre latérale ou avec **Tab**, qui bascule entre les deux vues (`App.tsx`). Le dashboard reste monté (filtres conservés) ; le moteur 3D n'existe que pendant la visite. Plus de liens showroom clients ([ADR 0018](docs/adr/0018-retrait-liens-showroom.md)).
-- Jetons de la charte : `@theme` dans `index.css`, alignés sur `brand.ts` ; classes du dashboard dans `components/dashboard/ui.ts` (teinte `#008075`). Réutilise-les plutôt que d'écrire de nouvelles couleurs.
+- L'app n'a qu'une vue, le showroom 3D (`App.tsx` → `atelier/AtelierApp.tsx`, [ADR 0022](docs/adr/0022-showroom-seule-vue.md)) : vue d'ensemble d'une étagère, puis l'arôme cliqué au premier plan avec ses cartes. Plus de dashboard ni de liens showroom clients ([ADR 0018](docs/adr/0018-retrait-liens-showroom.md)).
+- Jetons de la charte : `@theme` dans `index.css`, alignés sur `brand.ts` ; DA sombre du showroom dans `atelier/glass.ts` (menthe `#6CF5C8`, couleurs des niveaux) ; la fiche et l'assistant la reprennent via `components/dashboard/ui.ts`. Réutilise-les plutôt que d'écrire de nouvelles couleurs.
 - Un texte IA s'affiche toujours avec sa provenance (`AiByline` : `generated_by`) et ses limites (`data_limitations`) ([ADR 0014](docs/adr/0014-insight-ia-generative.md)).
 
 ## Recettes

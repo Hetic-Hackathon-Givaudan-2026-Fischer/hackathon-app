@@ -5,6 +5,7 @@ from app.api.v1.endpoints import (
     dashboard,
     forecasts,
     health,
+    opportunity,
     report,
     simulation,
     trends,
@@ -21,3 +22,4 @@ api_router.include_router(report.router)
 api_router.include_router(simulation.router)
 api_router.include_router(forecasts.router)
 api_router.include_router(ai.router)
+api_router.include_router(opportunity.router)

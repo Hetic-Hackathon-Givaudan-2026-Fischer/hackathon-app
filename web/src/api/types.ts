@@ -29,7 +29,6 @@ export type DatasetReportRead = Schemas['DatasetReportRead'];
 export type TrendReportRead = Schemas['TrendReportRead'];
 export type IndicatorSourceRead = Schemas['IndicatorSourceRead'];
 export type QualityMetricRead = Schemas['QualityMetricRead'];
-export type DataIssueCreate = Schemas['DataIssueCreate'];
 export type DataIssueRead = Schemas['DataIssueRead'];
 
 // Prévisions Data/IA (contrat v2) et IA générative
@@ -52,6 +51,7 @@ export type AiHealth = Schemas['AiHealth'];
 export type AskCreate = Schemas['AskCreate'];
 export type AskRead = Schemas['AskRead'];
 export type AskFact = Schemas['AskFact'];
+export type AnswerBlock = Schemas['AnswerBlock'];
 
 export type TrendListQuery = NonNullable<
   paths['/api/v1/trends']['get']['parameters']['query']

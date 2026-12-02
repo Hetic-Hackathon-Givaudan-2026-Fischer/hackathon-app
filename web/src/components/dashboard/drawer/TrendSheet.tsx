@@ -1,0 +1,126 @@
+import { useState } from 'react';
+import type { GeoCode, TrendDetailRead } from '../../../api/types';
+import { useTrend, useTrendReport } from '../../../hooks/useTrendsApi';
+import { ORIGIN_LABELS, familyLabel, formatDate } from '../../../lib/format';
+import { ErrorState, LoadingState } from '../states';
+import { StatusBadge } from '../StatusBadge';
+import { BUTTON_SECONDARY, EYEBROW } from '../ui';
+import { AnalysisReason, ProductTypesSection } from './AnalysisSection';
+import { DrawerDisclosure } from './Disclosure';
+import { ForecastSection } from './ForecastSection';
+import { IndicatorSources } from './IndicatorSources';
+import { InsightSection } from './InsightSection';
+import { ModelSection } from './ModelSection';
+import { ReportButton } from './ReportButton';
+import { ScenariosSection } from './ScenariosSection';
+import { SignalsSection } from './SignalsSection';
+
+interface TrendSheetProps {
+  trendId: number;
+  /** Pays des prévisions et du rapport PDF (Monde par défaut). */
+  geo?: GeoCode;
+  onClose: () => void;
+  className?: string;
+  headerClassName?: string;
+}
+
+const HEADER =
+  'flex items-start justify-between gap-4 border-b border-white/10 bg-white/[0.03] px-6 py-5';
+
+/** Fiche d'un arôme : jugement et courbe visibles, le reste derrière un bandeau. */
+export function TrendSheet({
+  trendId,
+  geo = 'WORLD',
+  onClose,
+  className,
+  headerClassName,
+}: TrendSheetProps) {
+  const trend = useTrend(trendId);
+  const report = useTrendReport(trendId);
+  const detail = trend.loading ? undefined : trend.data;
+  const [actionReason, setActionReason] = useState<string | null>();
+
+  return (
+    <div
+      className={
+        className ?? 'flex h-full min-h-0 flex-col overflow-hidden text-white'
+      }
+    >
+      <SheetHeader
+        detail={detail}
+        geo={geo}
+        onClose={onClose}
+        className={headerClassName ?? HEADER}
+      />
+      <div className="flex-1 space-y-5 overflow-y-auto p-6">
+        {trend.error && (
+          <ErrorState error={trend.error} onRetry={trend.reload} />
+        )}
+        {!detail && !trend.error && (
+          <LoadingState label="Chargement de la fiche…" />
+        )}
+        {detail && (
+          <>
+            <ModelSection trend={detail} />
+            <ForecastSection
+              trendId={detail.id}
+              geo={geo}
+              onActionReason={setActionReason}
+            />
+            <AnalysisReason trend={detail} actionReason={actionReason} />
+            <ScenariosSection trendId={detail.id} geo={geo} />
+            <InsightSection trendId={detail.id} />
+            <ProductTypesSection trend={detail} />
+            <IndicatorSources report={report} />
+            <SignalsSection trend={detail} />
+            <DrawerDisclosure title="Détail des données">
+              <p className="text-[12px] text-white/55">
+                Origine : {ORIGIN_LABELS[detail.origin]} · données du{' '}
+                {formatDate(detail.data_date)}
+              </p>
+            </DrawerDisclosure>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+interface SheetHeaderProps {
+  detail: TrendDetailRead | undefined;
+  geo: GeoCode;
+  onClose: () => void;
+  className: string;
+}
+
+function SheetHeader({ detail, geo, onClose, className }: SheetHeaderProps) {
+  return (
+    <header className={className}>
+      <div className="min-w-0">
+        <span className={`${EYEBROW} text-[#6CF5C8]`}>Fiche arôme</span>
+        <h2
+          id="fiche-arome-titre"
+          className="mt-1 truncate text-[22px] font-semibold"
+        >
+          {detail?.name ?? '…'}
+        </h2>
+        {detail && (
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-white/80">
+            {familyLabel(detail.family)} <StatusBadge status={detail.status} />
+          </p>
+        )}
+      </div>
+      <div className="flex shrink-0 items-start gap-2">
+        {detail && <ReportButton trendId={detail.id} geo={geo} />}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Fermer la fiche"
+          className={BUTTON_SECONDARY}
+        >
+          ✕
+        </button>
+      </div>
+    </header>
+  );
+}

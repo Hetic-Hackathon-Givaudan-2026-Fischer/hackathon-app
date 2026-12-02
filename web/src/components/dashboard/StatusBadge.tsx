@@ -5,16 +5,19 @@ interface Tone {
   text: string;
 }
 
-const NEUTRAL: Tone = { bg: '#F4F4F5', text: '#52525B' };
+const NEUTRAL: Tone = {
+  bg: 'rgba(255,255,255,0.07)',
+  text: 'rgba(255,255,255,0.7)',
+};
 
 // Couleurs sémantiques de la charte. Les libellés viennent de Data/IA, en
 // français : seul un mot-clé connu colore le badge, sinon il reste neutre
 const TONES: ReadonlyArray<[keyword: string, tone: Tone]> = [
-  ['buzz', { bg: '#FFFBEB', text: '#B45309' }],
-  ['baisse', { bg: '#FBEFEB', text: '#B4532F' }],
-  ['saisonn', { bg: '#EFF6FF', text: '#1D4ED8' }],
-  ['hausse', { bg: '#E6F2F1', text: '#008075' }],
-  ['durable', { bg: '#ECFDF5', text: '#047857' }],
+  ['buzz', { bg: 'rgba(245,200,108,0.15)', text: '#F5C86C' }],
+  ['baisse', { bg: 'rgba(255,143,122,0.15)', text: '#FF8F7A' }],
+  ['saisonn', { bg: 'rgba(140,190,255,0.15)', text: '#8CBEFF' }],
+  ['hausse', { bg: 'rgba(108,245,200,0.15)', text: '#6CF5C8' }],
+  ['durable', { bg: 'rgba(108,245,200,0.15)', text: '#6CF5C8' }],
 ];
 
 function toneOf(status: string): Tone {
@@ -27,7 +30,7 @@ export function StatusBadge({ status }: { status: string | null }) {
     return (
       <span
         title="Repli CSV : aucun modèle appliqué"
-        className="inline-flex rounded-full border border-dashed border-[#D4D4D8] px-2 py-0.5 text-[11px] text-[#71717A]"
+        className="inline-flex rounded-full border border-dashed border-white/20 px-2 py-0.5 text-[11px] text-white/55"
       >
         Statut non calculé
       </span>

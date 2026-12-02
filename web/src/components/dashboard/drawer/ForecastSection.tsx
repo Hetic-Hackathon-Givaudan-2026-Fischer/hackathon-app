@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type {
   ForecastAction,
   ForecastCard,
@@ -20,16 +21,27 @@ const pct = (ratio: number) => `${Math.round(ratio * 100)} %`;
 interface ForecastSectionProps {
   trendId: number;
   geo: GeoCode;
+  /** Phrase du bandeau, pour ne pas la répéter dans l'analyse. `null` : pas de prévision. */
+  onActionReason?: (reason: string | null) => void;
 }
 
 /** `/trends/{id}/forecast` : action recommandée, courbe et horizons 3/6/12 mois. */
-export function ForecastSection({ trendId, geo }: ForecastSectionProps) {
+export function ForecastSection({
+  trendId,
+  geo,
+  onActionReason,
+}: ForecastSectionProps) {
   const forecast = useForecast(trendId, geo);
+  useEffect(() => {
+    if (!onActionReason || forecast.loading) return;
+    if (forecast.error || !forecast.data) onActionReason(null);
+    else onActionReason(forecast.data.data.action.reason);
+  }, [forecast.loading, forecast.error, forecast.data, onActionReason]);
   // 404 : arôme trop peu recherché dans ce pays, pas une panne
   if (forecast.error?.status === 404) {
     return (
-      <section className="rounded-[8px] border border-dashed border-[#D4D4D8] p-4 text-[13px] text-[#3F3F46]">
-        <h3 className="font-medium text-[#18181B]">Pas de prévision</h3>
+      <section className="rounded-[8px] border border-dashed border-white/20 p-4 text-[13px] text-white/80">
+        <h3 className="font-medium text-white">Pas de prévision</h3>
         <p className="mt-1">
           Volume de recherche trop faible ({GEO_LABELS[geo]}) pour prévoir.
         </p>
@@ -49,10 +61,10 @@ function ForecastBody({ card }: { card: ForecastCard }) {
     <section aria-label="Prévision" className="space-y-4">
       <ActionCallout action={card.action} />
       {card.curve && (
-        <figure className="rounded-[8px] border border-[#E5E7EB] p-4">
+        <figure className="rounded-[8px] border border-white/10 p-4">
           <figcaption className="flex flex-wrap justify-between gap-2">
             <span className={EYEBROW}>Recherches · {card.geo_label}</span>
-            <span className="text-[11px] text-[#71717A]">
+            <span className="text-[11px] text-white/55">
               100 = {card.curve.index_base}
             </span>
           </figcaption>
@@ -63,7 +75,7 @@ function ForecastBody({ card }: { card: ForecastCard }) {
       )}
       <HorizonTiles horizons={card.horizons} baseline={card.baseline} />
       {durability && (
-        <p className="text-[12px] text-[#71717A]">
+        <p className="text-[12px] text-white/55">
           Hausse en cours depuis {formatMonth(durability.rise_since_month)} ·
           verdict {VERDICTS[durability.verdict].label.toLowerCase()}
           {durability.durable_probability != null &&
@@ -81,9 +93,9 @@ function ActionCallout({ action }: { action: ForecastAction }) {
       <h3 className={`text-[15px] font-semibold ${tone.text}`}>
         {action.label}
       </h3>
-      <p className="mt-1 text-[13px] text-[#3F3F46]">{action.reason}</p>
+      <p className="mt-1 text-[13px] text-white/80">{action.reason}</p>
       {action.measured_accuracy != null && (
-        <p className="mt-2 text-[12px] text-[#71717A]">
+        <p className="mt-2 text-[12px] text-white/55">
           Signal juste dans {pct(action.measured_accuracy)} des cas
           {action.evidence_note ? ` : ${action.evidence_note}` : ''}.
         </p>
@@ -105,7 +117,7 @@ function HorizonTiles({ horizons, baseline }: HorizonTilesProps) {
           <HorizonTile key={horizon.horizon_months} horizon={horizon} />
         ))}
       </dl>
-      <p className="mt-2 text-[11px] text-[#71717A]">
+      <p className="mt-2 text-[11px] text-white/55">
         Évolution vs {baseline} ; fourchette à 80 %.
       </p>
     </div>
@@ -115,17 +127,17 @@ function HorizonTiles({ horizons, baseline }: HorizonTilesProps) {
 function HorizonTile({ horizon }: { horizon: HorizonForecast }) {
   const { low, high } = horizon.range_80;
   return (
-    <div className="rounded-[8px] border border-[#E5E7EB] bg-[#FAFAFA] p-3">
+    <div className="rounded-[8px] border border-white/10 bg-white/[0.03] p-3">
       <dt className={EYEBROW}>Dans {horizon.horizon_months} mois</dt>
       <dd
         className={`mt-1 text-[20px] font-semibold tabular-nums ${changeTone(horizon.direction && horizon.change)}`}
       >
         {formatChange(horizon.change)}
       </dd>
-      <dd className="text-[11px] text-[#71717A] tabular-nums">
+      <dd className="text-[11px] text-white/55 tabular-nums">
         {formatChange(low)} à {formatChange(high)}
       </dd>
-      <dd className="mt-1.5 text-[12px] text-[#3F3F46]">
+      <dd className="mt-1.5 text-[12px] text-white/80">
         {horizon.direction ? 'Direction sûre' : 'Direction non tranchée'} ·
         confiance {CONFIDENCE_LABELS[horizon.confidence].toLowerCase()}
       </dd>

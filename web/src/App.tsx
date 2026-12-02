@@ -1,23 +1,12 @@
-import { useCallback, useState } from 'react';
-import { Dashboard } from './components/dashboard/Dashboard';
-import { InternalImmersive } from './components/immersive/InternalImmersive';
+import { AtelierApp } from './atelier/AtelierApp';
+import { useAssistant } from './hooks/useAssistant';
 
-/**
- * Interface interne : on arrive sur le dashboard ; le magasin s'ouvre depuis
- * la barre latérale ou avec Tab. Le dashboard reste monté (filtres conservés) ;
- * le moteur 3D n'existe que pendant la visite.
- */
+/** Interface interne : le showroom 3D, seule vue de l'app (ADR 0022). */
 export function App() {
-  const [immersive, setImmersive] = useState(false);
-  const openImmersive = useCallback(() => setImmersive(true), []);
-  const closeImmersive = useCallback(() => setImmersive(false), []);
-
+  const assistant = useAssistant();
   return (
-    <>
-      <div hidden={immersive}>
-        <Dashboard active={!immersive} onEnter3D={openImmersive} />
-      </div>
-      {immersive && <InternalImmersive onBack={closeImmersive} />}
-    </>
+    <div className="fixed inset-0 bg-ink">
+      <AtelierApp assistant={assistant} />
+    </div>
   );
 }
