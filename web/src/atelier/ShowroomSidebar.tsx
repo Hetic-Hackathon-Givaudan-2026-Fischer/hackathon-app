@@ -24,7 +24,7 @@ export function ShowroomSidebar(props: ShowroomSidebarProps) {
     <aside className="relative z-10 flex h-full w-[260px] shrink-0 flex-col rounded-[28px] bg-[#1C1B20] py-6 text-white shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
       <nav
         aria-label="Filtres"
-        className="min-h-0 flex-1 space-y-7 overflow-y-auto px-4 [scrollbar-color:#3A3940_transparent] [scrollbar-width:thin]"
+        className="min-h-0 flex-1 space-y-7 overflow-y-auto px-4"
       >
         <Group title="Pays" current={GEO_LABELS[props.geo]} open={false}>
           {GEOS.map((geo) => (

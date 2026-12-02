@@ -42,7 +42,7 @@ export function ReportButton({
         {sending ? 'Préparation du rapport…' : 'Télécharger le rapport PDF'}
       </button>
       {submission.state === 'failed' && (
-        <p role="alert" className="text-[12px] text-[#B91C1C]">
+        <p role="alert" className="text-[12px] text-[#FF8F7A]">
           {submission.error.message}
         </p>
       )}

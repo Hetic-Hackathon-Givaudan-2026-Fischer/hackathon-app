@@ -37,25 +37,25 @@ export function ScenariosSection({ trendId, geo }: ScenariosSectionProps) {
 function ScenarioList({ card }: { card: ScenarioCard }) {
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-[#E5E7EB]">
+      <ul className="divide-y divide-white/10">
         {CASES.map(([key, label]) => (
           <li key={key} className="grid grid-cols-[72px_1fr] gap-3 py-2.5">
             <div>
-              <span className="block text-[11px] text-[#71717A]">{label}</span>
+              <span className="block text-[11px] text-white/55">{label}</span>
               <span
                 className={`text-[15px] font-semibold tabular-nums ${changeTone(card.figures[key])}`}
               >
                 {formatChange(card.figures[key])}
               </span>
             </div>
-            <p className="text-[13px] leading-[1.5] text-[#3F3F46]">
+            <p className="text-[13px] leading-[1.5] text-white/80">
               {card.texts[key]}
             </p>
           </li>
         ))}
       </ul>
-      <p className="rounded-[6px] bg-[#FAFAFA] p-3 text-[13px] leading-[1.5] text-[#3F3F46]">
-        <strong className="font-medium text-[#18181B]">À surveiller : </strong>
+      <p className="rounded-[6px] bg-white/[0.03] p-3 text-[13px] leading-[1.5] text-white/80">
+        <strong className="font-medium text-white">À surveiller : </strong>
         {card.texts.watch}
       </p>
       <AiByline

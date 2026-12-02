@@ -25,7 +25,7 @@ interface TrendSheetProps {
 }
 
 const HEADER =
-  'flex items-start justify-between gap-4 border-b border-[#E5E7EB] bg-[#FAFAFA] px-6 py-5';
+  'flex items-start justify-between gap-4 border-b border-white/10 bg-white/[0.03] px-6 py-5';
 
 /** Fiche d'un arôme : jugement et courbe visibles, le reste derrière un bandeau. */
 export function TrendSheet({
@@ -43,8 +43,7 @@ export function TrendSheet({
   return (
     <div
       className={
-        className ??
-        'flex h-full min-h-0 flex-col overflow-hidden text-[#18181B]'
+        className ?? 'flex h-full min-h-0 flex-col overflow-hidden text-white'
       }
     >
       <SheetHeader
@@ -75,7 +74,7 @@ export function TrendSheet({
             <IndicatorSources report={report} />
             <SignalsSection trend={detail} />
             <DrawerDisclosure title="Détail des données">
-              <p className="text-[12px] text-[#71717A]">
+              <p className="text-[12px] text-white/55">
                 Origine : {ORIGIN_LABELS[detail.origin]} · données du{' '}
                 {formatDate(detail.data_date)}
               </p>
@@ -98,7 +97,7 @@ function SheetHeader({ detail, geo, onClose, className }: SheetHeaderProps) {
   return (
     <header className={className}>
       <div className="min-w-0">
-        <span className={`${EYEBROW} text-[#008075]`}>Fiche arôme</span>
+        <span className={`${EYEBROW} text-[#6CF5C8]`}>Fiche arôme</span>
         <h2
           id="fiche-arome-titre"
           className="mt-1 truncate text-[22px] font-semibold"
@@ -106,7 +105,7 @@ function SheetHeader({ detail, geo, onClose, className }: SheetHeaderProps) {
           {detail?.name ?? '…'}
         </h2>
         {detail && (
-          <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-[#3F3F46]">
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-white/80">
             {familyLabel(detail.family)} <StatusBadge status={detail.status} />
           </p>
         )}

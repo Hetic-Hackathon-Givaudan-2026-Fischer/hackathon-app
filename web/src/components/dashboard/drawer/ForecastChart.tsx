@@ -6,19 +6,11 @@ const WIDTH = 600;
 const HEIGHT = 200;
 const PAD = { top: 16, right: 12, bottom: 24, left: 40 };
 
-/** Couleurs du tracé : charte claire du dashboard par défaut. */
-export interface ChartPalette {
-  line: string;
-  text: string;
-  grid: string;
-  forecastBg: string;
-}
-
-const LIGHT: ChartPalette = {
-  line: '#008075',
-  text: '#71717A',
-  grid: '#E5E7EB',
-  forecastBg: '#FAFAFA',
+/** Couleurs du tracé : DA sombre du showroom (`atelier/glass.ts`). */
+const PALETTE = {
+  line: '#6CF5C8',
+  text: 'rgba(255,255,255,0.55)',
+  grid: 'rgba(255,255,255,0.12)',
 };
 /** Indice de la courbe : 100 = moyenne des 12 derniers mois réels. */
 const BASE = 100;
@@ -51,7 +43,7 @@ function scale(curve: Curve) {
   const x = (i: number) => PAD.left + (i / Math.max(count - 1, 1)) * plotW;
   const y = (v: number) =>
     PAD.top + plotH - ((v - min) / Math.max(max - min, 1)) * plotH;
-  return { x, y, count };
+  return { x, y };
 }
 
 const path = (points: Array<[number, number]>) =>
@@ -60,19 +52,17 @@ const path = (points: Array<[number, number]>) =>
 /** Historique plein, prévision en pointillés, fourchette à 80 % en aplat. */
 export function ForecastChart({
   curve: full,
-  palette = LIGHT,
   historyMonths,
   fontSize = 10,
 }: {
   curve: Curve;
-  palette?: ChartPalette;
   historyMonths?: number;
   /** En unités du viewBox (600 de large) : à grossir si le tracé est étroit. */
   fontSize?: number;
 }) {
   const curve = recent(full, historyMonths);
-  const { line, text: muted } = palette;
-  const { x, y, count } = scale(curve);
+  const { line, text: muted } = PALETTE;
+  const { x, y } = scale(curve);
   const start = curve.history.length;
   const at = (values: number[], offset: number) =>
     values.map((v, i): [number, number] => [x(i + offset), y(v)]);
@@ -97,7 +87,7 @@ export function ForecastChart({
         x2={WIDTH - PAD.right}
         y1={y(BASE)}
         y2={y(BASE)}
-        stroke={palette.grid}
+        stroke={PALETTE.grid}
       />
       <text
         x={PAD.left - 6}
@@ -108,13 +98,6 @@ export function ForecastChart({
       >
         {BASE}
       </text>
-      <rect
-        x={x(start)}
-        y={PAD.top}
-        width={x(count - 1) - x(start)}
-        height={HEIGHT - PAD.top - PAD.bottom}
-        fill={palette.forecastBg}
-      />
       <path d={`M ${path(band)} Z`} fill={line} fillOpacity="0.12" />
       <path
         d={`M ${path(at(curve.history, 0))}`}

@@ -20,7 +20,7 @@ export function SignalsSection({ trend }: { trend: TrendDetailRead }) {
     <>
       {trend.watch_points.length > 0 && (
         <DrawerDisclosure title="Points de vigilance">
-          <ul className="list-disc space-y-1 pl-4 text-[13px] text-[#3F3F46]">
+          <ul className="list-disc space-y-1 pl-4 text-[13px] text-white/80">
             {trend.watch_points.map((point, index) => (
               <li key={`${index}-${point}`}>{point}</li>
             ))}
@@ -36,11 +36,11 @@ export function SignalsSection({ trend }: { trend: TrendDetailRead }) {
                   href={safeUrl(item.url)}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-[#008075] hover:underline"
+                  className="text-[#6CF5C8] hover:underline"
                 >
                   {item.title ?? `Source ${item.source}`}
                 </a>
-                <span className="block text-[11px] text-[#71717A]">
+                <span className="block text-[11px] text-white/55">
                   {item.source} · {formatDate(item.published)}
                 </span>
               </li>

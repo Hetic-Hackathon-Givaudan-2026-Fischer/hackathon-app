@@ -12,7 +12,7 @@ export function InsightSection({ trendId }: { trendId: number }) {
     <section
       aria-labelledby="insight-heading"
       aria-busy={submission.state === 'sending'}
-      className="rounded-[8px] border border-[#E5E7EB] p-4"
+      className="rounded-[8px] border border-white/10 p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 id="insight-heading" className={EYEBROW}>
@@ -30,19 +30,19 @@ export function InsightSection({ trendId }: { trendId: number }) {
         )}
       </div>
       {submission.state === 'idle' && (
-        <p className="mt-2 text-[13px] text-[#71717A]">
+        <p className="mt-2 text-[13px] text-white/55">
           Moteurs de la tendance, opportunité et recommandation, rédigés par le
           LLM à partir des chiffres calculés. Jusqu'à une minute la première
           fois.
         </p>
       )}
       {submission.state === 'sending' && (
-        <p role="status" className="mt-2 text-[13px] text-[#71717A]">
+        <p role="status" className="mt-2 text-[13px] text-white/55">
           L'IA rédige l'explication…
         </p>
       )}
       {submission.state === 'failed' && (
-        <p role="alert" className="mt-2 text-[13px] text-[#B91C1C]">
+        <p role="alert" className="mt-2 text-[13px] text-[#FF8F7A]">
           {submission.error.status === 503
             ? "IA indisponible : l'API Data/IA ne répond pas."
             : submission.error.message}
@@ -57,8 +57,8 @@ export function InsightSection({ trendId }: { trendId: number }) {
 
 function InsightBody({ insight }: { insight: Insight }) {
   return (
-    <div className="mt-3 space-y-3 text-[13px] leading-[1.55] text-[#3F3F46]">
-      <p className="text-[14px] text-[#18181B]">{insight.summary}</p>
+    <div className="mt-3 space-y-3 text-[13px] leading-[1.55] text-white/80">
+      <p className="text-[14px] text-white">{insight.summary}</p>
       <p>{insight.evolution_explanation}</p>
       {insight.key_drivers.length > 0 && (
         <ul className="list-disc space-y-1 pl-5">
@@ -70,7 +70,7 @@ function InsightBody({ insight }: { insight: Insight }) {
       <Paragraph title="Opportunité">{insight.business_opportunity}</Paragraph>
       <Paragraph title="Recommandation">{insight.recommendation}</Paragraph>
       {insight.data_limitations.length > 0 && (
-        <p className="text-[12px] text-[#71717A]">
+        <p className="text-[12px] text-white/55">
           Limites : {insight.data_limitations.join(' ; ')}
         </p>
       )}
@@ -87,7 +87,7 @@ function InsightBody({ insight }: { insight: Insight }) {
 function Paragraph({ title, children }: { title: string; children: string }) {
   return (
     <p>
-      <strong className="font-medium text-[#18181B]">{title} : </strong>
+      <strong className="font-medium text-white">{title} : </strong>
       {children}
     </p>
   );

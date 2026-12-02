@@ -19,13 +19,6 @@ import {
 import { CARD, CARD_TITLE, LEVEL_COLORS, MINT, PILL } from './glass';
 import { LEVEL_LABELS, type Showcase } from './lineup';
 
-const DARK_CHART = {
-  line: MINT,
-  text: 'rgba(255,255,255,0.55)',
-  grid: 'rgba(255,255,255,0.12)',
-  forecastBg: 'rgba(108,245,200,0.06)',
-};
-
 /** Vocabulaire vendeur de la confiance à 3 mois (« sûre » : 96,5 % juste). */
 const SURETY: Readonly<Record<ForecastConfidence, string>> = {
   high: 'Très sûre',
@@ -111,7 +104,6 @@ function Cards({ card }: { card: ForecastCard }) {
           <div className="mt-3">
             <ForecastChart
               curve={card.curve}
-              palette={DARK_CHART}
               historyMonths={12}
               fontSize={17}
             />

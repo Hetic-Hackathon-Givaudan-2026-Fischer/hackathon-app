@@ -15,6 +15,11 @@
   #root {
     @apply size-full overflow-hidden bg-ink font-sans text-ivory;
   }
+  /* App entièrement sombre : barres de défilement fines, accordées au thème */
+  * {
+    scrollbar-color: #3a3940 transparent;
+    scrollbar-width: thin;
+  }
 }
 
 /* Voile prune de l'écran d'accueil, par-dessus la scène. */

@@ -152,8 +152,16 @@ export function AtelierApp({ assistant }: { assistant: AssistantController }) {
         onAssistant={() => setAssistantOpen(true)}
       />
       {sheetId !== null && (
-        <div className="absolute inset-5 z-30 flex justify-end">
-          <div className="flex w-[min(720px,100%)] min-h-0 flex-col">
+        <div className="absolute inset-0 z-30 flex justify-end p-5">
+          {/* Clic hors de la fiche : retour à l'arôme et ses cartes */}
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={closeSheet}
+            className="absolute inset-0 cursor-zoom-out bg-black/25"
+          />
+          <div className="relative flex w-[min(720px,100%)] min-h-0 flex-col">
             <TrendSheet
               key={sheetId}
               trendId={sheetId}

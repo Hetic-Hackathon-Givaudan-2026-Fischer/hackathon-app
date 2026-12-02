@@ -29,7 +29,6 @@ export const LEVEL_COLORS: Readonly<Record<ActionLevel, string>> = {
   neutral: '#A1A1AA',
 };
 
-// Fiche complète (TrendSheet, charte claire) : opaque, son texte sombre est
-// porté ici car le showroom n'en fixe pas.
+/** Fiche complète : panneau nuit opaque, cartes `#1C1B20` dedans. */
 export const SHEET =
-  'flex h-full min-h-0 flex-col overflow-hidden rounded-[22px] bg-white text-[#18181B] shadow-[0_18px_50px_rgba(0,0,0,0.35)]';
+  'flex h-full min-h-0 flex-col overflow-hidden rounded-[22px] border border-white/10 bg-[#141317] text-white shadow-[0_18px_50px_rgba(0,0,0,0.45)]';

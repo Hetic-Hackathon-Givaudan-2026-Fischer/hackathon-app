@@ -22,7 +22,7 @@ export function AnalysisReason({ trend, actionReason }: AnalysisReasonProps) {
   return (
     <section>
       <h3 className="text-[15px] font-medium">Analyse</h3>
-      <p className="mt-1 text-[13px] leading-[1.5] text-[#3F3F46]">{reason}</p>
+      <p className="mt-1 text-[13px] leading-[1.5] text-white/80">{reason}</p>
     </section>
   );
 }
@@ -36,7 +36,7 @@ export function ProductTypesSection({ trend }: { trend: TrendDetailRead }) {
         {trend.product_types.map((share) => (
           <li
             key={share.code}
-            className={`rounded-full px-2.5 py-1 ${share.code === trend.main_product_type ? 'bg-[#E6F2F1] font-medium text-[#008075]' : 'bg-[#F4F4F5] text-[#3F3F46]'}`}
+            className={`rounded-full px-2.5 py-1 ${share.code === trend.main_product_type ? 'bg-[#6CF5C8]/15 font-medium text-[#6CF5C8]' : 'bg-white/[0.07] text-white/80'}`}
           >
             {share.label} · {shareText(share)}
           </li>

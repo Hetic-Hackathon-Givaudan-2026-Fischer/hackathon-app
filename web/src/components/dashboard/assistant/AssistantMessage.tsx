@@ -18,13 +18,13 @@ export function AssistantMessage({
 }: AssistantMessageProps) {
   return (
     <li className="space-y-2">
-      <p className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[4px] bg-[#008075] px-3 py-2 text-[13px] leading-[1.45] text-white">
+      <p className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[4px] bg-[#6CF5C8] px-3 py-2 text-[13px] leading-[1.45] text-[#111]">
         {exchange.question}
       </p>
       {exchange.state === 'pending' && <Pending useLlm={exchange.useLlm} />}
       {exchange.state === 'failed' && (
         <div role="alert" className="space-y-2 text-[13px]">
-          <p className="text-[#B91C1C]">
+          <p className="text-[#FF8F7A]">
             {exchange.error.status === 503
               ? "Assistant indisponible : l'API Data/IA ne répond pas."
               : exchange.error.message}
@@ -49,9 +49,9 @@ function Pending({ useLlm }: { useLlm: boolean }) {
   return (
     <p
       role="status"
-      className="flex items-center gap-2 text-[13px] text-[#71717A]"
+      className="flex items-center gap-2 text-[13px] text-white/55"
     >
-      <span className="size-3 animate-spin rounded-full border-2 border-[#78608D] border-t-transparent" />
+      <span className="size-3 animate-spin rounded-full border-2 border-[#B9A3D6] border-t-transparent" />
       {useLlm ? "L'IA rédige sa réponse, jusqu'à une minute…" : 'Calcul…'}
     </p>
   );
@@ -73,13 +73,13 @@ function Answer({ id, answer, onSelect }: AnswerProps) {
       <Understood answer={answer} onSelect={onSelect} />
       <AnswerBody id={id} answer={answer} />
       {answer.problem && (
-        <p className="text-[12px] text-[#B45309]">{answer.problem}</p>
+        <p className="text-[12px] text-[#F5C86C]">{answer.problem}</p>
       )}
       {cited.length > 0 && (
         <FactList id={id} facts={cited} onSelect={onSelect} />
       )}
       {others.length > 0 && (
-        <details className="text-[12px] text-[#71717A]">
+        <details className="text-[12px] text-white/55">
           <summary className="cursor-pointer">
             Autres faits consultés ({others.length})
           </summary>
@@ -102,11 +102,11 @@ function AnswerBody({ id, answer }: { id: number; answer: AskRead }) {
     ? answer.blocks
     : [{ kind: 'text', items: [answer.answer] }];
   return (
-    <div className="space-y-3 text-[14px] leading-[1.55] text-[#18181B]">
+    <div className="space-y-3 text-[14px] leading-[1.55] text-white">
       {blocks.map((block, index) => (
         <section key={index}>
           {block.title && (
-            <h3 className="mb-1 text-[13px] font-semibold text-[#008075]">
+            <h3 className="mb-1 text-[13px] font-semibold text-[#6CF5C8]">
               {block.title}
             </h3>
           )}
@@ -131,7 +131,7 @@ function BlockContent({ id, block }: { id: number; block: AnswerBlock }) {
         {block.items.map((item) => (
           <li
             key={item}
-            className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-[12px] font-medium text-[#3F3F46]"
+            className="rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[12px] font-medium text-white/80"
           >
             <AnswerText id={id} text={item} />
           </li>
@@ -140,7 +140,7 @@ function BlockContent({ id, block }: { id: number; block: AnswerBlock }) {
     );
   }
   return (
-    <ul className="list-disc space-y-1 pl-5 marker:text-[#A1A1AA]">
+    <ul className="list-disc space-y-1 pl-5 marker:text-white/40">
       {block.items.map((item) => (
         <li key={item} className="first-letter:uppercase">
           <AnswerText id={id} text={item} />
@@ -161,7 +161,7 @@ function AnswerText({ id, text }: { id: number; text: string }) {
         key={index}
         href={`#fact-${id}-${part}`}
         aria-label={`Fait ${part}`}
-        className="mx-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-[4px] bg-[#EFEAF3] px-1 align-[2px] text-[10px] font-semibold text-[#78608D] no-underline hover:bg-[#78608D] hover:text-white"
+        className="mx-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-[4px] bg-[#B9A3D6]/15 px-1 align-[2px] text-[10px] font-semibold text-[#C9B3E6] no-underline hover:bg-[#B9A3D6] hover:text-[#111]"
       >
         {part}
       </a>
@@ -184,12 +184,12 @@ function Understood({
   ];
   if (scope.filter(Boolean).length === 0 && flavors.length === 0) return null;
   return (
-    <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#71717A]">
+    <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-white/55">
       Compris :
       {scope.filter(Boolean).map((label) => (
         <span
           key={label}
-          className="rounded-full bg-[#F4F4F5] px-2 py-0.5 text-[#3F3F46]"
+          className="rounded-full bg-white/[0.07] px-2 py-0.5 text-white/80"
         >
           {label}
         </span>
@@ -199,7 +199,7 @@ function Understood({
           key={flavor.flavor_id}
           type="button"
           onClick={() => onSelect(flavor.flavor_id)}
-          className="cursor-pointer rounded-full bg-[#E6F2F1] px-2 py-0.5 font-medium text-[#008075] hover:bg-[#008075] hover:text-white"
+          className="cursor-pointer rounded-full bg-[#6CF5C8]/15 px-2 py-0.5 font-medium text-[#6CF5C8] hover:bg-[#6CF5C8] hover:text-[#111]"
         >
           {flavor.flavor_name}
         </button>
@@ -216,20 +216,20 @@ interface FactListProps {
 
 function FactList({ id, facts, onSelect }: FactListProps) {
   return (
-    <ol className="mt-2 space-y-1.5 border-l-2 border-[#EFEAF3] pl-3">
+    <ol className="mt-2 space-y-1.5 border-l-2 border-white/10 pl-3">
       {facts.map((fact) => (
         <li
           key={fact.id}
           id={`fact-${id}-${fact.id}`}
-          className="scroll-mt-4 text-[12px] leading-[1.5] text-[#3F3F46] target:bg-[#EFEAF3]"
+          className="scroll-mt-4 text-[12px] leading-[1.5] text-white/80 target:bg-[#B9A3D6]/15"
         >
-          <span className="mr-1.5 font-semibold text-[#78608D]">{fact.id}</span>
+          <span className="mr-1.5 font-semibold text-[#C9B3E6]">{fact.id}</span>
           {fact.text}
           {fact.flavor_id != null && (
             <button
               type="button"
               onClick={() => onSelect(fact.flavor_id as number)}
-              className="ml-1.5 cursor-pointer font-medium text-[#008075] hover:underline"
+              className="ml-1.5 cursor-pointer font-medium text-[#6CF5C8] hover:underline"
             >
               Voir la fiche
             </button>

@@ -119,7 +119,7 @@ React + Tailwind pour l'interface, three.js impératif pour la scène ([ADR 0007
 - Types partagés du moteur : `engine/types.ts` ; outils canvas : `engine/scene/shared/canvas.ts`.
 - Types de l'API : jamais écrits à la main. Après un changement de schéma Pydantic : `export_openapi`, puis `npm run gen:api` (contrôlé en CI). Les alias lisibles vont dans `api/types.ts`, les appels dans `api/endpoints.ts`.
 - L'app n'a qu'une vue, le showroom 3D (`App.tsx` → `atelier/AtelierApp.tsx`, [ADR 0022](docs/adr/0022-showroom-seule-vue.md)) : vue d'ensemble d'une étagère, puis l'arôme cliqué au premier plan avec ses cartes. Plus de dashboard ni de liens showroom clients ([ADR 0018](docs/adr/0018-retrait-liens-showroom.md)).
-- Jetons de la charte : `@theme` dans `index.css`, alignés sur `brand.ts` ; classes de la fiche et de l'assistant dans `components/dashboard/ui.ts` (teinte `#008075`), DA sombre du showroom dans `atelier/glass.ts`. Réutilise-les plutôt que d'écrire de nouvelles couleurs.
+- Jetons de la charte : `@theme` dans `index.css`, alignés sur `brand.ts` ; DA sombre du showroom dans `atelier/glass.ts` (menthe `#6CF5C8`, couleurs des niveaux) ; la fiche et l'assistant la reprennent via `components/dashboard/ui.ts`. Réutilise-les plutôt que d'écrire de nouvelles couleurs.
 - Un texte IA s'affiche toujours avec sa provenance (`AiByline` : `generated_by`) et ses limites (`data_limitations`) ([ADR 0014](docs/adr/0014-insight-ia-generative.md)).
 
 ## Recettes

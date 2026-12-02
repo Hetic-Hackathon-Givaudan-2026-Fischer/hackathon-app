@@ -59,7 +59,7 @@ export function AssistantPanel({
       <section
         hidden={!open}
         aria-label="Assistant IA"
-        className="flex h-[min(560px,calc(100dvh-7.5rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-[16px] border border-[#E5E7EB] bg-white shadow-[0_16px_40px_rgba(17,17,17,0.18)]"
+        className="flex h-[min(560px,calc(100dvh-7.5rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-[16px] border border-white/10 bg-[#1C1B20] shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
       >
         <PanelHeader
           onClose={() => setOpen(false)}
@@ -117,10 +117,10 @@ function Launcher({
       onClick={onToggle}
       aria-expanded={open}
       aria-label={open ? "Fermer l'assistant" : "Ouvrir l'assistant IA"}
-      className="relative flex size-14 cursor-pointer items-center justify-center rounded-full bg-[#008075] text-white shadow-[0_8px_24px_rgba(0,128,117,0.35)] transition hover:bg-[#006960]"
+      className="relative flex size-14 cursor-pointer items-center justify-center rounded-full bg-[#6CF5C8] text-[#111] shadow-[0_8px_24px_rgba(108,245,200,0.3)] transition hover:brightness-110"
     >
       {busy && !open && (
-        <span className="absolute top-0 right-0 size-3 rounded-full border-2 border-white bg-[#C29B38]" />
+        <span className="absolute top-0 right-0 size-3 rounded-full border-2 border-white bg-[#F5C86C]" />
       )}
       {open ? (
         <svg
@@ -154,9 +154,9 @@ interface PanelHeaderProps {
 
 function PanelHeader({ onClose, onClear }: PanelHeaderProps) {
   return (
-    <header className="flex h-[60px] shrink-0 items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#FAFAFA] px-4">
+    <header className="flex h-[60px] shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4">
       <div className="min-w-0">
-        <h2 className="text-[15px] font-semibold text-[#18181B]">Assistant</h2>
+        <h2 className="text-[15px] font-semibold text-white">Assistant</h2>
         <AiStatus />
       </div>
       <div className="flex shrink-0 gap-2">
@@ -190,9 +190,9 @@ function AiStatus() {
         ? `IA prête · ${data.model}`
         : 'IA coupée : réponses calculées';
   return (
-    <p className="flex items-center gap-1.5 truncate text-[11px] text-[#71717A]">
+    <p className="flex items-center gap-1.5 truncate text-[11px] text-white/55">
       <span
-        className={`size-1.5 rounded-full ${ready ? 'bg-[#008075]' : error ? 'bg-[#B91C1C]' : 'bg-[#C29B38]'}`}
+        className={`size-1.5 rounded-full ${ready ? 'bg-[#6CF5C8]' : error ? 'bg-[#B91C1C]' : 'bg-[#F5C86C]'}`}
       />
       {label}
     </p>
@@ -201,7 +201,7 @@ function AiStatus() {
 
 function Intro({ onAsk }: { onAsk: (question: string) => void }) {
   return (
-    <div className="space-y-4 text-[13px] leading-[1.55] text-[#3F3F46]">
+    <div className="space-y-4 text-[13px] leading-[1.55] text-white/80">
       <p>
         Posez une question sur les tendances : un pays, un segment, un arôme.
         Chaque réponse cite les faits calculés par Data/IA sur lesquels elle
@@ -213,7 +213,7 @@ function Intro({ onAsk }: { onAsk: (question: string) => void }) {
             <button
               type="button"
               onClick={() => onAsk(question)}
-              className="w-full cursor-pointer rounded-[6px] border border-[#E5E7EB] px-3 py-2 text-left text-[13px] text-[#18181B] transition hover:border-[#008075]"
+              className="w-full cursor-pointer rounded-[6px] border border-white/10 px-3 py-2 text-left text-[13px] text-white transition hover:border-[#6CF5C8]"
             >
               {question}
             </button>
@@ -270,7 +270,7 @@ function Composer({
   return (
     <form
       onSubmit={submit}
-      className="shrink-0 space-y-2 border-t border-[#E5E7EB] bg-white p-3"
+      className="shrink-0 space-y-2 border-t border-white/10 bg-[#1C1B20] p-3"
     >
       <textarea
         ref={inputRef}
@@ -284,12 +284,12 @@ function Composer({
         className={`${FIELD} h-auto w-full resize-none py-2 leading-[1.5]`}
       />
       <div className="flex items-center justify-between gap-3">
-        <label className="flex cursor-pointer items-center gap-2 text-[12px] text-[#3F3F46]">
+        <label className="flex cursor-pointer items-center gap-2 text-[12px] text-white/80">
           <input
             type="checkbox"
             checked={quick}
             onChange={(event) => setQuick(event.target.checked)}
-            className="accent-[#008075]"
+            className="accent-[#6CF5C8]"
           />
           Réponse rapide, sans IA
         </label>
