@@ -1,4 +1,4 @@
-// Gondole en trois-quarts : tablettes profondes, décor Taste & Wellbeing.
+// Gondole de face : tablettes profondes, décor Taste & Wellbeing.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { startLoop } from '../../engine/loop';
@@ -26,7 +26,7 @@ import {
   prunePrints,
   type PlacedProduct,
 } from './products';
-import { createRoom, type Room } from './room';
+import { ART_AIM_Y, ART_Z, createRoom, type Room } from './room';
 import type { ShelfTrend } from './trends';
 
 const MAX_PIXEL_RATIO = 2;
@@ -118,13 +118,16 @@ function addLights(scene: THREE.Scene): void {
  * droite caméra, pour le poser au milieu de la bande libre à gauche des cartes.
  * Négatif : vers la gauche de l'écran.
  */
+function metricsPanel(cssWidth: number): number {
+  return cssWidth >= 1024 ? Math.min(PANEL_MAX, cssWidth * PANEL_FRAC) : 0;
+}
+
 function frameShelf(
   camera: THREE.PerspectiveCamera,
   cssWidth: number,
   cssHeight: number,
-): number {
-  const panel =
-    cssWidth >= 1024 ? Math.min(PANEL_MAX, cssWidth * PANEL_FRAC) : 0;
+): { shift: number; dist: number } {
+  const panel = metricsPanel(cssWidth);
   const usable = Math.max(cssWidth - panel, cssWidth * 0.55);
   const vFov = THREE.MathUtils.degToRad(camera.fov);
   const fullAspect = Math.max(cssWidth / cssHeight, 0.4);
@@ -144,9 +147,44 @@ function frameShelf(
   camera.position.copy(target).addScaledVector(dir, dist);
   camera.lookAt(target);
   camera.updateProjectionMatrix();
-  if (panel <= 0) return 0;
-  const freeCenterNdc = (cssWidth - panel) / cssWidth - 1;
-  return freeCenterNdc * dist * Math.tan(hFovFull / 2);
+  const freeCenterNdc = panel > 0 ? (cssWidth - panel) / cssWidth - 1 : 0;
+  const shift = freeCenterNdc * dist * Math.tan(hFovFull / 2);
+  return { shift, dist };
+}
+
+/**
+ * Cale les fresques sur la largeur de la gondole.
+ * Le bord droit s'arrête avant les cartes : rien derrière les métriques.
+ * La rangée couvre le mur visible au-dessus des tablettes.
+ */
+function placeArtwork(
+  room: Room,
+  camera: THREE.PerspectiveCamera,
+  cssWidth: number,
+  cssHeight: number,
+  dist: number,
+): void {
+  const panel = metricsPanel(cssWidth);
+  const forward = new THREE.Vector3();
+  camera.getWorldDirection(forward);
+  const depth =
+    (ART_Z - camera.position.z) * forward.z +
+    (ART_AIM_Y - camera.position.y) * forward.y;
+  const aspect = Math.max(cssWidth / Math.max(cssHeight, 1), 0.4);
+  const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * aspect;
+  if (depth <= 0.5 || dist <= 0.5 || tanHalf <= 0) return;
+  const wallHalf = depth * tanHalf;
+  const centerNdc = panel > 0 ? (cssWidth - panel) / cssWidth - 1 : 0;
+  let halfNdc = OUTER_WIDTH / 2 / (dist * tanHalf);
+  if (panel > 0) {
+    const limit = ((cssWidth - panel) / cssWidth) * 2 - 1 - 0.05;
+    if (centerNdc + halfNdc > limit)
+      halfNdc = Math.max(0.04, limit - centerNdc);
+  }
+  room.placeArt(
+    (centerNdc - halfNdc) * wallHalf,
+    (centerNdc + halfNdc) * wallHalf,
+  );
 }
 
 function placeBay(
@@ -158,13 +196,15 @@ function placeBay(
   bay.position.copy(cameraRight).multiplyScalar(shift);
 }
 
-function fit(view: View, bay: THREE.Group): void {
+function fit(view: View, bay: THREE.Group, room: Room): void {
   const cssWidth = view.container.clientWidth;
   const cssHeight = view.container.clientHeight;
   if (cssWidth === 0 || cssHeight === 0) return;
   view.camera.aspect = cssWidth / cssHeight;
   view.renderer.setSize(cssWidth, cssHeight, false);
-  placeBay(bay, view.camera, frameShelf(view.camera, cssWidth, cssHeight));
+  const framed = frameShelf(view.camera, cssWidth, cssHeight);
+  placeBay(bay, view.camera, framed.shift);
+  placeArtwork(room, view.camera, cssWidth, cssHeight, framed.dist);
 }
 
 function sameTrends(
@@ -269,7 +309,7 @@ export function createShelfExperience(
   let selectedId: string | null = null;
   let hoveredId: string | null = null;
 
-  const resize = () => fit(view, bay);
+  const resize = () => fit(view, bay, room);
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   resize();

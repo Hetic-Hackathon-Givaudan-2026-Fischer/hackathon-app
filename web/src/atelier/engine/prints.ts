@@ -1,20 +1,23 @@
-// Impressions des emballages : une seule ligne de texte, le nom de la saveur,
-// en Jost (la Futura de givaudan.com), sur papier, carton, kraft ou aluminium.
+// Impressions des emballages : le nom de la saveur en Jost (la Futura de
+// givaudan.com), sur papier, carton, film ou aluminium. Une ligne d'abord,
+// plusieurs si besoin, coupe en dernier recours — jamais sous la taille mini.
 import * as THREE from 'three';
 import { INK, IVORY, TYPEFACE } from '../../brand';
 import {
   canvasTexture,
   createSurface,
+  fillCentered,
   fitLine,
+  wrapWords,
 } from '../../engine/scene/shared/canvas';
 import { cached } from '../../engine/scene/shared/cache';
 import { seeded, seedOf } from '../../engine/scene/shared/random';
 import { shadowless } from './finish';
 import { packTone } from './palette';
-import { grain, kraft } from './surfaces';
+import { grain } from './surfaces';
 
 export type PrintStyle =
-  'etiquette' | 'bande' | 'canette' | 'brique' | 'boite' | 'kraft';
+  'etiquette' | 'bande' | 'canette' | 'brique' | 'boite' | 'sachet';
 
 export interface PrintSpec {
   style: PrintStyle;
@@ -45,6 +48,7 @@ interface Finish {
 const PX_PER_M = 4400;
 const MAX_SIDE = 1024;
 const MIN_FONT = 14;
+const LINE_HEIGHT = 1.16;
 const PAPER = '#F6F1E6';
 const BOARD = '#FBF8F2';
 
@@ -54,25 +58,89 @@ function fontOf(size: number): string {
   return `500 ${size}px ${TYPEFACE}`;
 }
 
-/** Le nom sur une ligne, aussi grand que la place le permet ; rend sa taille. */
+function lineHeightOf(size: number): number {
+  return size * LINE_HEIGHT;
+}
+
+/** True si chaque ligne tient en largeur (police courante). */
+function linesFitWidth(
+  ctx: CanvasRenderingContext2D,
+  lines: readonly string[],
+  maxWidth: number,
+): boolean {
+  return lines.every((line) => ctx.measureText(line).width <= maxWidth);
+}
+
+/**
+ * Plus grande taille ≥ MIN_FONT qui tient sans coupe : une ligne si elle
+ * passe à cette taille, sinon plusieurs. La coupe n'intervient qu'à
+ * l'écriture, une fois la taille mini atteinte.
+ */
+function pickNameSize(
+  ctx: CanvasRenderingContext2D,
+  name: string,
+  maxWidth: number,
+  maxHeight: number,
+): number {
+  const maxSize = Math.max(MIN_FONT, Math.floor(maxHeight));
+  for (let size = maxSize; size >= MIN_FONT; size -= 1) {
+    ctx.font = fontOf(size);
+    if (ctx.measureText(name).width <= maxWidth) return size;
+    const lines = wrapWords(ctx, name, maxWidth);
+    if (
+      lines.length * lineHeightOf(size) <= maxHeight &&
+      linesFitWidth(ctx, lines, maxWidth)
+    ) {
+      return size;
+    }
+  }
+  return MIN_FONT;
+}
+
+/**
+ * Lignes à peindre à la police courante : wrap d'abord, puis troncature
+ * si la hauteur ou un mot trop long l'imposent.
+ */
+function nameLines(
+  ctx: CanvasRenderingContext2D,
+  name: string,
+  maxWidth: number,
+  maxHeight: number,
+  lineHeight: number,
+): string[] {
+  const wrapped = wrapWords(ctx, name, maxWidth).map((line) =>
+    ctx.measureText(line).width <= maxWidth
+      ? line
+      : fitLine(ctx, line, maxWidth),
+  );
+  const maxLines = Math.max(1, Math.floor(maxHeight / lineHeight));
+  if (wrapped.length <= maxLines) return wrapped;
+  const head = wrapped.slice(0, maxLines - 1);
+  const rest = wrapped.slice(maxLines - 1).join(' ');
+  return [...head, fitLine(ctx, rest, maxWidth)];
+}
+
+/** Nom centré dans la boîte, taille mini garantie ; rend la taille utilisée. */
 function writeName(
   ctx: CanvasRenderingContext2D,
   name: string,
   [x, y]: readonly [number, number],
-  [maxWidth, maxSize]: readonly [number, number],
+  [maxWidth, maxHeight]: readonly [number, number],
   color: string,
 ): number {
-  ctx.font = fontOf(maxSize);
-  const natural = ctx.measureText(name).width;
-  const size = Math.max(
-    MIN_FONT,
-    Math.floor(Math.min(maxSize, (maxSize * maxWidth) / natural)),
-  );
+  const size = pickNameSize(ctx, name, maxWidth, maxHeight);
+  const lineHeight = lineHeightOf(size);
   ctx.font = fontOf(size);
   ctx.fillStyle = color;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(fitLine(ctx, name, maxWidth), x, y);
+  fillCentered(
+    ctx,
+    nameLines(ctx, name, maxWidth, maxHeight, lineHeight),
+    x,
+    y,
+    lineHeight,
+  );
   return size;
 }
 
@@ -118,7 +186,7 @@ function sheen(ctx: CanvasRenderingContext2D): void {
   fill(ctx, shade);
 }
 
-/** Papier vergé, bandes de famille en haut et en bas — une seule ligne : la saveur. */
+/** Papier vergé, bandes de famille en haut et en bas, nom au centre. */
 function paintEtiquette(page: Page, name: string): void {
   const { ctx, width, height, face, tone } = page;
   fill(ctx, PAPER);
@@ -137,7 +205,7 @@ function paintEtiquette(page: Page, name: string): void {
     ctx,
     name,
     [width / 2, height * 0.5],
-    [face * 0.88, height * 0.36],
+    [face * 0.88, height * 0.5],
     INK,
   );
 }
@@ -161,7 +229,7 @@ function paintBande(page: Page, name: string): void {
     ctx,
     name,
     [width / 2, height / 2],
-    [face * 0.86, height * 0.4],
+    [face * 0.86, height * 0.48],
     INK,
   );
 }
@@ -176,7 +244,7 @@ function paintCanette(page: Page, name: string): void {
     ctx,
     name,
     [width / 2, height * 0.46],
-    [face * 0.86, height * 0.22],
+    [face * 0.86, height * 0.38],
     IVORY,
   );
 }
@@ -213,7 +281,7 @@ function paintBrique(page: Page, name: string): void {
     ctx,
     name,
     [width / 2, height * 0.28],
-    [width * 0.86, height * 0.13],
+    [width * 0.86, height * 0.36],
     INK,
   );
 }
@@ -246,36 +314,52 @@ function paintBoite(page: Page, name: string): void {
     ctx,
     name,
     [width / 2, panel.y + panel.h / 2],
-    [panel.w * 0.82, panel.h * 0.48],
+    [panel.w * 0.82, panel.h * 0.64],
     INK,
   );
 }
 
-/** Sachet kraft : étiquette papier collée, bandeau de famille en tête. */
-function paintKraft(page: Page, name: string): void {
+/** Doypack en film imprimé : aplat de famille, soudure haute, cartouche ivoire. */
+function paintSachet(page: Page, name: string): void {
   const { ctx, width, height, tone } = page;
-  kraft(ctx, page.seed);
-  const label = {
-    x: width * 0.14,
-    y: height * 0.36,
-    w: width * 0.72,
-    h: height * 0.3,
+  fill(ctx, tone);
+  cells(page, 'rgba(255, 255, 255, 0.12)');
+  sheen(ctx);
+  // Bande de thermosoudure en tête, un peu plus sombre que le film.
+  const seal = Math.max(6, Math.round(height * 0.07));
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+  ctx.fillRect(0, 0, width, seal);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+  ctx.fillRect(0, seal, width, Math.max(2, Math.round(height * 0.012)));
+  const panel = {
+    x: width * 0.12,
+    y: height * 0.38,
+    w: width * 0.76,
+    h: height * 0.28,
   };
-  ctx.save();
-  ctx.shadowColor = 'rgba(40, 24, 8, 0.3)';
-  ctx.shadowBlur = width * 0.012;
-  ctx.shadowOffsetY = width * 0.004;
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(label.x, label.y, label.w, label.h);
-  ctx.restore();
-  const band = label.h * 0.24;
-  ctx.fillStyle = tone;
-  ctx.fillRect(label.x, label.y, label.w, band);
+  const radius = Math.min(panel.w, panel.h) * 0.14;
+  ctx.fillStyle = IVORY;
+  ctx.beginPath();
+  ctx.roundRect(panel.x, panel.y, panel.w, panel.h, radius);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(11, 18, 21, 0.14)';
+  ctx.lineWidth = Math.max(1, width * 0.004);
+  const inset = width * 0.016;
+  const innerRadius = Math.max(0, radius - inset);
+  ctx.beginPath();
+  ctx.roundRect(
+    panel.x + inset,
+    panel.y + inset,
+    panel.w - inset * 2,
+    panel.h - inset * 2,
+    innerRadius,
+  );
+  ctx.stroke();
   writeName(
     ctx,
     name,
-    [width / 2, label.y + band + (label.h - band) / 2],
-    [label.w * 0.84, (label.h - band) * 0.5],
+    [width / 2, panel.y + panel.h / 2],
+    [panel.w * 0.84, panel.h * 0.64],
     INK,
   );
 }
@@ -288,7 +372,7 @@ const PAINTERS: Readonly<
   canette: paintCanette,
   brique: paintBrique,
   boite: paintBoite,
-  kraft: paintKraft,
+  sachet: paintSachet,
 };
 
 const FINISHES: Readonly<Record<PrintStyle, Finish>> = {
@@ -297,7 +381,7 @@ const FINISHES: Readonly<Record<PrintStyle, Finish>> = {
   canette: { roughness: 0.3, metalness: 0.55, decal: true },
   brique: { roughness: 0.5, metalness: 0, decal: true },
   boite: { roughness: 0.42, metalness: 0, decal: true },
-  kraft: { roughness: 0.9, metalness: 0, decal: false },
+  sachet: { roughness: 0.38, metalness: 0.08, decal: false },
 };
 
 function paint(

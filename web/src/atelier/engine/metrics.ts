@@ -72,9 +72,9 @@ export function productZ(depth: number, row: number, rows: number): number {
 }
 
 export const FOV = 28;
-/** Presque de face : la caméra vise le centre de la pièce. */
-export const AZIMUTH = -0.12;
-export const ELEVATION = 0.1;
+/** De face : la gondole reste droite par rapport à la caméra. */
+export const AZIMUTH = 0;
+export const ELEVATION = 0.08;
 
 /** Part de la zone libre (hors cartes) que la largeur peut occuper. */
 export const VIEW_FILL = 0.82;
@@ -85,8 +85,8 @@ export const VIEW_FILL = 0.82;
  */
 export const VIEW_FILL_Y = 0.74;
 /** Largeur CSS max de la colonne de cartes à droite. */
-export const PANEL_MAX = 480;
-export const PANEL_FRAC = 0.42;
+export const PANEL_MAX = 780;
+export const PANEL_FRAC = 0.68;
 
 /** Direction cible → caméra (repère monde). */
 export const VIEW = {

@@ -9,6 +9,15 @@ import { leafShade, plaster } from './surfaces';
 /** Emprise du dallage, en mètres. */
 const FLOOR_W = 24;
 const FLOOR_D = 20;
+/** Plan des fresques, sur le mur du fond. */
+export const ART_Z = -6.45;
+/**
+ * Haut des cadres. Aligné pour que les photos remplissent le mur
+ * au-dessus de la gondole ; le bas reste masqué par les tablettes.
+ */
+export const ART_TOP = 2.9;
+/** Milieu approximatif des cadres, pour les projeter dans le cadrage. */
+export const ART_AIM_Y = 2.05;
 /**
  * Côté d'une dalle. L'ancien magasin posait des dalles de 0,82 m sous une
  * gondole de 2,95 m (environ 3,6 dalles en largeur). On garde ce rapport
@@ -16,13 +25,8 @@ const FLOOR_D = 20;
  */
 const TILE = (OUTER_WIDTH * 0.82) / 2.95;
 
-/**
- * Bas des photos, juste au-dessus du liseré.
- * Sur le mur du fond, la caméra vise le milieu de la gondole : un cadre
- * au-dessus d'environ 1,6 m sort du haut de l'image. On reste dans la bande
- * visible, à hauteur d'affiche de l'ancien magasin.
- */
-const PHOTO_SILL = 0.42;
+/** Épaisseur visuelle du cadre, de chaque côté. */
+const FRAME = 0.05;
 /** Rapports hauteur / largeur des fichiers (macro et pétales 1920×1280, goût 864×1020). */
 const LANDSCAPE = 1280 / 1920;
 const PORTRAIT = 1020 / 864;
@@ -35,6 +39,11 @@ function shade(mesh: THREE.Mesh, cast = false): THREE.Mesh {
 
 export interface Room {
   group: THREE.Group;
+  /**
+   * Répartit les fresques entre `left` et `right` (repère monde, sur le mur).
+   * Elles se recouvrent si l'intervalle est plus étroit que la rangée.
+   */
+  placeArt(left: number, right: number): void;
   dispose(): void;
 }
 
@@ -143,18 +152,17 @@ export function createRoom(): Room {
     group.add(can);
   }
 
-  // Fresques : bas calé sur le liseré, rapport d'image respecté (ancien magasin).
+  // Fresques : plus hautes et plus larges, rapport d'image respecté.
   const macro = loadMap('/atelier/macro.webp', textures);
   const petals = loadMap('/atelier/petales.webp', textures);
   const gout = loadMap('/atelier/gout.jpg', textures);
 
+  const boards: { board: THREE.Group; width: number }[] = [];
   const hang = (
     map: THREE.Texture,
     width: number,
     ratio: number,
-    x: number,
-    z: number,
-    yaw = 0,
+    order: number,
   ) => {
     const height = width * ratio;
     const mat = new THREE.MeshStandardMaterial({
@@ -166,7 +174,7 @@ export function createRoom(): Room {
     const board = new THREE.Group();
     const frame = shade(
       new THREE.Mesh(
-        new THREE.BoxGeometry(width + 0.1, height + 0.1, 0.04),
+        new THREE.BoxGeometry(width + FRAME * 2, height + FRAME * 2, 0.04),
         darkMat,
       ),
       true,
@@ -175,18 +183,17 @@ export function createRoom(): Room {
     const picture = shade(
       new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat),
     );
-    picture.position.z = 0.012;
+    picture.position.z = 0.012 + order * 0.008;
     board.add(frame, picture);
-    board.position.set(x, PHOTO_SILL + height / 2, z);
-    board.rotation.y = yaw;
+    board.position.set(0, ART_TOP - height / 2, ART_Z + order * 0.02);
     group.add(board);
+    boards.push({ board, width: width + FRAME * 2 });
   };
 
-  // Dans les marges à côté de la gondole : le centre du mur est masqué,
-  // et les murs latéraux sortent du cadre.
-  hang(macro, 1.36, LANDSCAPE, -3.18, -6.45);
-  hang(gout, 0.92, PORTRAIT, 2.22, -6.45);
-  hang(petals, 1.15, LANDSCAPE, 3.35, -6.45);
+  // Même ligne de ciel : le haut dépasse au-dessus de la gondole.
+  hang(macro, 2.5, LANDSCAPE, 0);
+  hang(gout, 1.65, PORTRAIT, 1);
+  hang(petals, 2.1, LANDSCAPE, 2);
 
   // Liseré cuivre bas de mur, discret.
   for (const [w, x, z, yaw] of [
@@ -257,6 +264,16 @@ export function createRoom(): Room {
 
   return {
     group,
+    placeArt(left: number, right: number) {
+      const content = boards.reduce((sum, item) => sum + item.width, 0);
+      const gaps = Math.max(boards.length - 1, 1);
+      const gap = (right - left - content) / gaps;
+      let cursor = left;
+      for (const item of boards) {
+        item.board.position.x = cursor + item.width / 2;
+        cursor += item.width + gap;
+      }
+    },
     dispose() {
       group.traverse((node) => {
         if (node instanceof THREE.Mesh) node.geometry.dispose();

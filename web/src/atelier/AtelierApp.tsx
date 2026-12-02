@@ -82,7 +82,7 @@ export function AtelierApp() {
         onSelect={setSelectedId}
       />
       <div className="pointer-events-none relative z-10 flex h-full flex-col justify-end lg:flex-row lg:justify-end">
-        <div className="pointer-events-auto relative flex max-h-[46vh] w-full min-h-0 flex-col bg-transparent lg:h-full lg:max-h-none lg:w-[min(480px,42vw)]">
+        <div className="pointer-events-auto relative flex max-h-[46vh] w-full min-h-0 flex-col bg-transparent lg:h-full lg:max-h-none lg:w-[min(780px,68vw)]">
           <div className="flex h-full min-h-0 flex-col gap-4 overflow-y-auto bg-transparent p-3 lg:p-5">
             <Topbar
               className={GLASS_BAR}
@@ -97,6 +97,16 @@ export function AtelierApp() {
                 Tendances d'arômes
               </h1>
             </header>
+            <FallbackBanner
+              origin={summary.data?.origin}
+              dataDate={summary.data?.data_date}
+            />
+            <KpiCards
+              summary={summary}
+              className={GLASS}
+              panelClassName={GLASS}
+              gridClassName="grid grid-cols-2 gap-3"
+            />
             <ShelfControls
               ranking={ranking}
               onRanking={setRanking}
@@ -120,16 +130,6 @@ export function AtelierApp() {
                 <LoadingState label="Chargement des arômes…" />
               </div>
             ) : null}
-            <FallbackBanner
-              origin={summary.data?.origin}
-              dataDate={summary.data?.data_date}
-            />
-            <KpiCards
-              summary={summary}
-              className={GLASS}
-              panelClassName={GLASS}
-              gridClassName="grid grid-cols-2 gap-3"
-            />
             <ShelfLineup
               picks={picks}
               selectedId={selectedId}

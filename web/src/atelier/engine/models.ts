@@ -356,12 +356,12 @@ const boite: Pack = {
 /** Le doypack du magasin, agrandi au format d'un sachet de 250 g. */
 const POUCH_SCALE = [1.55, 1.72, 1.35] as const;
 
-/** Sachet kraft à fond plat, étiquette papier collée. */
+/** Sachet doypack en film imprimé, fond plat pour tenir debout. */
 const sachet: Pack = {
   width: 0.155,
   depth: 0.062,
   height: 0.22,
-  print: { style: 'kraft', width: 0.155, height: 0.22, face: 1 },
+  print: { style: 'sachet', width: 0.155, height: 0.22, face: 1 },
   build: (print) => {
     const pouch = part(doypackGeometry(), print, [0, 0, 0]);
     pouch.scale.set(...POUCH_SCALE);
