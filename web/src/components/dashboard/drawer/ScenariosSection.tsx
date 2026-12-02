@@ -3,7 +3,8 @@ import { useScenarios } from '../../../hooks/useTrendsApi';
 import { formatChange } from '../../../lib/format';
 import { AiByline } from '../AiByline';
 import { ResourceView } from '../states';
-import { EYEBROW, changeTone } from '../ui';
+import { changeTone } from '../ui';
+import { DrawerDisclosure } from './Disclosure';
 
 const CASES = [
   ['high', 'Haut'],
@@ -22,26 +23,20 @@ export function ScenariosSection({ trendId, geo }: ScenariosSectionProps) {
   // 404 : pas de prévision pour ce pays, déjà dit par la section Prévision
   if (scenarios.error?.status === 404) return null;
   return (
-    <section
-      aria-labelledby="scenarios-heading"
-      className="rounded-[8px] border border-[#E5E7EB] p-4"
-    >
-      <h3 id="scenarios-heading" className={EYEBROW}>
-        Scénarios à 12 mois
-      </h3>
+    <DrawerDisclosure title="Scénarios à 12 mois">
       <ResourceView
         resource={scenarios}
         loadingLabel="Chargement des scénarios…"
       >
         {({ data }) => <ScenarioList card={data} />}
       </ResourceView>
-    </section>
+    </DrawerDisclosure>
   );
 }
 
 function ScenarioList({ card }: { card: ScenarioCard }) {
   return (
-    <div className="mt-3 space-y-3">
+    <div className="space-y-3">
       <ul className="divide-y divide-[#E5E7EB]">
         {CASES.map(([key, label]) => (
           <li key={key} className="grid grid-cols-[72px_1fr] gap-3 py-2.5">

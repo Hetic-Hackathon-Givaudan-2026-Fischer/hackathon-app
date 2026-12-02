@@ -63,3 +63,5 @@ export function useAssistant() {
   const busy = exchanges.some((e) => e.state === 'pending');
   return { exchanges, busy, send, cancel, retry, clear };
 }
+
+export type AssistantController = ReturnType<typeof useAssistant>;

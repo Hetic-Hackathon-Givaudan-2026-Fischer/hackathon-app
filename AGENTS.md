@@ -101,16 +101,16 @@ La seule table métier est `data_issues` (`db/init/003-report-issues.sql`) ; tou
 
 React + Tailwind pour l'interface, three.js impératif pour la scène ([ADR 0007](docs/adr/0007-front-react.md)) :
 
-| Dossier                 | Rôle                                                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `components/`           | Composants React, classes Tailwind ; jamais d'import de `three`.                                                                                                   |
-| `components/dashboard/` | `forecasts/` (page Prévisions), `drawer/` (fiche d'un arôme), `assistant/` (panneau `/ask`), `ui.ts` (classes partagées), `states.tsx` (chargement, erreur, vide). |
-| `hooks/`                | `useExperience` (monte / libère le moteur) ; appels à l'API (`useApiResource`, `useTrendsApi`, `useAssistant`), filtres, raccourcis clavier.                       |
-| `engine/`               | Moteur three.js ; entrée unique `createExperience`, libéré par `dispose`.                                                                                          |
-| `engine/scene/`         | Un dossier par élément de la scène, `index.ts` comme seule surface.                                                                                                |
-| `api/`                  | Seul accès réseau : client `openapi-fetch`, types générés ([ADR 0012](docs/adr/0012-types-front-openapi.md)).                                                      |
-| `immersive/`            | Lien rayon 3D → familles d'arômes, fiche affichée au scan.                                                                                                         |
-| `lib/`                  | Mise en forme partagée (nombres, dates, familles, pays, segments, origine des données).                                                                            |
+| Dossier                 | Rôle                                                                                                                                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/`           | Composants React, classes Tailwind ; jamais d'import de `three`.                                                                                                                                                  |
+| `components/dashboard/` | `forecasts/` (page Prévisions), `drawer/` (fiche d'un arôme), `assistant/` (widget chatbot `/ask`, bas droite du dashboard et du showroom), `ui.ts` (classes partagées), `states.tsx` (chargement, erreur, vide). |
+| `hooks/`                | `useExperience` (monte / libère le moteur) ; appels à l'API (`useApiResource`, `useTrendsApi`, `useAssistant`), filtres, raccourcis clavier.                                                                      |
+| `engine/`               | Moteur three.js ; entrée unique `createExperience`, libéré par `dispose`.                                                                                                                                         |
+| `engine/scene/`         | Un dossier par élément de la scène, `index.ts` comme seule surface.                                                                                                                                               |
+| `api/`                  | Seul accès réseau : client `openapi-fetch`, types générés ([ADR 0012](docs/adr/0012-types-front-openapi.md)).                                                                                                     |
+| `immersive/`            | Lien rayon 3D → familles d'arômes, fiche affichée au scan.                                                                                                                                                        |
+| `lib/`                  | Mise en forme partagée (nombres, dates, familles, pays, segments, origine des données).                                                                                                                           |
 
 - Types partagés du moteur : `engine/types.ts` ; outils canvas : `engine/scene/shared/canvas.ts`.
 - Types de l'API : jamais écrits à la main. Après un changement de schéma Pydantic : `export_openapi`, puis `npm run gen:api` (contrôlé en CI). Les alias lisibles vont dans `api/types.ts`, les appels dans `api/endpoints.ts`.

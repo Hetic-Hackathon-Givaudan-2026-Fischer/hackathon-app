@@ -161,7 +161,8 @@ function ProductTypes({
       </div>
       <div className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1">
         {productTypes.map((item) => {
-          const checked = allChecked || (selectedTypes?.has(item.code) ?? false);
+          const checked =
+            allChecked || (selectedTypes?.has(item.code) ?? false);
           return (
             <label
               key={item.code}
@@ -229,30 +230,40 @@ export function ShelfLineup({
   picks,
   selectedId,
   onSelect,
+  search,
+  status,
 }: {
   picks: readonly ShelfPick[];
   selectedId: number | null;
   onSelect: (id: number) => void;
+  /** Recherche par nom, alignée à droite de l'en-tête. */
+  search: ReactNode;
+  /** Chargement, erreur ou liste vide : remplace les lignes. */
+  status?: ReactNode;
 }) {
-  if (picks.length === 0) return null;
   return (
     <section aria-labelledby="shelf-lineup" className={`${GLASS} px-4 py-4`}>
-      <h2 id="shelf-lineup" className={EYEBROW}>
-        Arômes en rayon
-      </h2>
-      <ol className="mt-3 flex flex-col gap-1">
-        {picks.map((pick, index) => (
-          <li key={pick.trend.id}>
-            <LineButton
-              trend={pick.trend}
-              index={index}
-              detail={pick.detail}
-              active={pick.trend.id === selectedId}
-              onSelect={onSelect}
-            />
-          </li>
-        ))}
-      </ol>
+      <div className="flex items-center gap-3">
+        <h2 id="shelf-lineup" className={`${EYEBROW} shrink-0`}>
+          Arômes en rayon
+        </h2>
+        {search}
+      </div>
+      {status ?? (
+        <ol className="mt-3 flex flex-col gap-1">
+          {picks.map((pick, index) => (
+            <li key={pick.trend.id}>
+              <LineButton
+                trend={pick.trend}
+                index={index}
+                detail={pick.detail}
+                active={pick.trend.id === selectedId}
+                onSelect={onSelect}
+              />
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }

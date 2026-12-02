@@ -1,10 +1,12 @@
-import { useCallback, useMemo, useState } from 'react';
-import type { ProductTypeRead } from '../api/types';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import type { ProductTypeRead, TrendListRead } from '../api/types';
+import { AssistantPanel } from '../components/dashboard/assistant/AssistantPanel';
 import { TrendSheet } from '../components/dashboard/drawer/TrendSheet';
 import { FallbackBanner } from '../components/dashboard/FallbackBanner';
-import { KpiCards } from '../components/dashboard/KpiCards';
 import { SearchField } from '../components/dashboard/Topbar';
 import { ErrorState, LoadingState } from '../components/dashboard/states';
+import type { Resource } from '../hooks/useApiResource';
+import type { AssistantController } from '../hooks/useAssistant';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useWindowKey } from '../hooks/useWindowKey';
 import {
@@ -15,14 +17,15 @@ import {
 import { pickShelf, type RankingId } from './assortment';
 import type { ShelfTrend } from './engine/trends';
 import { CAPACITY } from './engine/metrics';
-import { GLASS, GLASS_BAR, GLASS_HEADER, GLASS_SHEET } from './glass';
+import { GLASS_HEADER, GLASS_SHEET } from './glass';
+import { IndicatorBanner } from './IndicatorBanner';
 import { ShelfControls, ShelfLineup } from './ShelfMenu';
 import { ShelfStage } from './ShelfStage';
 
 const NO_TYPES: readonly ProductTypeRead[] = [];
 
 /** Showroom plein écran : cartes glass flottantes, sans panneau intermédiaire. */
-export function AtelierApp() {
+export function AtelierApp({ assistant }: { assistant: AssistantController }) {
   const summary = useSummary();
   const catalog = useAllTrends();
   const types = useProductTypes();
@@ -81,28 +84,15 @@ export function AtelierApp() {
         settled={settled}
         onSelect={setSelectedId}
       />
-      <div className="pointer-events-none relative z-10 flex h-full flex-col justify-end lg:flex-row lg:justify-end">
+      <div
+        className={`pointer-events-none relative flex h-full flex-col justify-end lg:flex-row lg:justify-end ${selectedId !== null ? 'z-50' : 'z-10'}`}
+      >
         <div className="pointer-events-auto relative flex max-h-[46vh] w-full min-h-0 flex-col bg-transparent lg:h-full lg:max-h-none lg:w-[min(780px,68vw)]">
           <div className="flex h-full min-h-0 flex-col gap-4 overflow-y-auto bg-transparent p-3 lg:p-5">
-            <div className={GLASS_BAR}>
-              <SearchField value={search} onChange={setSearch} />
-            </div>
-            <header className={`${GLASS} px-4 py-3`}>
-              <p className="text-[11px] font-medium tracking-[0.16em] text-[#BE5800] uppercase">
-                Givaudan
-              </p>
-              <h1 className="text-[22px] leading-tight font-medium text-[#0B1215]">
-                Tendances d'arômes
-              </h1>
-            </header>
+            <IndicatorBanner summary={summary} />
             <FallbackBanner
               origin={summary.data?.origin}
               dataDate={summary.data?.data_date}
-            />
-            <KpiCards
-              summary={summary}
-              className={GLASS}
-              gridClassName="grid grid-cols-2 gap-3"
             />
             <ShelfControls
               ranking={ranking}
@@ -118,19 +108,20 @@ export function AtelierApp() {
               pending={!catalog.data && !catalog.error}
               typesPending={!types.data && !types.error}
             />
-            {catalog.error ? (
-              <div className={GLASS}>
-                <ErrorState error={catalog.error} onRetry={catalog.reload} />
-              </div>
-            ) : !catalog.data ? (
-              <div className={GLASS}>
-                <LoadingState label="Chargement des arômes…" />
-              </div>
-            ) : null}
             <ShelfLineup
-              picks={picks}
+              picks={catalog.error ? [] : picks}
               selectedId={selectedId}
               onSelect={setSelectedId}
+              search={
+                <SearchField
+                  value={search}
+                  onChange={setSearch}
+                  placeholder="Nom du produit…"
+                  label="Rechercher un produit par nom"
+                  className="ml-auto w-[min(260px,calc(100%-9rem))]"
+                />
+              }
+              status={lineupStatus(catalog, picks.length)}
             />
           </div>
           {selectedId !== null && (
@@ -146,6 +137,28 @@ export function AtelierApp() {
           )}
         </div>
       </div>
+      <AssistantPanel assistant={assistant} onSelect={setSelectedId} />
     </div>
   );
+}
+
+/** Corps de la liste : chargement, erreur, vide, ou les lignes elles-mêmes. */
+function lineupStatus(
+  catalog: Resource<TrendListRead>,
+  count: number,
+): ReactNode | undefined {
+  if (catalog.error) {
+    return <ErrorState error={catalog.error} onRetry={catalog.reload} />;
+  }
+  if (!catalog.data) {
+    return <LoadingState label="Chargement des arômes…" />;
+  }
+  if (count === 0) {
+    return (
+      <p className="mt-3 text-[13px] text-[#71717A]">
+        Aucun arôme ne correspond à ces choix.
+      </p>
+    );
+  }
+  return undefined;
 }

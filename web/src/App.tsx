@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { AtelierApp } from './atelier/AtelierApp';
 import { Dashboard } from './components/dashboard/Dashboard';
 import { TabShortcut } from './components/TabShortcut';
+import { useAssistant } from './hooks/useAssistant';
 import { useWindowKey } from './hooks/useWindowKey';
 
 /**
@@ -11,19 +12,24 @@ import { useWindowKey } from './hooks/useWindowKey';
  */
 export function App() {
   const [immersive, setImmersive] = useState(false);
+  const assistant = useAssistant();
   const openImmersive = useCallback(() => setImmersive(true), []);
   const closeImmersive = useCallback(() => setImmersive(false), []);
 
-  useWindowKey('Tab', closeImmersive, immersive);
+  useWindowKey('Tab', closeImmersive, immersive, true);
 
   return (
     <>
       <div hidden={immersive}>
-        <Dashboard active={!immersive} onEnter3D={openImmersive} />
+        <Dashboard
+          active={!immersive}
+          assistant={assistant}
+          onEnter3D={openImmersive}
+        />
       </div>
       {immersive && (
         <div className="fixed inset-0 bg-ink">
-          <AtelierApp />
+          <AtelierApp assistant={assistant} />
           <TabShortcut
             label="Retour au dashboard"
             title="Appuyez sur Tab pour revenir au dashboard"

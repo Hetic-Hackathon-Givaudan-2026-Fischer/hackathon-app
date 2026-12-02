@@ -1,19 +1,24 @@
-import type { TrendDetailRead } from '../../../api/types';
+import { useState } from 'react';
+import type { GeoCode, TrendDetailRead } from '../../../api/types';
 import { useTrend, useTrendReport } from '../../../hooks/useTrendsApi';
 import { ORIGIN_LABELS, familyLabel, formatDate } from '../../../lib/format';
 import { ErrorState, LoadingState } from '../states';
 import { StatusBadge } from '../StatusBadge';
 import { BUTTON_SECONDARY, EYEBROW } from '../ui';
-import { AnalysisSection } from './AnalysisSection';
+import { AnalysisReason, ProductTypesSection } from './AnalysisSection';
+import { DrawerDisclosure } from './Disclosure';
 import { ForecastSection } from './ForecastSection';
 import { IndicatorSources } from './IndicatorSources';
 import { InsightSection } from './InsightSection';
 import { IssueForm } from './IssueForm';
+import { ModelSection } from './ModelSection';
 import { ScenariosSection } from './ScenariosSection';
 import { SignalsSection } from './SignalsSection';
 
 interface TrendSheetProps {
   trendId: number;
+  /** Pays des prévisions. Monde dans l'atelier ; pays choisi sur Prévisions dans le tiroir. */
+  geo?: GeoCode;
   onClose: () => void;
   /** Présent dans le tiroir du dashboard : ouvre la vue immersive. */
   onEnter3D?: () => void;
@@ -24,9 +29,10 @@ interface TrendSheetProps {
 const HEADER =
   'flex items-start justify-between gap-4 border-b border-[#E5E7EB] bg-[#FAFAFA] px-6 py-5';
 
-/** Fiche d'un arôme (atelier) : prévision mondiale Data/IA, analyse, sources, signaux. */
+/** Fiche d'un arôme : jugement et courbe visibles, le reste derrière un bandeau. */
 export function TrendSheet({
   trendId,
+  geo = 'WORLD',
   onClose,
   onEnter3D,
   className,
@@ -35,6 +41,7 @@ export function TrendSheet({
   const trend = useTrend(trendId);
   const report = useTrendReport(trendId);
   const detail = trend.loading ? undefined : trend.data;
+  const [actionReason, setActionReason] = useState<string | null>();
 
   return (
     <div
@@ -58,17 +65,24 @@ export function TrendSheet({
         )}
         {detail && (
           <>
-            <p className="text-[12px] text-[#71717A]">
-              Origine : {ORIGIN_LABELS[detail.origin]} · données du{' '}
-              {formatDate(detail.data_date)}
-            </p>
-            {/* Pas de ModelSection : le nouveau backend ne note plus (score V2 et verdict V1 nuls) */}
-            <ForecastSection trendId={detail.id} geo="WORLD" />
-            <ScenariosSection trendId={detail.id} geo="WORLD" />
+            <ModelSection trend={detail} />
+            <ForecastSection
+              trendId={detail.id}
+              geo={geo}
+              onActionReason={setActionReason}
+            />
+            <AnalysisReason trend={detail} actionReason={actionReason} />
+            <ScenariosSection trendId={detail.id} geo={geo} />
             <InsightSection trendId={detail.id} />
-            <AnalysisSection trend={detail} />
+            <ProductTypesSection trend={detail} />
             <IndicatorSources report={report} />
             <SignalsSection trend={detail} />
+            <DrawerDisclosure title="Détail des données">
+              <p className="text-[12px] text-[#71717A]">
+                Origine : {ORIGIN_LABELS[detail.origin]} · données du{' '}
+                {formatDate(detail.data_date)}
+              </p>
+            </DrawerDisclosure>
             <IssueForm trendId={detail.id} trendName={detail.name} />
           </>
         )}

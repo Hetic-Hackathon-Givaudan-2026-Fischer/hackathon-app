@@ -1,7 +1,6 @@
 // Mise en forme des valeurs de l'API pour l'affichage (fr-FR), partagée par les vues.
 import type {
   AnalysisConfidence,
-  AnalysisStatus,
   GeoCode,
   Origin,
   SegmentCode,
@@ -38,18 +37,6 @@ export const ORIGIN_LABELS: Readonly<Record<Origin, string>> = {
   csv_fallback: 'CSV de repli, sans modèle',
   cache: 'Cache pré-calculé de Data/IA',
 };
-
-/** Dynamique calculée par Data/IA (`analysis.status`). */
-export const ANALYSIS_STATUS_LABELS: Readonly<Record<AnalysisStatus, string>> =
-  {
-    exploding: 'Explosion',
-    emerging: 'Émergente',
-    growing: 'En croissance',
-    seasonal: 'Saisonnière',
-    stable: 'Stable',
-    declining: 'En déclin',
-    insufficient_data: 'Données insuffisantes',
-  };
 
 export const CONFIDENCE_LABELS: Readonly<Record<AnalysisConfidence, string>> = {
   high: 'Haute',
