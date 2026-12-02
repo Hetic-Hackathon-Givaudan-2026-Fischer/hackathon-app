@@ -29,10 +29,13 @@ from app.clients.fallback import (
 )
 from app.clients.forecast_cache import CacheForecastSource
 from app.core.config import Settings, get_settings
+from app.renderers.opportunity_pdf import OpportunityPdf
 from app.repositories.data_issues import SqlDataIssueRepository
 from app.repositories.database import SqlDatabaseProbe
+from app.services.assistant import AssistantService
 from app.services.health import HealthService
 from app.services.issues import IssueService
+from app.services.opportunity import OpportunityReportService
 from app.services.ports import (
     AiAssistant,
     DatabaseProbe,
@@ -41,6 +44,7 @@ from app.services.ports import (
     ForecastSource,
     ModelMetricsSource,
     PerennitySimulator,
+    ReportRenderer,
     TrendSource,
 )
 from app.services.simulation import SimulationService
@@ -156,6 +160,35 @@ def get_assistant(client: DataAiHttpDep, settings: SettingsDep) -> AiAssistant:
 
 ForecastSourceDep = Annotated[ForecastSource, Depends(get_forecast_source)]
 AiAssistantDep = Annotated[AiAssistant, Depends(get_assistant)]
+
+
+def get_assistant_service(assistant: AiAssistantDep) -> AssistantService:
+    return AssistantService(assistant)
+
+
+AssistantServiceDep = Annotated[AssistantService, Depends(get_assistant_service)]
+
+
+# --- Rapport d'opportunité (ADR 0023) -----------------------------------------------
+
+
+@lru_cache
+def get_report_renderer() -> ReportRenderer:
+    return OpportunityPdf()
+
+
+def get_opportunity_service(
+    trends: TrendSourceDep,
+    forecasts: ForecastSourceDep,
+    assistant: AiAssistantDep,
+    renderer: Annotated[ReportRenderer, Depends(get_report_renderer)],
+) -> OpportunityReportService:
+    return OpportunityReportService(trends, forecasts, assistant, renderer)
+
+
+OpportunityReportServiceDep = Annotated[
+    OpportunityReportService, Depends(get_opportunity_service)
+]
 
 
 def get_health_service(

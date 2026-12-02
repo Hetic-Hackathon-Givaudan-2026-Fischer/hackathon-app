@@ -8,9 +8,9 @@ export function LoadingState({ label = 'Chargement…' }: { label?: string }) {
   return (
     <div
       role="status"
-      className="flex items-center justify-center gap-2 p-8 text-[13px] text-[#71717A]"
+      className="flex items-center justify-center gap-2 p-8 text-[13px] text-white/55"
     >
-      <span className="size-3 animate-spin rounded-full border-2 border-[#008075] border-t-transparent" />
+      <span className="size-3 animate-spin rounded-full border-2 border-[#6CF5C8] border-t-transparent" />
       {label}
     </div>
   );
@@ -27,9 +27,9 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
       role="alert"
       className="flex flex-col items-center gap-2 p-8 text-center text-[13px]"
     >
-      <p className="font-medium text-[#B91C1C]">{error.message}</p>
+      <p className="font-medium text-[#FF8F7A]">{error.message}</p>
       {error.requestId && (
-        <p className="text-[12px] text-[#71717A]">
+        <p className="text-[12px] text-white/55">
           Référence support : <code>{error.requestId}</code>
         </p>
       )}
@@ -39,12 +39,6 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
         </button>
       )}
     </div>
-  );
-}
-
-export function EmptyState({ children }: { children: ReactNode }) {
-  return (
-    <p className="p-8 text-center text-[13px] text-[#71717A]">{children}</p>
   );
 }
 

@@ -446,8 +446,32 @@ export interface paths {
     /**
      * Question en français, réponse appuyée sur des faits
      * @description 10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate.
+     *     `blocks` : la réponse découpée en sections, prête à afficher.
      */
     post: operations['ask_api_v1_ask_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/trends/{trend_id}/opportunity-report': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Rapport d'opportunité d'un arôme (PDF)
+     * @description Verdict, trois preuves, courbe jusqu'en 2027, analyse IA, débouchés produits.
+     *
+     *     20 à 60 s si l'analyse IA n'est pas encore en cache chez Data/IA ; sans IA
+     *     joignable, le rapport sort sans analyse. `404` : arôme sans prévision.
+     */
+    get: operations['read_opportunity_report_api_v1_trends__trend_id__opportunity_report_get'];
+    put?: never;
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -495,6 +519,28 @@ export interface components {
       installed_models?: string[] | null;
       /** Error */
       error?: string | null;
+    };
+    /**
+     * AnswerBlock
+     * @description Section de `answer`, pour l'affichage (calculée par notre API).
+     */
+    AnswerBlock: {
+      /**
+       * Kind
+       * @description text : paragraphe ; bullets : liste ; chips : « Kiwi +43 % »…
+       * @enum {string}
+       */
+      kind: 'text' | 'bullets' | 'chips';
+      /**
+       * Title
+       * @description « Myrtille (Italie) »…
+       */
+      title?: string | null;
+      /**
+       * Items
+       * @description Un seul élément pour `text` ; renvois [F1] gardés
+       */
+      items: string[];
     };
     /** AskCreate */
     AskCreate: {
@@ -564,6 +610,12 @@ export interface components {
       interpretation: components['schemas']['AskInterpretation'];
       /** Answer */
       answer: string;
+      /**
+       * Blocks
+       * @description `answer` découpé en sections (vide dans la réponse Data/IA brute)
+       * @default []
+       */
+      blocks: components['schemas']['AnswerBlock'][];
       /** Sources */
       sources: number[];
       /** Facts */
@@ -3186,6 +3238,65 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+    };
+  };
+  read_opportunity_report_api_v1_trends__trend_id__opportunity_report_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | 'WORLD'
+          | 'FR'
+          | 'GB'
+          | 'DE'
+          | 'ES'
+          | 'IT'
+          | 'CH'
+          | 'US'
+          | 'CA'
+          | 'BR'
+          | 'MX'
+          | 'JP'
+          | 'KR'
+          | 'IN'
+          | 'TH'
+          | 'AU';
+      };
+      header?: never;
+      path: {
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Le rapport (A4, deux pages environ) */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/pdf': string;
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
         };
       };
     };

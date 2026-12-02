@@ -90,4 +90,5 @@ def test_ask_is_relayed_and_validated(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert response.json()["generated_by"] == "computed"
+    assert response.json()["blocks"][0]["kind"] == "text"
     assert too_short.status_code == 422

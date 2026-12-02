@@ -84,10 +84,26 @@ class AskFact(BaseModel):
     geo: str | None = None
 
 
+class AnswerBlock(BaseModel):
+    """Section de `answer`, pour l'affichage (calculée par notre API)."""
+
+    kind: Literal["text", "bullets", "chips"] = Field(
+        description="text : paragraphe ; bullets : liste ; chips : « Kiwi +43 % »…"
+    )
+    title: str | None = Field(None, description="« Myrtille (Italie) »…")
+    items: list[str] = Field(
+        description="Un seul élément pour `text` ; renvois [F1] gardés"
+    )
+
+
 class AskRead(BaseModel):
     question: str
     interpretation: AskInterpretation
     answer: str
+    blocks: list[AnswerBlock] = Field(
+        [],
+        description="`answer` découpé en sections (vide dans la réponse Data/IA brute)",
+    )
     sources: list[int]
     facts: list[AskFact]
     generated_by: Literal["llm", "computed"]

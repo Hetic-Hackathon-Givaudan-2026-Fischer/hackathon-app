@@ -43,3 +43,5 @@ def configure_logging(level: int = logging.INFO) -> None:
         logging.getLogger(name).handlers.clear()
         logging.getLogger(name).propagate = True
     logging.getLogger("uvicorn.access").disabled = True
+    # Sous-ensemble de police du rapport PDF : une dizaine de lignes INFO par rapport
+    logging.getLogger("fontTools").setLevel(logging.WARNING)
