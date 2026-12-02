@@ -46,7 +46,7 @@ L'API Data/IA (service `data`, image GHCR du dépôt [Matcha-Data](https://githu
 Une seule vue, le **showroom 3D** (`/`), pour les équipes Givaudan ([ADR 0022](docs/adr/0022-showroom-seule-vue.md)) :
 
 - **Vue d'ensemble** : une étagère de 20 arômes, les plus prometteurs en haut à gauche (« Agir maintenant », du plus durable au moins durable, puis « Surveiller »…).
-- **Un arôme au premier plan** (clic sur un produit) : courbe des 12 derniers mois et prévision jusqu'en 2027, durabilité, direction à 3 mois, preuve marché ; flèches pour passer à l'arôme suivant, clic en dehors ou Échap pour revenir à l'étagère ; fiche complète (prévision, explication IA, sources) sur demande, avec un **rapport d'opportunité en PDF** à télécharger ([ADR 0023](docs/adr/0023-rapport-opportunite-pdf.md)).
+- **Un arôme au premier plan** (clic sur un produit) : courbe des 12 derniers mois et prévision jusqu'en 2027, durabilité, direction à 3 mois, preuve marché ; flèches pour passer à l'arôme suivant, clic en dehors ou Échap pour revenir à l'étagère ; fiche complète (prévision, explication IA, sources) sur demande, refermée par un clic en dehors ou Échap, avec un **rapport d'opportunité en PDF** à télécharger ([ADR 0023](docs/adr/0023-rapport-opportunite-pdf.md)).
 - **Barre latérale** : filtres par pays (Monde par défaut : classement, prévisions, fiche et rapport PDF suivent), par niveau d'action et par type de produit (l'emballage suit), assistant IA.
 
 Toutes les données passent par notre API (`/api/v1/...`), documentée dans le Swagger : http://localhost:3000/api/docs.
@@ -265,15 +265,15 @@ Règles ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 
 ### Le front (`web/src/`)
 
-| Dossier       | Contenu                                                                          |
-| ------------- | -------------------------------------------------------------------------------- |
-| `atelier/`    | Le showroom : étagère three.js, arôme au premier plan, cartes, barre latérale.   |
-| `components/` | Fiche d'un arôme, assistant IA, états communs ; jamais d'import de `three`.      |
-| `engine/`     | Ancien moteur du magasin 3D ; le showroom en réutilise les outils partagés.      |
-| `hooks/`      | Les appels à l'API, l'assistant, les raccourcis clavier.                         |
-| `api/`        | Seul accès réseau : client `openapi-fetch`, types générés depuis `openapi.yaml`. |
-| `immersive/`  | Lien entre un rayon et les familles d'arômes (emballage par défaut).             |
-| `lib/`        | Mise en forme partagée (nombres, dates, familles, origine des données).          |
+| Dossier       | Contenu                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| `atelier/`    | Le showroom : gondole three.js, arôme au premier plan, cartes, barre latérale, DA sombre (`glass.ts`). |
+| `components/` | Fiche d'un arôme, assistant IA, états communs ; jamais d'import de `three`.                            |
+| `engine/`     | Ancien moteur du magasin 3D ; le showroom en réutilise les outils partagés.                            |
+| `hooks/`      | Les appels à l'API, l'assistant, les raccourcis clavier.                                               |
+| `api/`        | Seul accès réseau : client `openapi-fetch`, types générés depuis `openapi.yaml`.                       |
+| `immersive/`  | Lien entre un rayon et les familles d'arômes (emballage par défaut).                                   |
+| `lib/`        | Mise en forme partagée (nombres, dates, familles, origine des données).                                |
 
 Le pourquoi : [ADR 0007](docs/adr/0007-front-react.md) (React + three.js) et [ADR 0012](docs/adr/0012-types-front-openapi.md) (types générés).
 
