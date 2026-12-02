@@ -311,7 +311,7 @@ L'API lit les tendances d'arômes chez l'équipe Data/IA. Quand elle ne répond 
 | `GET /api/v1/report/model`    | Métriques du modèle              | `200`, `available: false` |
 | `POST /api/v1/simulate`       | Probabilité d'une hausse durable | `503`                     |
 
-**Prévisions et IA** ([ADR 0016](docs/adr/0016-previsions-cache-ia-data.md)) : les routes Prévisions de Data/IA (`/trends/{id}/forecast`, `/forecasts`, `/priorities`, `/signals`…) sont relayées au contrat Data/IA v2 (clés anglaises, `flavor_id` entier), dans `data`. Data/IA coupée ou non configurée : elles sont servies par le cache pré-calculé (`api/app/data/cache/`), avec `origin: "cache"`. L'IA générative (`/ai/health`, `/trends/{id}/insight`, `POST /ask`) n'a pas de cache : `503` sans Data/IA.
+**Prévisions et IA** ([ADR 0016](docs/adr/0016-previsions-cache-ia-data.md)) : les routes Prévisions de Data/IA (`/trends/{id}/forecast`, `/forecasts`, `/priorities`, `/signals`…) sont relayées au contrat Data/IA v2 (clés anglaises, `flavor_id` entier), dans `data`. Data/IA coupée ou non configurée : elles sont servies par le cache pré-calculé (`api/app/data/cache/`), avec `origin: "cache"`. L'IA générative (`/ai/health`, `/trends/{id}/insight`, `POST /ask`) n'a pas de cache : `503` sans Data/IA. `POST /ask` ajoute `blocks` à la réponse de Data/IA : le texte découpé en sections (titre de l'arôme, puces, palmarès) par `services/assistant.py`, pour l'affichage.
 
 ### Le service `data` (image GHCR)
 

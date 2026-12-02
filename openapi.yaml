@@ -903,7 +903,10 @@ paths:
       tags:
         - ia
       summary: Question en français, réponse appuyée sur des faits
-      description: "10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate."
+      description:
+        "10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate.
+
+        `blocks` : la réponse découpée en sections, prête à afficher."
       operationId: ask_api_v1_ask_post
       requestBody:
         content:
@@ -1009,6 +1012,34 @@ components:
         - model
         - model_installed
       title: AiHealth
+    AnswerBlock:
+      properties:
+        kind:
+          type: string
+          enum:
+            - text
+            - bullets
+            - chips
+          title: Kind
+          description: 'text : paragraphe ; bullets : liste ; chips : « Kiwi +43 % »…'
+        title:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Title
+          description: « Myrtille (Italie) »…
+        items:
+          items:
+            type: string
+          type: array
+          title: Items
+          description: Un seul élément pour `text` ; renvois [F1] gardés
+      type: object
+      required:
+        - kind
+        - items
+      title: AnswerBlock
+      description: Section de `answer`, pour l'affichage (calculée par notre API).
     AskCreate:
       properties:
         question:
@@ -1125,6 +1156,13 @@ components:
         answer:
           type: string
           title: Answer
+        blocks:
+          items:
+            $ref: '#/components/schemas/AnswerBlock'
+          type: array
+          title: Blocks
+          description: '`answer` découpé en sections (vide dans la réponse Data/IA brute)'
+          default: []
         sources:
           items:
             type: integer

@@ -1,4 +1,4 @@
-import type { AskFact, AskRead } from '../../../api/types';
+import type { AnswerBlock, AskFact, AskRead } from '../../../api/types';
 import type { Exchange } from '../../../hooks/useAssistant';
 import { GEO_LABELS, SEGMENT_LABELS } from '../../../lib/format';
 import { AiByline } from '../AiByline';
@@ -71,9 +71,7 @@ function Answer({ id, answer, onSelect }: AnswerProps) {
   return (
     <div className="space-y-3">
       <Understood answer={answer} onSelect={onSelect} />
-      <p className="text-[14px] leading-[1.6] whitespace-pre-line text-[#18181B]">
-        <AnswerText id={id} text={answer.answer} />
-      </p>
+      <AnswerBody id={id} answer={answer} />
       {answer.problem && (
         <p className="text-[12px] text-[#B45309]">{answer.problem}</p>
       )}
@@ -95,6 +93,60 @@ function Answer({ id, answer, onSelect }: AnswerProps) {
         fallback="Réponse calculée, sans IA"
       />
     </div>
+  );
+}
+
+/** Sections calculées par l'API (`blocks`) ; à défaut, le texte brut. */
+function AnswerBody({ id, answer }: { id: number; answer: AskRead }) {
+  const blocks: AnswerBlock[] = answer.blocks?.length
+    ? answer.blocks
+    : [{ kind: 'text', items: [answer.answer] }];
+  return (
+    <div className="space-y-3 text-[14px] leading-[1.55] text-[#18181B]">
+      {blocks.map((block, index) => (
+        <section key={index}>
+          {block.title && (
+            <h3 className="mb-1 text-[13px] font-semibold text-[#008075]">
+              {block.title}
+            </h3>
+          )}
+          <BlockContent id={id} block={block} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function BlockContent({ id, block }: { id: number; block: AnswerBlock }) {
+  if (block.kind === 'text') {
+    return (
+      <p>
+        <AnswerText id={id} text={block.items.join(' ')} />
+      </p>
+    );
+  }
+  if (block.kind === 'chips') {
+    return (
+      <ul className="flex flex-wrap gap-1.5">
+        {block.items.map((item) => (
+          <li
+            key={item}
+            className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-[12px] font-medium text-[#3F3F46]"
+          >
+            <AnswerText id={id} text={item} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <ul className="list-disc space-y-1 pl-5 marker:text-[#A1A1AA]">
+      {block.items.map((item) => (
+        <li key={item} className="first-letter:uppercase">
+          <AnswerText id={id} text={item} />
+        </li>
+      ))}
+    </ul>
   );
 }
 

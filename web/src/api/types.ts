@@ -52,6 +52,7 @@ export type AiHealth = Schemas['AiHealth'];
 export type AskCreate = Schemas['AskCreate'];
 export type AskRead = Schemas['AskRead'];
 export type AskFact = Schemas['AskFact'];
+export type AnswerBlock = Schemas['AnswerBlock'];
 
 export type TrendListQuery = NonNullable<
   paths['/api/v1/trends']['get']['parameters']['query']

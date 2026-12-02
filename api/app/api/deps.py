@@ -31,6 +31,7 @@ from app.clients.forecast_cache import CacheForecastSource
 from app.core.config import Settings, get_settings
 from app.repositories.data_issues import SqlDataIssueRepository
 from app.repositories.database import SqlDatabaseProbe
+from app.services.assistant import AssistantService
 from app.services.health import HealthService
 from app.services.issues import IssueService
 from app.services.ports import (
@@ -156,6 +157,13 @@ def get_assistant(client: DataAiHttpDep, settings: SettingsDep) -> AiAssistant:
 
 ForecastSourceDep = Annotated[ForecastSource, Depends(get_forecast_source)]
 AiAssistantDep = Annotated[AiAssistant, Depends(get_assistant)]
+
+
+def get_assistant_service(assistant: AiAssistantDep) -> AssistantService:
+    return AssistantService(assistant)
+
+
+AssistantServiceDep = Annotated[AssistantService, Depends(get_assistant_service)]
 
 
 def get_health_service(

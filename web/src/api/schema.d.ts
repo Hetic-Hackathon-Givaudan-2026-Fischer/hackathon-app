@@ -446,6 +446,7 @@ export interface paths {
     /**
      * Question en français, réponse appuyée sur des faits
      * @description 10 à 25 s avec l'IA ; `use_llm: false` : réponse calculée immédiate.
+     *     `blocks` : la réponse découpée en sections, prête à afficher.
      */
     post: operations['ask_api_v1_ask_post'];
     delete?: never;
@@ -495,6 +496,28 @@ export interface components {
       installed_models?: string[] | null;
       /** Error */
       error?: string | null;
+    };
+    /**
+     * AnswerBlock
+     * @description Section de `answer`, pour l'affichage (calculée par notre API).
+     */
+    AnswerBlock: {
+      /**
+       * Kind
+       * @description text : paragraphe ; bullets : liste ; chips : « Kiwi +43 % »…
+       * @enum {string}
+       */
+      kind: 'text' | 'bullets' | 'chips';
+      /**
+       * Title
+       * @description « Myrtille (Italie) »…
+       */
+      title?: string | null;
+      /**
+       * Items
+       * @description Un seul élément pour `text` ; renvois [F1] gardés
+       */
+      items: string[];
     };
     /** AskCreate */
     AskCreate: {
@@ -564,6 +587,12 @@ export interface components {
       interpretation: components['schemas']['AskInterpretation'];
       /** Answer */
       answer: string;
+      /**
+       * Blocks
+       * @description `answer` découpé en sections (vide dans la réponse Data/IA brute)
+       * @default []
+       */
+      blocks: components['schemas']['AnswerBlock'][];
       /** Sources */
       sources: number[];
       /** Facts */
