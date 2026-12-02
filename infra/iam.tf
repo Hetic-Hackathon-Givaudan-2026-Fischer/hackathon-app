@@ -35,7 +35,7 @@ resource "google_secret_manager_secret_iam_member" "readers" {
   member    = google_service_account.run[each.value.account].member
 }
 
-# Public : dashboard (comme sur Vercel) ; data protégée par sa clé API
+# Public : showroom ; data protégée par sa clé API
 resource "google_cloud_run_v2_service_iam_member" "public" {
   for_each = {
     app  = google_cloud_run_v2_service.app.name

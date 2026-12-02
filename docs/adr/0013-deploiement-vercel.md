@@ -15,7 +15,7 @@ Il faut une URL publique pour la démo et les liens showroom ([0010](0010-liens-
 
 ## Décision
 
-Option 2, dans [`vercel.json`](../../vercel.json) :
+Option 2, dans `vercel.json` (supprimé avec `.vercelignore` depuis le passage à Cloud Run, [0019](0019-deploiement-cloud-run.md)) :
 
 | Service | Racine | Public sur | Rôle                                                  |
 | ------- | ------ | ---------- | ----------------------------------------------------- |

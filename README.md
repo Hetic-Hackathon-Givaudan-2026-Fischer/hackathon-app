@@ -231,7 +231,6 @@ docker compose exec dev bash
 | `docs/data/swagger-data/` | Contrat de l'API Data/IA (`openapi.json`, v2.1.0).                                 |
 | `docs/adr/`               | Les décisions d'architecture (ADR) : **à lire avant de changer un composant**.     |
 | `infra/`                  | Infrastructure GCP en OpenTofu ([section 7](#7-déploiement-sur-google-cloud-run)). |
-| `vercel.json`             | Ancien déploiement Vercel (ADR 0013, remplacé) : à supprimer.                      |
 | `.devcontainer/`          | Le conteneur `dev`.                                                                |
 | `.github/workflows/`      | La CI ([section 9](#9-qualité-du-code-et-ci)).                                     |
 | `AGENTS.md`, `.agents/`   | Consignes et skills des agents IA.                                                 |
