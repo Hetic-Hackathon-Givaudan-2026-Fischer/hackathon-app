@@ -23,14 +23,24 @@ const SUGGESTIONS = [
 interface AssistantPanelProps {
   assistant: AssistantController;
   onSelect: (trendId: number) => void;
+  /** Ouverture pilotée par le parent (bouton du showroom) : pas de bulle. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 /**
  * Widget de chat ancré en bas à droite. La conversation vient du parent :
  * la même tout au long de la session, dashboard et showroom.
  */
-export function AssistantPanel({ assistant, onSelect }: AssistantPanelProps) {
-  const [open, setOpen] = useState(false);
+export function AssistantPanel({
+  assistant,
+  onSelect,
+  open: controlled,
+  onOpenChange,
+}: AssistantPanelProps) {
+  const [own, setOwn] = useState(false);
+  const open = controlled ?? own;
+  const setOpen = onOpenChange ?? setOwn;
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
   const count = assistant.exchanges.length;
@@ -81,11 +91,13 @@ export function AssistantPanel({ assistant, onSelect }: AssistantPanelProps) {
           onCancel={() => setDraft(assistant.cancel() ?? '')}
         />
       </section>
-      <Launcher
-        open={open}
-        busy={assistant.busy}
-        onToggle={() => setOpen((value) => !value)}
-      />
+      {controlled === undefined && (
+        <Launcher
+          open={open}
+          busy={assistant.busy}
+          onToggle={() => setOpen(!open)}
+        />
+      )}
     </div>
   );
 }

@@ -1,7 +1,6 @@
-// Matières partagées de la gondole et des emballages. Jamais libérées une à
+// Matières partagées des emballages. Jamais libérées une à
 // une : les maillages les réutilisent, le contexte WebGL part avec la scène.
 import * as THREE from 'three';
-import { COPPER } from '../../brand';
 import { cached } from '../../engine/scene/shared/cache';
 
 const finishes = new Map<string, THREE.Material>();
@@ -19,73 +18,6 @@ export function castsShadow(material: THREE.Material): boolean {
 export function shadowless<T extends THREE.Material>(material: T): T {
   material.userData.shadowless = true;
   return material;
-}
-
-/** Acier thermolaqué blanc chaud : montants, tablettes, joues. */
-export function lacquer(): THREE.MeshStandardMaterial {
-  return remember(
-    'lacquer',
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: 0xf4f2ed,
-        roughness: 0.32,
-        metalness: 0.12,
-        envMapIntensity: 0.7,
-      }),
-  );
-}
-
-/** Anthracite des plinthes, porte-étiquettes et cadres. */
-export function anthracite(): THREE.MeshStandardMaterial {
-  return remember(
-    'anthracite',
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: 0x262c30,
-        roughness: 0.46,
-        metalness: 0.3,
-      }),
-  );
-}
-
-/** Chrome des barres de maintien. */
-export function chrome(): THREE.MeshStandardMaterial {
-  return remember(
-    'chrome',
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: 0xf4f4f4,
-        roughness: 0.12,
-        metalness: 1,
-      }),
-  );
-}
-
-/** Réglette LED chaude sous les tablettes. */
-export function led(): THREE.MeshStandardMaterial {
-  return remember(
-    'led',
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: 0xfff6e8,
-        emissive: 0xffe6c2,
-        emissiveIntensity: 2.4,
-      }),
-  );
-}
-
-/** Liseré cuivre autour de l'étiquette du produit choisi. */
-export function copperGlow(): THREE.MeshStandardMaterial {
-  return remember(
-    'copper',
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: COPPER,
-        emissive: COPPER,
-        emissiveIntensity: 0.9,
-        roughness: 0.4,
-      }),
-  );
 }
 
 /** Verre des bouteilles et bocaux : transmission et reflets. */

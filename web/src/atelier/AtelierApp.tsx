@@ -1,164 +1,144 @@
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
-import type { ProductTypeRead, TrendListRead } from '../api/types';
+import { useCallback, useMemo, useState } from 'react';
+import type { PriorityLevel, ProductTypeRead, TrendRead } from '../api/types';
 import { AssistantPanel } from '../components/dashboard/assistant/AssistantPanel';
 import { TrendSheet } from '../components/dashboard/drawer/TrendSheet';
-import { FallbackBanner } from '../components/dashboard/FallbackBanner';
-import { SearchField } from '../components/dashboard/Topbar';
 import { ErrorState, LoadingState } from '../components/dashboard/states';
-import type { Resource } from '../hooks/useApiResource';
 import type { AssistantController } from '../hooks/useAssistant';
-import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useWindowKey } from '../hooks/useWindowKey';
 import {
   useAllTrends,
+  usePriorities,
   useProductTypes,
-  useSummary,
 } from '../hooks/useTrendsApi';
-import { pickShelf, type RankingId } from './assortment';
-import type { ShelfTrend } from './engine/trends';
-import { CAPACITY } from './engine/metrics';
-import { GLASS_HEADER, GLASS_SHEET } from './glass';
-import { IndicatorBanner } from './IndicatorBanner';
-import { ShelfControls, ShelfLineup } from './ShelfMenu';
-import { ShelfStage } from './ShelfStage';
+import { BACKDROP, CARD, SHEET } from './glass';
+import { buildLineup, countByLevel, wrap, type LevelFilter } from './lineup';
+import { OpportunityPanel } from './OpportunityPanel';
+import { ProductStage } from './ProductStage';
+import { ShowroomSidebar } from './ShowroomSidebar';
+import { StageArrows } from './StageDecor';
 
-const NO_TYPES: readonly ProductTypeRead[] = [];
+const NONE: readonly never[] = [];
 
-/** Showroom plein écran : cartes glass flottantes, sans panneau intermédiaire. */
+interface Cursor {
+  index: number;
+  direction: 1 | -1;
+}
+
+/** Showroom : un arôme à la fois, du plus prometteur au moins prometteur. */
 export function AtelierApp({ assistant }: { assistant: AssistantController }) {
-  const summary = useSummary();
+  const priorities = usePriorities('WORLD');
   const catalog = useAllTrends();
   const types = useProductTypes();
-  const productTypes = types.data?.items ?? NO_TYPES;
-  const [search, setSearch] = useState('');
-  const query = useDebouncedValue(search, 250);
-  const [ranking, setRanking] = useState<RankingId>('trending');
-  const [selectedTypes, setSelectedTypes] =
-    useState<ReadonlySet<string> | null>(null);
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const closeSheet = useCallback(() => setSelectedId(null), []);
-  const typeIds = useMemo(
-    () => productTypes.map((item) => item.code),
-    [productTypes],
+  const [level, setLevel] = useState<LevelFilter>('all');
+  const [productType, setProductType] = useState<string | null>(null);
+  const [cursor, setCursor] = useState<Cursor>({ index: 0, direction: 1 });
+  const [sheetId, setSheetId] = useState<number | null>(null);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  // Le type de produit (donc l'emballage) vient du catalogue : on l'attend
+  const ready = catalog.data !== undefined || catalog.error !== undefined;
+  const levels = (ready && priorities.data?.data.levels) || NONE;
+  const { pool, lineup } = useLineup(
+    levels,
+    catalog.data?.items ?? NONE,
+    productType,
+    level,
   );
-  const toggleType = useCallback(
-    (id: string) => {
-      setSelectedTypes((current) => {
-        const next = new Set(current ?? typeIds);
-        if (next.has(id)) next.delete(id);
-        else next.add(id);
-        return next.size === typeIds.length ? null : next;
-      });
-    },
-    [typeIds],
+  const index = wrap(cursor.index, lineup.length);
+  const current = lineup[index] ?? null;
+  const step = useCallback(
+    (direction: 1 | -1) =>
+      setCursor((c) => ({ index: c.index + direction, direction })),
+    [],
   );
-  const { picks, matched } = useMemo(
-    () =>
-      pickShelf(catalog.data?.items ?? [], {
-        ranking,
-        productTypes: selectedTypes,
-        search: query,
-        limit: CAPACITY,
-      }),
-    [catalog.data, ranking, selectedTypes, query],
-  );
-  const trends = useMemo<ShelfTrend[]>(
-    () =>
-      picks.map(({ trend }) => ({
-        id: trend.id,
-        name: trend.name,
-        family: trend.family,
-        productType: trend.main_product_type,
-      })),
-    [picks],
-  );
-  const settled = catalog.data !== undefined || catalog.error !== undefined;
+  const restart = () => setCursor({ index: 0, direction: 1 });
+  const previous = useCallback(() => step(-1), [step]);
+  const next = useCallback(() => step(1), [step]);
+  const closeSheet = useCallback(() => setSheetId(null), []);
 
-  useWindowKey('Escape', selectedId !== null ? closeSheet : undefined);
+  useWindowKey('ArrowLeft', previous, sheetId === null, true);
+  useWindowKey('ArrowRight', next, sheetId === null, true);
+  useWindowKey('Escape', sheetId !== null ? closeSheet : undefined);
 
   return (
-    <div className="relative h-full overflow-hidden text-[#18181B]">
-      <ShelfStage
-        trends={trends}
-        selectedId={selectedId}
-        settled={settled}
-        onSelect={setSelectedId}
+    <div
+      className={`relative flex h-full gap-5 overflow-hidden p-5 ${BACKDROP}`}
+    >
+      <section aria-label="Produit" className="relative min-w-0 flex-[1.1]">
+        <ProductStage trend={current} direction={cursor.direction} />
+        {lineup.length > 1 && (
+          <StageArrows onPrevious={previous} onNext={next} />
+        )}
+      </section>
+      <main className="relative z-10 flex w-[min(460px,38vw)] shrink-0 flex-col justify-center overflow-y-auto">
+        {priorities.error ? (
+          <div className={CARD}>
+            <ErrorState error={priorities.error} onRetry={priorities.reload} />
+          </div>
+        ) : !priorities.data || !ready ? (
+          <LoadingState label="Classement des arômes…" />
+        ) : current ? (
+          <OpportunityPanel
+            key={current.id}
+            showcase={current}
+            position={`${index + 1} / ${lineup.length}`}
+            onOpenSheet={() => setSheetId(current.id)}
+          />
+        ) : (
+          <p className={`${CARD} text-[14px] text-white/70`}>
+            Aucun arôme pour ces filtres.
+          </p>
+        )}
+      </main>
+      <ShowroomSidebar
+        counts={countByLevel(levels, pool)}
+        level={level}
+        onLevel={(value) => {
+          setLevel(value);
+          restart();
+        }}
+        productTypes={(types.data?.items ?? NONE).filter(hasFlavors)}
+        productType={productType}
+        onProductType={(value) => {
+          setProductType(value);
+          restart();
+        }}
+        onAssistant={() => setAssistantOpen(true)}
       />
-      <div
-        className={`pointer-events-none relative flex h-full flex-col justify-end lg:flex-row lg:justify-end ${selectedId !== null ? 'z-50' : 'z-10'}`}
-      >
-        <div className="pointer-events-auto relative flex max-h-[46vh] w-full min-h-0 flex-col bg-transparent lg:h-full lg:max-h-none lg:w-[min(780px,68vw)]">
-          <div className="flex h-full min-h-0 flex-col gap-4 overflow-y-auto bg-transparent p-3 lg:p-5">
-            <IndicatorBanner summary={summary} />
-            <FallbackBanner
-              origin={summary.data?.origin}
-              dataDate={summary.data?.data_date}
-            />
-            <ShelfControls
-              ranking={ranking}
-              onRanking={setRanking}
-              productTypes={productTypes}
-              selectedTypes={selectedTypes}
-              onToggleType={toggleType}
-              onAllTypes={() => setSelectedTypes(null)}
-              onNoTypes={() => setSelectedTypes(new Set())}
-              shown={picks.length}
-              matched={matched}
-              capacity={CAPACITY}
-              pending={!catalog.data && !catalog.error}
-              typesPending={!types.data && !types.error}
-            />
-            <ShelfLineup
-              picks={catalog.error ? [] : picks}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-              search={
-                <SearchField
-                  value={search}
-                  onChange={setSearch}
-                  placeholder="Nom du produit…"
-                  label="Rechercher un produit par nom"
-                  className="ml-auto w-[min(260px,calc(100%-9rem))]"
-                />
-              }
-              status={lineupStatus(catalog, picks.length)}
+      {sheetId !== null && (
+        <div className="absolute inset-5 z-30 flex justify-end">
+          <div className="flex w-[min(720px,100%)] min-h-0 flex-col">
+            <TrendSheet
+              key={sheetId}
+              trendId={sheetId}
+              onClose={closeSheet}
+              className={SHEET}
             />
           </div>
-          {selectedId !== null && (
-            <div className="absolute inset-3 z-20 flex min-h-0 flex-col">
-              <TrendSheet
-                key={selectedId}
-                trendId={selectedId}
-                onClose={closeSheet}
-                className={GLASS_SHEET}
-                headerClassName={GLASS_HEADER}
-              />
-            </div>
-          )}
         </div>
-      </div>
-      <AssistantPanel assistant={assistant} onSelect={setSelectedId} />
+      )}
+      <AssistantPanel
+        assistant={assistant}
+        onSelect={setSheetId}
+        open={assistantOpen}
+        onOpenChange={setAssistantOpen}
+      />
     </div>
   );
 }
 
-/** Corps de la liste : chargement, erreur, vide, ou les lignes elles-mêmes. */
-function lineupStatus(
-  catalog: Resource<TrendListRead>,
-  count: number,
-): ReactNode | undefined {
-  if (catalog.error) {
-    return <ErrorState error={catalog.error} onRetry={catalog.reload} />;
-  }
-  if (!catalog.data) {
-    return <LoadingState label="Chargement des arômes…" />;
-  }
-  if (count === 0) {
-    return (
-      <p className="mt-3 text-[13px] text-[#71717A]">
-        Aucun arôme ne correspond à ces choix.
-      </p>
-    );
-  }
-  return undefined;
+const hasFlavors = (type: ProductTypeRead) => type.main_count > 0;
+
+/** Tous les arômes du type choisi (pour les compteurs), puis ceux du niveau. */
+function useLineup(
+  levels: readonly PriorityLevel[],
+  trends: readonly TrendRead[],
+  productType: string | null,
+  level: LevelFilter,
+) {
+  return useMemo(() => {
+    const pool = buildLineup(levels, trends, productType);
+    const lineup =
+      level === 'all' ? pool : pool.filter((item) => item.level === level);
+    return { pool, lineup };
+  }, [levels, trends, productType, level]);
 }

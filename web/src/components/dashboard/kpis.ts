@@ -52,14 +52,3 @@ export function summaryKpis(summary: DashboardSummaryRead): SummaryKpi[] {
     },
   ];
 }
-
-/** Ordre du bandeau showroom : suivis, notés, mentions, produits en rayon. */
-const BANNER_ORDER = ['tracked', 'scored', 'mentions', 'products'] as const;
-
-export function bannerKpis(summary: DashboardSummaryRead): SummaryKpi[] {
-  const kpis = summaryKpis(summary);
-  return BANNER_ORDER.flatMap((id) => {
-    const kpi = kpis.find((item) => item.id === id);
-    return kpi ? [kpi] : [];
-  });
-}
