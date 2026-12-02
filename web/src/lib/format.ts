@@ -137,10 +137,6 @@ export const GEO_LABELS: Readonly<Record<GeoCode, string>> = {
   AU: 'Australie',
 };
 
-/** Pays d'un code libre (`leader_geo` du radar) : le code s'il est inconnu. */
-export const geoLabel = (geo: string): string =>
-  GEO_LABELS[geo as GeoCode] ?? geo;
-
 export const SEGMENT_LABELS: Readonly<Record<SegmentCode, string>> = {
   boissons: 'Boissons',
   laitier: 'Laitier et glaces',

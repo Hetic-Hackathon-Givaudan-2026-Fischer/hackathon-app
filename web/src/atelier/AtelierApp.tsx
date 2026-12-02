@@ -1,5 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
-import type { PriorityLevel, ProductTypeRead, TrendRead } from '../api/types';
+import type {
+  GeoCode,
+  PriorityLevel,
+  ProductTypeRead,
+  TrendRead,
+} from '../api/types';
 import { AssistantPanel } from '../components/dashboard/assistant/AssistantPanel';
 import { TrendSheet } from '../components/dashboard/drawer/TrendSheet';
 import { ErrorState, LoadingState } from '../components/dashboard/states';
@@ -10,97 +15,139 @@ import {
   usePriorities,
   useProductTypes,
 } from '../hooks/useTrendsApi';
+import { CAPACITY } from './engine/metrics';
 import { BACKDROP, CARD, SHEET } from './glass';
 import { buildLineup, countByLevel, wrap, type LevelFilter } from './lineup';
-import { OpportunityPanel } from './OpportunityPanel';
-import { ProductStage } from './ProductStage';
 import { ShowroomSidebar } from './ShowroomSidebar';
-import { StageArrows } from './StageDecor';
+import { ShowroomStage } from './ShowroomStage';
+import { FocusOverlay, OverviewOverlay } from './StageOverlays';
 
 const NONE: readonly never[] = [];
 
 interface Cursor {
   index: number;
   direction: 1 | -1;
+  /** Faux : vue d'ensemble de l'étagère. */
+  focused: boolean;
 }
 
-/** Showroom : un arôme à la fois, du plus prometteur au moins prometteur. */
+const OVERVIEW: Cursor = { index: 0, direction: 1, focused: false };
+
+/**
+ * Showroom : on arrive face à l'étagère (les plus prometteurs en haut à
+ * gauche) ; un clic amène l'arôme au premier plan, avec ses cartes.
+ */
 export function AtelierApp({ assistant }: { assistant: AssistantController }) {
-  const priorities = usePriorities('WORLD');
+  const [geo, setGeo] = useState<GeoCode>('WORLD');
+  const priorities = usePriorities(geo);
   const catalog = useAllTrends();
   const types = useProductTypes();
   const [level, setLevel] = useState<LevelFilter>('all');
   const [productType, setProductType] = useState<string | null>(null);
-  const [cursor, setCursor] = useState<Cursor>({ index: 0, direction: 1 });
+  const [cursor, setCursor] = useState<Cursor>(OVERVIEW);
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [sheetId, setSheetId] = useState<number | null>(null);
   const [assistantOpen, setAssistantOpen] = useState(false);
   // Le type de produit (donc l'emballage) vient du catalogue : on l'attend
   const ready = catalog.data !== undefined || catalog.error !== undefined;
   const levels = (ready && priorities.data?.data.levels) || NONE;
-  const { pool, lineup } = useLineup(
+  const { pool, lineup, shelf } = useLineup(
     levels,
     catalog.data?.items ?? NONE,
     productType,
     level,
   );
   const index = wrap(cursor.index, lineup.length);
-  const current = lineup[index] ?? null;
+  const current = cursor.focused ? (lineup[index] ?? null) : null;
   const step = useCallback(
     (direction: 1 | -1) =>
-      setCursor((c) => ({ index: c.index + direction, direction })),
+      setCursor((c) => ({ ...c, index: c.index + direction, direction })),
     [],
   );
-  const restart = () => setCursor({ index: 0, direction: 1 });
   const previous = useCallback(() => step(-1), [step]);
   const next = useCallback(() => step(1), [step]);
+  const back = useCallback(
+    () => setCursor((c) => ({ ...c, focused: false })),
+    [],
+  );
+  const pick = useCallback(
+    (id: number) => {
+      const at = lineup.findIndex((item) => item.id === id);
+      if (at >= 0) setCursor({ index: at, direction: 1, focused: true });
+    },
+    [lineup],
+  );
   const closeSheet = useCallback(() => setSheetId(null), []);
+  const browsing = current !== null && sheetId === null;
 
-  useWindowKey('ArrowLeft', previous, sheetId === null, true);
-  useWindowKey('ArrowRight', next, sheetId === null, true);
-  useWindowKey('Escape', sheetId !== null ? closeSheet : undefined);
+  useWindowKey('ArrowLeft', previous, browsing, true);
+  useWindowKey('ArrowRight', next, browsing, true);
+  useWindowKey(
+    'Escape',
+    sheetId !== null ? closeSheet : browsing ? back : undefined,
+  );
+
+  const status = priorities.error ? (
+    <div className={CARD}>
+      <ErrorState error={priorities.error} onRetry={priorities.reload} />
+    </div>
+  ) : !priorities.data || !ready ? (
+    <LoadingState label="Classement des arômes…" />
+  ) : lineup.length === 0 ? (
+    <p className={`${CARD} text-[14px] text-white/70`}>
+      Aucun arôme pour ces filtres.
+    </p>
+  ) : null;
 
   return (
     <div
       className={`relative flex h-full gap-5 overflow-hidden p-5 ${BACKDROP}`}
     >
-      <section aria-label="Produit" className="relative min-w-0 flex-[1.1]">
-        <ProductStage trend={current} direction={cursor.direction} />
-        {lineup.length > 1 && (
-          <StageArrows onPrevious={previous} onNext={next} />
-        )}
-      </section>
-      <main className="relative z-10 flex w-[min(460px,38vw)] shrink-0 flex-col justify-center overflow-y-auto">
-        {priorities.error ? (
-          <div className={CARD}>
-            <ErrorState error={priorities.error} onRetry={priorities.reload} />
-          </div>
-        ) : !priorities.data || !ready ? (
-          <LoadingState label="Classement des arômes…" />
-        ) : current ? (
-          <OpportunityPanel
-            key={current.id}
+      <section
+        aria-label="Étagère des arômes"
+        className="relative min-w-0 flex-1"
+      >
+        <ShowroomStage
+          shelf={shelf}
+          focused={current}
+          direction={cursor.direction}
+          onPick={pick}
+          onHover={setHoveredId}
+        />
+        {current ? (
+          <FocusOverlay
             showcase={current}
+            geo={geo}
             position={`${index + 1} / ${lineup.length}`}
+            onPrevious={previous}
+            onNext={next}
+            onBack={back}
             onOpenSheet={() => setSheetId(current.id)}
           />
         ) : (
-          <p className={`${CARD} text-[14px] text-white/70`}>
-            Aucun arôme pour ces filtres.
-          </p>
+          <OverviewOverlay
+            hovered={shelf.find((item) => item.id === hoveredId)}
+            status={status}
+          />
         )}
-      </main>
+      </section>
       <ShowroomSidebar
+        geo={geo}
+        onGeo={(value) => {
+          setGeo(value);
+          setCursor(OVERVIEW);
+        }}
         counts={countByLevel(levels, pool)}
         level={level}
         onLevel={(value) => {
           setLevel(value);
-          restart();
+          setCursor(OVERVIEW);
         }}
         productTypes={(types.data?.items ?? NONE).filter(hasFlavors)}
         productType={productType}
         onProductType={(value) => {
           setProductType(value);
-          restart();
+          setCursor(OVERVIEW);
         }}
         onAssistant={() => setAssistantOpen(true)}
       />
@@ -110,6 +157,7 @@ export function AtelierApp({ assistant }: { assistant: AssistantController }) {
             <TrendSheet
               key={sheetId}
               trendId={sheetId}
+              geo={geo}
               onClose={closeSheet}
               className={SHEET}
             />
@@ -128,7 +176,10 @@ export function AtelierApp({ assistant }: { assistant: AssistantController }) {
 
 const hasFlavors = (type: ProductTypeRead) => type.main_count > 0;
 
-/** Tous les arômes du type choisi (pour les compteurs), puis ceux du niveau. */
+/**
+ * Tous les arômes du type choisi (pour les compteurs), ceux du niveau (pour
+ * les flèches), et les premiers d'entre eux, posés sur l'étagère.
+ */
 function useLineup(
   levels: readonly PriorityLevel[],
   trends: readonly TrendRead[],
@@ -139,6 +190,6 @@ function useLineup(
     const pool = buildLineup(levels, trends, productType);
     const lineup =
       level === 'all' ? pool : pool.filter((item) => item.level === level);
-    return { pool, lineup };
+    return { pool, lineup, shelf: lineup.slice(0, CAPACITY) };
   }, [levels, trends, productType, level]);
 }

@@ -355,3 +355,81 @@ class DataIssueRepository(Protocol):
     """Stockage des signalements."""
 
     async def add(self, issue: NewDataIssue) -> DataIssueRecord: ...
+
+
+# --- Rapport d'opportunité --------------------------------------------------------
+# Contenu déjà rédigé (libellés, chiffres en français) : le rendu ne fait que la
+# mise en page, et peut changer de format sans toucher au service.
+
+
+@dataclass(frozen=True, slots=True)
+class ReportFact:
+    """Une preuve : libellé, valeur, précision ; `gauge` de 0 à 1 si c'est une jauge."""
+
+    label: str
+    value: str
+    note: str | None = None
+    gauge: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ReportChart:
+    """Indice des recherches (100 = moyenne des 12 derniers mois réels)."""
+
+    history: tuple[float, ...]
+    forecast: tuple[float, ...]
+    low: tuple[float, ...]
+    high: tuple[float, ...]
+    start_label: str
+    forecast_label: str
+    end_label: str
+
+
+@dataclass(frozen=True, slots=True)
+class ReportHorizon:
+    label: str
+    change: str
+    range_80: str
+    confidence: str
+    accuracy: str
+
+
+@dataclass(frozen=True, slots=True)
+class ReportInsight:
+    """Explication rédigée par l'IA de Data/IA, avec sa provenance (ADR 0014)."""
+
+    byline: str
+    summary: str
+    drivers: tuple[str, ...]
+    opportunity: str
+    recommendation: str
+    limitations: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class ReportOutlet:
+    """Un type de produit où l'arôme est présent."""
+
+    label: str
+    detail: str
+
+
+@dataclass(frozen=True, slots=True)
+class OpportunityContent:
+    name: str
+    subtitle: str
+    level: str
+    level_label: str
+    reason: str
+    facts: tuple[ReportFact, ...]
+    chart: ReportChart | None
+    horizons: tuple[ReportHorizon, ...]
+    insight: ReportInsight | None
+    outlets: tuple[ReportOutlet, ...]
+    footer: str
+
+
+class ReportRenderer(Protocol):
+    """Met en page un rapport d'opportunité (PDF aujourd'hui)."""
+
+    def render(self, content: OpportunityContent) -> bytes: ...

@@ -933,6 +933,73 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/trends/{trend_id}/opportunity-report:
+    get:
+      tags:
+        - rapport d'opportunité
+      summary: Rapport d'opportunité d'un arôme (PDF)
+      description:
+        "Verdict, trois preuves, courbe jusqu'en 2027, analyse IA, débouchés produits.
+
+
+        20 à 60 s si l'analyse IA n'est pas encore en cache chez Data/IA ; sans IA
+
+        joignable, le rapport sort sans analyse. `404` : arôme sans prévision."
+      operationId: read_opportunity_report_api_v1_trends__trend_id__opportunity_report_get
+      parameters:
+        - name: trend_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            description: Identifiant entier de l'arôme
+            title: Trend Id
+          description: Identifiant entier de l'arôme
+        - name: geo
+          in: query
+          required: false
+          schema:
+            enum:
+              - WORLD
+              - FR
+              - GB
+              - DE
+              - ES
+              - IT
+              - CH
+              - US
+              - CA
+              - BR
+              - MX
+              - JP
+              - KR
+              - IN
+              - TH
+              - AU
+            type: string
+            default: WORLD
+            title: Geo
+      responses:
+        '200':
+          description: Le rapport (A4, deux pages environ)
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Ressource inconnue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRead'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
 components:
   schemas:
     Action:

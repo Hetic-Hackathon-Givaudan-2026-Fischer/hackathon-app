@@ -6,22 +6,11 @@ import {
   type GeoCode,
   type SegmentCode,
   PAGE_SIZE_MAX,
-  type DataIssueCreate,
-  type SimulationCreate,
   type TrendListQuery,
   type TrendListRead,
 } from './types';
 
 type Signal = AbortSignal;
-
-export const fetchHealth = (signal: Signal) =>
-  unwrap(api.GET('/api/v1/health', { signal }));
-
-export const fetchSummary = (signal: Signal) =>
-  unwrap(api.GET('/api/v1/dashboard/summary', { signal }));
-
-export const fetchFamilies = (signal: Signal) =>
-  unwrap(api.GET('/api/v1/families', { signal }));
 
 export const fetchProductTypes = (signal: Signal) =>
   unwrap(api.GET('/api/v1/product-types', { signal }));
@@ -37,9 +26,6 @@ export const fetchTrend = (trendId: number, signal: Signal) =>
     }),
   );
 
-export const fetchDatasetReport = (signal: Signal) =>
-  unwrap(api.GET('/api/v1/report', { signal }));
-
 export const fetchTrendReport = (trendId: number, signal: Signal) =>
   unwrap(
     api.GET('/api/v1/report/trends/{trend_id}', {
@@ -47,13 +33,6 @@ export const fetchTrendReport = (trendId: number, signal: Signal) =>
       signal,
     }),
   );
-
-export const reportIssue = (body: DataIssueCreate) =>
-  unwrap(api.POST('/api/v1/report/issues', { body }));
-
-/** Modèle V2 de Data/IA : 503 en repli CSV (aucun modèle). */
-export const simulate = (body: SimulationCreate) =>
-  unwrap(api.POST('/api/v1/simulate', { body }));
 
 /** Tous les arômes, page après page (102 arômes pour 100 par page au plus). */
 export async function fetchAllTrends(signal: Signal): Promise<TrendListRead> {
@@ -103,15 +82,6 @@ export const fetchPriorities = (
     }),
   );
 
-export const fetchSignals = (geo: GeoCode, signal: Signal) =>
-  unwrap(api.GET('/api/v1/signals', { params: { query: { geo } }, signal }));
-
-/** `geo` : pays suiveur ; absent : tous les décollages. */
-export const fetchRadar = (geo: GeoCode | undefined, signal: Signal) =>
-  unwrap(
-    api.GET('/api/v1/diffusion/radar', { params: { query: { geo } }, signal }),
-  );
-
 // IA générative : 503 sans Data/IA, jamais de cache
 
 export const fetchAiHealth = (signal: Signal) =>
@@ -129,3 +99,15 @@ export const fetchInsight = (trendId: number, signal?: Signal) =>
 /** 10 à 60 s avec le LLM ; `use_llm: false` : réponse calculée immédiate. */
 export const ask = (body: AskCreate, signal: Signal) =>
   unwrap(api.POST('/api/v1/ask', { body, signal }));
+
+/** Rapport d'opportunité (ADR 0023) : le PDF et son nom (`Content-Disposition`). */
+export async function fetchOpportunityReport(trendId: number, geo: GeoCode) {
+  const call = api.GET('/api/v1/trends/{trend_id}/opportunity-report', {
+    params: { path: { trend_id: trendId }, query: { geo } },
+    parseAs: 'blob',
+  });
+  const [blob, { response }] = await Promise.all([unwrap(call), call]);
+  const disposition = response.headers.get('Content-Disposition') ?? '';
+  const filename = /filename="([^"]+)"/.exec(disposition)?.[1];
+  return { blob, filename: filename ?? 'rapport-opportunite.pdf' };
+}

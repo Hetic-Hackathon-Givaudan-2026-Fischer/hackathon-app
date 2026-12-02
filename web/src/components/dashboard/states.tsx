@@ -42,12 +42,6 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
   );
 }
 
-export function EmptyState({ children }: { children: ReactNode }) {
-  return (
-    <p className="p-8 text-center text-[13px] text-[#71717A]">{children}</p>
-  );
-}
-
 interface ResourceViewProps<T> {
   resource: Resource<T>;
   loadingLabel: string;

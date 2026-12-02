@@ -1,6 +1,6 @@
 # hackathon-app
 
-Application du hackathon Givaudan : les **tendances d'arômes** de l'équipe Data/IA, présentées dans un dashboard interne et un magasin 3D (le showroom).
+Application du hackathon Givaudan : les **tendances d'arômes** de l'équipe Data/IA, présentées dans un showroom 3D interne.
 
 - **En dev** : tout tourne dans Docker (front, API, base). Rien d'autre à installer que Docker et Git.
 - **En démo** : front, API et Data/IA sont déployés sur Google Cloud Run, base sur Cloud SQL, derrière un seul domaine.
@@ -43,24 +43,24 @@ L'API Data/IA (service `data`, image GHCR du dépôt [Matcha-Data](https://githu
 
 ## 1. Ce que fait l'application
 
-Deux vues, une seule app React :
+Une seule vue, le **showroom 3D** (`/`), pour les équipes Givaudan ([ADR 0022](docs/adr/0022-showroom-seule-vue.md)) :
 
-| Vue            | URL               | Pour qui         | Ce qu'on y fait                                                                                                                             |
-| -------------- | ----------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dashboard**  | `/` (à l'arrivée) | Équipes Givaudan | Prévisions, KPI, liste des arômes (filtres, tri), fiche d'un arôme (prévision, explication IA, sources repliées), simulation, assistant IA. |
-| **Magasin 3D** | `/` (touche Tab)  | Équipes Givaudan | Parcourir les rayons, scanner un produit pour voir ses familles d'arômes. **Tab** revient au dashboard.                                     |
+- **Vue d'ensemble** : une étagère de 20 arômes, les plus prometteurs en haut à gauche (« Agir maintenant », du plus durable au moins durable, puis « Surveiller »…).
+- **Un arôme au premier plan** (clic sur un produit) : courbe des 12 derniers mois et prévision jusqu'en 2027, durabilité, direction à 3 mois, preuve marché ; flèches pour passer à l'arôme suivant, clic en dehors ou Échap pour revenir à l'étagère ; fiche complète (prévision, explication IA, sources) sur demande, avec un **rapport d'opportunité en PDF** à télécharger ([ADR 0023](docs/adr/0023-rapport-opportunite-pdf.md)).
+- **Barre latérale** : filtres par pays (Monde par défaut : classement, prévisions, fiche et rapport PDF suivent), par niveau d'action et par type de produit (l'emballage suit), assistant IA.
 
 Toutes les données passent par notre API (`/api/v1/...`), documentée dans le Swagger : http://localhost:3000/api/docs.
 
-| Domaine    | Routes                                                                                                                                                                                                         |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Santé      | `GET /health`                                                                                                                                                                                                  |
-| Dashboard  | `GET /dashboard/summary`, `GET /families`, `GET /product-types`                                                                                                                                                |
-| Tendances  | `GET /trends`, `GET /trends/{trend_id}`                                                                                                                                                                        |
-| Rapport    | `GET /report`, `GET /report/trends/{trend_id}`, `GET /report/model`, `POST /report/issues`                                                                                                                     |
-| Simulation | `POST /simulate`                                                                                                                                                                                               |
-| Prévisions | `GET /trends/{trend_id}/forecast`, `/trends/{trend_id}/scenarios`, `/trends/{trend_id}/countries`, `/forecasts`, `/priorities`, `/regions/{region}/priorities`, `/signals`, `/diffusion/radar`, `/reliability` |
-| IA         | `GET /ai/health`, `GET /trends/{trend_id}/insight`, `POST /ask`                                                                                                                                                |
+| Domaine               | Routes                                                                                                                                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Santé                 | `GET /health`                                                                                                                                                                                                  |
+| Dashboard             | `GET /dashboard/summary`, `GET /families`, `GET /product-types`                                                                                                                                                |
+| Tendances             | `GET /trends`, `GET /trends/{trend_id}`                                                                                                                                                                        |
+| Rapport               | `GET /report`, `GET /report/trends/{trend_id}`, `GET /report/model`, `POST /report/issues`                                                                                                                     |
+| Simulation            | `POST /simulate`                                                                                                                                                                                               |
+| Prévisions            | `GET /trends/{trend_id}/forecast`, `/trends/{trend_id}/scenarios`, `/trends/{trend_id}/countries`, `/forecasts`, `/priorities`, `/regions/{region}/priorities`, `/signals`, `/diffusion/radar`, `/reliability` |
+| Rapport d'opportunité | `GET /trends/{trend_id}/opportunity-report` : PDF à télécharger (verdict, preuves, courbe, analyse IA, débouchés)                                                                                              |
+| IA                    | `GET /ai/health`, `GET /trends/{trend_id}/insight`, `POST /ask`                                                                                                                                                |
 
 ---
 
@@ -248,11 +248,12 @@ api/app/
 ├── repositories/        # les requêtes SQL
 ├── clients/             # API Data/IA, CSV de repli, bascule entre les deux
 ├── services/            # la logique métier ; ports.py = les interfaces (Protocol)
+├── renderers/           # mise en page (rapport PDF, fpdf2) ; assets/fonts/ = sa police
 └── api/
     ├── deps.py          # l'injection : le SEUL endroit qui choisit les implémentations
     └── v1/
         ├── router.py    # regroupe les endpoints de la v1
-        └── endpoints/   # health, dashboard, trends, report, simulation, forecasts, ai
+        └── endpoints/   # health, dashboard, trends, report, simulation, forecasts, ai, opportunity
 ```
 
 Règles ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
@@ -266,11 +267,12 @@ Règles ([ADR 0004](docs/adr/0004-backend-fastapi.md)) :
 
 | Dossier       | Contenu                                                                          |
 | ------------- | -------------------------------------------------------------------------------- |
-| `components/` | Composants React (dashboard, immersive) ; jamais d'import de `three`.            |
-| `engine/`     | Moteur three.js du magasin 3D ; entrée unique `createExperience`.                |
-| `hooks/`      | Le pont React ↔ moteur (`useExperience`) et les appels à l'API.                  |
+| `atelier/`    | Le showroom : étagère three.js, arôme au premier plan, cartes, barre latérale.   |
+| `components/` | Fiche d'un arôme, assistant IA, états communs ; jamais d'import de `three`.      |
+| `engine/`     | Ancien moteur du magasin 3D ; le showroom en réutilise les outils partagés.      |
+| `hooks/`      | Les appels à l'API, l'assistant, les raccourcis clavier.                         |
 | `api/`        | Seul accès réseau : client `openapi-fetch`, types générés depuis `openapi.yaml`. |
-| `immersive/`  | Lien entre un rayon 3D et les familles d'arômes, fiche affichée au scan.         |
+| `immersive/`  | Lien entre un rayon et les familles d'arômes (emballage par défaut).             |
 | `lib/`        | Mise en forme partagée (nombres, dates, familles, origine des données).          |
 
 Le pourquoi : [ADR 0007](docs/adr/0007-front-react.md) (React + three.js) et [ADR 0012](docs/adr/0012-types-front-openapi.md) (types générés).
@@ -358,7 +360,7 @@ navigateur ──► Cloud Run « app » (:3000) ──► Cloud SQL PostgreSQL 
 
 Le front appelle l'API sur le même domaine (`/api/v1/...`) : pas de CORS. Le proxy de `vite.config.ts` ne sert qu'en dev. Les secrets (`DATABASE_URL`, clé Data/IA) sont générés par OpenTofu et rangés dans Secret Manager : personne ne les saisit.
 
-> ⚠️ Le dashboard interne et le Swagger sont **publics**. N'y mets pas de données sensibles tant qu'aucune protection (IAP, auth applicative) n'est en place.
+> ⚠️ Le showroom interne et le Swagger sont **publics**. N'y mets pas de données sensibles tant qu'aucune protection (IAP, auth applicative) n'est en place.
 
 Tout se lance depuis **ta machine** (pas le dev container) : il faut [`gcloud`](https://cloud.google.com/sdk/docs/install), [OpenTofu](https://opentofu.org/docs/intro/install/) (`tofu`) et Docker.
 
@@ -434,7 +436,7 @@ Vérifier :
 curl "$(tofu -chdir=infra output -raw app_url)/api/v1/health"    # base et Data/IA joignables
 ```
 
-L'URL `app_url` ouvre le dashboard ; les réponses portent `origin: data_ai`.
+L'URL `app_url` ouvre le showroom ; les réponses portent `origin: data_ai`.
 
 ### Autres opérations
 

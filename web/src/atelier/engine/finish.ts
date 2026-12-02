@@ -1,4 +1,4 @@
-// Matières partagées des emballages. Jamais libérées une à
+// Matières partagées de l'étagère (DA sombre, accents menthe) et des emballages. Jamais libérées une à
 // une : les maillages les réutilisent, le contexte WebGL part avec la scène.
 import * as THREE from 'three';
 import { cached } from '../../engine/scene/shared/cache';
@@ -18,6 +18,46 @@ export function castsShadow(material: THREE.Material): boolean {
 export function shadowless<T extends THREE.Material>(material: T): T {
   material.userData.shadowless = true;
   return material;
+}
+
+/** Laque graphite satinée : montants, tablettes, joues. */
+export function lacquer(): THREE.MeshStandardMaterial {
+  return remember(
+    'lacquer',
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: 0x2b2a31,
+        roughness: 0.42,
+        metalness: 0.18,
+        envMapIntensity: 0.8,
+      }),
+  );
+}
+
+/** Presque noir : plinthe, porte-étiquettes et cadres. */
+export function anthracite(): THREE.MeshStandardMaterial {
+  return remember(
+    'anthracite',
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: 0x141317,
+        roughness: 0.46,
+        metalness: 0.3,
+      }),
+  );
+}
+
+/** Réglette LED menthe sous les tablettes (néon de la DA). */
+export function led(): THREE.MeshStandardMaterial {
+  return remember(
+    'led',
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: 0x6cf5c8,
+        emissive: 0x6cf5c8,
+        emissiveIntensity: 2.2,
+      }),
+  );
 }
 
 /** Verre des bouteilles et bocaux : transmission et reflets. */

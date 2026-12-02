@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type {
   ForecastCard,
   ForecastConfidence,
+  GeoCode,
   HorizonForecast,
 } from '../api/types';
 import { ForecastChart } from '../components/dashboard/drawer/ForecastChart';
@@ -13,6 +14,7 @@ import {
   formatCount,
   formatMonth,
   formatShare,
+  GEO_LABELS,
 } from '../lib/format';
 import { CARD, CARD_TITLE, LEVEL_COLORS, MINT, PILL } from './glass';
 import { LEVEL_LABELS, type Showcase } from './lineup';
@@ -35,20 +37,22 @@ const ratio = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
 
 interface OpportunityPanelProps {
   showcase: Showcase;
+  geo: GeoCode;
   position: string;
   onOpenSheet: () => void;
 }
 
 /** En un coup d'œil : niveau, courbe jusqu'en 2027, trois preuves. */
 export function OpportunityPanel(props: OpportunityPanelProps) {
-  const { showcase, position, onOpenSheet } = props;
-  const forecast = useForecast(showcase.id, 'WORLD');
+  const { showcase, geo, position, onOpenSheet } = props;
+  const forecast = useForecast(showcase.id, geo);
   return (
     <div className="flex flex-col gap-4">
       <Heading showcase={showcase} position={position} />
       {forecast.error?.status === 404 ? (
         <p className={`${CARD} text-[14px] text-white/70`}>
-          Volume de recherche trop faible pour prévoir cet arôme.
+          Volume de recherche trop faible ({GEO_LABELS[geo]}) pour prévoir cet
+          arôme.
         </p>
       ) : (
         <ResourceView

@@ -29,7 +29,6 @@ export type DatasetReportRead = Schemas['DatasetReportRead'];
 export type TrendReportRead = Schemas['TrendReportRead'];
 export type IndicatorSourceRead = Schemas['IndicatorSourceRead'];
 export type QualityMetricRead = Schemas['QualityMetricRead'];
-export type DataIssueCreate = Schemas['DataIssueCreate'];
 export type DataIssueRead = Schemas['DataIssueRead'];
 
 // Prévisions Data/IA (contrat v2) et IA générative

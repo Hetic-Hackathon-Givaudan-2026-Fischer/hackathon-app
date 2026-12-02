@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
-import type { ActionLevel, ProductTypeRead } from '../api/types';
+import type { ActionLevel, GeoCode, ProductTypeRead } from '../api/types';
+import { GEO_LABELS } from '../lib/format';
 import { LEVEL_COLORS } from './glass';
 import { LEVEL_LABELS, type LevelFilter } from './lineup';
 
 interface ShowroomSidebarProps {
+  geo: GeoCode;
+  onGeo: (geo: GeoCode) => void;
   /** Arômes par niveau, une fois le type de produit appliqué (ordre de l'API). */
   counts: ReadonlyMap<ActionLevel, number>;
   level: LevelFilter;
@@ -14,7 +17,7 @@ interface ShowroomSidebarProps {
   onAssistant: () => void;
 }
 
-/** Colonne sombre : catégories (niveaux d'action), types de produits, assistant. */
+/** Colonne sombre : pays, catégories (niveaux d'action), types de produits, assistant. */
 export function ShowroomSidebar(props: ShowroomSidebarProps) {
   const total = [...props.counts.values()].reduce((sum, n) => sum + n, 0);
   return (
@@ -23,6 +26,17 @@ export function ShowroomSidebar(props: ShowroomSidebarProps) {
         aria-label="Filtres"
         className="min-h-0 flex-1 space-y-7 overflow-y-auto px-4 [scrollbar-color:#3A3940_transparent] [scrollbar-width:thin]"
       >
+        <Group title="Pays" current={GEO_LABELS[props.geo]} open={false}>
+          {GEOS.map((geo) => (
+            <Choice
+              key={geo}
+              active={props.geo === geo}
+              onClick={() => props.onGeo(geo)}
+            >
+              {GEO_LABELS[geo]}
+            </Choice>
+          ))}
+        </Group>
         <Group title="Catégories">
           <Choice
             active={props.level === 'all'}
@@ -72,12 +86,29 @@ export function ShowroomSidebar(props: ShowroomSidebarProps) {
   );
 }
 
+const GEOS = Object.keys(GEO_LABELS) as GeoCode[];
+
+interface GroupProps {
+  title: string;
+  /** Choix en cours, rappelé dans le titre quand le groupe est replié. */
+  current?: string;
+  open?: boolean;
+  children: ReactNode;
+}
+
 /** Groupe repliable (`<details>` natif : clavier et lecteur d'écran inclus). */
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, current, open = true, children }: GroupProps) {
   return (
-    <details open className="group">
+    <details open={open} className="group">
       <summary className="mb-2 flex cursor-pointer list-none items-center justify-between rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-white/45 uppercase transition hover:text-white/80 [&::-webkit-details-marker]:hidden">
-        {title}
+        <span>
+          {title}
+          {current && (
+            <span className="ml-2 tracking-normal text-[#6CF5C8] normal-case group-open:hidden">
+              {current}
+            </span>
+          )}
+        </span>
         <svg
           viewBox="0 0 20 20"
           aria-hidden="true"

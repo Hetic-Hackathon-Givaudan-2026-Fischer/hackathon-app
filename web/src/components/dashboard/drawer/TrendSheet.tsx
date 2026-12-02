@@ -10,18 +10,16 @@ import { DrawerDisclosure } from './Disclosure';
 import { ForecastSection } from './ForecastSection';
 import { IndicatorSources } from './IndicatorSources';
 import { InsightSection } from './InsightSection';
-import { IssueForm } from './IssueForm';
 import { ModelSection } from './ModelSection';
+import { ReportButton } from './ReportButton';
 import { ScenariosSection } from './ScenariosSection';
 import { SignalsSection } from './SignalsSection';
 
 interface TrendSheetProps {
   trendId: number;
-  /** Pays des prévisions. Monde dans l'atelier ; pays choisi sur Prévisions dans le tiroir. */
+  /** Pays des prévisions et du rapport PDF (Monde par défaut). */
   geo?: GeoCode;
   onClose: () => void;
-  /** Présent dans le tiroir du dashboard : ouvre la vue immersive. */
-  onEnter3D?: () => void;
   className?: string;
   headerClassName?: string;
 }
@@ -34,7 +32,6 @@ export function TrendSheet({
   trendId,
   geo = 'WORLD',
   onClose,
-  onEnter3D,
   className,
   headerClassName,
 }: TrendSheetProps) {
@@ -52,8 +49,8 @@ export function TrendSheet({
     >
       <SheetHeader
         detail={detail}
+        geo={geo}
         onClose={onClose}
-        onEnter3D={onEnter3D}
         className={headerClassName ?? HEADER}
       />
       <div className="flex-1 space-y-5 overflow-y-auto p-6">
@@ -83,7 +80,6 @@ export function TrendSheet({
                 {formatDate(detail.data_date)}
               </p>
             </DrawerDisclosure>
-            <IssueForm trendId={detail.id} trendName={detail.name} />
           </>
         )}
       </div>
@@ -93,17 +89,12 @@ export function TrendSheet({
 
 interface SheetHeaderProps {
   detail: TrendDetailRead | undefined;
+  geo: GeoCode;
   onClose: () => void;
-  onEnter3D?: () => void;
   className: string;
 }
 
-function SheetHeader({
-  detail,
-  onClose,
-  onEnter3D,
-  className,
-}: SheetHeaderProps) {
+function SheetHeader({ detail, geo, onClose, className }: SheetHeaderProps) {
   return (
     <header className={className}>
       <div className="min-w-0">
@@ -120,16 +111,8 @@ function SheetHeader({
           </p>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-2">
-        {onEnter3D && (
-          <button
-            type="button"
-            onClick={onEnter3D}
-            className={BUTTON_SECONDARY}
-          >
-            Voir en 3D
-          </button>
-        )}
+      <div className="flex shrink-0 items-start gap-2">
+        {detail && <ReportButton trendId={detail.id} geo={geo} />}
         <button
           type="button"
           onClick={onClose}

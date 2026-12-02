@@ -455,6 +455,29 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/trends/{trend_id}/opportunity-report': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Rapport d'opportunité d'un arôme (PDF)
+     * @description Verdict, trois preuves, courbe jusqu'en 2027, analyse IA, débouchés produits.
+     *
+     *     20 à 60 s si l'analyse IA n'est pas encore en cache chez Data/IA ; sans IA
+     *     joignable, le rapport sort sans analyse. `404` : arôme sans prévision.
+     */
+    get: operations['read_opportunity_report_api_v1_trends__trend_id__opportunity_report_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3215,6 +3238,65 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+    };
+  };
+  read_opportunity_report_api_v1_trends__trend_id__opportunity_report_get: {
+    parameters: {
+      query?: {
+        geo?:
+          | 'WORLD'
+          | 'FR'
+          | 'GB'
+          | 'DE'
+          | 'ES'
+          | 'IT'
+          | 'CH'
+          | 'US'
+          | 'CA'
+          | 'BR'
+          | 'MX'
+          | 'JP'
+          | 'KR'
+          | 'IN'
+          | 'TH'
+          | 'AU';
+      };
+      header?: never;
+      path: {
+        /** @description Identifiant entier de l'arôme */
+        trend_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Le rapport (A4, deux pages environ) */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/pdf': string;
+        };
+      };
+      /** @description Ressource inconnue */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorRead'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
         };
       };
     };
