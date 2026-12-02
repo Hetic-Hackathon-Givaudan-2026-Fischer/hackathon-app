@@ -53,31 +53,37 @@ function kpisOf(summary: DashboardSummaryRead): Kpi[] {
 
 export function KpiCards({
   summary,
+  className = CARD,
+  gridClassName = 'grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4',
 }: {
   summary: Resource<DashboardSummaryRead>;
+  /** Fond de chaque carte (verre dépoli dans l'atelier). */
+  className?: string;
+  /** Grille des cartes, pour une colonne étroite. */
+  gridClassName?: string;
 }) {
   if (summary.error)
     return (
-      <section className={CARD}>
+      <section className={className}>
         <ErrorState error={summary.error} onRetry={summary.reload} />
       </section>
     );
   if (!summary.data)
     return (
-      <section className={CARD}>
+      <section className={className}>
         <LoadingState label="Calcul des KPI…" />
       </section>
     );
   return (
     <section
       aria-label="Indicateurs clés"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      className={gridClassName}
     >
       {kpisOf(summary.data).map((kpi) => (
         <article
           key={kpi.label}
           style={{ borderTopColor: kpi.accent }}
-          className={`${CARD} border-t-[3px] p-5`}
+          className={`${className} border-t-[3px] p-5`}
         >
           <span className={EYEBROW}>{kpi.label}</span>
           <div className="mt-2 text-[28px] leading-[1.2] font-semibold text-[#18181B]">

@@ -48,7 +48,7 @@ interface SearchFieldProps {
   onChange: (search: string) => void;
 }
 
-function SearchField({ value, onChange }: SearchFieldProps) {
+export function SearchField({ value, onChange }: SearchFieldProps) {
   return (
     <div className="relative w-full sm:w-[340px]">
       <input

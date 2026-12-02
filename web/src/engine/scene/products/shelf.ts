@@ -1,8 +1,8 @@
 // Mise en rayon : un arôme par produit, facings, fusion par matériau.
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Category, ShelfFlavor } from '../../types';
 import { cached } from '../shared/cache';
+import { mergeByMaterial } from '../shared/merge';
 import { categoryIdOf, variantOf } from './catalog';
 import { markFeatured } from './featured';
 import { BUILDERS } from './models';
@@ -18,12 +18,6 @@ export interface ShelfLevel {
   width: number;
   depth: number;
   feature: boolean;
-}
-
-/** Géométries d'un même matériau, à fusionner en un seul maillage. */
-interface MaterialBucket {
-  material: THREE.Material;
-  geometries: THREE.BufferGeometry[];
 }
 
 const templates = new Map<string, THREE.Group>();
@@ -78,37 +72,6 @@ function createPick(
   return pick;
 }
 
-function bucketFor(
-  buckets: Map<string, MaterialBucket>,
-  material: THREE.Material,
-): MaterialBucket {
-  return cached(buckets, material.uuid, () => ({ material, geometries: [] }));
-}
-
-/** Range les géométries du groupe, passées en repère parent, par matériau. */
-function bakeInto(
-  buckets: Map<string, MaterialBucket>,
-  group: THREE.Object3D,
-  matrix: THREE.Matrix4,
-): void {
-  group.updateMatrix();
-  group.traverse((child) => {
-    if (!(child instanceof THREE.Mesh)) return;
-    if (!(child.material instanceof THREE.Material)) return;
-    child.updateMatrix();
-    const geometry = child.geometry.clone();
-    geometry.applyMatrix4(matrix.multiplyMatrices(group.matrix, child.matrix));
-    bucketFor(buckets, child.material).geometries.push(geometry);
-  });
-}
-
-/** Fusionne puis libère les copies (mergeGeometries rend null en cas d'échec). */
-function mergeBucket(bucket: MaterialBucket): THREE.BufferGeometry | null {
-  const merged = mergeGeometries(bucket.geometries, false);
-  for (const geometry of bucket.geometries) geometry.dispose();
-  return merged;
-}
-
 function disposeMaterial(material: THREE.Material | THREE.Material[]): void {
   const materials = Array.isArray(material) ? material : [material];
   for (const item of materials) item.dispose();
@@ -144,13 +107,7 @@ function commitProducts(
   parent: THREE.Object3D,
   groups: THREE.Object3D[],
 ): void {
-  const buckets = new Map<string, MaterialBucket>();
-  const matrix = new THREE.Matrix4();
-  for (const group of groups) bakeInto(buckets, group, matrix);
-  for (const bucket of buckets.values()) {
-    const merged = mergeBucket(bucket);
-    if (!merged) continue;
-    const mesh = new THREE.Mesh(merged, bucket.material);
+  for (const mesh of mergeByMaterial(groups)) {
     mesh.userData.stock = true;
     mesh.userData.ownedGeometry = true;
     parent.add(mesh);
