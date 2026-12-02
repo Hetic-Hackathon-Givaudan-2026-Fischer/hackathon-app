@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type {
   ForecastAction,
   ForecastCard,
@@ -20,11 +21,22 @@ const pct = (ratio: number) => `${Math.round(ratio * 100)} %`;
 interface ForecastSectionProps {
   trendId: number;
   geo: GeoCode;
+  /** Phrase du bandeau, pour ne pas la répéter dans l'analyse. `null` : pas de prévision. */
+  onActionReason?: (reason: string | null) => void;
 }
 
 /** `/trends/{id}/forecast` : action recommandée, courbe et horizons 3/6/12 mois. */
-export function ForecastSection({ trendId, geo }: ForecastSectionProps) {
+export function ForecastSection({
+  trendId,
+  geo,
+  onActionReason,
+}: ForecastSectionProps) {
   const forecast = useForecast(trendId, geo);
+  useEffect(() => {
+    if (!onActionReason || forecast.loading) return;
+    if (forecast.error || !forecast.data) onActionReason(null);
+    else onActionReason(forecast.data.data.action.reason);
+  }, [forecast.loading, forecast.error, forecast.data, onActionReason]);
   // 404 : arôme trop peu recherché dans ce pays, pas une panne
   if (forecast.error?.status === 404) {
     return (

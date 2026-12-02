@@ -45,10 +45,10 @@ L'API Data/IA (service `data`, image GHCR du dépôt [Matcha-Data](https://githu
 
 Deux vues, une seule app React :
 
-| Vue            | URL               | Pour qui         | Ce qu'on y fait                                                                                                          |
-| -------------- | ----------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **Dashboard**  | `/` (à l'arrivée) | Équipes Givaudan | Prévisions, KPI, liste des arômes (filtres, tri), fiche d'un arôme (séries, signaux, analyse), simulation, assistant IA. |
-| **Magasin 3D** | `/` (touche Tab)  | Équipes Givaudan | Parcourir les rayons, scanner un produit pour voir ses familles d'arômes. **Tab** revient au dashboard.                  |
+| Vue            | URL               | Pour qui         | Ce qu'on y fait                                                                                                                             |
+| -------------- | ----------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dashboard**  | `/` (à l'arrivée) | Équipes Givaudan | Prévisions, KPI, liste des arômes (filtres, tri), fiche d'un arôme (prévision, explication IA, sources repliées), simulation, assistant IA. |
+| **Magasin 3D** | `/` (touche Tab)  | Équipes Givaudan | Parcourir les rayons, scanner un produit pour voir ses familles d'arômes. **Tab** revient au dashboard.                                     |
 
 Toutes les données passent par notre API (`/api/v1/...`), documentée dans le Swagger : http://localhost:3000/api/docs.
 

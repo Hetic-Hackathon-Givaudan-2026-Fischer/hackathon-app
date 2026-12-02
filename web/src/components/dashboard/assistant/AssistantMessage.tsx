@@ -17,8 +17,8 @@ export function AssistantMessage({
   onRetry,
 }: AssistantMessageProps) {
   return (
-    <li className="space-y-3">
-      <p className="ml-10 rounded-[8px] bg-[#F4F4F5] px-3 py-2 text-[13px] text-[#18181B]">
+    <li className="space-y-2">
+      <p className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[4px] bg-[#008075] px-3 py-2 text-[13px] leading-[1.45] text-white">
         {exchange.question}
       </p>
       {exchange.state === 'pending' && <Pending useLlm={exchange.useLlm} />}

@@ -12,17 +12,21 @@ export const IVORY = '#FAF9F6';
 export const COPPER = '#BE5800';
 export const STONE = '#E4DFD4';
 export const PLUM = '#4A2038';
+export const OLIVE = '#677000';
+export const MAUVE = '#78608D';
+export const TEAL = '#238495';
+export const BLUE = '#005882';
+export const ROSE = '#C14E5B';
+export const GREEN = '#3A5C24';
+
+/** Aplats secondaires des pages de givaudan.com. */
+export const NIGHT = '#27455C';
+export const FERN = '#346E4A';
+export const OCHRE = '#9F6E14';
+export const GOLD = '#C28921';
 
 /** Rubriques du menu givaudan.com, dans l’ordre du site. */
-export const MENU = [
-  '#BE5800',
-  '#677000',
-  '#78608D',
-  '#238495',
-  '#005882',
-  '#C14E5B',
-  '#3A5C24',
-] as const;
+export const MENU = [COPPER, OLIVE, MAUVE, TEAL, BLUE, ROSE, GREEN] as const;
 
 export function menuColor(index: number): string {
   const count = MENU.length;

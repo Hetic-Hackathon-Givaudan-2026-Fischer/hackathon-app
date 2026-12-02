@@ -1,15 +1,13 @@
-import { BUTTON_PRIMARY, FIELD } from './ui';
+import { FIELD } from './ui';
 
 interface TopbarProps {
   title: string;
   /** Absente : pas de recherche sur cette page. */
   search?: { value: string; onChange: (search: string) => void };
-  assistantOpen: boolean;
-  onToggleAssistant: () => void;
 }
 
 export function Topbar(props: TopbarProps) {
-  const { title, search, assistantOpen, onToggleAssistant } = props;
+  const { title, search } = props;
   return (
     <header className="flex h-[64px] shrink-0 items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white px-4 lg:px-8">
       <nav
@@ -22,22 +20,6 @@ export function Topbar(props: TopbarProps) {
       </nav>
       <div className="flex flex-1 items-center justify-end gap-2.5">
         {search && <SearchField {...search} />}
-        <button
-          type="button"
-          onClick={onToggleAssistant}
-          aria-pressed={assistantOpen}
-          className={`${BUTTON_PRIMARY} shrink-0 ${assistantOpen ? 'ring-2 ring-[#008075]/30' : ''}`}
-        >
-          <svg
-            className="size-4"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d={SPARKLE_ICON} />
-          </svg>
-          Assistant IA
-        </button>
       </div>
     </header>
   );
@@ -46,18 +28,28 @@ export function Topbar(props: TopbarProps) {
 interface SearchFieldProps {
   value: string;
   onChange: (search: string) => void;
+  /** Largeur du champ ; le positionnement de l'icône reste interne. */
+  className?: string;
+  placeholder?: string;
+  label?: string;
 }
 
-function SearchField({ value, onChange }: SearchFieldProps) {
+export function SearchField({
+  value,
+  onChange,
+  className = 'w-full sm:w-[340px]',
+  placeholder = 'Rechercher un arôme (nom ou identifiant)…',
+  label = 'Rechercher un arôme',
+}: SearchFieldProps) {
   return (
-    <div className="relative w-full sm:w-[340px]">
+    <div className={`relative ${className}`}>
       <input
         type="search"
         value={value}
         maxLength={100}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Rechercher un arôme (nom ou identifiant)…"
-        aria-label="Rechercher un arôme"
+        placeholder={placeholder}
+        aria-label={label}
         className={`${FIELD} w-full pr-9`}
       />
       <svg
@@ -74,6 +66,3 @@ function SearchField({ value, onChange }: SearchFieldProps) {
     </div>
   );
 }
-
-const SPARKLE_ICON =
-  'M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z';

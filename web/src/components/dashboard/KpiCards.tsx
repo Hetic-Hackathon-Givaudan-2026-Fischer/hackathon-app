@@ -1,83 +1,40 @@
 import { GROWTH_INDICATOR, type DashboardSummaryRead } from '../../api/types';
-import { formatCount, formatIndicator, familyLabel } from '../../lib/format';
+import type { Resource } from '../../hooks/useApiResource';
+import { formatIndicator, familyLabel } from '../../lib/format';
+import { summaryKpis } from './kpis';
 import { ErrorState, LoadingState } from './states';
 import { CARD, EYEBROW } from './ui';
-import type { Resource } from '../../hooks/useApiResource';
-
-interface Kpi {
-  label: string;
-  value: string;
-  detail: string;
-  accent: string;
-}
-
-function sumOf(totals: Record<string, number>, keys: string[]): number {
-  return keys.reduce((sum, key) => sum + (totals[key] ?? 0), 0);
-}
-
-/** KPI calculés par l'API (`/dashboard/summary`), quelle que soit l'origine. */
-function kpisOf(summary: DashboardSummaryRead): Kpi[] {
-  const { totals } = summary;
-  const scored = summary.scored_count > 0;
-  return [
-    {
-      label: 'Arômes suivis',
-      value: formatCount(summary.trend_count),
-      detail: `${summary.family_count} familles`,
-      accent: '#008075',
-    },
-    {
-      label: 'Arômes notés par le modèle',
-      value: scored ? formatCount(summary.scored_count) : 'Non calculé',
-      detail: scored
-        ? `sur ${summary.trend_count} arômes`
-        : 'Repli CSV : aucun modèle appliqué',
-      accent: '#C29B38',
-    },
-    {
-      label: 'Produits en rayon',
-      value: formatCount(totals.produits_total ?? 0),
-      detail: 'Open Food Facts, cumul',
-      accent: '#C86D51',
-    },
-    {
-      label: 'Mentions sur 30 jours',
-      value: formatCount(
-        sumOf(totals, ['mentions_presse_30j', 'mentions_reseaux_30j']),
-      ),
-      detail: 'Presse et réseaux sociaux',
-      accent: '#78608D',
-    },
-  ];
-}
 
 export function KpiCards({
   summary,
+  className = CARD,
+  gridClassName = 'grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4',
 }: {
   summary: Resource<DashboardSummaryRead>;
+  /** Fond de chaque carte. */
+  className?: string;
+  /** Grille des cartes, pour une colonne étroite. */
+  gridClassName?: string;
 }) {
   if (summary.error)
     return (
-      <section className={CARD}>
+      <section className={className}>
         <ErrorState error={summary.error} onRetry={summary.reload} />
       </section>
     );
   if (!summary.data)
     return (
-      <section className={CARD}>
+      <section className={className}>
         <LoadingState label="Calcul des KPI…" />
       </section>
     );
   return (
-    <section
-      aria-label="Indicateurs clés"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
-    >
-      {kpisOf(summary.data).map((kpi) => (
+    <section aria-label="Indicateurs clés" className={gridClassName}>
+      {summaryKpis(summary.data).map((kpi) => (
         <article
-          key={kpi.label}
+          key={kpi.id}
           style={{ borderTopColor: kpi.accent }}
-          className={`${CARD} border-t-[3px] p-5`}
+          className={`${className} border-t-[3px] p-5`}
         >
           <span className={EYEBROW}>{kpi.label}</span>
           <div className="mt-2 text-[28px] leading-[1.2] font-semibold text-[#18181B]">

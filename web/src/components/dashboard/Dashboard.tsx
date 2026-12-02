@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { AssistantController } from '../../hooks/useAssistant';
 import { useTrendFilters } from '../../hooks/useTrendFilters';
 import {
   useFamilies,
@@ -27,11 +28,13 @@ const VIEW_TITLES: Record<DashboardView, string> = {
 interface DashboardProps {
   /** Faux pendant la 3D : le dashboard reste monté mais ne réagit plus au clavier. */
   active: boolean;
+  /** Conversation partagée avec le showroom. */
+  assistant: AssistantController;
   onEnter3D: () => void;
 }
 
 /** Dashboard interne : prévisions, tendances, fiche et assistant IA. */
-export function Dashboard({ active, onEnter3D }: DashboardProps) {
+export function Dashboard({ active, assistant, onEnter3D }: DashboardProps) {
   const summary = useSummary();
   const families = useFamilies().data?.items ?? [];
   const productTypes = useProductTypes().data?.items ?? [];
@@ -39,7 +42,6 @@ export function Dashboard({ active, onEnter3D }: DashboardProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [simulation, setSimulation] = useState(false);
   const [view, setView] = useState<DashboardView>('forecasts');
-  const [assistantOpen, setAssistantOpen] = useState(false);
   const [scope, setScope] = useState<ForecastScope>({
     geo: 'WORLD',
     segment: undefined,
@@ -83,8 +85,6 @@ export function Dashboard({ active, onEnter3D }: DashboardProps) {
                 }
               : undefined
           }
-          assistantOpen={assistantOpen}
-          onToggleAssistant={() => setAssistantOpen((open) => !open)}
         />
         <main className="flex-1 overflow-y-auto p-4 lg:p-8">
           <div className="mx-auto max-w-[1600px] space-y-6">
@@ -118,11 +118,7 @@ export function Dashboard({ active, onEnter3D }: DashboardProps) {
           </div>
         </main>
       </div>
-      <AssistantPanel
-        open={assistantOpen}
-        onClose={() => setAssistantOpen(false)}
-        onSelect={setSelectedId}
-      />
+      <AssistantPanel assistant={assistant} onSelect={setSelectedId} />
       {selectedId !== null && (
         <TrendDrawer
           key={selectedId}

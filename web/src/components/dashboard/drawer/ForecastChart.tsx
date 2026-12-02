@@ -1,4 +1,4 @@
-// Courbe SVG maison (pas de lib de graphiques sans ADR), comme `SeriesChart`.
+// Courbe SVG maison (pas de lib de graphiques sans ADR).
 import type { Curve } from '../../../api/types';
 import { formatMonth } from '../../../lib/format';
 

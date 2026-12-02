@@ -6,6 +6,7 @@ import type {
 import type { Resource } from '../../../hooks/useApiResource';
 import { formatIndicator, formatShare } from '../../../lib/format';
 import { ErrorState, LoadingState } from '../states';
+import { DrawerDisclosure } from './Disclosure';
 
 const QUALITY_TONES: Record<QualityMetricRead['status'], string> = {
   ok: 'text-[#047857]',
@@ -30,19 +31,23 @@ export function IndicatorSources({
 }) {
   if (report.error)
     return <ErrorState error={report.error} onRetry={report.reload} />;
-  if (report.loading || !report.data)
-    return <LoadingState label="Chargement des sources…" />;
-  const { indicators, quality } = report.data;
+  const indicators = report.data?.indicators ?? [];
+  const quality = report.data?.quality ?? [];
   return (
-    <section>
-      <h3 className="mb-3 text-[15px] font-medium">Indicateurs par source</h3>
-      <div className="space-y-3">
-        {groupBySource(indicators).map(([source, items]) => (
-          <SourceGroup key={source} source={source} items={items} />
-        ))}
-      </div>
-      <QualityList quality={quality} />
-    </section>
+    <DrawerDisclosure title="Indicateurs par source">
+      {report.loading || !report.data ? (
+        <LoadingState label="Chargement des sources…" />
+      ) : (
+        <>
+          <div className="space-y-3">
+            {groupBySource(indicators).map(([source, items]) => (
+              <SourceGroup key={source} source={source} items={items} />
+            ))}
+          </div>
+          <QualityList quality={quality} />
+        </>
+      )}
+    </DrawerDisclosure>
   );
 }
 
