@@ -1,5 +1,5 @@
-// Matières dessinées au canvas : enduit, ombre de feuillage, grain du papier
-// et du kraft. Graines fixes : le rendu est toujours le même.
+// Matières dessinées au canvas : enduit, ombre de feuillage, grain du papier.
+// Graines fixes : le rendu est toujours le même.
 import type * as THREE from 'three';
 import { canvasTexture, createSurface } from '../../engine/scene/shared/canvas';
 import { seeded, seedOf } from '../../engine/scene/shared/random';
@@ -164,38 +164,6 @@ export function grain(
     ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
     ctx.stroke();
   }
-}
-
-/** Fond kraft : brun nuancé, marbrures douces et fibres. */
-export function kraft(ctx: CanvasRenderingContext2D, seed: number): void {
-  const { width, height } = ctx.canvas;
-  const rand = seeded(seed);
-  const wash = ctx.createLinearGradient(0, 0, width * 0.2, height);
-  wash.addColorStop(0, '#C49A68');
-  wash.addColorStop(0.45, '#B28955');
-  wash.addColorStop(1, '#A57B4A');
-  ctx.fillStyle = wash;
-  ctx.fillRect(0, 0, width, height);
-  for (let i = 0; i < 55; i += 1) {
-    const radius = 24 + rand() * 140;
-    const tone =
-      rand() > 0.5 ? 'rgba(222, 188, 142, 0.24)' : 'rgba(110, 74, 38, 0.18)';
-    softDot(ctx, rand() * width, rand() * height, radius, tone);
-  }
-  grain(
-    ctx,
-    seed + 1,
-    12,
-    'rgba(236, 206, 160, 0.36)',
-    'rgba(92, 60, 30, 0.3)',
-  );
-  // Couture verticale, comme un sachet plat.
-  ctx.strokeStyle = 'rgba(80, 52, 24, 0.18)';
-  ctx.lineWidth = Math.max(1, width * 0.01);
-  ctx.beginPath();
-  ctx.moveTo(width * 0.5, 0);
-  ctx.lineTo(width * 0.5, height);
-  ctx.stroke();
 }
 
 /** Étiquette de gondole sans texte : bande de famille et code-barres. */
