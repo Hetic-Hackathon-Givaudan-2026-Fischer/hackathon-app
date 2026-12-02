@@ -5,9 +5,11 @@ import { ErrorState, LoadingState } from '../states';
 import { StatusBadge } from '../StatusBadge';
 import { BUTTON_SECONDARY, EYEBROW } from '../ui';
 import { AnalysisSection } from './AnalysisSection';
+import { ForecastSection } from './ForecastSection';
 import { IndicatorSources } from './IndicatorSources';
+import { InsightSection } from './InsightSection';
 import { IssueForm } from './IssueForm';
-import { ModelSection } from './ModelSection';
+import { ScenariosSection } from './ScenariosSection';
 import { SignalsSection } from './SignalsSection';
 
 interface TrendSheetProps {
@@ -22,7 +24,7 @@ interface TrendSheetProps {
 const HEADER =
   'flex items-start justify-between gap-4 border-b border-[#E5E7EB] bg-[#FAFAFA] px-6 py-5';
 
-/** Fiche d'un arôme : modèle, analyse, sources, signaux et signalement. */
+/** Fiche d'un arôme (atelier) : prévision mondiale Data/IA, analyse, sources, signaux. */
 export function TrendSheet({
   trendId,
   onClose,
@@ -60,7 +62,10 @@ export function TrendSheet({
               Origine : {ORIGIN_LABELS[detail.origin]} · données du{' '}
               {formatDate(detail.data_date)}
             </p>
-            <ModelSection trend={detail} />
+            {/* Pas de ModelSection : le nouveau backend ne note plus (score V2 et verdict V1 nuls) */}
+            <ForecastSection trendId={detail.id} geo="WORLD" />
+            <ScenariosSection trendId={detail.id} geo="WORLD" />
+            <InsightSection trendId={detail.id} />
             <AnalysisSection trend={detail} />
             <IndicatorSources report={report} />
             <SignalsSection trend={detail} />

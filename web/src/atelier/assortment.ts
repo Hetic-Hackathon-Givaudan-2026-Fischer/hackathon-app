@@ -32,12 +32,12 @@ export const RANKINGS: readonly RankingChoice[] = [
   {
     id: 'emerging',
     label: 'Les émergents',
-    hint: 'Plus forte accélération récente (13 semaines ou 3 mois)',
+    hint: 'Plus forte accélération des recherches sur 13 semaines',
   },
   {
     id: 'buzz',
     label: 'Les plus en vue',
-    hint: 'Buzz, sinon mentions presse et réseaux, sinon vues Wikipédia',
+    hint: 'Buzz, sinon mentions presse et réseaux',
   },
   {
     id: 'established',
@@ -46,13 +46,9 @@ export const RANKINGS: readonly RankingChoice[] = [
   },
 ];
 
-const WIKI_VOLATILITY = 'wiki_volatilite_26s';
-const SEARCH_VOLATILITY = 'recherche_volatilite_26s';
-const EMERGING_KEYS = [
-  'recherche_croissance_13s_pct',
-  'wiki_croissance_3m_relative',
-  'wiki_croissance_3m_pct',
-] as const;
+// Clés renvoyées par le backend Data/IA (absentes pour les arômes peu recherchés)
+const VOLATILITY = 'recherche_volatilite_26s';
+const EMERGING = 'recherche_croissance_13s_pct';
 const PRODUCTS = 'produits_total';
 
 export interface ShelfPick {
@@ -78,25 +74,6 @@ function indicator(trend: TrendRead, key: string): number | null {
   return value == null ? null : value;
 }
 
-function firstPresent(
-  trends: readonly TrendRead[],
-  keys: readonly string[],
-): string {
-  return (
-    keys.find((key) => trends.some((trend) => indicator(trend, key) != null)) ??
-    keys[0] ??
-    GROWTH_INDICATOR
-  );
-}
-
-function volatilityKey(trends: readonly TrendRead[]): string {
-  return firstPresent(trends, [SEARCH_VOLATILITY, WIKI_VOLATILITY]);
-}
-
-function emergingKey(trends: readonly TrendRead[]): string {
-  return firstPresent(trends, [...EMERGING_KEYS, GROWTH_INDICATOR]);
-}
-
 /** Type principal seulement : l'emballage suit `main_product_type`, et une
  *  part secondaire (ex. boissons sur un arôme chocolat) ne doit pas remplir
  *  la gondole d'un autre rayon — mieux vaut laisser des facings vides. */
@@ -106,7 +83,7 @@ function concerns(trend: TrendRead, typeId: string): boolean {
 
 function matchesSearch(trend: TrendRead, needle: string): boolean {
   if (!needle) return true;
-  const haystack = [trend.name, trend.name_en, trend.id]
+  const haystack = [trend.name, trend.name_en, trend.slug]
     .filter((part): part is string => Boolean(part))
     .map(fold)
     .join(' ');
@@ -171,7 +148,7 @@ function byIndicator(
 
 function byBalanced(trends: readonly TrendRead[]): Scored[] {
   const growthKey = GROWTH_INDICATOR;
-  const stableKey = volatilityKey(trends);
+  const stableKey = VOLATILITY;
   const growths = trends.flatMap((trend) => {
     const value = indicator(trend, growthKey);
     return value == null ? [] : [value];
@@ -217,9 +194,7 @@ function attention(trend: TrendRead): { score: number; detail: string } | null {
       detail: formatIndicator('mentions_presse_30j', total),
     };
   }
-  const views = indicator(trend, 'wiki_vues_30j');
-  if (views == null) return null;
-  return { score: views, detail: formatIndicator('wiki_vues_30j', views) };
+  return null;
 }
 
 function byBuzz(trends: readonly TrendRead[]): Scored[] {
@@ -236,11 +211,11 @@ function scoreOf(trends: readonly TrendRead[], ranking: RankingId): Scored[] {
     case 'trending':
       return byIndicator(trends, GROWTH_INDICATOR, true);
     case 'stable':
-      return byIndicator(trends, volatilityKey(trends), false);
+      return byIndicator(trends, VOLATILITY, false);
     case 'balanced':
       return byBalanced(trends);
     case 'emerging':
-      return byIndicator(trends, emergingKey(trends), true);
+      return byIndicator(trends, EMERGING, true);
     case 'buzz':
       return byBuzz(trends);
     case 'established':
