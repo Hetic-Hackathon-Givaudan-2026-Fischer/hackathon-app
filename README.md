@@ -343,7 +343,7 @@ Si l'équipe Data/IA protège son API, mets sa clé dans `DATA_AI_KEY` (envoyée
 
 ## 7. Déploiement sur Google Cloud Run
 
-Deux services Cloud Run et une base Cloud SQL, décrits en OpenTofu dans [`infra/`](infra/) ([ADR 0019](docs/adr/0019-deploiement-cloud-run.md), [ADR 0020](docs/adr/0020-cloud-sql-opentofu.md), [ADR 0021](docs/adr/0021-ollama-sidecar-cloud-run.md)) :
+Deux services Cloud Run et une base Cloud SQL, décrits en OpenTofu dans [`infra/`](infra/) ([ADR 0024](docs/adr/0024-prod-deploiement.md)) :
 
 ```
 navigateur ──► Cloud Run « app » (:3000) ──► Cloud SQL PostgreSQL 17 (socket /cloudsql)
@@ -584,6 +584,6 @@ Une règle ESLint qui ne convient pas à l'équipe se désactive dans `eslint.co
 ## 11. Sécurité
 
 - **Jamais de `.env` dans git** (voir `.gitignore`). Seul `api/.env.example` est commité, sans vraie valeur.
-- **Sur Cloud Run**, les secrets sont générés par OpenTofu et lus dans Secret Manager ; chaque service a son compte de service, avec le strict nécessaire ([ADR 0020](docs/adr/0020-cloud-sql-opentofu.md)). L'état OpenTofu (mots de passe compris) vit dans un bucket privé, jamais dans git.
+- **Sur Cloud Run**, les secrets sont générés par OpenTofu et lus dans Secret Manager ; chaque service a son compte de service, avec le strict nécessaire ([ADR 0024](docs/adr/0024-prod-deploiement.md)). L'état OpenTofu (mots de passe compris) vit dans un bucket privé, jamais dans git.
 - **Identifiants PostgreSQL `app` / `app`** (`compose.yml`) : dev uniquement, ports publiés sur `127.0.0.1`. Ne les réutilise pas ailleurs.
 - **Dev container sans Docker**, volontairement : monter le socket Docker donnerait un accès root à ta machine.

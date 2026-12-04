@@ -1,6 +1,6 @@
 # 0021. Déployer Ollama en sidecar du service Data/IA sur Cloud Run
 
-- Statut : acceptée
+- Statut : remplacée par [0024](0024-prod-deploiement.md)
 - Date : 2026-12-01
 - Décideurs : Arnaud Fischer
 

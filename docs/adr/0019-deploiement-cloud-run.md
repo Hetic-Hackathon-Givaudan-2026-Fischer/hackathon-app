@@ -1,6 +1,6 @@
 # 0019. Déployer sur Google Cloud Run : un service app (API + front), un service Data/IA
 
-- Statut : acceptée (complétée par [0020](0020-cloud-sql-opentofu.md) : base sur Cloud SQL au lieu de Supabase ; par [0021](0021-ollama-sidecar-cloud-run.md) : Ollama en sidecar de `data`)
+- Statut : remplacée par [0024](0024-prod-deploiement.md)
 - Date : 2026-12-01
 - Décideurs : Arnaud Fischer
 
