@@ -1,6 +1,6 @@
 # 0020. Héberger la base sur Cloud SQL et décrire l'infrastructure GCP en OpenTofu
 
-- Statut : acceptée
+- Statut : remplacée par [0024](0024-prod-deploiement.md)
 - Date : 2026-12-01
 - Décideurs : Arnaud Fischer
 
